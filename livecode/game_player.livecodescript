@@ -777,7 +777,8 @@ command Player.LoadInput
    end try
 end Player.LoadInput
 
--- a library beside the game: looked for in each folder from the game's script upward
+-- a library beside the game: looked for in each folder from the game's script upward, and in a
+-- "Vibecode3D Common" folder there (an installed copy: vibeapps/common/Vibecode3D Common/<LIB>/...)
 function Player.FindLib pRelative
    local tFolder
    put the uScriptFile of me into tFolder
@@ -785,6 +786,7 @@ function Player.FindLib pRelative
    repeat while the number of items of tFolder > 1
       delete the last item of tFolder
       if there is a file (tFolder & "/" & pRelative) then return tFolder & "/" & pRelative
+      if there is a file (tFolder & "/Vibecode3D Common/" & pRelative) then return tFolder & "/Vibecode3D Common/" & pRelative
    end repeat
    return empty
 end Player.FindLib
