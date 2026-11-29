@@ -128,6 +128,7 @@ end Player.Reset
 -- (with the loading screen: the picture is taken first, the level is built behind the screen)
 on Player.GoLevel pLevel
    local tErr
+   Player.ScreensDown        -- before the loading screen takes its picture
    if sLoad and the uPrefix of me is not empty then
       Loading.Begin pLevel, "level", true
       Player.Start true
