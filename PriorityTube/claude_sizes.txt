@@ -137,3 +137,4 @@ x1-17	20	fix	one parser check, one golden case
 x1-18	45	fix	compare the export with the in-memory run, find which side moved
 v1-01	45	plan	read your note and the stack, write a plan; no building
 x1-19	90	fix	harvest the dictionary stacks into a word list, measure a sample in LiveCode, parser refuses the same names; closes ISSUES 0029
+s1-03	240	big	a small editor: lay out a quick menu (items, colours, sizes) and save it as a LIB_SCREENS look
