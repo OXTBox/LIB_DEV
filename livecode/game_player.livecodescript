@@ -584,8 +584,7 @@ function Player.MenuLabelAt pPoint
    return empty
 end Player.MenuLabelAt
 
--- a click on a menu label: its real menu (made when missing) pops up under it, from mouseUp (never
--- mouseDown: the menu would close at once)
+-- a press on a menu label: its real menu (made when missing) pops up under it
 command Player.MenuOpen pLabel
    local tMenu
    if pLabel is empty then put the long id of graphic "PlayerMenuDots" of me into pLabel
@@ -822,15 +821,22 @@ on arrowKey pKey
    if Player.ConsoleTyping() then pass arrowKey
 end arrowKey
 
-on mouseUp pButton
+-- a menu label (the "...") is found by where the press was, whatever control or card got it, and its menu
+-- pops up on the press (the owner, 29 Nov: popup from mouseDown at the window or card level behaves; only a
+-- mouseDown in the popup button's own script misbehaves)
+on mouseDown pButton
    local tLabel
-   if the short name of the target is "PlayerMenu" then exit mouseUp
-   -- a menu label (the "...") is found by where the click was, whatever control or card got it
    put Player.MenuLabelAt(the mouseLoc) into tLabel
    if tLabel is not empty then
       Player.MenuOpen tLabel
-      exit mouseUp
+      exit mouseDown
    end if
+   pass mouseDown
+end mouseDown
+
+on mouseUp pButton
+   if the short name of the target is "PlayerMenu" then exit mouseUp
+   if Player.MenuLabelAt(the mouseLoc) is not empty then exit mouseUp     -- the menu had that click
    if the short name of the target begins with "PlayerCon" then exit mouseUp   -- the console's own
    if Player.ConsoleTyping() then focus on nothing      -- a click on the game: the keys back to it
    if sRunning is not true or bPaused is true or Player.Loading() then exit mouseUp
