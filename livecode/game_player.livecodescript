@@ -454,7 +454,10 @@ command Player.Background
    if tF["background"] is not sBG then
       put tF["background"] into sBG
       set the backgroundColor of me to sBG
-      if there is a graphic "PlayerMenuDots" of me then set the foregroundColor of graphic "PlayerMenuDots" of me to Player.Contrast()
+      if there is a graphic "PlayerMenuDots" of me then
+         set the foregroundColor of graphic "PlayerMenuDots" of me to Player.Contrast()
+         set the backgroundColor of graphic "PlayerMenuDots" of me to Player.BackOrBlack()
+      end if
    end if
 end Player.Background
 
@@ -537,8 +540,10 @@ command Player.BuildMenu
       set the foregroundColor of the templateGraphic to Player.Contrast()
       create graphic "PlayerMenuDots" in card 1 of me
       set the style of graphic "PlayerMenuDots" of me to "rectangle"
-      set the opaque of graphic "PlayerMenuDots" of me to false
-      set the filled of graphic "PlayerMenuDots" of me to false
+      -- filled with the game's own background: an unfilled graphic only takes clicks on its outline
+      set the opaque of graphic "PlayerMenuDots" of me to true
+      set the filled of graphic "PlayerMenuDots" of me to true
+      set the backgroundColor of graphic "PlayerMenuDots" of me to Player.BackOrBlack()
       set the lineSize of graphic "PlayerMenuDots" of me to 0
       set the showName of graphic "PlayerMenuDots" of me to true
       set the label of graphic "PlayerMenuDots" of me to "..."
@@ -575,6 +580,12 @@ command Player.MenuOpen
    Player.BuildMenu
    popup button "PlayerMenu" of me at the left of graphic "PlayerMenuDots" of me, the bottom of graphic "PlayerMenuDots" of me
 end Player.MenuOpen
+
+-- the window's background (black when it has none of its own)
+function Player.BackOrBlack
+   if the backgroundColor of me is empty then return "0,0,0"
+   return the backgroundColor of me
+end Player.BackOrBlack
 
 -- white on a dark background, black on a light one
 function Player.Contrast
