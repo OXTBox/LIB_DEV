@@ -136,3 +136,4 @@ x1-16	240	big	the rest: new bridge calls (with your OK: shader.locs 6, +FontInfo
 x1-17	20	fix	one parser check, one golden case
 x1-18	45	fix	compare the export with the in-memory run, find which side moved
 v1-01	45	plan	read your note and the stack, write a plan; no building
+x1-19	90	fix	harvest the dictionary stacks into a word list, measure a sample in LiveCode, parser refuses the same names; closes ISSUES 0029
