@@ -22,6 +22,10 @@
 ## The loading screen (LIB_LOADING_SCREEN lib_loading, 22 Nov 2026): the first level, Reset and the
 ## Levels menu go through it (burn, green text, reveal); a game that calls Loading.Go does too.
 ## While it is up the game is not stepped (no Game.OnUpdate); it is still drawn. No library: as before.
+## The pause screen (LIB_SCREENS lib_screens, 29 Nov 2026, tube s1-01): Escape and ... > Pause show RESUME /
+## EXIT over the dimmed game (Up / Down, Return, or a click); OPTIONS joins when the options screen is built.
+## Pauses the player makes itself (in the background, Sounds..., Controls...) keep the plain message. No
+## library: the plain PAUSED message, as before.
 ## Status and message lines are made when first needed (Player.Status, Player.Message),
 ## never left on the card as fixed objects.
 ## One game per Game_Player app (the engine keeps its state in globals); closing the window
@@ -45,6 +49,7 @@ local sInput      -- true when the game has an actions file and LIB_INPUT read i
 local sConLoaded  -- true once lib_console was looked for (Player.ConsoleLoad); sConWhy: why there is none
 local sConWhy
 local sLoad       -- true when lib_loading is in use (Player.LoadLoading)
+local sScreens    -- true when lib_screens is in use (Player.LoadScreens)
 
 -------------------------------------------------------------------- start / stop
 
@@ -62,6 +67,8 @@ on Player.Start pNoScreen
    put empty into sEnded
    Player.LoadInput
    Player.LoadLoading
+   Player.LoadScreens
+   Player.ScreensDown
    if sLoad then
       -- a game still open (Reset): its last level goes into the play record as left
       Loading.Host the long id of card 1 of me, the uPrefix of me, Player.ViewRect(), the uGame of me
@@ -138,11 +145,13 @@ on Player.GoLevel pLevel
    Player.Message "LEVEL" && pLevel, 1500
 end Player.GoLevel
 
-on Player.TogglePause
+-- pScreen true (Escape, ... > Pause): the pause screen when LIB_SCREENS is in use
+on Player.TogglePause pScreen
    if sRunning is not true then exit Player.TogglePause
    Player.UseMe
    if bPaused is true then
       put false into bPaused
+      Player.ScreensDown
       try
          Audio.ResumeMusic
       catch tErr
@@ -156,7 +165,12 @@ on Player.TogglePause
       catch tErr
       end try
       dispatch "Game.OnPause" to card 1 of me
-      Player.Message "PAUSED   (Escape to go on,  ... for Reset / Levels / Quit)", 0
+      if pScreen is true and sScreens then
+         Player.Message empty
+         Player.ScreensUp
+      else
+         Player.Message "PAUSED   (Escape to go on,  ... for Reset / Levels / Quit)", 0
+      end if
    end if
    Player.BuildMenu
 end Player.TogglePause
@@ -171,6 +185,7 @@ command Player.Halt pText
    local tErr
    Player.StopTimer
    Player.LoadingEnd "quit"
+   Player.ScreensDown
    if sRunning is true then
       put false into sRunning
       Player.UseMe
@@ -188,6 +203,7 @@ on closeStack
    local tErr
    Player.StopTimer
    Player.LoadingEnd "quit"
+   Player.ScreensDown
    if sRunning is true then
       put false into sRunning
       Player.UseMe
@@ -230,6 +246,8 @@ on Player.Tick
    put the milliseconds into tTickStart
    put empty into sTickMsg
    if sRunning is not true then exit Player.Tick
+   -- the pause screen goes with the pause, however the pause ended (bPaused is a global)
+   if sScreens and bPaused is not true and Screens.PauseShown() then Player.ScreensDown
    put kTickMS into tWait
    if gV3DTickMS is a number and gV3DTickMS >= 8 and gV3DTickMS <= 200 then put gV3DTickMS into tWait
    if bPaused is true then
@@ -335,6 +353,7 @@ command Player.Ended
    put true into sEnded
    put false into sRunning
    Player.LoadingEnd "end"
+   Player.ScreensDown
    Player.Message "GAME OVER   (... > Reset to play again)", 0
 end Player.Ended
 
@@ -530,7 +549,7 @@ on Player.MenuPick pItem
    switch item 1 of pItem
       case "Pause"
       case "Resume"
-         Player.TogglePause
+         Player.TogglePause true
          break
       case "Reset"
          Player.Reset
@@ -552,6 +571,58 @@ on Player.MenuPick pItem
          break
    end switch
 end Player.MenuPick
+
+-------------------------------------------------------------------- LIB_SCREENS (the pause screen)
+
+-- LIB_SCREENS beside the game (looked for upward from its script, like the loading screen)
+command Player.LoadScreens
+   local tLib, tErr
+   if sScreens is true and "LIB_SCREENS" is among the lines of the stacksInUse then exit Player.LoadScreens
+   put false into sScreens
+   put Player.FindLib("LIB_SCREENS/default/lib_screens.livecodescript") into tLib
+   if tLib is empty then exit Player.LoadScreens
+   try
+      start using stack tLib
+      put true into sScreens
+   catch tErr
+      put false into sScreens
+   end try
+end Player.LoadScreens
+
+command Player.ScreensUp
+   local tErr
+   try
+      Screens.Host the long id of card 1 of me, the long id of me, "Player.ScreenPick"
+      Screens.ShowPause "RESUME,EXIT"
+   catch tErr
+      Player.LogError tErr, "showing the pause screen"
+      Player.Message "PAUSED   (Escape to go on,  ... for Reset / Levels / Quit)", 0
+      exit Player.ScreensUp
+   end try
+   -- the ... menu stays above it (Reset, Levels, Quit while paused)
+   if there is a button "PlayerMenu" of me then set the layer of button "PlayerMenu" of me to top
+end Player.ScreensUp
+
+command Player.ScreensDown
+   local tErr
+   if not sScreens then exit Player.ScreensDown
+   try
+      if Screens.PauseShown() then Screens.HidePause
+   catch tErr
+   end try
+end Player.ScreensDown
+
+-- a pick on the pause screen
+on Player.ScreenPick pItem
+   switch pItem
+      case "RESUME"
+         if bPaused is true then Player.TogglePause
+         break
+      case "EXIT"
+         Player.Quit
+         break
+   end switch
+end Player.ScreenPick
 
 -------------------------------------------------------------------- LIB_AUDIO (choosing sounds)
 
@@ -661,8 +732,12 @@ on rawKeyDown pKey
       exit rawKeyDown
    end if
    if pKey is 65307 then
-      Player.TogglePause
+      Player.TogglePause true
       exit rawKeyDown
+   end if
+   -- the pause screen's keys (Up / Down / Return) while it is up
+   if sScreens and bPaused is true then
+      if Screens.Key(pKey) then exit rawKeyDown
    end if
    pass rawKeyDown
 end rawKeyDown
