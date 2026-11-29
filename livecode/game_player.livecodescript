@@ -678,6 +678,21 @@ command Player.ApplyOptions
    end try
 end Player.ApplyOptions
 
+-- ... > Options > Music / Effects volume (LIB_SCREENS), and the saved ones when the window opens: LIB_AUDIO
+-- when it holds this game's sounds, else the engine's own players. pMusic, pEffects 0..100.
+on Screens.Volumes pMusic, pEffects
+   local tErr
+   try
+      if Audio.Hosted() then
+         Audio.SetMaster pMusic, pEffects
+      else
+         Audio.SetVolumes pMusic, pEffects
+      end if
+   catch tErr
+      Player.LogError tErr, "setting the volume"
+   end try
+end Screens.Volumes
+
 command Player.ScreensUp
    local tErr
    try
