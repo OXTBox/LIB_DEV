@@ -112,7 +112,7 @@ x1-07	480	big	the deepest stack we have
 n-55aa8b41	10	note	Your look, not Claude work: open the Tube, try the right-click menu, say merge
 x1-00	180	utility	the View draws everything through one scale; fonts at the scaled size; a setting per stack
 x1-08	120	utility	rules written once, built in the View, checked in each app
-x1-09	15	big	built and measured; your look at NeonArcade and a merge
+x1-09	15	big	done, merged 28 Nov night
 n-439916ab	10	note	Your look, not Claude work: keep the Tube open while Claude changes a bubble; say merge
 g1-01	45	fix	find the field the names go to; draw it
 g1-02	45	fix	GameNotes close path inside the play window
