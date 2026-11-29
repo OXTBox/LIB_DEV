@@ -23,7 +23,12 @@
 ## Levels menu go through it (burn, green text, reveal); a game that calls Loading.Go does too.
 ## While it is up the game is not stepped (no Game.OnUpdate); it is still drawn. No library: as before.
 ## The pause screen (LIB_SCREENS lib_screens, 29 Nov 2026, tube s1-01): Escape and ... > Pause show RESUME /
-## EXIT over the dimmed game (Up / Down, Return, or a click); OPTIONS joins when the options screen is built.
+## EXIT over the dimmed game (Up / Down, Return, or a click). No OPTIONS there (the owner, 29 Nov): the
+## options are a line in the ... menu (full screen, window size), from LIB_SCREENS too.
+## The ... menu (29 Nov 2026, the owner's rule): the "..." on the card is a graphic (PlayerMenuDots) in a
+## colour that stands out from the game's background (white on dark, black on light); a click on it pops up
+## the real menu, a hidden button (PlayerMenu) left in the theme's own look with black words, so the menu
+## always reads as a menu whatever the game looks like.
 ## Pauses the player makes itself (in the background, Sounds..., Controls...) keep the plain message. No
 ## library: the plain PAUSED message, as before.
 ## Status and message lines are made when first needed (Player.Status, Player.Message),
@@ -449,6 +454,7 @@ command Player.Background
    if tF["background"] is not sBG then
       put tF["background"] into sBG
       set the backgroundColor of me to sBG
+      if there is a graphic "PlayerMenuDots" of me then set the foregroundColor of graphic "PlayerMenuDots" of me to Player.Contrast()
    end if
 end Player.Background
 
@@ -510,20 +516,38 @@ end Player.MakeLabel
 command Player.BuildMenu
    local tText, i
    if there is not a button "PlayerMenu" of me then
+      -- the real menu: hidden, the theme's look, black words (template coloured before the create)
       lock messages
       reset the templateButton
+      set the foregroundColor of the templateButton to "0,0,0"
       create button "PlayerMenu" in card 1 of me
       set the style of button "PlayerMenu" of me to "menu"
-      set the menuMode of button "PlayerMenu" of me to "pulldown"
-      set the label of button "PlayerMenu" of me to "..."
-      set the showBorder of button "PlayerMenu" of me to false
-      set the opaque of button "PlayerMenu" of me to false
+      set the menuMode of button "PlayerMenu" of me to "popup"
+      set the visible of button "PlayerMenu" of me to false
       set the traversalOn of button "PlayerMenu" of me to false
-      set the textSize of button "PlayerMenu" of me to 16
-      set the textStyle of button "PlayerMenu" of me to "bold"
-      set the foregroundColor of button "PlayerMenu" of me to "200,200,200"
       set the rect of button "PlayerMenu" of me to the width of me - 44, 2, the width of me - 4, 2 + kMenuH
       set the script of button "PlayerMenu" of me to "on menuPick pItem" & return & "  Player.MenuPick pItem" & return & "end menuPick"
+      reset the templateButton
+      unlock messages
+   end if
+   if there is not a graphic "PlayerMenuDots" of me then
+      -- what is seen and clicked: "..." in a colour that stands out from the game
+      lock messages
+      reset the templateGraphic
+      set the foregroundColor of the templateGraphic to Player.Contrast()
+      create graphic "PlayerMenuDots" in card 1 of me
+      set the style of graphic "PlayerMenuDots" of me to "rectangle"
+      set the opaque of graphic "PlayerMenuDots" of me to false
+      set the filled of graphic "PlayerMenuDots" of me to false
+      set the lineSize of graphic "PlayerMenuDots" of me to 0
+      set the showName of graphic "PlayerMenuDots" of me to true
+      set the label of graphic "PlayerMenuDots" of me to "..."
+      set the textSize of graphic "PlayerMenuDots" of me to 16
+      set the textStyle of graphic "PlayerMenuDots" of me to "bold"
+      set the traversalOn of graphic "PlayerMenuDots" of me to false
+      set the rect of graphic "PlayerMenuDots" of me to the width of me - 44, 2, the width of me - 4, 2 + kMenuH
+      set the script of graphic "PlayerMenuDots" of me to "on mouseUp" & return & "  Player.MenuOpen" & return & "end mouseUp"
+      reset the templateGraphic
       unlock messages
    end if
    if bPaused is true and sRunning is true then
@@ -538,12 +562,33 @@ command Player.BuildMenu
          put return & tab & "Level" && i after tText
       end repeat
    end if
+   if sScreens then put return & Screens.OptionsMenu(the long id of me) after tText
    if sInput is true then put return & "Controls..." after tText
    if Player.HasAudio() then put return & "Sounds..." after tText
    put return & "Console" after tText
    put return & "-" & return & "Quit" after tText
    set the text of button "PlayerMenu" of me to tText
 end Player.BuildMenu
+
+-- a click on the "...": the real menu pops up under it (from mouseUp, never mouseDown)
+command Player.MenuOpen
+   Player.BuildMenu
+   popup button "PlayerMenu" of me at the left of graphic "PlayerMenuDots" of me, the bottom of graphic "PlayerMenuDots" of me
+end Player.MenuOpen
+
+-- white on a dark background, black on a light one
+function Player.Contrast
+   local tC, tR, tG, tB
+   put the backgroundColor of me into tC
+   if tC is "white" then return "0,0,0"
+   if the number of items of tC is not 3 then return "255,255,255"
+   put item 1 of tC into tR
+   put item 2 of tC into tG
+   put item 3 of tC into tB
+   if tR is not a number or tG is not a number or tB is not a number then return "255,255,255"
+   if 0.299 * tR + 0.587 * tG + 0.114 * tB > 140 then return "0,0,0"
+   return "255,255,255"
+end Player.Contrast
 
 on Player.MenuPick pItem
    set the itemDel to "|"
@@ -563,6 +608,10 @@ on Player.MenuPick pItem
          break
       case "Console"
          Player.Console
+         break
+      case "Options"
+         if sScreens then Screens.OptionPick the long id of me, pItem
+         Player.BuildMenu
          break
       case "Sounds..."
          Player.Sounds
@@ -600,8 +649,8 @@ command Player.ScreensUp
       Player.Message "PAUSED   (Escape to go on,  ... for Reset / Levels / Quit)", 0
       exit Player.ScreensUp
    end try
-   -- the ... menu stays above it (Reset, Levels, Quit while paused)
-   if there is a button "PlayerMenu" of me then set the layer of button "PlayerMenu" of me to top
+   -- the ... stays above it (Reset, Levels, Options, Quit while paused)
+   if there is a graphic "PlayerMenuDots" of me then set the layer of graphic "PlayerMenuDots" of me to top
 end Player.ScreensUp
 
 command Player.ScreensDown
@@ -754,7 +803,7 @@ on arrowKey pKey
 end arrowKey
 
 on mouseUp pButton
-   if the short name of the target is "PlayerMenu" then pass mouseUp
+   if the short name of the target is "PlayerMenu" or the short name of the target is "PlayerMenuDots" then exit mouseUp
    if the short name of the target begins with "PlayerCon" then exit mouseUp   -- the console's own
    if Player.ConsoleTyping() then focus on nothing      -- a click on the game: the keys back to it
    if sRunning is not true or bPaused is true or Player.Loading() then exit mouseUp
