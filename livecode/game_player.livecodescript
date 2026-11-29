@@ -454,10 +454,7 @@ command Player.Background
    if tF["background"] is not sBG then
       put tF["background"] into sBG
       set the backgroundColor of me to sBG
-      if there is a graphic "PlayerMenuDots" of me then
-         set the foregroundColor of graphic "PlayerMenuDots" of me to Player.Contrast()
-         set the backgroundColor of graphic "PlayerMenuDots" of me to Player.BackOrBlack()
-      end if
+      if there is a graphic "PlayerMenuDots" of me then set the foregroundColor of graphic "PlayerMenuDots" of me to Player.Contrast()
    end if
 end Player.Background
 
@@ -540,10 +537,11 @@ command Player.BuildMenu
       set the foregroundColor of the templateGraphic to Player.Contrast()
       create graphic "PlayerMenuDots" in card 1 of me
       set the style of graphic "PlayerMenuDots" of me to "rectangle"
-      -- filled with the game's own background: an unfilled graphic only takes clicks on its outline
-      set the opaque of graphic "PlayerMenuDots" of me to true
-      set the filled of graphic "PlayerMenuDots" of me to true
-      set the backgroundColor of graphic "PlayerMenuDots" of me to Player.BackOrBlack()
+      -- see-through: words only. It takes no clicks itself (an unfilled graphic hits only on its outline); the
+      -- window's mouseUp finds it by its rect (Player.MenuLabelAt) and pops up the menu named in uPopupMenu
+      set the opaque of graphic "PlayerMenuDots" of me to false
+      set the filled of graphic "PlayerMenuDots" of me to false
+      set the uPopupMenu of graphic "PlayerMenuDots" of me to "PlayerMenu"
       set the lineSize of graphic "PlayerMenuDots" of me to 0
       set the showName of graphic "PlayerMenuDots" of me to true
       set the label of graphic "PlayerMenuDots" of me to "..."
@@ -551,7 +549,6 @@ command Player.BuildMenu
       set the textStyle of graphic "PlayerMenuDots" of me to "bold"
       set the traversalOn of graphic "PlayerMenuDots" of me to false
       set the rect of graphic "PlayerMenuDots" of me to the width of me - 44, 2, the width of me - 4, 2 + kMenuH
-      set the script of graphic "PlayerMenuDots" of me to "on mouseUp" & return & "  Player.MenuOpen" & return & "end mouseUp"
       reset the templateGraphic
       unlock messages
    end if
@@ -575,17 +572,29 @@ command Player.BuildMenu
    set the text of button "PlayerMenu" of me to tText
 end Player.BuildMenu
 
--- a click on the "...": the real menu pops up under it (from mouseUp, never mouseDown)
-command Player.MenuOpen
-   Player.BuildMenu
-   popup button "PlayerMenu" of me at the left of graphic "PlayerMenuDots" of me, the bottom of graphic "PlayerMenuDots" of me
-end Player.MenuOpen
+-- a menu label under the point: a visible control of the card carrying uPopupMenu (the name of its real
+-- menu button), topmost first. Empty when none.
+function Player.MenuLabelAt pPoint
+   local i, tC
+   repeat with i = the number of controls of card 1 of me down to 1
+      put the long id of control i of card 1 of me into tC
+      if the uPopupMenu of tC is empty or not the visible of tC then next repeat
+      if pPoint is within the rect of tC then return tC
+   end repeat
+   return empty
+end Player.MenuLabelAt
 
--- the window's background (black when it has none of its own)
-function Player.BackOrBlack
-   if the backgroundColor of me is empty then return "0,0,0"
-   return the backgroundColor of me
-end Player.BackOrBlack
+-- a click on a menu label: its real menu (made when missing) pops up under it, from mouseUp (never
+-- mouseDown: the menu would close at once)
+command Player.MenuOpen pLabel
+   local tMenu
+   if pLabel is empty then put the long id of graphic "PlayerMenuDots" of me into pLabel
+   put the uPopupMenu of pLabel into tMenu
+   if tMenu is "PlayerMenu" then Player.BuildMenu
+   if there is not a button tMenu of me then dispatch "Player.MakeMenu" to me with tMenu   -- a host's own menus
+   if there is not a button tMenu of me then exit Player.MenuOpen
+   popup button tMenu of me at the left of pLabel, the bottom of pLabel
+end Player.MenuOpen
 
 -- white on a dark background, black on a light one
 function Player.Contrast
@@ -814,7 +823,14 @@ on arrowKey pKey
 end arrowKey
 
 on mouseUp pButton
-   if the short name of the target is "PlayerMenu" or the short name of the target is "PlayerMenuDots" then exit mouseUp
+   local tLabel
+   if the short name of the target is "PlayerMenu" then exit mouseUp
+   -- a menu label (the "...") is found by where the click was, whatever control or card got it
+   put Player.MenuLabelAt(the mouseLoc) into tLabel
+   if tLabel is not empty then
+      Player.MenuOpen tLabel
+      exit mouseUp
+   end if
    if the short name of the target begins with "PlayerCon" then exit mouseUp   -- the console's own
    if Player.ConsoleTyping() then focus on nothing      -- a click on the game: the keys back to it
    if sRunning is not true or bPaused is true or Player.Loading() then exit mouseUp
