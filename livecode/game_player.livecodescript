@@ -55,6 +55,7 @@ local sConLoaded  -- true once lib_console was looked for (Player.ConsoleLoad); 
 local sConWhy
 local sLoad       -- true when lib_loading is in use (Player.LoadLoading)
 local sScreens    -- true when lib_screens is in use (Player.LoadScreens)
+local sApplied    -- true once this window took the saved options (LIB_CONFIG; once, not on Reset or Levels)
 
 -------------------------------------------------------------------- start / stop
 
@@ -74,6 +75,7 @@ on Player.Start pNoScreen
    Player.LoadLoading
    Player.LoadScreens
    Player.ScreensDown
+   Player.ApplyOptions
    if sLoad then
       -- a game still open (Reset): its last level goes into the play record as left
       Loading.Host the long id of card 1 of me, the uPrefix of me, Player.ViewRect(), the uGame of me
@@ -657,6 +659,24 @@ command Player.LoadScreens
       put false into sScreens
    end try
 end Player.LoadScreens
+
+-- the options the user picked before (full screen, window size), once a window. LIB_CONFIG beside the game
+-- keeps them; without it nothing is kept.
+command Player.ApplyOptions
+   local tLib, tErr
+   if sApplied is true or not sScreens then exit Player.ApplyOptions
+   put true into sApplied
+   try
+      if not ("LIB_CONFIG" is among the lines of the stacksInUse) then
+         put Player.FindLib("LIB_CONFIG/livecode/lib_config.livecodescript") into tLib
+         if tLib is empty then exit Player.ApplyOptions
+         start using stack tLib
+      end if
+      Screens.ApplySaved the long id of me
+   catch tErr
+      Player.LogError tErr, "applying the saved options"
+   end try
+end Player.ApplyOptions
 
 command Player.ScreensUp
    local tErr
