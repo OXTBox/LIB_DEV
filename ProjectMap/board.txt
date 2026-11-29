@@ -380,3 +380,9 @@ block: owner: say what each is for, or let them stay notes
 == LIB_BAT | TOOLS
 what: Our batch files and utility scripts, each explained: folder & file audit (audit.sh in WSL, .bat in Windows), ImageMagick image tricks, SVN clean-up
 done: Its own LIB, README + 8 scripts (18 Nov)
+
+== LIB_VectorMap | TOOLS
+what: The whole LIB_ARRAY as a 3D neon city: height = work time, nearness to 0,0,0 = priority now (owner's idea, 27 Nov)
+done: PLAN.md from your note and your "Imagine this as 3D cities" stack (28 Nov, tube v1-01)
+block: owner: answer the 4 questions at the end of LIB_VectorMap/PLAN.md (defaults in brackets)
+link: LIB_CITY, LIB_DEV, LIB_GAD

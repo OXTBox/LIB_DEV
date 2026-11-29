@@ -132,7 +132,7 @@ x1-12	90	utility	one tool built on open_stack and the game check
 x1-13	60	utility	golden.py's pieces as one command
 x1-14	120	big	MCP pack on x1-12, sessions kept in memory
 x1-15	20	utility	one try with the local model, a primer
-x1-16	240	big	the rest: new bridge calls (with your OK) for ~20 more rows, then hardware rows with you
+x1-16	240	big	the rest: new bridge calls (with your OK: shader.locs 6, +FontInfo 12, +SetShaderValueV 14), then hardware rows with you; 132 built 28 Nov late
 x1-17	20	fix	one parser check, one golden case
 x1-18	45	fix	compare the export with the in-memory run, find which side moved
 v1-01	45	plan	read your note and the stack, write a plan; no building
