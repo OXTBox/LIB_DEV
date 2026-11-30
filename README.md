@@ -74,6 +74,14 @@ A game never runs inside the browser:
 It loads the player, the engine library and the game from disk at every start, so updates need
 no rebuild.
 
+### One game, one exe: copy and rename (29 Nov 2026)
+Copy `Game_Player.exe`, rename the copy after a game, and it plays that game: `VectorMap.exe` plays
+VectorMap, `CityEditor.exe` the City Editor, from any folder (the Desktop, a shortcut). A name on the
+command line still wins; `Game_Player.exe` itself (or Windows' "Game_Player - Copy") plays what the browser
+asks. Games are found in LIB_GAMES, LIB_EDITOR/iGame3D_XT, LIB_CITY/editor and LIB_DEV/VectorMap.
+Needs the Game_Player built after 29 Nov (the launcher's `Launcher.NameFromProgram`); test:
+`tests/t_launcher_name.txt` on both headless engines.
+
 | File | What |
 |---|---|
 | `livecode/GAME_Browser_gui_For_edits.livecode` | your layout: edit it freely; the build never writes to it (keep the control names) |
