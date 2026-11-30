@@ -139,3 +139,6 @@ v1-01	45	plan	read your note and the stack, write a plan; no building
 x1-19	90	fix	harvest the dictionary stacks into a word list, measure a sample in LiveCode, parser refuses the same names; closes ISSUES 0029
 s1-03	240	big	a small editor: lay out a quick menu (items, colours, sizes) and save it as a LIB_SCREENS look
 n-6fb3a57f	180	big	one session (29 Nov) as a prefab city: the data table from git + Tube (~60), the Vibecode3D neon card (~120); LIB_VectorMap/HANDOFF_2026-11-29.md
+t1-01	60	utility	The stamp line in the Tube app + tube_items.py + tube_stamp.py, tests on both engines
+t1-02	90	utility	A launcher stack from your pattern plus $1; built with you in OXT-Beyond, then a test exe
+n-c706c15e	120	plan	VectorMap step 2: pick the procedural style per library, after your look at step 1
