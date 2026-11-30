@@ -34,7 +34,7 @@ constant kSystems = "ENGINES,GAMES,BLOCKS,TOOLS,SYSTEM"
 constant kColours = "gold|#FFC832;green|#4CFF6A;hotpink|#FF4FD8;red|#FF3838;white|#F0F0FF"
 constant kViews = "ISO|40|32;TOP|0|86;LOW|40|10"
 constant kPickPx = 36
-constant kMsgUp = 216
+constant kMsgUp = 116
 constant kGround = "#3A5A8A"
 constant kShort = "xt3D_Raylib_Livecode_Bridge|XT3D BRIDGE"
 
@@ -481,7 +481,7 @@ on VMap.Say pText, pStay
       put tCur into tLines[tN]
    end if
    put min(tN, 8) into tN
-   -- 200 px above the bottom: the Game Player's own frame-rate lines sit in the bottom left (owner's note, 29 Nov)
+   -- 100 px above the bottom: the Game Player's own frame-rate lines sit in the bottom left (owner's note, 29 Nov)
    repeat with i = 1 to tN
       HUD.Set "VMap.Msg" & i, tLines[i], 12, the height of this card - kMsgUp - (tN - i) * 14, 8
    end repeat
