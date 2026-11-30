@@ -1,0 +1,15 @@
+Game_Player.exe is built with stack script:
+"\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\livecode\launcher_game_player.livecodescript"
+
+Placed insode Stack
+"\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\livecode\Renameable_Game_Player_Launcher.livecode"
+and built to binary:
+Renameable_Game_Player_Launcher.exe
+
+THEN renamed to "Game_Player.exe" for general use by :
+"\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\GAME_Browser.exe"
+
+that is
+the browser sends command line "Game_Browser.exe <game Name>" to launch a game in it's own window.
+
+Renaming "Renameable_Game_Player_Launcher.exe" to "Canyon.exe" would play the Canyon level on application open.
