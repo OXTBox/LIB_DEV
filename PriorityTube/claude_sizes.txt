@@ -143,3 +143,4 @@ t1-01	60	utility	The stamp line in the Tube app + tube_items.py + tube_stamp.py,
 t1-02	90	utility	A launcher stack from your pattern plus $1; built with you in OXT-Beyond, then a test exe
 n-c706c15e	120	plan	VectorMap step 2: pick the procedural style per library, after your look at step 1
 n-78f67f16	60	plan	PLAN.md part: how many sessions, what a passage is, how they join; no building
+c1-01	120	fun	Street count / sections sliders in the City Editor card + the generator, tested headless, then your look
