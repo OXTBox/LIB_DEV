@@ -1,13 +1,17 @@
 ######################################################################################
-## STACK SCRIPT: "Game_Player_Launcher"  (LIB_DEV, 11 14 2026)
+## STACK SCRIPT: "Renameable_Game_Player_Launcher"  (LIB_DEV, 11 30 2026)
 ## Build THIS stack as a standalone ONCE, named Game_Player (steps in LIB_DEV/README.md).
 ## The GAME_Browser starts it as   Game_Player.exe <GameName>   : one program per game, so a
 ## game never runs inside the browser and closing the browser leaves the game running.
 ## At each start it loads LIB_DEV/livecode/game_launch.livecodescript from disk (GL.Open) and
 ## opens the game in its own window; closing that window quits this program. Everything it
 ## loads comes from disk, so the AI's updates need no rebuild.
-## The game's name: the first command-line argument, else the request file the browser writes
-## (<temporary folder>/game_player_request.txt).
+## The game's name: the first command-line argument, else THIS PROGRAM'S OWN NAME (copy the exe,
+## rename the copy VectorMap.exe: it plays VectorMap, from any folder; owner 29 Nov), else the request
+## file the browser writes (<temporary folder>/game_player_request.txt). A program whose name holds
+## "Game_Player", "Game Player" or "Launcher" names no game.
+## The projects folder: the nearest folder above this program that holds
+## LIB_DEV/livecode/game_launch.livecodescript. No paths are written into the program.
 ## In the IDE it does nothing but show itself (so it can be built).
 ## Every start is logged to LIB_LLMIN/LIB_DEV/launcher_log.txt.
 ######################################################################################
@@ -19,9 +23,13 @@ end openStack
 
 command Launcher.Go
    local tProjects, tLaunch, tGame, tErr, tWhy
-   hide stack "Game_Player_Launcher"
+   hide stack "Renameable_Game_Player_Launcher"
    put Launcher.Projects() into tProjects
    put Launcher.GameName() into tGame
+   if tProjects is empty then
+      answer "Game_Player: no projects folder above this program." & return & "Put it in (or below) the folder that holds LIB_DEV."
+      quit
+   end if
    put tProjects & "/LIB_DEV/livecode/game_launch.livecodescript" into tLaunch
    Launcher.Log tProjects, "Game_Player start: " & tGame & " | " & the effective filename of this stack
    if tGame is empty then
@@ -46,7 +54,7 @@ command Launcher.Go
    Launcher.Log tProjects, "Game_Player playing " & tGame
 end Launcher.Go
 
--- the game: the command line first, else the browser's request file
+-- the game: the command line first, else this program's own name, else the browser's request file
 function Launcher.GameName
    local tName, tFile, tErr
    try
@@ -54,6 +62,7 @@ function Launcher.GameName
    catch tErr
       put empty into tName
    end try
+   if tName is empty then put Launcher.NameFromProgram(the effective filename of this stack) into tName
    if tName is empty then
       put specialFolderPath("temporary") & "/game_player_request.txt" into tFile
       if there is a file tFile then put line 1 of textDecode(URL ("binfile:" & tFile), "UTF-8") into tName
@@ -66,7 +75,23 @@ function Launcher.GameName
    return word 1 to -1 of tName
 end Launcher.GameName
 
--- the nearest folder above this program that holds LIB_LLMOUT; else the WSL path
+-- a renamed copy names its game: ".../VectorMap.exe" -> VectorMap. Empty for the launcher itself
+-- (any name holding Game_Player, Game Player or Launcher, e.g. "Renameable_Game_Player_Launcher - Copy")
+-- and for anything not an .exe.
+function Launcher.NameFromProgram pPath
+   local tName
+   replace "\" with "/" in pPath
+   set the itemDel to "/"
+   put item -1 of pPath into tName
+   set the itemDel to "."
+   if the number of items of tName < 2 or item -1 of tName is not "exe" then return empty
+   delete item -1 of tName
+   put word 1 to -1 of tName into tName
+   if tName contains "Game_Player" or tName contains "Game Player" or tName contains "Launcher" then return empty
+   return tName
+end Launcher.NameFromProgram
+
+-- the nearest folder above this program that holds LIB_DEV/livecode/game_launch.livecodescript; empty if none
 function Launcher.Projects
    local tPath
    put the effective filename of this stack into tPath
@@ -74,9 +99,9 @@ function Launcher.Projects
    set the itemDel to "/"
    repeat while the number of items of tPath > 1
       delete item -1 of tPath
-      if there is a folder (tPath & "/LIB_LLMOUT") then return tPath
+      if there is a file (tPath & "/LIB_DEV/livecode/game_launch.livecodescript") then return tPath
    end repeat
-   return "//wsl$/Ubuntu/home/igame3d/projects"
+   return empty
 end Launcher.Projects
 
 command Launcher.Log pProjects, pText

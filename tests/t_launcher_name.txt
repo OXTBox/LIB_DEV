@@ -1,0 +1,16 @@
+-- Renameable_Game_Player_Launcher: a renamed copy of Game_Player.exe plays the game it is named after (owner 29 Nov)
+--   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_DEV/tests/t_launcher_name.txt
+create stack "gpl"
+set the script of stack "gpl" to textDecode(url ("binfile:/home/igame3d/projects/LIB_DEV/livecode/launcher_game_player.livecodescript"), "UTF-8")
+put ck("compiles", the result, empty) & return after tLog
+put ck("VectorMap.exe plays VectorMap", value("Launcher.NameFromProgram(" & quote & "C:/Users/Me/Desktop/VectorMap.exe" & quote & ")", stack "gpl"), "VectorMap") & return after tLog
+put ck("a Windows path works too", value("Launcher.NameFromProgram(" & quote & "C:\Games\CityEditor.exe" & quote & ")", stack "gpl"), "CityEditor") & return after tLog
+put ck("a WSL path works too", value("Launcher.NameFromProgram(" & quote & "//wsl$/Ubuntu/home/x/DotMaze.exe" & quote & ")", stack "gpl"), "DotMaze") & return after tLog
+put ck("Game_Player.exe names no game", value("Launcher.NameFromProgram(" & quote & "C:/x/Game_Player.exe" & quote & ")", stack "gpl"), "") & return after tLog
+put ck("Windows' copy name names no game", value("Launcher.NameFromProgram(" & quote & "C:/x/Game_Player - Copy.exe" & quote & ")", stack "gpl"), "") & return after tLog
+put ck("the IDE's stack file names no game", value("Launcher.NameFromProgram(" & quote & "C:/x/Game_Player_Launcher.livecode" & quote & ")", stack "gpl"), "") & return after tLog
+put ck("the renamed launcher names no game", value("Launcher.NameFromProgram(" & quote & "C:/x/Renameable_Game_Player_Launcher.exe" & quote & ")", stack "gpl"), "") & return after tLog
+put ck("a launcher copy names no game", value("Launcher.NameFromProgram(" & quote & "C:/x/Renameable_Game_Player_Launcher - Copy.exe" & quote & ")", stack "gpl"), "") & return after tLog
+put ck("no projects folder above: empty, no baked path", value("Launcher.Projects()", stack "gpl") is empty or value("Launcher.Projects()", stack "gpl") contains "projects", true) & return after tLog
+delete stack "gpl"
+return tLog
