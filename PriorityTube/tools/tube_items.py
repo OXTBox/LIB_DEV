@@ -9,11 +9,16 @@ every open line of extra_items.txt (lists that are too long for the map, such as
   id TAB open|done TAB part TAB title TAB detail      (done = finished, no bubble)
 Claude's sizes: claude_sizes.txt, hand-kept, one a line:  id TAB minutes TAB kind TAB why
   kind: utility | fun | fix | plan | big | note
-items.txt, tab separated:  id  source  minutes  kind  score  title  detail  why
+items.txt starts with its stamp line "# tube items rev N | hash | when | claude" (tools/tube_stamp.py), then,
+tab separated:  id  source  minutes  kind  score  title  detail  why
   score = Claude's first order (smaller = higher in the tube): minutes, fun x0.75, utility x0.85;
   an unsized bubble scores 99999 (it sinks to the bottom until Claude sizes it).
 """
 import hashlib, os, sys
+from datetime import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tube_stamp  # noqa: E402  the stamp line (rev | hash | when | who), shared with the Tube app
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))         # LIB_DEV/PriorityTube
 LIB_DEV = os.path.dirname(HERE)
@@ -111,9 +116,17 @@ def main():
                 unsized.append(f"{iid}\t\t\t# {source}: {title}")
         rows.append([iid, source, minutes, kind, score, title, detail, clean(why)])
     rows.sort(key=lambda r: (r[4], r[5].lower()))
+    data = "".join("\t".join(str(c) for c in r) + "\n" for r in rows)
+    old = tube_stamp.stamp_of(tube_stamp.read(OUT))
+    h = tube_stamp.tube_hash(data)
+    if old["hash"] == h:
+        stamp = "# tube items rev %d | %s | %s | %s\n" % (old["rev"], h, old["when"], old["who"])   # nothing changed
+    else:
+        stamp = "# tube items rev %d | %s | %s | claude\n" % (tube_stamp.next_rev(), h,
+                                                              datetime.now().strftime("%Y-%m-%d %H:%M"))
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        for r in rows:
-            f.write("\t".join(str(c) for c in r) + "\n")
+        f.write(stamp + data)
+    print(stamp.strip())
     print(f"{OUT}: {len(rows) - len(gone & {r[0] for r in rows})} bubbles, {len(unsized)} not sized by Claude yet, "
           f"{len(gone)} removed by the owner")
     for u in unsized:

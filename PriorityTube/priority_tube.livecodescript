@@ -10,6 +10,10 @@
 -- back the last one removed.
 -- Keys: arrows move the selected bubble, wheel scrolls, Delete removes, U undoes a removal, R reload,
 -- T tell Claude, Esc deselect.
+-- The stamp (29 Nov): every write of PRIORITY_ORDER.txt starts with "# tube rev N | hash | date time | who";
+-- the rev goes up only when the order really changed, the hash is the first 8 hex of the SHA-1 of the order's
+-- lines (tools/tube_stamp.py makes the same one). Shown under the tube: "later  rev N  hash". items.txt carries
+-- tube_items.py's own stamp line, skipped here. Same rev and hash on both sides = the owner and Claude see one tube.
 -- Reloads by itself (x1-01, 26 Nov): every 2 seconds it reads items.txt, PRIORITY_ORDER.txt and
 -- TUBE_REMOVED.txt; when one changed from outside (Claude), the tube is built again, scroll kept.
 -- Right-click a bubble: its menu (Move to top / Move to bottom / Remove from the tube), then LIB_MENU's
@@ -30,6 +34,7 @@ local sRemoved  -- the ids taken off the tube (TUBE_REMOVED.txt), one a line
 local sMenuId   -- the bubble whose menu is open
 local sAskAnswer -- checks only: the next comment's text instead of asking
 local sSeen     -- the three files as the tube last read or wrote them (ptWatch compares)
+local sStamp    -- the stamp of the order as last written: rev, hash, when, who
 
 constant kTop = 44
 constant kPanelW = 380
@@ -43,7 +48,7 @@ on preOpenStack
    set the backgroundColor of this stack to "10,10,14"
    set the minWidth of this stack to 760
    set the minHeight of this stack to 480
-   ptBuild
+   ptBuild false, "start"
    ptWatch
 end preOpenStack
 
@@ -85,7 +90,8 @@ function ptRead pPath
 end ptRead
 
 ---------------------------------------------------------------- the items and the order
-command ptBuild pKeepScroll
+-- pWho: who caused this build, for the stamp: start, claude (files changed), owner (remove, undo, R)
+command ptBuild pKeepScroll, pWho
    local tLine, tId, tOrder, tNew, tItems
    put empty into sItem
    put empty into sPlaced
@@ -100,7 +106,7 @@ command ptBuild pKeepScroll
    end repeat
    put ptRead(ptFolder() & "/items.txt") into tItems
    repeat for each line tLine in tItems
-      if tLine is empty then next repeat
+      if tLine is empty or char 1 of tLine is "#" then next repeat   -- tube_items.py's stamp line
       if item 1 of tLine is among the lines of sRemoved then next repeat
       put tLine into sItem[item 1 of tLine]
       put item 1 of tLine & return after tNew -- in Claude's order (items.txt is sorted)
@@ -122,7 +128,8 @@ command ptBuild pKeepScroll
    if sSel is not empty and sItem[sSel] is empty then put empty into sSel
    ptMakeControls
    ptLayout
-   ptSaveOrder
+   if pWho is empty then put "claude" into pWho
+   ptSaveOrder pWho
 end ptBuild
 
 -- a new bubble goes just above the first bubble that Claude would put after it
@@ -144,18 +151,79 @@ function ptItem pId, pN
 end ptItem
 
 -- LIB_LLMIN/LIB_DEV/PRIORITY_ORDER.txt: the whole order, top first
-command ptSaveOrder
-   local tOut, tId, i
-   put "# The owner's priority order for Claude: top first. Claude works from the top." & return into tOut
-   put "# Made by the Priority Tube (LIB_DEV/PriorityTube); placed by: owner = the owner moved it, claude = Claude's first order." & return after tOut
-   put "# rank, id, placed by, Claude minutes, kind, title" & return after tOut
+command ptSaveOrder pWho
+   local tOut, tData, tId, i, tOld, tHash, tRev, tItemsStamp
    repeat for each line tId in sIds
       add 1 to i
-      put i & tab & tId & tab & sPlaced[tId] & tab & ptItem(tId, 3) & tab & ptItem(tId, 4) & tab & ptItem(tId, 6) & return after tOut
+      put i & tab & tId & tab & sPlaced[tId] & tab & ptItem(tId, 3) & tab & ptItem(tId, 4) & tab & ptItem(tId, 6) & return after tData
    end repeat
+   put ptHash(tData) into tHash
+   put ptRead(ptInboxFile("PRIORITY_ORDER.txt")) into tOld
+   put ptStampOf(tOld) into sStamp
+   -- the same order as on disk: nothing to write, the rev stays
+   if sStamp["hash"] is tHash then
+      ptShowStamp
+      put ptSeenNow() into sSeen
+      exit ptSaveOrder
+   end if
+   put ptStampOf(ptRead(ptFolder() & "/items.txt")) into tItemsStamp
+   put max(sStamp["rev"], tItemsStamp["rev"]) + 1 into tRev
+   if pWho is empty then put "owner" into pWho
+   put tRev into sStamp["rev"]
+   put tHash into sStamp["hash"]
+   put ptNow() into sStamp["when"]
+   put pWho into sStamp["who"]
+   put "# tube rev" && tRev && "|" && tHash && "|" && sStamp["when"] && "|" && pWho & return into tOut
+   put "# The owner's priority order for Claude: top first. Claude works from the top." & return after tOut
+   put "# Made by the Priority Tube (LIB_DEV/PriorityTube); placed by: owner = the owner moved it, claude = Claude's first order." & return after tOut
+   put "# rank, id, placed by, Claude minutes, kind, title" & return after tOut
+   put tData after tOut
    put textEncode(tOut, "UTF-8") into URL ("binfile:" & ptInboxFile("PRIORITY_ORDER.txt"))
+   ptShowStamp
    put ptSeenNow() into sSeen
 end ptSaveOrder
+
+-- the first 8 hex digits of the SHA-1 of the lines (UTF-8): tools/tube_stamp.py makes the same
+function ptHash pData
+   local tHex
+   get binaryDecode("H*", sha1Digest(textEncode(pData, "UTF-8")), tHex)
+   return char 1 to 8 of tHex
+end ptHash
+
+-- a file's stamp line "# tube rev N | hash | when | who" as an array (rev 0 when it has none)
+function ptStampOf pText
+   local tLine, tA
+   put 0 into tA["rev"]
+   put empty into tA["hash"]
+   put line 1 of pText into tLine
+   if word 1 to 3 of tLine is not "# tube rev" and word 1 to 4 of tLine is not "# tube items rev" then return tA
+   set the itemDelimiter to "|"
+   put word -1 of item 1 of tLine into tA["rev"]
+   if tA["rev"] is not an integer then put 0 into tA["rev"]
+   put word 1 of item 2 of tLine into tA["hash"]
+   put word 1 to -1 of item 3 of tLine into tA["when"]
+   put word 1 of item 4 of tLine into tA["who"]
+   return tA
+end ptStampOf
+
+function ptNow
+   local tD
+   put the seconds into tD
+   convert tD to dateItems
+   return format("%04d-%02d-%02d %02d:%02d", item 1 of tD, item 2 of tD, item 3 of tD, item 4 of tD, item 5 of tD)
+end ptNow
+
+-- under the tube: "later  rev N  hash"
+command ptShowStamp
+   if there is a field "TubeBottom" then
+      put "later    rev" && sStamp["rev"] && "  " & sStamp["hash"] into field "TubeBottom"
+   end if
+end ptShowStamp
+
+-- for checks: the stamp as text
+function ptStampNow
+   return "rev" && sStamp["rev"] && sStamp["hash"] && sStamp["who"]
+end ptStampNow
 
 ---------------------------------------------------------------- reloading by itself (x1-01)
 -- the three files the tube is made from, as one text
@@ -169,8 +237,8 @@ command ptWatch
    ptStopWatch
    if sDrag is empty and the mouse is up and sSeen is not empty then
       if ptSeenNow() is not sSeen then
-         ptBuild true
-         ptSay "Reloaded: Claude changed the tube"
+         ptBuild true, "claude"
+         ptSay "Reloaded: Claude changed the tube (now rev" && sStamp["rev"] & ")"
       end if
    end if
    send "ptWatch" to me in 2 seconds
@@ -443,7 +511,7 @@ command ptMoveTo pId, pIndex
    end if
    if the last char of sIds is not return then put return after sIds
    put "owner" into sPlaced[pId]
-   ptSaveOrder
+   ptSaveOrder "owner"
    ptFillBubbles
    ptFillPanel
    ptLayout
@@ -600,7 +668,7 @@ command ptRemove pId
    put the short date && the long time & tab & pId & tab & ptItem(pId, 6) & return after tText
    put textEncode(tText, "UTF-8") into URL ("binfile:" & tFile)
    put sScroll into tScroll
-   ptBuild
+   ptBuild false, "owner"
    put tScroll into sScroll
    -- the bubble that took its place is selected, so Delete can go on down the tube
    put line min(tAt, the number of lines of sIds) of sIds into tNext
@@ -625,7 +693,7 @@ command ptUnremove
    if tId is empty then exit ptUnremove
    put textEncode(tText, "UTF-8") into URL ("binfile:" & tFile)
    put sScroll into tScroll
-   ptBuild
+   ptBuild false, "owner"
    put tScroll into sScroll
    if tId is among the lines of sIds then
       ptSelect tId
@@ -670,7 +738,7 @@ command ptReload
       put "python3 -I " & quote & tPath & quote into tCmd
    end if
    get shell(tCmd)
-   ptBuild
+   ptBuild false, "owner"
 end ptReload
 
 command ptTell
