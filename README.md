@@ -66,7 +66,7 @@ A game never runs inside the browser:
 - **xt3d** starts the xt3d games bench (if it is not running) and asks it to play the game.
 
 ### Build the Game_Player app ONCE
-1. Open `LIB_DEV/livecode/Game_Player_Launcher.livecode` in the LiveCode IDE (it only shows a note there).
+1. Open `LIB_DEV/livecode/Renameable_Game_Player_Launcher.livecode` in the LiveCode IDE (it only shows a note there).
 2. File > Standalone Application Settings: General: name `Game_Player`; Windows ticked;
    Inclusions: "Search for required inclusions".
 3. File > Save as Standalone Application into `LIB_DEV/Game_Player` (the browser looks in
