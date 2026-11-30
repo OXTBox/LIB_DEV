@@ -385,5 +385,7 @@ done: Its own LIB, README + 8 scripts (18 Nov)
 what: The whole LIB_ARRAY as a 3D neon city: height = work time, nearness to 0,0,0 = priority now (owner's idea, 27 Nov)
 done: PLAN.md from your note and your "Imagine this as 3D cities" stack (28 Nov, tube v1-01)
 done: your 4 answers in PLAN.md (28 Nov late)
-next: step 1: one session as a "prefab" city, Vibecode3D neon look
+done: step 1: the 29 Nov session as a prefab city: make_vectormap.py table + the VectorMap card (LIB_DEV/VectorMap), branch prefab-city (29 Nov)
+review: step 1: play LIB_BAT/play_vectormap.bat (Game_Player.exe VectorMap) and say what the city should show
+next: step 2: the procedural style per library, after your look at step 1
 link: LIB_CITY, LIB_DEV, LIB_GAD
