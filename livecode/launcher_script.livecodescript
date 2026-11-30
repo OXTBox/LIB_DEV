@@ -9,7 +9,7 @@
 ## A launcher whose name holds "Script_Launcher" or "Script Launcher" names nothing: in the IDE it
 ## just shows itself (so it can be edited and built); as an exe it says how to use it and quits.
 ## In the IDE: opens the stack at the launcher's top left, then closes and frees itself (the owner's
-## ExamplesBrowser_Launcher pattern). As an exe: hides itself and quits when the last window closes.
+## ExamplesBrowser_Launcher pattern). As an exe: hides itself, goes in front and quits when the last window closes.
 ## Built from the owner's pattern (28 Nov) + Renameable_Game_Player_Launcher's name rule (30 Nov).
 ## Every start is logged to LIB_LLMIN/LIB_DEV/launcher_log.txt when that folder is above it.
 ######################################################################################
@@ -17,9 +17,13 @@
 local sSelf       -- the long id of this launcher stack
 local sOpened     -- the long id of the stack it opened
 
+-- once in front (exe), every stack's openStack passes through here: act only on the launcher's own first one
 on openStack
-   put the long id of me into sSelf
-   send "SL.Go" to me in 10 milliseconds
+   if sSelf is empty then
+      put the long id of me into sSelf
+      send "SL.Go" to me in 10 milliseconds
+   end if
+   pass openStack
 end openStack
 
 command SL.Go
@@ -51,7 +55,7 @@ command SL.Go
    end if
    SL.Log "Script_Launcher opened " & tTarget
    if SL.IsExe() then
-      insert the script of me into back   -- its closeStack below hears every window that closes
+      insert the script of me into front   -- its closeStack below hears every window that closes, before the stack can swallow it
       send "SL.QuitIfAlone" to me in 2 seconds   -- a stack that opened no window: nothing to wait for
    else
       send "SL.CloseSelf" to me in 300 milliseconds
@@ -157,9 +161,9 @@ command SL.CloseSelf
    close me
 end SL.CloseSelf
 
--- as a backscript (exe only): any window closing may have been the last one
+-- as a frontscript (exe only): any window closing may have been the last one (SL.QuitIfAlone checks for an exe)
 on closeStack
-   if SL.IsExe() then send "SL.QuitIfAlone" to sSelf in 300 milliseconds
+   if sSelf is not empty then send "SL.QuitIfAlone" to sSelf in 300 milliseconds
    pass closeStack
 end closeStack
 
@@ -198,6 +202,6 @@ command SL.Log pText
 end SL.Log
 
 on closeStackRequest
-   set the destroyStack of me to true
+   if the long id of this stack is the long id of me then set the destroyStack of me to true
    pass closeStackRequest
 end closeStackRequest

@@ -34,6 +34,22 @@ put ck("windows besides the launcher counted", value("SL.OtherWindows()", stack 
 put ck("a missing file says why", value("SL.Open(" & quote & tDir & "/nope.livecodescript" & quote & ")", stack "tsl") is not empty, true) & return after tLog
 put ck("not an exe here: QuitIfAlone does nothing", value("SL.IsExe()", stack "tsl"), false) & return after tLog
 delete stack "tsl_target"
+-- as an exe the launcher's script goes in front: a later stack must not start it again, and a stack that
+-- swallows its own closeStack must still make it check for the last window (advisor 30 Nov)
+dispatch "openStack" to card 1 of stack "tsl"
+wait 60 milliseconds with messages
+insert the script of stack "tsl" into front
+create stack "tsl_two"
+set the script of stack "tsl_two" to "on closeStack" & return & "end closeStack"
+go stack "tsl_two"
+put ck("another stack opening does not start the launcher again", the pendingMessages contains "SL.Go", false) & return after tLog
+close stack "tsl_two"
+put ck("a stack swallowing closeStack still makes it check", the pendingMessages contains "SL.QuitIfAlone", true) & return after tLog
+remove the script of stack "tsl" from front
+repeat for each line tP in the pendingMessages
+   if item 3 of tP begins with "SL." then cancel item 1 of tP
+end repeat
+if there is a stack "tsl_two" then delete stack "tsl_two"
 repeat for each line tF in files(tDir)
    delete file (tDir & "/" & tF)
 end repeat
