@@ -1,0 +1,58 @@
+-- Script_Launcher (tube t1-02): a renamed copy opens the stack it is named after, from its own folder (owner 30 Nov)
+--   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_DEV/tests/t_script_launcher.txt
+create stack "tsl"
+set the script of stack "tsl" to textDecode(url ("binfile:/home/igame3d/projects/LIB_DEV/livecode/launcher_script.livecodescript"), "UTF-8")
+put ck("compiles", the result, empty) & return after tLog
+put ck("an exe copy names its stack", value("SL.NameFromProgram(" & quote & "C:/Users/Me/Desktop/ExamplesBrowser.exe" & quote & ")", stack "tsl"), "ExamplesBrowser") & return after tLog
+put ck("_Launcher stack file: trailing _Launcher goes", value("SL.NameFromProgram(" & quote & "C:/x/ExamplesBrowser_Launcher.livecode" & quote & ")", stack "tsl"), "ExamplesBrowser") & return after tLog
+put ck("underscores in the name stay", value("SL.NameFromProgram(" & quote & "C:\x\Status_Browser_Launcher.exe" & quote & ")", stack "tsl"), "Status_Browser") & return after tLog
+put ck("Windows copy name", value("SL.NameFromProgram(" & quote & "C:/x/ProjectMap_Launcher - Copy (2).exe" & quote & ")", stack "tsl"), "ProjectMap") & return after tLog
+put ck("an .oxtstack launcher", value("SL.NameFromProgram(" & quote & "//wsl$/Ubuntu/p/PriorityTube_Launcher.oxtstack" & quote & ")", stack "tsl"), "PriorityTube") & return after tLog
+put ck("Script_Launcher.exe names nothing", value("SL.NameFromProgram(" & quote & "C:/x/Script_Launcher.exe" & quote & ")", stack "tsl"), "") & return after tLog
+put ck("Script_Launcher.livecode names nothing", value("SL.NameFromProgram(" & quote & "C:/x/Script_Launcher.livecode" & quote & ")", stack "tsl"), "") & return after tLog
+put ck("a Script_Launcher copy names nothing", value("SL.NameFromProgram(" & quote & "C:/x/Script_Launcher - Copy.exe" & quote & ")", stack "tsl"), "") & return after tLog
+-- finding beside: a folder with all three kinds
+put specialFolderPath("temporary") & "/t_script_launcher" into tDir
+create folder tDir
+put "x" into url ("file:" & tDir & "/Alpha.livecode")
+put "x" into url ("file:" & tDir & "/Alpha.oxtstack")
+put "x" into url ("file:" & tDir & "/Beta.livecode")
+put "x" into url ("file:" & tDir & "/Beta.oxtstack")
+put "x" into url ("file:" & tDir & "/Beta.livecodescript")
+put "x" into url ("file:" & tDir & "/Gamma.livecode")
+put ck(".livecodescript comes first", value("SL.FindBeside(" & quote & tDir & quote & "," & quote & "Beta" & quote & ", empty)", stack "tsl"), tDir & "/Beta.livecodescript") & return after tLog
+put ck("then .oxtstack", value("SL.FindBeside(" & quote & tDir & quote & "," & quote & "Alpha" & quote & ", empty)", stack "tsl"), tDir & "/Alpha.oxtstack") & return after tLog
+put ck("then .livecode", value("SL.FindBeside(" & quote & tDir & quote & "," & quote & "Gamma" & quote & ", empty)", stack "tsl"), tDir & "/Gamma.livecode") & return after tLog
+put ck("never the launcher's own file", value("SL.FindBeside(" & quote & tDir & quote & "," & quote & "Gamma" & quote & "," & quote & tDir & "/Gamma.livecode" & quote & ")", stack "tsl"), "") & return after tLog
+put ck("nothing beside: empty (no search elsewhere)", value("SL.FindBeside(" & quote & tDir & quote & "," & quote & "Delta" & quote & ", empty)", stack "tsl"), "") & return after tLog
+-- opening a script-only stack from the folder
+put "script " & quote & "tsl_target" & quote & return & "on tslPing" & return & "end tslPing" into url ("file:" & tDir & "/tsl_target.livecodescript")
+put value("SL.Open(" & quote & tDir & "/tsl_target.livecodescript" & quote & ")", stack "tsl") into tWhy
+put ck("SL.Open opens a script-only stack", tWhy & "|" & (there is a stack "tsl_target"), "|true") & return after tLog
+put ck("it lands at the launcher's top left", the topLeft of stack "tsl_target", the topLeft of stack "tsl") & return after tLog
+put ck("windows besides the launcher counted", value("SL.OtherWindows()", stack "tsl") >= 1, true) & return after tLog
+put ck("a missing file says why", value("SL.Open(" & quote & tDir & "/nope.livecodescript" & quote & ")", stack "tsl") is not empty, true) & return after tLog
+put ck("not an exe here: QuitIfAlone does nothing", value("SL.IsExe()", stack "tsl"), false) & return after tLog
+delete stack "tsl_target"
+-- as an exe the launcher's script goes in front: a later stack must not start it again, and a stack that
+-- swallows its own closeStack must still make it check for the last window (advisor 30 Nov)
+dispatch "openStack" to card 1 of stack "tsl"
+wait 60 milliseconds with messages
+insert the script of stack "tsl" into front
+create stack "tsl_two"
+set the script of stack "tsl_two" to "on closeStack" & return & "end closeStack"
+go stack "tsl_two"
+put ck("another stack opening does not start the launcher again", the pendingMessages contains "SL.Go", false) & return after tLog
+close stack "tsl_two"
+put ck("a stack swallowing closeStack still makes it check", the pendingMessages contains "SL.QuitIfAlone", true) & return after tLog
+remove the script of stack "tsl" from front
+repeat for each line tP in the pendingMessages
+   if item 3 of tP begins with "SL." then cancel item 1 of tP
+end repeat
+if there is a stack "tsl_two" then delete stack "tsl_two"
+repeat for each line tF in files(tDir)
+   delete file (tDir & "/" & tF)
+end repeat
+delete folder tDir
+delete stack "tsl"
+return tLog
