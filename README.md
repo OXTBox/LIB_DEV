@@ -85,6 +85,12 @@ Game Player or Launcher plays no game. No paths are baked in: the projects folde
 the exe that holds `LIB_DEV/livecode/game_launch.livecodescript`. Test:
 `tests/t_launcher_name.txt` on both headless engines.
 
+**Script_Launcher** (stacks that are not games, 30 Nov): build `livecode/Script_Launcher.livecode` once, copy
+the exe, rename the copy after a stack beside it: `ExamplesBrowser.exe` opens `ExamplesBrowser.livecodescript`,
+else `.oxtstack`, else `.livecode`, from its own folder only. A copy of the stack file named
+`ExamplesBrowser_Launcher.livecode` does the same in the IDE and then frees itself. `$1` (a name or a path) wins.
+The exe quits when the last window closes. Test: `tests/t_script_launcher.txt`; try folder `tests/script_launcher_try`.
+
 | File | What |
 |---|---|
 | `livecode/GAME_Browser_gui_For_edits.livecode` | your layout: edit it freely; the build never writes to it (keep the control names) |
@@ -92,6 +98,7 @@ the exe that holds `LIB_DEV/livecode/game_launch.livecodescript`. Test:
 | `livecode/game_launch.livecodescript` | shared: a game's details (GL.Info) and its window (GL.Open) |
 | `livecode/game_player.livecodescript` | the game window: timer, drawing, ... menu, status and messages |
 | `livecode/launcher_game_player.livecodescript` | the Game_Player app's launcher |
+| `livecode/launcher_script.livecodescript` | Script_Launcher's script (in `Script_Launcher.livecode`: change both) |
 | `tools/build_game_browser.lc` | builds GAME_Browser.livecode and Game_Player_Launcher.livecode |
 
 Rebuild after editing your layout or the browser script:
