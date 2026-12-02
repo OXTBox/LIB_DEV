@@ -144,3 +144,4 @@ t1-02	90	utility	A launcher stack from your pattern plus $1; built with you in O
 n-c706c15e	120	plan	VectorMap step 2: pick the procedural style per library, after your look at step 1
 n-78f67f16	60	plan	PLAN.md part: how many sessions, what a passage is, how they join; no building
 c1-01	120	fun	Street count / sections sliders in the City Editor card + the generator, tested headless, then your look
+x1-20	600	big	220 examples played in the Python window plus a review of the Python runtime top to bottom; many sessions with the owner
