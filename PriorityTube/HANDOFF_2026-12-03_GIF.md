@@ -25,7 +25,7 @@ alone, the tube records with errors and dead moves (no sha1Digest), Comfy Games 
   test_interp 469/469, translated 943/943, test_stack 203/203, xtpy 25/25.
 - ISSUES: 0046 Project Map ~160 ms a frame (On Git or Not too), 0047 hidden window resize, 0048 energy editor
   openCard order (4 errors), 0049 imageSource not drawn.
-- The log: LIB_GIF/GIF_LOGS/GIF_TOOLS_12_03_2026-0003 (local; see FOR_REVIEW).
+- The log: LIB_GIF/GIF_LOGS/GIF_TOOLS_12_03_2026-0002 (local; see FOR_REVIEW).
 
 ## Done (2 Dec)
 - f1-01 LIB_GIF: ABOUT.md (every way we read, show, save GIFs: XT / xRay / Python), `python/gif_log.py` (the GIF
