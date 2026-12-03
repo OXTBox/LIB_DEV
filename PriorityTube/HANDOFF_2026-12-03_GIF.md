@@ -5,6 +5,12 @@ Everything below was MERGED to main and PUSHED on his word (2 Dec, late night): 
 LIB_BAT, xtalk_py, LIB_DEV, LIB_SYSTEM. GIF logs are NOT in git (LIB_GIF/.gitignore: GIF_LOGS/, *.gif) and stay so
 until he hand-picks (f1-11).
 
+## 3 Dec afternoon (after merge + push)
+- f1-11 DONE: `gif_log.py shrink` (merged + pushed) + biggest-GIFs list on every index + pages/biggest.html, every
+  card shows its size: LIB_GIF branch `biggest-list` (tube bubble marked done on LIB_DEV `biggest-list`).
+- f1-06 PLAN written: LIB_SHADERS/NEON_REVEAL_PLAN.md (branch `neon-reveal-plan`), 4 questions for him at the end.
+- Next: f1-03 Sequence Launcher.
+
 ## His word 3 Dec, after the tools log (12:30)
 - The tools log GIF_TOOLS_12_03_2026-0002 (12 MB) may be PUSHED AFTER THE MERGE (he has not said merge yet).
   Leave out its `_work` folder (copies of his own files the stacks saved).
