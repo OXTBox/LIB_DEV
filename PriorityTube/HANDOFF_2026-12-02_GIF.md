@@ -1,5 +1,7 @@
 # Handoff 2 Dec 2026 night: the GIF bubbles (f1-01 .. f1-07)
 
+**Superseded: start from `HANDOFF_2026-12-03_GIF.md`.**
+
 Start here next session. Tube: rev 21 (see tube_stamp.py) (`python3 -I LIB_DEV/PriorityTube/tools/tube_stamp.py`).
 
 ## Where things stand
