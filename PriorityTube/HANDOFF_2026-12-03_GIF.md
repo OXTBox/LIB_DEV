@@ -5,6 +5,28 @@ Everything below was MERGED to main and PUSHED on his word (2 Dec, late night): 
 LIB_BAT, xtalk_py, LIB_DEV, LIB_SYSTEM. GIF logs are NOT in git (LIB_GIF/.gitignore: GIF_LOGS/, *.gif) and stay so
 until he hand-picks (f1-11).
 
+## Done 3 Dec (day): f1-08 FINISHED, all 16 tools recorded; on BRANCHES, nothing merged or pushed
+Branches (his look, then merge on his word): LIB_GIF `stack-recorder`, xtalk_py `binary-digest`, LIB_SYSTEM
+`stack-recorder` (ISSUES 0046-0049), LIB_DEV `stack-recorder` (this note). LIB_GIF NEEDS xtalk_py's branch: merged
+alone, the tube records with errors and dead moves (no sha1Digest), Comfy Games lists nothing, BitEditor stops.
+- gif_log.py: `stack:` recipes (a fresh `lcmcp harvest` a run, so LiveCode must be there), opened hidden; reads
+  are real (today's board), writes go to the log's `_work` (checked by hash and `find -newer`: none of his files
+  changed in any run; each row lists what the stack saved). Play: drag, down/up, wheel, right click, hold shift,
+  click by control NAME (cards too); popup menus recorded open (`menu:` frames); `wait` loops inside a handler
+  recorded (drags while the mouse is down: Unicode picker, BitEditor); `engine:` (install folder), `args:`
+  (command line); checks see every global; a stack that sizes itself gets a new hidden window (ISSUES 0047).
+- Recipes: VectorMap, PriorityTube, ProjectMap, IGame3DXT, CityEditor, Library (V: install, 54 titles),
+  GamePlayer (VectorToss), OnGitOrNot, HOWTO, BitEditor (paints 12 cells), FaceStudio, Emitters, AudioWindow
+  (the AUDIO stack alone: the sound editor needs LIB_SFX), ComfyGames, UnicodePicker, XT3DBench. TOOLS.txt all done.
+- Same twice: Tube + Project Map byte-identical; VectorMap identical to 2 Dec.
+- xtalk_py (measured in LiveCode first, golden cases): sha1Digest, md5Digest, binaryDecode h/H, urlEncode,
+  urlDecode, the files / folders / detailed files / detailed folders, codepoint chunks; also the mouseStack,
+  the screenMouseLoc, the screenRects, the imageSource of a field chunk (kept, not drawn: 0049).
+  test_interp 469/469, translated 943/943, test_stack 203/203, xtpy 25/25.
+- ISSUES: 0046 Project Map ~160 ms a frame (On Git or Not too), 0047 hidden window resize, 0048 energy editor
+  openCard order (4 errors), 0049 imageSource not drawn.
+- The log: LIB_GIF/GIF_LOGS/GIF_TOOLS_12_03_2026-0003 (local; see FOR_REVIEW).
+
 ## Done (2 Dec)
 - f1-01 LIB_GIF: ABOUT.md (every way we read, show, save GIFs: XT / xRay / Python), `python/gif_log.py` (the GIF
   Log maker, moved from xtalk_py tools/gif_gallery.py), settings files, `tests/same_twice.sh` (7 of 7 identical),
@@ -34,7 +56,7 @@ until he hand-picks (f1-11).
   textures_background_scrolling 13.1, shaders_normalmap_rendering 12.4, models_cubicmap_rendering 12.3 MB ...).
 
 ## To do, in order
-1. **f1-08, the rest: record plain stacks.** VectorMap worked because it is a Vibecode3D card (played with the
+1. ~~**f1-08, the rest: record plain stacks.**~~ DONE 3 Dec (above). VectorMap worked because it is a Vibecode3D card (played with the
    bench host's `xbPlayFile`). The other 15 tools in `recipes/TOOLS.txt` (Vibecode3D Library, Game Player, Project
    Map, Priority Tube, On Git or Not, HOWTO, BitEditor, iGame3D XT, City Editor, Face Studio, Emitters editor, Sound
    editor, Comfy Games, Unicode picker, xt3d bench) are ordinary stacks:
