@@ -16,11 +16,22 @@ until he hand-picks (f1-11).
 - f1-08 started: tool recipes (`recipes/<Name>.txt`: file, seconds, check, `play: <frame> hold KEY N | click X Y |
   move X Y | type TEXT`); VectorMap recorded (`GIF_TOOLS_12_02_2026-0001`), its `check:` proves the keys worked.
 
-## Waits for him
-- `LIB_GIF/tags/game_styles.txt`: my DRAFT; styles ending in `?` are guesses. After his edits:
-  `~/projects/xtalk_py/.venv/bin/python -I LIB_GIF/python/gif_log.py page GIF_LOG_12_02_2026-0001` (no recording).
-- f1-09: the definition-of-done line, wording for his OK (PLAN step 3):
-  "a changed tool, game or example is recorded again (`gif_log.bat` with its name) and the GIF is listed for review".
+## His word, later 2 Dec (all done, merged, pushed)
+- Tags CORRECTED by him (`LIB_GIF/tags/game_styles.txt`; RTS added for uDead); pages remade (32).
+- He does not want one genre word next to his games (the word is in Claude's private notes, memory "no-genre-word"; he likes the genre, not the word): removed from the tags
+  (he removed most; I took out the last 8 + the header), from the plan, never use it in tags/pages/posts/notes.
+  STILL IN ~20 files: comments in uDead, uDead_CullTest, DeadDays, CorridorLab (+ its README), the Comfy wave kit
+  (LIB_COMFY README, PLAN_STANDALONE, NOTES, parts/cwave, ComfyUI-Vibecode3D kits/wave.py, generated ComfyWaves
+  games), LIB_PUBLIC/posts/2026-11-23_since_the_first_push.md, LIB_SYSTEM PROGRESS.*, tube texts. TASK: show him
+  the list (grep the word, minus .git/KeepOot/corpus/inboxes), then reword on his OK (comments and docs
+  only; code names only where nothing calls them by that name; the published post needs his OK).
+- f1-09 APPROVED: the rule is in LIB_SYSTEM/OPERATING_PROMPT.md section 4: a changed tool UI, game or example is
+  recorded again (gif_log.bat) and the GIF goes on the review list. Handy next: let gif_log.py take one name on the
+  command line (`gif_log.bat game VectorToss`) so the rule needs no settings file each time.
+- f1-10 history page: SKIPPED. Old outputs are kept a short time and removed eventually.
+- f1-11 changed: some GIFs are HUGE; he re-records them by hand and minimizes them. 26 GIFs over 5 MB = 231 of the
+  423 MB, all raylib examples (textures_bunnymark 16.4, shaders_custom_uniform 15.5,
+  textures_background_scrolling 13.1, shaders_normalmap_rendering 12.4, models_cubicmap_rendering 12.3 MB ...).
 
 ## To do, in order
 1. **f1-08, the rest: record plain stacks.** VectorMap worked because it is a Vibecode3D card (played with the
@@ -35,12 +46,12 @@ until he hand-picks (f1-11).
    - first: Project Map and Priority Tube (he uses them daily), then the rest; mark each `done` in TOOLS.txt.
    - where the Python window draws a tool wrongly, keep the GIF and log it for x1-20 (ISSUES), don't skip the tool.
    - settings/tools.txt already says `tools: all`.
-2. **f1-10 history**: `gif_log.py history` -> `GIF_LOGS/HISTORY.html` (an item's GIFs across logs, oldest first);
-   a new log keeps only GIFs whose bytes differ from the item's last one (hash in timings.jsonl), the page points
-   back to the older file. Same settings + same code = same bytes (proven), so reruns cost little.
-3. **f1-11 hand-picks**: `picks.txt` (his lines: log + item), `gif_log.py publish` -> smaller copies (320 wide,
+2. **f1-11 huge GIFs, then hand-picks**: a "biggest GIFs" list on the index page; `gif_log.py shrink` (re-encode
+   smaller: width, fps, seconds; for his hand recordings too); a hand recording dropped in place of a logged one
+   shows as "by hand" on the page. Then `picks.txt` (his lines: log + item), `gif_log.py publish` -> smaller copies (320 wide,
    10 fps, 6 s: settings), small pages, a size report first (target < 25 MB), a credit line on every raylib GIF
    (CC-BY-NC). Where it goes = his call each time. Never commit GIFs without his pick.
+3. The word list above (his OK first).
 4. Then the tube's other f1 bubbles: f1-03 Sequence Launcher, f1-05 ComfyGames gallery, f1-06 glow-wipe plan,
    f1-07 neon pass + remake (a new GIF_LOG_...); then x1-20 (Python review; ISSUES 0045 is for it).
 

@@ -156,4 +156,4 @@ f1-07	480	big	per-game neon setting, shader pass in xt3d, rerun the gallery tool
 f1-08	180	utility	recipes + VectorMap done; left: stack recorder (plain stacks via the Python window, hidden), recipes for the other 15 tools
 f1-09	15	note	one line in OPERATING_PROMPT definition of done, after his OK
 f1-10	90	utility	gif_log.py history: HISTORY.html across logs, skip unchanged GIFs (hash)
-f1-11	120	utility	picks.txt, gif_log.py publish: re-encode smaller, pages, size report, credits
+f1-11	150	utility	biggest-GIFs list on the index, gif_log.py shrink, hand recordings in place, picks.txt + publish (credits, size report)
