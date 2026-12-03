@@ -14,7 +14,7 @@ until he hand-picks (f1-11).
   sequence_keys.livecodescript (Escape = next, keys/clicks logged to LIB_GIF/SEQUENCE_LOGS, git-ignored).
   Everything opens in ONE program: games/tool cards via game_launch GL.Open (as Game_Player.exe), stacks by
   open stack, raylib examples by open stack (their window closing = next; their keys are not seen).
-  Headless test LIB_GIF/tests/t_sequence_launcher.txt 33/33. NOT tried with a window yet: his try first.
+  Headless test LIB_GIF/tests/t_sequence_launcher.txt 39/39 (Escape + keys through the front script); games (GL.Open) and examples not run yet. NOT tried with a window yet: his try first.
 - Next on the tube: f1-15 (hand recordings in place), then f1-07 needs f1-06's answers.
 
 ## His word 3 Dec, after the tools log (12:30)
