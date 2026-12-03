@@ -146,3 +146,10 @@ n-78f67f16	60	plan	PLAN.md part: how many sessions, what a passage is, how they 
 c1-01	120	fun	Street count / sections sliders in the City Editor card + the generator, tested headless, then your look
 x1-20	600	big	220 examples played in the Python window plus a review of the Python runtime top to bottom; many sessions with the owner
 x1-21	240	big	GIF recorder in the Python engine (runner + gallery page), timing log, 227 examples + every game recorded; a long unattended run
+f1-01	240	utility	new repo LIB_GIF, ABOUT.md survey of every GIF path in our repos, gallery tool moved + settings file + README; check on 3 examples + 2 games
+f1-02	30	utility	move folder, fix page paths, .gitignore question to him, gallery tool's output name = GIF_LOG_<date>-NNNN
+f1-03	240	utility	OXT stack (+ .livecodescript, launcher pattern), two lists + filter + context menu, Escape chain through the Game Player, input log file; Python twin later
+f1-04	90	utility	tags file for 67 games (he reviews), page per tag from the same timings
+f1-05	90	utility	teach the tool the Comfy game list/launch path, record, page
+f1-06	60	plan	PLAN.md in LIB_SHADERS: wipe set, trigger via Loading.* / <Prefix>.GoLevel, xt3d first, Python later
+f1-07	480	big	per-game neon setting, shader pass in xt3d, rerun the gallery tool (GIF_LOG_...-0002)
