@@ -156,4 +156,9 @@ f1-07	480	big	per-game neon setting, shader pass in xt3d, rerun the gallery tool
 f1-08	180	utility	recipes + VectorMap done; left: stack recorder (plain stacks via the Python window, hidden), recipes for the other 15 tools
 f1-09	15	note	one line in OPERATING_PROMPT definition of done, after his OK
 f1-10	90	utility	gif_log.py history: HISTORY.html across logs, skip unchanged GIFs (hash)
-f1-11	150	utility	biggest-GIFs list on the index, gif_log.py shrink, hand recordings in place, picks.txt + publish (credits, size report)
+f1-11	60	utility	biggest list on the index (top 30 by size), gif_log.py shrink NAME (fewer colours / frames / width, keeps the old one)
+f1-12	45	fix	read ISSUES 0048, try the openCard order in LiveCode headless, fix the stack or the engine, record again
+f1-13	60	fix	draw a field character's imageSource in the Python window (xtalk_py), record BitEditor again
+f1-14	120	utility	his hand recordings with the Sequence Launcher; my part: put them in place (f1-15), check sizes
+f1-15	60	utility	gif_log.py: a hand-made GIF beside the made one wins, page says by hand, never overwritten
+f1-16	90	utility	picks.txt + gif_log.py publish (copy, credits, size report); the tools log first, after the merge

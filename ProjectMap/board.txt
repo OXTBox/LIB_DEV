@@ -297,7 +297,6 @@ what: Every way we read, show and save GIFs (ABOUT.md) + the GIF Log maker (repe
 has: GIF Log maker: settings file -> GIF_LOGS/GIF_LOG_<date>-NNNN, same GIFs every run (2 Dec)
 done: f1-01 library + ABOUT + tool moved in from xtalk_py (merged 2 Dec)
 done: f1-04 small pages by kind; f1-08 all 16 tools recorded from recipes, plain stacks too (3 Dec, branch stack-recorder)
-next: f1-11 biggest GIFs list + shrink tool + your hand recordings, then hand-picks
 review: GIF_LOGS/GIF_TOOLS_12_03_2026 page (local); merge stack-recorder with xtalk_py binary-digest together
 link: xtalk_py, LIB_BAT
 

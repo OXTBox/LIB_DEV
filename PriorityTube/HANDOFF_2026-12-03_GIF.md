@@ -5,6 +5,16 @@ Everything below was MERGED to main and PUSHED on his word (2 Dec, late night): 
 LIB_BAT, xtalk_py, LIB_DEV, LIB_SYSTEM. GIF logs are NOT in git (LIB_GIF/.gitignore: GIF_LOGS/, *.gif) and stay so
 until he hand-picks (f1-11).
 
+## His word 3 Dec, after the tools log (12:30)
+- The tools log GIF_TOOLS_12_03_2026-0002 (12 MB) may be PUSHED AFTER THE MERGE (he has not said merge yet).
+  Leave out its `_work` folder (copies of his own files the stacks saved).
+- Hand re-recording later (f1-14, after the neon pass): AudioWindow, BitEditor, CityEditor, ComfyGames, GamePlayer,
+  iGame3D XT, Library, UnicodePicker, xt3d bench. Library/Comfy/BitEditor: OXT-Beyond text colours without its
+  dark mode (ISSUES 0051).
+- Tube (rev 40, his order): f1-11 step 1 (biggest list + shrink), f1-06 neon plan, f1-03 Sequence Launcher (he will
+  re-record with it), f1-15 hand recordings in place, f1-07 neon pass, f1-14 re-record tools, f1-16 hand-picks online,
+  f1-12 energy editor errors, f1-13 BitEditor glyphs. f1-08 done, f1-05 removed by him.
+
 ## Done 3 Dec (day): f1-08 FINISHED, all 16 tools recorded; on BRANCHES, nothing merged or pushed
 Branches (his look, then merge on his word): LIB_GIF `stack-recorder`, xtalk_py `binary-digest`, LIB_SYSTEM
 `stack-recorder` (ISSUES 0046-0049), LIB_DEV `stack-recorder` (this note). LIB_GIF NEEDS xtalk_py's branch: merged
