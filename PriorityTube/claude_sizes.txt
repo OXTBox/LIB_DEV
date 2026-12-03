@@ -149,7 +149,11 @@ x1-21	240	big	GIF recorder in the Python engine (runner + gallery page), timing 
 f1-01	240	utility	new repo LIB_GIF, ABOUT.md survey of every GIF path in our repos, gallery tool moved + settings file + README; check on 3 examples + 2 games
 f1-02	30	utility	move folder, fix page paths, .gitignore question to him, gallery tool's output name = GIF_LOG_<date>-NNNN
 f1-03	240	utility	OXT stack (+ .livecodescript, launcher pattern), two lists + filter + context menu, Escape chain through the Game Player, input log file; Python twin later
-f1-04	90	utility	tags file for 67 games (he reviews), page per tag from the same timings
+f1-04	90	utility	index of groups + pages of 25-40 (categories, styles), tags/game_styles.txt draft, styles/categories settings
 f1-05	90	utility	teach the tool the Comfy game list/launch path, record, page
 f1-06	60	plan	PLAN.md in LIB_SHADERS: wipe set, trigger via Loading.* / <Prefix>.GoLevel, xt3d first, Python later
 f1-07	480	big	per-game neon setting, shader pass in xt3d, rerun the gallery tool (GIF_LOG_...-0002)
+f1-08	240	utility	recipe format, stack recorder via the Python engine (xtpy-style open/click/key), first 5 tools, TOOLS.txt
+f1-09	15	note	one line in OPERATING_PROMPT definition of done, after his OK
+f1-10	90	utility	gif_log.py history: HISTORY.html across logs, skip unchanged GIFs (hash)
+f1-11	120	utility	picks.txt, gif_log.py publish: re-encode smaller, pages, size report, credits

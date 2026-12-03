@@ -6,7 +6,7 @@ Start here next session. Tube: rev 21 (see tube_stamp.py) (`python3 -I LIB_DEV/P
 - **Late night update: f1-01 BUILT** (branches `lib-gif` in LIB_GIF (new local repo), LIB_BAT, xtalk_py; they stay
   checked out for his try). gif-gallery MERGED into xtalk_py main (not pushed). His try:
   `LIB_BAT\gif_log.bat check_small` (7 GIFs, ~1 minute; page path printed), then LIB_GIF/ABOUT.md. Details:
-  LIB_SYSTEM/STATUS.md newest Update. Item 1 below is done; start at item 2 (ask him first).
+  LIB_SYSTEM/STATUS.md newest Update. Items 1 and 2 are done (2: his word, the gallery stays local: LIB_GIF/GIF_LOGS/GIF_LOG_12_02_2026-0001). His next ask: LIB_GIF/PLAN_VISUAL_HISTORY.md (tube f1-04, f1-08..f1-11); its 3 questions wait for him.
 - x1-21 Giant GIF Gallery: DONE (bubble marked done). 294 GIFs (227 raylib examples + 67 games), none failed.
   - Tool: was `xtalk_py/tools/gif_gallery.py` (merged); now `LIB_GIF/python/gif_log.py` (branch lib-gif).
   - Output: `xtalk_py/run_files/gif_gallery/` (index.html, TIMINGS.md, timings.jsonl), 422 MB, git-ignored.
