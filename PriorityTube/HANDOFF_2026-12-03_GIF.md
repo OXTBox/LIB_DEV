@@ -15,7 +15,7 @@ until he hand-picks (f1-11).
   re-record with it), f1-15 hand recordings in place, f1-07 neon pass, f1-14 re-record tools, f1-16 hand-picks online,
   f1-12 energy editor errors, f1-13 BitEditor glyphs. f1-08 done, f1-05 removed by him.
 
-## Done 3 Dec (day): f1-08 FINISHED, all 16 tools recorded; on BRANCHES, nothing merged or pushed
+## Done 3 Dec (day): f1-08 FINISHED, all 16 tools recorded; MERGED + PUSHED 3 Dec on his word (with f1-11 shrink + the tools log online)
 Branches (his look, then merge on his word): LIB_GIF `stack-recorder`, xtalk_py `binary-digest`, LIB_SYSTEM
 `stack-recorder` (ISSUES 0046-0049), LIB_DEV `stack-recorder` (this note). LIB_GIF NEEDS xtalk_py's branch: merged
 alone, the tube records with errors and dead moves (no sha1Digest), Comfy Games lists nothing, BitEditor stops.
