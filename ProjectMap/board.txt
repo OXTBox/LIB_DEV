@@ -292,6 +292,13 @@ done: The suggestion list's face chosen (owner, 22 Nov): a console in the iGame3
 block: owner: say keep / change / later on RELEASE_CHECKLIST.md
 link: LIB_EDITOR, LIB_PUBLIC
 
+== LIB_GIF | TOOLS
+what: Every way we read, show and save GIFs (ABOUT.md) + the GIF Log maker (repeatable galleries)
+has: GIF Log maker: settings file -> GIF_LOGS/GIF_LOG_<date>-NNNN, same GIFs every run (2 Dec)
+done: f1-01 library + ABOUT + tool moved in from xtalk_py (branch lib-gif, 2 Dec night)
+review: try LIB_BAT/gif_log.bat check_small, read ABOUT.md
+link: xtalk_py, LIB_BAT
+
 == OXT-BEYOND | TOOLS
 what: The new xTalk IDE (Seth Morrow); MCP bridge lets Claude drive it
 has: Headless runner: 138 checks pass, sockets and processes work
