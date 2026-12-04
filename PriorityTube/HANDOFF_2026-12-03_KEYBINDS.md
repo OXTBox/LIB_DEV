@@ -1,39 +1,45 @@
-# Handoff 3 Dec 2026 evening: Sequence Launcher fixes, LIB_KEYBINDS, LIB_MENU colours
+# Handoff 3 Dec 2026 evening: Sequential Runner fixes, LIB_KEYBINDS, LIB_MENU colours
 
 Start here next session. Before this: `HANDOFF_2026-12-03_GIF.md` (the GIF work, the branches still waiting).
 Tube rev 46: his four new tasks are at the top, in this order: **f1-17, k1-01, k1-02, m1-01**. Then f1-06, f1-03 ...
 
-## What he said (3 Dec evening, after his first try of the Sequence Launcher)
-- The last run in `LIB_GIF/SEQUENCE_LOGS` (`2026-12-03_180818`, 20 games logged, ORDER.txt = 309 lines) is a
+## What he said (3 Dec evening, after his first try of the Sequential Runner)
+- The last run in `LIB_GIF/RUNNER_LOGS` (`2026-12-03_180818`, 20 games logged, ORDER.txt = 309 lines) is a
   **TEST RUN**. Marked with `00_TEST_RUN.txt` in that folder. Logs are git-ignored; never put online.
 - He got locked into playing the whole games list: **Quit in the ... menu did not leave the run**.
 - He needed to get out because not everything needs recording: reaching something visually compelling can take a
   long time, which makes very long GIFs and long review sessions. Hence F11 / F12.
-- New library **LIB_KEYBINDS**; start with the Sequence Launcher. Then LIB_MENU: OXT-Beyond / LiveCode detection
+- New library **LIB_KEYBINDS**; start with the Sequential Runner. Then LIB_MENU: OXT-Beyond / LiveCode detection
   and contrasting popup button colours.
 
+## HIS ANSWERS (3 Dec night) + what was done
+- Keybinds now live in **LIB_INPUT** (branch `user-keybinds`, pushed to OXTBox; main untouched):
+  `livecode/lib_user_keybinds.livecodescript`, `Input/Default/keybind_keys.txt`, `keybinds/PLAN.md` (his answers in
+  section 5), `tests/t_user_keybinds.txt` 54/54. The LIB_KEYBINDS repo was removed. Use that path below.
+- Renamed: Sequence Launcher -> **Sequential Runner** (branches `sequential-runner` in LIB_GIF and LIB_DEV).
+
 ## PROGRESS (3 Dec late evening, Opus)
-- **f1-17 DONE**: LIB_GIF `sequence-launcher` 85a8d91. SQ.Poll: a game/card/stack window gone = SQ.EndRun (log
+- **f1-17 DONE**: LIB_GIF `sequential-runner` 85a8d91. SQ.Poll: a game/card/stack window gone = SQ.EndRun (log
   note, run stops, front script out, Order picks the next line so Start goes on). Examples unchanged (window shut = next).
   t_sequence_launcher 45/45 both engines. Not tried by hand.
 - **k1-01 DONE**: `~/projects/LIB_KEYBINDS` (main a987b3b; branch `lib-keybinds` 96e003b). Read PLAN.md first.
   Reader: `Keys.Load app, defaultsPathOrText`; `Keys.Action(rawKey, app)`; user file
   `<Data.Root() or Documents/Data>/Keybinds/<App>_keybinds.txt`; `Keys.Raylib(name)` for the bridge side.
   t_keybinds 54/54 both engines. Not on GitHub (ask).
-- **Next: k1-02.** LIB_GIF branch `sequence-launcher`: add `livecode/SequenceLauncher_keybinds.txt`
-  (record F11, end_recording F12, next Escape fixed); SQ.KeysOn loads LIB_KEYBINDS (found at
-  SQ.Projects()/LIB_KEYBINDS; work without it = old keys); sequence_keys asks Keys.Action.
+- **Next: k1-02.** LIB_GIF branch `sequential-runner`: add `livecode/SequentialRunner_keybinds.txt`
+  (record F11, end_recording F12, next Escape fixed); SQ.KeysOn loads LIB_INPUT/livecode/lib_user_keybinds (found at
+  SQ.Projects()/LIB_INPUT; work without it = old keys); runner_keys asks Keys.Action.
 
 ## f1-17 (first, ~30 min): Quit ends the whole run
 Cause, found in the code:
 - `LIB_DEV/livecode/game_player.livecodescript`: menu "Quit" -> `Player.Quit` -> `close me`.
-- `LIB_GIF/livecode/SequenceLauncher.livecodescript` `SQ.Poll`: window gone (`mode` 0 / no stack) ->
+- `LIB_GIF/livecode/SequentialRunner.livecodescript` `SQ.Poll`: window gone (`mode` 0 / no stack) ->
   `SQ.Note "the item ended by itself"` -> `SQ.Next`. So Quit behaves exactly like Escape.
 Fix idea: the Game Player, when its Quit is picked, tells the launcher if one is running
-(`if there is a stack "SequenceLauncher" then send "SQ.StopAll" ...`, guarded with try, after its own close), or
+(`if there is a stack "SequentialRunner" then send "SQ.StopAll" ...`, guarded with try, after its own close), or
 the launcher's front script sees the menuPick "Quit". Escape stays = next. Decide whether closing a window with its
 close box also ends the run (probably yes: only Escape = next). Add checks to `LIB_GIF/tests/t_sequence_launcher.txt`
-(now 39). The launcher lives on LIB_GIF branch `sequence-launcher` (not merged yet), the Game Player on LIB_DEV.
+(now 39). The launcher lives on LIB_GIF branch `sequential-runner` (not merged yet), the Game Player on LIB_DEV.
 
 ## k1-01 (~2 h, plan first): LIB_KEYBINDS
 His words: LIB_KEYBINDS defines and catalogues the methods and templates for programmable keyboard scripting at
@@ -51,15 +57,15 @@ keybinds (xTalk, Python, ...).
   as the list to move over later, one bubble each, only on his word.
 - Template colours before create, popups on mouseUp, title "FOR OWNER | ..." for any window it makes.
 
-## k1-02 (~3 h): F11 / F12 in the Sequence Launcher
+## k1-02 (~3 h): F11 / F12 in the Sequential Runner
 - F11 toggles recording the gameplay on/off; F12 ends the recording (for this item). Keys come from
-  `Data/Keybinds/SequenceLauncher_keybinds.<ext>` through LIB_KEYBINDS.
-- The keys go through the launcher's front script `LIB_GIF/livecode/sequence_keys.livecodescript` (it already sees
+  `Data/Keybinds/SequentialRunner_keybinds.<ext>` through LIB_KEYBINDS.
+- The keys go through the launcher's front script `LIB_GIF/livecode/runner_keys.livecodescript` (it already sees
   every key in every window while a run goes; swallow F11/F12 like Escape so the game never sees them).
 - Recording = the input log AND frames only while on. Frames: the Game Player draws into an image (export it on a
   timer); raylib examples draw in their own window (the bridge has msf_gif from round 12 core_screen_recording;
   their keys are not seen by our front script, so F11/F12 there need the bridge's own key check). Turn frames into a
-  GIF with LIB_GIF (gif_log.py / shrink recipe F), into `SEQUENCE_LOGS/<run>/NN_<name>.gif`. Never open or view
+  GIF with LIB_GIF (gif_log.py / shrink recipe F), into `RUNNER_LOGS/<run>/NN_<name>.gif`. Never open or view
   the GIFs (house rule); report hashes, frame counts, sizes.
 - ANSWERED by him (3 Dec eve): F12 ends the recording and the GAME KEEPS GOING. One item gets as many recordings
   as needed to catch the best material: F11 starts the next one, numbered (`NN_<name>_01.gif/.txt`, `_02` ...).
@@ -75,7 +81,7 @@ keybinds (xTalk, Python, ...).
   (real menu hidden, theme look, black text). Template colours before create.
 
 ## Still waiting for his word (from HANDOFF_2026-12-03_GIF.md)
-- LIB_GIF `biggest-list`, then `sequence-launcher` on top; LIB_DEV `biggest-list`, `sequence-launcher`;
+- LIB_GIF `biggest-list`, then `sequential-runner` on top; LIB_DEV `biggest-list`, `sequential-runner`;
   LIB_SHADERS `neon-reveal-plan` (4 questions at the end of NEON_REVEAL_PLAN.md).
 - f1-15 (his hand recordings in place) comes after he records with the launcher.
 
