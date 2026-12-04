@@ -98,7 +98,9 @@ Branches only; merge on his word; push only on "push". Never open/view images or
 `LIB_DEV/tools/for_review.py`. Plain words with him.
 
 ## FIRST REAL F-KEY RUN (3 Dec, 21:47-22:20)
-- Owner ran items 1-68 + BitEditor + 3 text examples: 94 recordings, all frames saved (480x320, 6.4-9.2 a second), F11/F12/pause all logged right, Quit ended a run (f1-17 works).
-- NO GIF was made by the runner. Made all 94 afterwards with a .bat (same ffmpeg line): 53 s, 24 MB, frames KEPT (112 MB) until he says.
-- The same command line, opened from OXT-Beyond with open process (sandbox), works: GIF made + frames removed. Cause not found yet.
-- LIB_GIF now writes ffmpeg's errors to NN_name_NN_gif_error.txt and the exact command into the item log: the next real recording will show why.
+- Owner ran items 1-68 + BitEditor + AudioWindow + 3 text examples: 94 recordings, all frames saved (480x320, 6.4-9.2 a second), F11/F12/pause logged right, Quit ended a run (f1-17 works).
+- Tools (BitEditor, AudioWindow): 0 recordings, no notes. F11 on a tool is NOT confirmed yet.
+- 10 "paused" against 2 "on again": maybe a second F11 (pause) was not what he expected. Observation only.
+- NO GIF was made by the runner. CAUSE (reproduced in OXT-Beyond): the game engine sets the current folder to a \\wsl path (Vibecode3D_core line ~6976); with that current, open process "cmd.exe /c ..." never runs. FIX LIB_GIF e2e454c: SQ.StartWin sets specialFolderPath("temporary") while starting, then puts the folder back.
+- 3 GIFs were short (CrossTraffic 6 of 48): the engine saves few-colour pictures as colour-table PNGs, and ffmpeg kept only one kind. FIX: -reinit_filter 0.
+- The 94 GIFs he has were made by me afterwards with a .bat (same line), all frame counts checked; frames KEPT (112 MB) until he says. The runner's own GIF step is not yet proven in a real run.
