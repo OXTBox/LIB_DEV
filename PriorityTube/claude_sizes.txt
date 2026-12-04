@@ -166,3 +166,4 @@ f1-17	30	fix	Game Player Quit tells the launcher (or the launcher sees a user cl
 k1-01	120	plan	LIB_KEYBINDS repo: PLAN.md + catalogue of methods/templates, file format per environment, xTalk reader + test
 k1-02	180	utility	F11/F12 in the launcher's front script via LIB_KEYBINDS; frames grabbed only while recording; GIF via gif_log
 m1-01	60	utility	Menu.Environment (OXT-Beyond / LiveCode / built app) + contrast check on popup buttons (luminance), headless test
+k1-03	180	utility	raylib side of F11/F12: example-loop key check from the keybinds file + raylib frames -> GIF; maybe a DLL rebuild
