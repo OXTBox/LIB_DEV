@@ -1,0 +1,71 @@
+# Handoff 3 Dec 2026 evening: Sequence Launcher fixes, LIB_KEYBINDS, LIB_MENU colours
+
+Start here next session. Before this: `HANDOFF_2026-12-03_GIF.md` (the GIF work, the branches still waiting).
+Tube rev 46: his four new tasks are at the top, in this order: **f1-17, k1-01, k1-02, m1-01**. Then f1-06, f1-03 ...
+
+## What he said (3 Dec evening, after his first try of the Sequence Launcher)
+- The last run in `LIB_GIF/SEQUENCE_LOGS` (`2026-12-03_180818`, 20 games logged, ORDER.txt = 309 lines) is a
+  **TEST RUN**. Marked with `00_TEST_RUN.txt` in that folder. Logs are git-ignored; never put online.
+- He got locked into playing the whole games list: **Quit in the ... menu did not leave the run**.
+- He needed to get out because not everything needs recording: reaching something visually compelling can take a
+  long time, which makes very long GIFs and long review sessions. Hence F11 / F12.
+- New library **LIB_KEYBINDS**; start with the Sequence Launcher. Then LIB_MENU: OXT-Beyond / LiveCode detection
+  and contrasting popup button colours.
+
+## f1-17 (first, ~30 min): Quit ends the whole run
+Cause, found in the code:
+- `LIB_DEV/livecode/game_player.livecodescript`: menu "Quit" -> `Player.Quit` -> `close me`.
+- `LIB_GIF/livecode/SequenceLauncher.livecodescript` `SQ.Poll`: window gone (`mode` 0 / no stack) ->
+  `SQ.Note "the item ended by itself"` -> `SQ.Next`. So Quit behaves exactly like Escape.
+Fix idea: the Game Player, when its Quit is picked, tells the launcher if one is running
+(`if there is a stack "SequenceLauncher" then send "SQ.StopAll" ...`, guarded with try, after its own close), or
+the launcher's front script sees the menuPick "Quit". Escape stays = next. Decide whether closing a window with its
+close box also ends the run (probably yes: only Escape = next). Add checks to `LIB_GIF/tests/t_sequence_launcher.txt`
+(now 39). The launcher lives on LIB_GIF branch `sequence-launcher` (not merged yet), the Game Player on LIB_DEV.
+
+## k1-01 (~2 h, plan first): LIB_KEYBINDS
+His words: LIB_KEYBINDS defines and catalogues the methods and templates for programmable keyboard scripting at
+runtime within our games and apps. Each game/app with keybinds gets
+`Data/Keybinds/<app_name>_keybinds.<extension>`, the extension depending on the environment and the way it can read
+keybinds (xTalk, Python, ...).
+- New repo `~/projects/LIB_KEYBINDS` (git init on main; PLAN.md, README, LICENSE GPL-3.0 for xTalk, MIT for Python
+  parts, like the other LIBs). Ask before putting it on GitHub (OXTBox).
+- Plan to answer: the file format per environment (one plain-text format both xTalk and Python read is the simplest:
+  `action TAB key TAB note`, keys by name: F11, Escape, Ctrl+S ...); key names <-> rawKey codes (F11 = 65480,
+  F12 = 65481, Escape = 65307); defaults inside the app vs the user's file in Data/Keybinds; what happens on a clash;
+  where Data/ is for a built app (LIB_DATA / LIB_CONFIG, Documents/My Games/Vibecode3D).
+- Then the xTalk reader (`lib_keybinds.livecodescript`: `Keys.Load app`, `Keys.Action(rawKey)`) + headless test.
+- Catalogue: which games/apps already have hard-coded keys (Game Player Escape/F4/Tab guard, console, examples)
+  as the list to move over later, one bubble each, only on his word.
+- Template colours before create, popups on mouseUp, title "FOR OWNER | ..." for any window it makes.
+
+## k1-02 (~3 h): F11 / F12 in the Sequence Launcher
+- F11 toggles recording the gameplay on/off; F12 ends the recording (for this item). Keys come from
+  `Data/Keybinds/SequenceLauncher_keybinds.<ext>` through LIB_KEYBINDS.
+- The keys go through the launcher's front script `LIB_GIF/livecode/sequence_keys.livecodescript` (it already sees
+  every key in every window while a run goes; swallow F11/F12 like Escape so the game never sees them).
+- Recording = the input log AND frames only while on. Frames: the Game Player draws into an image (export it on a
+  timer); raylib examples draw in their own window (the bridge has msf_gif from round 12 core_screen_recording;
+  their keys are not seen by our front script, so F11/F12 there need the bridge's own key check). Turn frames into a
+  GIF with LIB_GIF (gif_log.py / shrink recipe F), into `SEQUENCE_LOGS/<run>/NN_<name>.gif`. Never open or view
+  the GIFs (house rule); report hashes, frame counts, sizes.
+- Open question for him: does F12 end only the recording (game keeps playing) or also close the item and go next?
+  His words read as "end the recording"; build that and ask.
+
+## m1-01 (~1 h): LIB_MENU
+- Detect OXT-Beyond and/or LiveCode (and a built app): a `Menu.Environment()` returning e.g. "OXT-Beyond",
+  "LiveCode", "standalone". Hints: `the environment`, `the version`, `the engine folder` / the IDE's stack names.
+  Check with `mcp__oxt-beyond__lookup_dictionary`, test both engines headless
+  (`python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py [--engine lc963] FILE`).
+- Every popup menu BUTTON gets a foreground colour that contrasts with its background (luminance check; if too
+  close, black or white text). Ties to ISSUES 0051 (OXT-Beyond defaults half inherited) and the menu trigger rule
+  (real menu hidden, theme look, black text). Template colours before create.
+
+## Still waiting for his word (from HANDOFF_2026-12-03_GIF.md)
+- LIB_GIF `biggest-list`, then `sequence-launcher` on top; LIB_DEV `biggest-list`, `sequence-launcher`;
+  LIB_SHADERS `neon-reveal-plan` (4 questions at the end of NEON_REVEAL_PLAN.md).
+- f1-15 (his hand recordings in place) comes after he records with the launcher.
+
+## House rules (unchanged)
+Branches only; merge on his word; push only on "push". Never open/view images or GIFs. Every new file into
+`LIB_DEV/tools/for_review.py`. Plain words with him.

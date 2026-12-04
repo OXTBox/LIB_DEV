@@ -162,3 +162,7 @@ f1-13	60	fix	draw a field character's imageSource in the Python window (xtalk_py
 f1-14	120	utility	his hand recordings with the Sequence Launcher; my part: put them in place (f1-15), check sizes
 f1-15	60	utility	gif_log.py: a hand-made GIF beside the made one wins, page says by hand, never overwritten
 f1-16	90	utility	picks.txt + gif_log.py publish (copy, credits, size report); the tools log first, after the merge
+f1-17	30	fix	Game Player Quit tells the launcher (or the launcher sees a user close) = stop the run; test in t_sequence_launcher
+k1-01	120	plan	LIB_KEYBINDS repo: PLAN.md + catalogue of methods/templates, file format per environment, xTalk reader + test
+k1-02	180	utility	F11/F12 in the launcher's front script via LIB_KEYBINDS; frames grabbed only while recording; GIF via gif_log
+m1-01	60	utility	Menu.Environment (OXT-Beyond / LiveCode / built app) + contrast check on popup buttons (luminance), headless test
