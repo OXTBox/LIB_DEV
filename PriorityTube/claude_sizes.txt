@@ -159,6 +159,11 @@ f1-10	90	utility	gif_log.py history: HISTORY.html across logs, skip unchanged GI
 f1-11	60	utility	biggest list on the index (top 30 by size), gif_log.py shrink NAME (fewer colours / frames / width, keeps the old one)
 f1-12	45	fix	read ISSUES 0048, try the openCard order in LiveCode headless, fix the stack or the engine, record again
 f1-13	60	fix	draw a field character's imageSource in the Python window (xtalk_py), record BitEditor again
-f1-14	120	utility	his hand recordings with the Sequence Launcher; my part: put them in place (f1-15), check sizes
+f1-14	120	utility	his hand recordings with the Sequential Runner; my part: put them in place (f1-15), check sizes
 f1-15	60	utility	gif_log.py: a hand-made GIF beside the made one wins, page says by hand, never overwritten
 f1-16	90	utility	picks.txt + gif_log.py publish (copy, credits, size report); the tools log first, after the merge
+f1-17	30	fix	Game Player Quit tells the launcher (or the launcher sees a user close) = stop the run; test in t_sequence_launcher
+k1-01	120	plan	LIB_KEYBINDS repo: PLAN.md + catalogue of methods/templates, file format per environment, xTalk reader + test
+k1-02	180	utility	F11/F12 in the launcher's front script via LIB_KEYBINDS; frames grabbed only while recording; GIF via gif_log
+m1-01	60	utility	Menu.Environment (OXT-Beyond / LiveCode / built app) + contrast check on popup buttons (luminance), headless test
+k1-03	180	utility	raylib side of F11/F12: example-loop key check from the keybinds file + raylib frames -> GIF; maybe a DLL rebuild

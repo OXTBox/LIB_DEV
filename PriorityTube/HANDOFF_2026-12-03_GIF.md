@@ -5,6 +5,18 @@ Everything below was MERGED to main and PUSHED on his word (2 Dec, late night): 
 LIB_BAT, xtalk_py, LIB_DEV, LIB_SYSTEM. GIF logs are NOT in git (LIB_GIF/.gitignore: GIF_LOGS/, *.gif) and stay so
 until he hand-picks (f1-11).
 
+## 3 Dec afternoon (after merge + push)
+- f1-11 DONE: `gif_log.py shrink` (merged + pushed) + biggest-GIFs list on every index + pages/biggest.html, every
+  card shows its size: LIB_GIF branch `biggest-list` (tube bubble marked done on LIB_DEV `biggest-list`).
+- f1-06 PLAN written: LIB_SHADERS/NEON_REVEAL_PLAN.md (branch `neon-reveal-plan`), 4 questions for him at the end.
+- f1-03 BUILT: LIB_GIF branch `sequence-launcher` (from biggest-list): livecode/SequenceLauncher_Launcher.livecode
+  (his launcher pattern, renamed with the 9.6.3 engine) opens SequenceLauncher.livecodescript; front script
+  sequence_keys.livecodescript (Escape = next, keys/clicks logged to LIB_GIF/SEQUENCE_LOGS, git-ignored).
+  Everything opens in ONE program: games/tool cards via game_launch GL.Open (as Game_Player.exe), stacks by
+  open stack, raylib examples by open stack (their window closing = next; their keys are not seen).
+  Headless test LIB_GIF/tests/t_sequence_launcher.txt 39/39 (Escape + keys through the front script); games (GL.Open) and examples not run yet. NOT tried with a window yet: his try first.
+- Next on the tube: f1-15 (hand recordings in place), then f1-07 needs f1-06's answers.
+
 ## His word 3 Dec, after the tools log (12:30)
 - The tools log GIF_TOOLS_12_03_2026-0002 (12 MB) may be PUSHED AFTER THE MERGE (he has not said merge yet).
   Leave out its `_work` folder (copies of his own files the stacks saved).
