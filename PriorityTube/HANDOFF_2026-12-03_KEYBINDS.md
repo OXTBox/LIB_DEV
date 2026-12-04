@@ -19,7 +19,7 @@ Tube rev 46: his four new tasks are at the top, in this order: **f1-17, k1-01, k
 - **k1-01 DONE**: `~/projects/LIB_KEYBINDS` (main a987b3b; branch `lib-keybinds` 96e003b). Read PLAN.md first.
   Reader: `Keys.Load app, defaultsPathOrText`; `Keys.Action(rawKey, app)`; user file
   `<Data.Root() or Documents/Data>/Keybinds/<App>_keybinds.txt`; `Keys.Raylib(name)` for the bridge side.
-  t_keybinds 49/49 both engines. Not on GitHub (ask).
+  t_keybinds 54/54 both engines. Not on GitHub (ask).
 - **Next: k1-02.** LIB_GIF branch `sequence-launcher`: add `livecode/SequenceLauncher_keybinds.txt`
   (record F11, end_recording F12, next Escape fixed); SQ.KeysOn loads LIB_KEYBINDS (found at
   SQ.Projects()/LIB_KEYBINDS; work without it = old keys); sequence_keys asks Keys.Action.
