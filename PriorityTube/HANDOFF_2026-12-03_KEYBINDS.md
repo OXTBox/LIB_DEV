@@ -12,6 +12,14 @@ Tube rev 46: his four new tasks are at the top, in this order: **f1-17, k1-01, k
 - New library **LIB_KEYBINDS**; start with the Sequential Runner. Then LIB_MENU: OXT-Beyond / LiveCode detection
   and contrasting popup button colours.
 
+## LATE NIGHT (3 Dec): k1-02 DONE, LIB_INPUT test faults fixed
+- k1-02: LIB_GIF `sequential-runner` 211e601 (see ABOUT.md "Recording"). t_sequential_runner 67/67.
+  The GIF command was run once on Windows ffmpeg over test frames (via a .bat: in a .bat the % must be %%;
+  the runner itself uses open process, no .bat). Not tried by hand. raylib examples: F11/F12 need the bridge.
+- LIB_INPUT `input-test-fixes` (ISSUES 0052). The LIB_INPUT folder is checked out on `user-keybinds` (the
+  runner needs lib_user_keybinds from it).
+- Next: m1-01.
+
 ## HIS ANSWERS (3 Dec night) + what was done
 - Keybinds now live in **LIB_INPUT** (branch `user-keybinds`, pushed to OXTBox; main untouched):
   `livecode/lib_user_keybinds.livecodescript`, `Input/Default/keybind_keys.txt`, `keybinds/PLAN.md` (his answers in
