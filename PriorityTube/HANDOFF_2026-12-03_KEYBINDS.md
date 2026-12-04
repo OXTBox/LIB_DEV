@@ -49,8 +49,9 @@ keybinds (xTalk, Python, ...).
   their keys are not seen by our front script, so F11/F12 there need the bridge's own key check). Turn frames into a
   GIF with LIB_GIF (gif_log.py / shrink recipe F), into `SEQUENCE_LOGS/<run>/NN_<name>.gif`. Never open or view
   the GIFs (house rule); report hashes, frame counts, sizes.
-- Open question for him: does F12 end only the recording (game keeps playing) or also close the item and go next?
-  His words read as "end the recording"; build that and ask.
+- ANSWERED by him (3 Dec eve): F12 ends the recording and the GAME KEEPS GOING. One item gets as many recordings
+  as needed to catch the best material: F11 starts the next one, numbered (`NN_<name>_01.gif/.txt`, `_02` ...).
+  Escape also ends any recording on (then goes to the next item, as now).
 
 ## m1-01 (~1 h): LIB_MENU
 - Detect OXT-Beyond and/or LiveCode (and a built app): a `Menu.Environment()` returning e.g. "OXT-Beyond",
