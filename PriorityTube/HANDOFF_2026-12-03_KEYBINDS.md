@@ -96,3 +96,9 @@ keybinds (xTalk, Python, ...).
 ## House rules (unchanged)
 Branches only; merge on his word; push only on "push". Never open/view images or GIFs. Every new file into
 `LIB_DEV/tools/for_review.py`. Plain words with him.
+
+## FIRST REAL F-KEY RUN (3 Dec, 21:47-22:20)
+- Owner ran items 1-68 + BitEditor + 3 text examples: 94 recordings, all frames saved (480x320, 6.4-9.2 a second), F11/F12/pause all logged right, Quit ended a run (f1-17 works).
+- NO GIF was made by the runner. Made all 94 afterwards with a .bat (same ffmpeg line): 53 s, 24 MB, frames KEPT (112 MB) until he says.
+- The same command line, opened from OXT-Beyond with open process (sandbox), works: GIF made + frames removed. Cause not found yet.
+- LIB_GIF now writes ffmpeg's errors to NN_name_NN_gif_error.txt and the exact command into the item log: the next real recording will show why.
