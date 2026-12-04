@@ -12,6 +12,18 @@ Tube rev 46: his four new tasks are at the top, in this order: **f1-17, k1-01, k
 - New library **LIB_KEYBINDS**; start with the Sequence Launcher. Then LIB_MENU: OXT-Beyond / LiveCode detection
   and contrasting popup button colours.
 
+## PROGRESS (3 Dec late evening, Opus)
+- **f1-17 DONE**: LIB_GIF `sequence-launcher` 85a8d91. SQ.Poll: a game/card/stack window gone = SQ.EndRun (log
+  note, run stops, front script out, Order picks the next line so Start goes on). Examples unchanged (window shut = next).
+  t_sequence_launcher 45/45 both engines. Not tried by hand.
+- **k1-01 DONE**: `~/projects/LIB_KEYBINDS` (main a987b3b; branch `lib-keybinds` 96e003b). Read PLAN.md first.
+  Reader: `Keys.Load app, defaultsPathOrText`; `Keys.Action(rawKey, app)`; user file
+  `<Data.Root() or Documents/Data>/Keybinds/<App>_keybinds.txt`; `Keys.Raylib(name)` for the bridge side.
+  t_keybinds 49/49 both engines. Not on GitHub (ask).
+- **Next: k1-02.** LIB_GIF branch `sequence-launcher`: add `livecode/SequenceLauncher_keybinds.txt`
+  (record F11, end_recording F12, next Escape fixed); SQ.KeysOn loads LIB_KEYBINDS (found at
+  SQ.Projects()/LIB_KEYBINDS; work without it = old keys); sequence_keys asks Keys.Action.
+
 ## f1-17 (first, ~30 min): Quit ends the whole run
 Cause, found in the code:
 - `LIB_DEV/livecode/game_player.livecodescript`: menu "Quit" -> `Player.Quit` -> `close me`.
