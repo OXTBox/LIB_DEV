@@ -94,6 +94,7 @@ on Player.Start pNoScreen
       Player.Failed tErr, "starting"
       exit Player.Start
    end try
+   Player.ApplyGlow
    put 1 into sLevel
    put true into sRunning
    put 0 into sFrames
@@ -693,6 +694,34 @@ on Screens.Volumes pMusic, pEffects
    end try
 end Screens.Volumes
 
+-- the user's glow (... > Options > Glow..., LIB_SCREENS; kept by LIB_CONFIG section "neon"), after the game's
+-- own start (its style) and only when the user has set it: the engine (Neon.User) answers on the game's card
+command Player.ApplyGlow
+   local tErr
+   if not sScreens then exit Player.ApplyGlow
+   try
+      Screens.ApplyGlow the long id of me, true
+   catch tErr
+      Player.LogError tErr, "applying the saved glow"
+   end try
+end Player.ApplyGlow
+
+-- LIB_SCREENS' glow panel, and the saved glow: LiveCode's own glow here (no shaders), so on, amount and size
+on Screens.Glow pOn, pAmount, pSize, pLines, pWipe
+   local tErr
+   try
+      dispatch "Neon.User" to card 1 of me with pOn, pAmount, pSize
+   catch tErr
+      Player.LogError tErr, "setting the glow"
+   end try
+end Screens.Glow
+
+-- ... > Options > Glow...: over the game's view, the rows LiveCode's glow can do
+on Screens.GlowOpen
+   if not sScreens then pass Screens.GlowOpen
+   Screens.ShowGlow the long id of card 1 of me, the long id of me, Player.ViewRect(), "xt"
+end Screens.GlowOpen
+
 command Player.ScreensUp
    local tErr
    try
@@ -712,6 +741,7 @@ command Player.ScreensDown
    if not sScreens then exit Player.ScreensDown
    try
       if Screens.PauseShown() then Screens.HidePause
+      if Screens.GlowShown() then Screens.HideGlow
    catch tErr
    end try
 end Player.ScreensDown
