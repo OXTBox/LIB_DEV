@@ -152,7 +152,7 @@ f1-03	240	utility	OXT stack (+ .livecodescript, launcher pattern), two lists + f
 f1-04	90	utility	index of groups + pages of 25-40 (categories, styles), tags/game_styles.txt draft, styles/categories settings
 f1-05	90	utility	teach the tool the Comfy game list/launch path, record, page
 f1-06	60	plan	PLAN.md in LIB_SHADERS: wipe set, trigger via Loading.* / <Prefix>.GoLevel, xt3d first, Python later
-f1-07	480	big	per-game neon setting, shader pass in xt3d, rerun the gallery tool (GIF_LOG_...-0002)
+f1-07	300	big	step 1 per-game row + Config per-game section + tests (~2 h); step 2 gallery rerun with neon on (GIF_LOG ...-0002, ~3 h mostly machine)
 f1-08	180	utility	recipes + VectorMap done; left: stack recorder (plain stacks via the Python window, hidden), recipes for the other 15 tools
 f1-09	15	note	one line in OPERATING_PROMPT definition of done, after his OK
 f1-10	90	utility	gif_log.py history: HISTORY.html across logs, skip unchanged GIFs (hash)
