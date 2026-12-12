@@ -13,6 +13,10 @@
     python3 -I LIB_VectorMap/tools/make_vectormap.py --all-sessions
     python3 -I LIB_VectorMap/tools/make_grid.py
 Freezes the sessions that ended (before their branches are deleted) and adds them to the calendar; nothing placed moves.
+**Delete a merged branch only after the session it was made in is frozen**: a deleted branch's commits count as
+"main" (a fast-forward merge leaves no merge commit to name it). Right now LIB_VectorMap, LIB_DEV and LIB_SYSTEM keep
+a LOCAL branch `grid-plan` (recreated from its fork, not on GitHub) for that reason: after the freeze has written
+`maps/sessions/2026-12-11_2009.vmap`, delete it (`git branch -d grid-plan` in each).
 Never use `--force` with `--all-sessions` while a session is running: it freezes the running one half done (if it
 happens, delete that file and run `--sessions`). Commit the new maps on a branch with the rest of the day's work.
 
