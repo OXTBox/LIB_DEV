@@ -1,16 +1,15 @@
 ######################################################################################
 ## CARD SCRIPT: "Play.VectorGrid"   VECTORGRID  (LIB_DEV, 11 Dec 2026, tube n-78f67f16)
-## Every working session's city on one calendar, joined by roads: LIB_VectorMap step 2.
+## Every working session's city on one calendar: LIB_VectorMap step 2.
 ## The data is maps/grid.vgrid, made by LIB_VectorMap/tools/make_grid.py from the frozen session maps
 ## (maps/sessions/*.vmap); its header says every kind of line. This card only draws it.
 ##   the calendar  a cell a day (Monday on the left, the first week at the top), 3 x 2 plots in a cell,
 ##                 one plot a working session in time order; dark cells: days with no session
-##   a session     the one you are on: its city in full, as the VectorMap card draws a day (a block a
-##                 repo, a Lean box a branch, the Project Map colours, a spike a Tube id / issue)
-##                 every other session: its blocks on the ground and one stick a building, as tall as it
-##   a road        a repo from one session to the next one it was worked in, on the streets, one lane
-##                 a repo; coloured by system (ENGINES blue, GAMES orange, BLOCKS violet, TOOLS yellow,
-##                 SYSTEM grey)
+##   a session     the one you are on: its city in full (a Lean box a branch, the Project Map colours, a
+##                 spike a Tube id / issue); every other session: one stick a building, as tall as it
+##   spacing       (owner, 12 Dec) a building is at least 3 letters of its repo's label wide, and the gap
+##                 after it is the whole label: LIB_PUBLIC stands further from its neighbour than LIB_GIF.
+##                 No streets are drawn. The labels are sized to those letters (gone when too small to read)
 ## CONTROLS  N / P: next / previous session   Arrows: turn and tilt   + / - (or PageUp / PageDown): zoom
 ##           V: view ISO / TOP / LOW   W: the whole calendar from above   L: building names on / off
 ##           Click a building: its line of the table; click another session's plot: go there
@@ -21,22 +20,20 @@
 
 global bStill
 
-local sLean, sGrid, sPlots, sPlotN, sDays, sDayN, sBlocks, sBlockN, sRoads, sRoadN, sBld, sBldN
-local sGroundIds, sRoadIds, sFocus, sFocusIds, sStickIds, sHereBlocks, sHereBld, sMid, sA, sPitch, sZoom, sView, sTX, sTZ, sWhole
+local sLean, sGrid, sPlots, sPlotN, sDays, sDayN, sBlocks, sBlockN, sBld, sBldN
+local sGroundIds, sFocus, sFocusIds, sStickIds, sHereBlocks, sHereBld, sMid, sA, sPitch, sZoom, sView, sTX, sTZ, sWhole
 local sTicks, sFrames, sStamp, sFPS, sKeysWas, sTest, sNames, sPick, sMsgUntil, sMoved, sStartAt
 
-constant kLot = 400
 constant kStorey = 55
-constant kLotsAcross = 3
 constant kColours = "gold|#FFC832;green|#4CFF6A;hotpink|#FF4FD8;red|#FF3838;white|#F0F0FF"
-constant kRoadColours = "ENGINES|#38D8FF;GAMES|#FF9A3C;BLOCKS|#B48CFF;TOOLS|#FFE04A;SYSTEM|#9AA8C0"
 constant kViews = "ISO|40|32;TOP|0|86;LOW|40|10"
 constant kPickPx = 36
+constant kMinLetter = 4
+constant kMaxLetter = 16
 constant kPlotPx = 70
 constant kMsgUp = 116
 constant kDayColour = "#3A5A8A"
 constant kEmptyDay = "#1C2A44"
-constant kBlockColour = "#2E4A78"
 constant kStick = "#7FA8E0"
 constant kShort = "xt3D_Raylib_Livecode_Bridge|XT3D BRIDGE"
 
@@ -73,7 +70,6 @@ on Game.OnStart
       exit Game.OnStart
    end if
    VGrid.BuildGround
-   VGrid.BuildRoads
    -- the newest session first (or the one the test hook asked for)
    put sPlotN into sFocus
    if sStartAt is a number then put max(1, min(sPlotN, sStartAt)) into sFocus
@@ -114,12 +110,10 @@ on VGrid.Load
    put 0 into sDayN
    put 0 into sBlockN
    put 0 into sBldN
-   put 0 into sRoadN
    put empty into sPlots
    put empty into sDays
    put empty into sBlocks
    put empty into sBld
-   put empty into sRoads
    put VGrid.FindFile("LIB_VectorMap/maps/grid.vgrid") into tFile
    if tFile is empty then exit VGrid.Load
    put textDecode(URL ("binfile:" & tFile), "UTF-8") into tText
@@ -137,7 +131,7 @@ on VGrid.Load
             put item 6 of tLine into sGrid["weeks"]
             put item 8 of tLine into sGrid["sessions"]
             put item 9 of tLine into sGrid["buildings"]
-            put item 10 of tLine into sGrid["roads"]
+            put item 10 of tLine into sGrid["letter"]
             break
          case "day"
             add 1 to sDayN
@@ -181,38 +175,33 @@ on VGrid.Load
             put tPlotOf[item 2 of tLine] into sBlocks[sBlockN]["plot"]
             put item 3 of tLine into sBlocks[sBlockN]["repo"]
             put item 4 of tLine into sBlocks[sBlockN]["system"]
-            put item 5 of tLine into sBlocks[sBlockN]["x0"]
-            put item 6 of tLine into sBlocks[sBlockN]["z0"]
-            put item 7 of tLine into sBlocks[sBlockN]["lots"]
+            put item 5 of tLine into sBlocks[sBlockN]["lx"]
+            put item 6 of tLine into sBlocks[sBlockN]["lz"]
+            put item 7 of tLine into sBlocks[sBlockN]["count"]
             break
          case "building"
             add 1 to sBldN
             put tPlotOf[item 2 of tLine] into sBld[sBldN]["plot"]
             put item 3 of tLine into sBld[sBldN]["x"]
             put item 4 of tLine into sBld[sBldN]["z"]
+            put item 5 of tLine into sBld[sBldN]["side"]
             set the itemDel to comma
             repeat with i = 1 to the number of items of tCols
                put item i of tCols into tP
                set the itemDel to tab
-               put item (i + 4) of tLine into sBld[sBldN][tP]
+               put item (i + 5) of tLine into sBld[sBldN][tP]
                set the itemDel to comma
             end repeat
             set the itemDel to tab
-            put item 5 to -1 of tLine into sBld[sBldN]["line"]
+            put item 6 to -1 of tLine into sBld[sBldN]["line"]
             put sBld[sBldN]["height"] * kStorey into sBld[sBldN]["h"]
-            break
-         case "road"
-            add 1 to sRoadN
-            put item 2 of tLine into sRoads[sRoadN]["repo"]
-            put item 3 of tLine into sRoads[sRoadN]["system"]
-            put item 7 of tLine into sRoads[sRoadN]["points"]
             break
       end switch
    end repeat
    set the itemDel to comma
 end VGrid.Load
 
--------------------------------------------------------------------- the ground and the roads (built once)
+-------------------------------------------------------------------- the ground (built once)
 
 -- a flat rectangle on the ground into a mesh (four lines)
 on VGrid.AddRect @xMesh, pX0, pZ0, pX1, pZ1
@@ -247,42 +236,6 @@ on VGrid.BuildGround
       put Entity.Spawn("VGrid.Empty", 0, 0, 0, kEmptyDay) & return after sGroundIds
    end if
 end VGrid.BuildGround
-
--- every road, one mesh a system (five colours), a little above the ground. A point or a line two roads share
--- (a road's way into a block is the next road's way out) goes in once: fewer to turn and draw every frame
-on VGrid.BuildRoads
-   local tMesh, i, tSys, tPts, j, tI, tPrev, tRow, tKey, tAt, tSeen
-   repeat with i = 1 to sRoadN
-      put sRoads[i]["system"] into tSys
-      if tMesh[tSys] is empty then put Mesh.New() into tMesh[tSys]
-      put sRoads[i]["points"] into tPts
-      put empty into tPrev
-      repeat with j = 1 to the number of words of tPts
-         put word j of tPts into tRow
-         if tAt[tSys][tRow] is empty then
-            Mesh.AddVertex tMesh[tSys], item 1 of tRow, -8, item 2 of tRow
-            put the result into tAt[tSys][tRow]
-         end if
-         put tAt[tSys][tRow] into tI
-         if tPrev is a number and tPrev is not tI then
-            if tSeen[tSys][min(tPrev, tI) & "-" & max(tPrev, tI)] is empty then
-               Mesh.AddLine tMesh[tSys], tPrev, tI
-               put true into tSeen[tSys][min(tPrev, tI) & "-" & max(tPrev, tI)]
-            end if
-         end if
-         put tI into tPrev
-      end repeat
-   end repeat
-   set the itemDel to "|"
-   repeat for each line tRow in VGrid.Rows(kRoadColours, ";")
-      put item 1 of tRow into tSys
-      if tMesh[tSys] is empty then next repeat
-      put "VGrid.Road." & tSys into tKey
-      Mesh.Define tKey, tMesh[tSys]
-      put Entity.Spawn(tKey, 0, 0, 0, item 2 of tRow) & return after sRoadIds
-   end repeat
-   set the itemDel to comma
-end VGrid.BuildRoads
 
 -------------------------------------------------------------------- the session you are on
 
@@ -352,34 +305,13 @@ on VGrid.BuildSticks
    set the itemDel to comma
 end VGrid.BuildSticks
 
--- the session's buildings as the VectorMap card draws them: a Lean box each + a spike a beacon
+-- the session's buildings: a Lean box each (as wide as the table says) + a spike a beacon
 on VGrid.BuildFocus
-   local n, tSide, tH, tStyle, tMesh, tKey, i, tDeep, tGrid, tLit, tDim, tDay
+   local n, tSide, tH, tStyle, tMesh, tKey, tGrid
    -- its blocks, brighter than the others
-   -- block outlines only on the day you are on (every block everywhere costs too much a frame): yours lit
-   put Mesh.New() into tLit
-   put Mesh.New() into tDim
-   put char 1 to 10 of sPlots[sFocus]["id"] into tDay
-   repeat with i = 1 to sBlockN
-      if char 1 to 10 of sPlots[sBlocks[i]["plot"]]["id"] is not tDay then next repeat
-      put (sBlocks[i]["lots"] + kLotsAcross - 1) div kLotsAcross into tDeep
-      if sBlocks[i]["plot"] is sFocus then
-         VGrid.AddRect tLit, sBlocks[i]["x0"] - 20, sBlocks[i]["z0"] - 20, \
-               sBlocks[i]["x0"] + kLotsAcross * kLot + 20, sBlocks[i]["z0"] + tDeep * kLot + 20
-      else
-         VGrid.AddRect tDim, sBlocks[i]["x0"], sBlocks[i]["z0"], \
-               sBlocks[i]["x0"] + kLotsAcross * kLot, sBlocks[i]["z0"] + tDeep * kLot
-      end if
-   end repeat
-   Mesh.Define "VGrid.LitBlocks", tLit
-   put Entity.Spawn("VGrid.LitBlocks", 0, 0, 0, "#5C8CD0") & return after sFocusIds
-   if tDim["count"] > 0 then
-      Mesh.Define "VGrid.DayBlocks", tDim
-      put Entity.Spawn("VGrid.DayBlocks", 0, 0, 0, kBlockColour) & return after sFocusIds
-   end if
    repeat with n = 1 to sBldN
       if sBld[n]["plot"] is not sFocus then next repeat
-      put VGrid.Side(sBld[n]) into tSide
+      put sBld[n]["side"] into tSide
       put sBld[n]["h"] into tH
       put "#" into tGrid
       put Lean.Style("posts=corners|layers=0," & round(tH * 100 / tSide)) into tStyle
@@ -391,14 +323,6 @@ on VGrid.BuildFocus
       put sBld[n]["id"] & return after sFocusIds
    end repeat
 end VGrid.BuildFocus
-
--- the building's width: wider for more files changed (a lot is kLot)
-function VGrid.Side pRow
-   local tF
-   put pRow["footprint"] into tF
-   if tF is not a number then put 1 into tF
-   return round(kLot * (0.42 + 0.08 * min(tF, 6)))
-end VGrid.Side
 
 -- one thin spike above the roof for each beacon, side by side
 on VGrid.Beacons @xMesh, pRow, pH, pSide
@@ -465,7 +389,7 @@ on VGrid.Whole
    put 0 into sA
    put 86 into sPitch
    put 2 into sView
-   put 7 * sGrid["cellW"] / sGrid["plotW"] * 0.62 into sZoom
+   put 7 * sGrid["cellW"] / sGrid["plotW"] * 0.5 into sZoom
    VGrid.Camera
 end VGrid.Whole
 
@@ -493,6 +417,28 @@ on VGrid.Label pId, pText, pX, pY, pZ, pSize, pDY
    end if
    HUD.Set pId, pText, round(item 1 of tS - the length of pText * pSize / 2), round(item 2 of tS + pDY), pSize
 end VGrid.Label
+
+-- a label whose letters are a letter of the layout wide (sGrid["letter"] world units), starting at a world
+-- point (pAlign "left") or centred on it: it fits the room the layout gave it. Gone below kMinLetter pixels.
+on VGrid.WorldLabel pId, pText, pX, pY, pZ, pAlign
+   local tA, tB, tPx, tX
+   put Camera.WorldToScreen(pX, pY, pZ) into tA
+   put Camera.WorldToScreen(pX + sGrid["letter"], pY, pZ) into tB
+   if tA is empty or tB is empty then
+      HUD.Remove pId
+      exit VGrid.WorldLabel
+   end if
+   put sqrt((item 1 of tB - item 1 of tA) ^ 2 + (item 2 of tB - item 2 of tA) ^ 2) into tPx
+   if tPx < kMinLetter or item 1 of tA < -400 or item 1 of tA > the width of this card + 200 or \
+         item 2 of tA < -50 or item 2 of tA > the height of this card + 50 then
+      HUD.Remove pId
+      exit VGrid.WorldLabel
+   end if
+   put min(kMaxLetter, round(tPx)) into tPx
+   put item 1 of tA into tX
+   if pAlign is not "left" then put tX - the length of pText * tPx / 2 into tX
+   HUD.Set pId, pText, round(tX), round(item 2 of tA), tPx
+end VGrid.WorldLabel
 
 function VGrid.Short pRepo
    local tRow
@@ -523,16 +469,16 @@ on VGrid.Labels
    repeat with i = 1 to sDayN
       if tFar then
          put (sDays[i]["x0"] + sDays[i]["x1"]) / 2 into tX
-         VGrid.Label "VGrid.Day" & i, word 2 to 3 of sDays[i]["label"], tX, 0, sDays[i]["z1"] - 900, 7, 0
+         VGrid.Label "VGrid.Day" & i, word 2 to 3 of sDays[i]["label"], tX, 0, sDays[i]["z1"] - 1000, 7, 0
          if i <= 7 then
-            VGrid.Label "VGrid.Wday" & i, word 1 of sDays[i]["label"], tX, 0, sDays[i]["z1"] + 3000, 8, 0
+            VGrid.Label "VGrid.Wday" & i, word 1 of sDays[i]["label"], tX, 0, sDays[i]["z1"] + 2600, 8, 0
          end if
       else
          -- only the days near the point you look at: far ones pile up on the horizon
          put (sDays[i]["x0"] + sDays[i]["x1"]) / 2 - sTX into tX
          put (sDays[i]["z0"] + sDays[i]["z1"]) / 2 - sTZ into tDZ
          if sqrt(tX * tX + tDZ * tDZ) < sGrid["cellW"] * max(1.3, sZoom * 0.8) then
-            VGrid.Label "VGrid.Day" & i, sDays[i]["label"], sDays[i]["x0"] + 1800, 0, sDays[i]["z1"] - 900, 8, 0
+            VGrid.Label "VGrid.Day" & i, sDays[i]["label"], sDays[i]["x0"] + 900, 0, sDays[i]["z1"] + 250, 8, 0
          else
             HUD.Remove "VGrid.Day" & i
          end if
@@ -540,17 +486,18 @@ on VGrid.Labels
       end if
    end repeat
    put (sZoom < 2.5) into tNear
+   -- the repo's name in front of its first building, a layout letter a letter (the gap after it is its room)
    repeat for each item i in sHereBlocks
       if tNear then
-         VGrid.Label "VGrid.Repo" & i, VGrid.Short(sBlocks[i]["repo"]), sBlocks[i]["x0"] + kLotsAcross * kLot / 2, \
-               0, sBlocks[i]["z0"] - 160, 8, 0
+         VGrid.WorldLabel "VGrid.Repo" & i, VGrid.Short(sBlocks[i]["repo"]), sBlocks[i]["lx"], 0, \
+               sBlocks[i]["lz"] - sGrid["letter"] * 0.6, "left"
       else
          HUD.Remove "VGrid.Repo" & i
       end if
    end repeat
    repeat for each item n in sHereBld
       if sNames and tNear then
-         VGrid.Label "VGrid.Name" & n, VGrid.Plain(sBld[n]["label"]), sBld[n]["x"], 0 - sBld[n]["h"], sBld[n]["z"], 6, -10
+         VGrid.WorldLabel "VGrid.Name" & n, VGrid.Plain(sBld[n]["label"]), sBld[n]["x"], 0 - sBld[n]["h"] - 40, sBld[n]["z"], "centre"
       else
          HUD.Remove "VGrid.Name" & n
       end if
@@ -640,11 +587,10 @@ end VGrid.Meaning
 on VGrid.Header
    local tP
    put sPlots[sFocus] into tP
-   HUD.Set "VGrid.Title", "VECTORGRID" && sGrid["sessions"] && "SESSIONS" && sGrid["buildings"] && "BUILDINGS" && \
-         sGrid["roads"] && "ROADS", 12, 12, 10
+   HUD.Set "VGrid.Title", "VECTORGRID" && sGrid["sessions"] && "SESSIONS" && sGrid["buildings"] && "BUILDINGS", 12, 12, 10
    HUD.Set "VGrid.Session", "SESSION" && sFocus && "OF" && sPlotN & ":" && tP["start"] && "TO" && tP["end"] && \
          " " && tP["commits"] && "COMMITS" && tP["buildings"] && "BUILDINGS" && tP["repos"] && "REPOS", 12, 28, 7
-   HUD.Set "VGrid.Help", "ROADS: ENGINES BLUE  GAMES ORANGE  BLOCKS VIOLET  TOOLS YELLOW  SYSTEM GREY", 12, 40, 7
+   HUD.Set "VGrid.Help", "GOLD MERGED  GREEN MAIN  PINK WAITED  RED ISSUE", 12, 40, 7
    VGrid.Stat
 end VGrid.Header
 
@@ -847,14 +793,10 @@ function VGrid.FirstHere
    return 0
 end VGrid.FirstHere
 
--- for a speed test: take away "roads", "ground" or "sticks"
+-- for a speed test: take away "ground" or "sticks"
 on VGrid.TestHide pWhat
    local tId, tList
    switch pWhat
-      case "roads"
-         put sRoadIds into tList
-         put empty into sRoadIds
-         break
       case "ground"
          put sGroundIds into tList
          put empty into sGroundIds
@@ -870,7 +812,7 @@ on VGrid.TestHide pWhat
 end VGrid.TestHide
 
 function VGrid.State
-   return "sessions" && sPlotN && "days" && sDayN && "buildings" && sBldN && "blocks" && sBlockN && "roads" && sRoadN && \
+   return "sessions" && sPlotN && "days" && sDayN && "buildings" && sBldN && "blocks" && sBlockN && \
          "focus" && sFocus && "id" && sPlots[sFocus]["id"] && "drawn" && the number of lines of sFocusIds && \
          "pick" && sPick && "names" && sNames && "view" && sView && "whole" && sWhole && "yaw" && round(sA, 2) && \
          "pitch" && sPitch && "zoom" && round(sZoom, 2) && "fps" && sFPS
