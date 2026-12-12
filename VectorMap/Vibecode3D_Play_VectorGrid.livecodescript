@@ -22,7 +22,7 @@
 global bStill
 
 local sLean, sGrid, sPlots, sPlotN, sDays, sDayN, sBlocks, sBlockN, sRoads, sRoadN, sBld, sBldN
-local sFocus, sFocusIds, sStickIds, sA, sPitch, sZoom, sView, sTX, sTZ, sWhole
+local sGroundIds, sRoadIds, sFocus, sFocusIds, sStickIds, sHereBlocks, sHereBld, sMid, sA, sPitch, sZoom, sView, sTX, sTZ, sWhole
 local sTicks, sFrames, sStamp, sFPS, sKeysWas, sTest, sNames, sPick, sMsgUntil, sMoved, sStartAt
 
 constant kLot = 400
@@ -79,7 +79,10 @@ on Game.OnStart
    if sStartAt is a number then put max(1, min(sPlotN, sStartAt)) into sFocus
    VGrid.UseView 1
    VGrid.FocusOn sFocus
-   VGrid.Say "N / P NEXT / PREVIOUS SESSION. W WHOLE CALENDAR. CLICK A BUILDING OR A PLOT."
+   -- the first look: the whole calendar (the owner asked to see the calendar)
+   VGrid.Whole
+   VGrid.Stat
+   VGrid.Say "CLICK A SESSION TO GO THERE. N / P NEXT / PREVIOUS SESSION. W WHOLE CALENDAR. V BACK TO THE SESSION."
 end Game.OnStart
 
 on Game.OnStop
@@ -145,6 +148,17 @@ on VGrid.Load
             put item 8 of tLine into sDays[sDayN]["z1"]
             put item 9 of tLine into sDays[sDayN]["n"]
             put item 10 of tLine into sDays[sDayN]["label"]
+            -- the calendar's bounds (the middle of the whole view)
+            if sDayN is 1 then
+               put item 5 of tLine into sMid["x0"]
+               put item 6 of tLine into sMid["z0"]
+               put item 7 of tLine into sMid["x1"]
+               put item 8 of tLine into sMid["z1"]
+            end if
+            put min(sMid["x0"], item 5 of tLine) into sMid["x0"]
+            put min(sMid["z0"], item 6 of tLine) into sMid["z0"]
+            put max(sMid["x1"], item 7 of tLine) into sMid["x1"]
+            put max(sMid["z1"], item 8 of tLine) into sMid["z1"]
             break
          case "plot"
             add 1 to sPlotN
@@ -214,12 +228,11 @@ on VGrid.AddRect @xMesh, pX0, pZ0, pX1, pZ1
    Mesh.AddLine xMesh, tI + 3, tI
 end VGrid.AddRect
 
--- the day cells (lit ones and empty ones) and every session's blocks: three meshes in world coordinates
+-- the day cells (lit ones and empty ones): two meshes in world coordinates
 on VGrid.BuildGround
-   local tDays, tEmpty, tBlocks, i, tDeep
+   local tDays, tEmpty, i
    put Mesh.New() into tDays
    put Mesh.New() into tEmpty
-   put Mesh.New() into tBlocks
    repeat with i = 1 to sDayN
       if sDays[i]["n"] > 0 then
          VGrid.AddRect tDays, sDays[i]["x0"], sDays[i]["z0"], sDays[i]["x1"], sDays[i]["z1"]
@@ -227,24 +240,18 @@ on VGrid.BuildGround
          VGrid.AddRect tEmpty, sDays[i]["x0"], sDays[i]["z0"], sDays[i]["x1"], sDays[i]["z1"]
       end if
    end repeat
-   repeat with i = 1 to sBlockN
-      put (sBlocks[i]["lots"] + kLotsAcross - 1) div kLotsAcross into tDeep
-      VGrid.AddRect tBlocks, sBlocks[i]["x0"], sBlocks[i]["z0"], \
-            sBlocks[i]["x0"] + kLotsAcross * kLot, sBlocks[i]["z0"] + tDeep * kLot
-   end repeat
    Mesh.Define "VGrid.Days", tDays
-   get Entity.Spawn("VGrid.Days", 0, 0, 0, kDayColour)
+   put Entity.Spawn("VGrid.Days", 0, 0, 0, kDayColour) & return into sGroundIds
    if tEmpty["count"] > 0 then
       Mesh.Define "VGrid.Empty", tEmpty
-      get Entity.Spawn("VGrid.Empty", 0, 0, 0, kEmptyDay)
+      put Entity.Spawn("VGrid.Empty", 0, 0, 0, kEmptyDay) & return after sGroundIds
    end if
-   Mesh.Define "VGrid.Blocks", tBlocks
-   get Entity.Spawn("VGrid.Blocks", 0, 0, 0, kBlockColour)
 end VGrid.BuildGround
 
--- every road, one mesh a system (five colours), a little above the ground
+-- every road, one mesh a system (five colours), a little above the ground. A point or a line two roads share
+-- (a road's way into a block is the next road's way out) goes in once: fewer to turn and draw every frame
 on VGrid.BuildRoads
-   local tMesh, i, tSys, tPts, j, tI, tPrev, tRow, tKey
+   local tMesh, i, tSys, tPts, j, tI, tPrev, tRow, tKey, tAt, tSeen
    repeat with i = 1 to sRoadN
       put sRoads[i]["system"] into tSys
       if tMesh[tSys] is empty then put Mesh.New() into tMesh[tSys]
@@ -252,9 +259,17 @@ on VGrid.BuildRoads
       put empty into tPrev
       repeat with j = 1 to the number of words of tPts
          put word j of tPts into tRow
-         Mesh.AddVertex tMesh[tSys], item 1 of tRow, -8, item 2 of tRow
-         put the result into tI
-         if tPrev is a number then Mesh.AddLine tMesh[tSys], tPrev, tI
+         if tAt[tSys][tRow] is empty then
+            Mesh.AddVertex tMesh[tSys], item 1 of tRow, -8, item 2 of tRow
+            put the result into tAt[tSys][tRow]
+         end if
+         put tAt[tSys][tRow] into tI
+         if tPrev is a number and tPrev is not tI then
+            if tSeen[tSys][min(tPrev, tI) & "-" & max(tPrev, tI)] is empty then
+               Mesh.AddLine tMesh[tSys], tPrev, tI
+               put true into tSeen[tSys][min(tPrev, tI) & "-" & max(tPrev, tI)]
+            end if
+         end if
          put tI into tPrev
       end repeat
    end repeat
@@ -264,7 +279,7 @@ on VGrid.BuildRoads
       if tMesh[tSys] is empty then next repeat
       put "VGrid.Road." & tSys into tKey
       Mesh.Define tKey, tMesh[tSys]
-      get Entity.Spawn(tKey, 0, 0, 0, item 2 of tRow)
+      put Entity.Spawn(tKey, 0, 0, 0, item 2 of tRow) & return after sRoadIds
    end repeat
    set the itemDel to comma
 end VGrid.BuildRoads
@@ -273,7 +288,7 @@ end VGrid.BuildRoads
 
 -- go to session pN: its city in full, every other one as sticks; the camera over its plot
 on VGrid.FocusOn pN
-   local tId
+   local tId, tI
    put max(1, min(sPlotN, pN)) into sFocus
    put empty into sPick
    VGrid.ClearMsg
@@ -286,6 +301,23 @@ on VGrid.FocusOn pN
       Entity.Kill tId
    end repeat
    put empty into sStickIds
+   -- the old session's labels go; the new one's blocks and buildings listed once (the labels walk only these)
+   repeat for each item tId in sHereBlocks
+      HUD.Remove "VGrid.Repo" & tId
+   end repeat
+   repeat for each item tId in sHereBld
+      HUD.Remove "VGrid.Name" & tId
+   end repeat
+   put empty into sHereBlocks
+   put empty into sHereBld
+   repeat with tI = 1 to sBlockN
+      if sBlocks[tI]["plot"] is sFocus then put tI & comma after sHereBlocks
+   end repeat
+   repeat with tI = 1 to sBldN
+      if sBld[tI]["plot"] is sFocus then put tI & comma after sHereBld
+   end repeat
+   delete char -1 of sHereBlocks
+   delete char -1 of sHereBld
    VGrid.BuildSticks
    VGrid.BuildFocus
    put sPlots[sFocus]["cx"] into sTX
@@ -322,17 +354,29 @@ end VGrid.BuildSticks
 
 -- the session's buildings as the VectorMap card draws them: a Lean box each + a spike a beacon
 on VGrid.BuildFocus
-   local n, tSide, tH, tStyle, tMesh, tKey, i, tDeep, tGrid, tLit
+   local n, tSide, tH, tStyle, tMesh, tKey, i, tDeep, tGrid, tLit, tDim, tDay
    -- its blocks, brighter than the others
+   -- block outlines only on the day you are on (every block everywhere costs too much a frame): yours lit
    put Mesh.New() into tLit
+   put Mesh.New() into tDim
+   put char 1 to 10 of sPlots[sFocus]["id"] into tDay
    repeat with i = 1 to sBlockN
-      if sBlocks[i]["plot"] is not sFocus then next repeat
+      if char 1 to 10 of sPlots[sBlocks[i]["plot"]]["id"] is not tDay then next repeat
       put (sBlocks[i]["lots"] + kLotsAcross - 1) div kLotsAcross into tDeep
-      VGrid.AddRect tLit, sBlocks[i]["x0"] - 20, sBlocks[i]["z0"] - 20, \
-            sBlocks[i]["x0"] + kLotsAcross * kLot + 20, sBlocks[i]["z0"] + tDeep * kLot + 20
+      if sBlocks[i]["plot"] is sFocus then
+         VGrid.AddRect tLit, sBlocks[i]["x0"] - 20, sBlocks[i]["z0"] - 20, \
+               sBlocks[i]["x0"] + kLotsAcross * kLot + 20, sBlocks[i]["z0"] + tDeep * kLot + 20
+      else
+         VGrid.AddRect tDim, sBlocks[i]["x0"], sBlocks[i]["z0"], \
+               sBlocks[i]["x0"] + kLotsAcross * kLot, sBlocks[i]["z0"] + tDeep * kLot
+      end if
    end repeat
    Mesh.Define "VGrid.LitBlocks", tLit
    put Entity.Spawn("VGrid.LitBlocks", 0, 0, 0, "#5C8CD0") & return after sFocusIds
+   if tDim["count"] > 0 then
+      Mesh.Define "VGrid.DayBlocks", tDim
+      put Entity.Spawn("VGrid.DayBlocks", 0, 0, 0, kBlockColour) & return after sFocusIds
+   end if
    repeat with n = 1 to sBldN
       if sBld[n]["plot"] is not sFocus then next repeat
       put VGrid.Side(sBld[n]) into tSide
@@ -416,8 +460,8 @@ end VGrid.UseView
 -- W: the whole calendar from straight above
 on VGrid.Whole
    put true into sWhole
-   put 0 into sTX
-   put 0 into sTZ
+   put (sMid["x0"] + sMid["x1"]) / 2 into sTX
+   put (sMid["z0"] + sMid["z1"]) / 2 into sTZ
    put 0 into sA
    put 86 into sPitch
    put 2 into sView
@@ -496,16 +540,16 @@ on VGrid.Labels
       end if
    end repeat
    put (sZoom < 2.5) into tNear
-   repeat with i = 1 to sBlockN
-      if tNear and sBlocks[i]["plot"] is sFocus then
+   repeat for each item i in sHereBlocks
+      if tNear then
          VGrid.Label "VGrid.Repo" & i, VGrid.Short(sBlocks[i]["repo"]), sBlocks[i]["x0"] + kLotsAcross * kLot / 2, \
                0, sBlocks[i]["z0"] - 160, 8, 0
       else
          HUD.Remove "VGrid.Repo" & i
       end if
    end repeat
-   repeat with n = 1 to sBldN
-      if sNames and tNear and sBld[n]["plot"] is sFocus then
+   repeat for each item n in sHereBld
+      if sNames and tNear then
          VGrid.Label "VGrid.Name" & n, VGrid.Plain(sBld[n]["label"]), sBld[n]["x"], 0 - sBld[n]["h"], sBld[n]["z"], 6, -10
       else
          HUD.Remove "VGrid.Name" & n
@@ -521,8 +565,7 @@ function VGrid.PickAt pX, pY
    local n, tBest, tD, tS, tY, tDist
    put 0 into tBest
    put kPickPx * kPickPx into tD
-   repeat with n = 1 to sBldN
-      if sBld[n]["plot"] is not sFocus then next repeat
+   repeat for each item n in sHereBld
       repeat for each item tY in "0,0.5,1"
          put Camera.WorldToScreen(sBld[n]["x"], 0 - sBld[n]["h"] * tY, sBld[n]["z"]) into tS
          if tS is empty then next repeat
@@ -803,6 +846,28 @@ function VGrid.FirstHere
    end repeat
    return 0
 end VGrid.FirstHere
+
+-- for a speed test: take away "roads", "ground" or "sticks"
+on VGrid.TestHide pWhat
+   local tId, tList
+   switch pWhat
+      case "roads"
+         put sRoadIds into tList
+         put empty into sRoadIds
+         break
+      case "ground"
+         put sGroundIds into tList
+         put empty into sGroundIds
+         break
+      case "sticks"
+         put sStickIds into tList
+         put empty into sStickIds
+         break
+   end switch
+   repeat for each line tId in tList
+      Entity.Kill tId
+   end repeat
+end VGrid.TestHide
 
 function VGrid.State
    return "sessions" && sPlotN && "days" && sDayN && "buildings" && sBldN && "blocks" && sBlockN && "roads" && sRoadN && \
