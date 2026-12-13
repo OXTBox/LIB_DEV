@@ -6,6 +6,12 @@ real OXT-Beyond window. Not tried: the File and Anchor popups and the file dialo
 Waits for the owner's look; then step 2 (colours, shadow, glow, Normal / Lit, keys in the picture) on `menu-maker-2`.
 Session maps of 12 Dec are on LIB_VectorMap `session-maps-13dec`.
 
+## Update 13 Dec, later: s1-04 is done, next is s1-05 (colours, shadow, glow, the lit item)
+The tool is now `menu_maker/Menu_Screen_Maker.livecode` (the owner's layout lives there: never rebuild it, never move a control);
+edit `maker_script.livecodescript`, then `python3 -I menu_maker/put_script.py`. Close the stack in the IDE first. New controls for
+s1-05 are added once, only when missing. The GIF test let go of OXT-Beyond by itself or by the owner's hand; its cause is still open.
+The owner's answers about the game list are in the big plan.
+
 ## Update 13 Dec, afternoon: the owner said step 1 is "looking good" and yes to every idea
 Work from the top of the tube: **s1-04 first** (the tool becomes a real stack, so the owner's layout changes are kept), then s1-05...s1-19.
 Plan: `LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md` (branch `menu-maker-1`; 4 questions with defaults at its end). Not merged, not pushed.
