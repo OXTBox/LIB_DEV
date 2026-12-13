@@ -10,7 +10,8 @@ Session maps of 12 Dec are on LIB_VectorMap `session-maps-13dec`.
 Work from the top of the tube: **s1-04 first** (the tool becomes a real stack, so the owner's layout changes are kept), then s1-05...s1-19.
 Plan: `LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md` (branch `menu-maker-1`; 4 questions with defaults at its end). Not merged, not pushed.
 The owner's save of the tool lost their layout (a script file can't hold it): a smaller list + 12 px bottom bar, put into the script by hand.
-Trap: twelve full-size GIFs playing in one group hung OXT-Beyond for minutes. Small copies, one playing at a time.
+Trap: a test with twelve full-size GIFs (loaded from \\wsl$, playing in a moving group) held OXT-Beyond for many minutes and never
+answered; the cause is not known. Test one small GIF at a time, with a time limit in the loop.
 
 ## First thing every session
     python3 -I LIB_VectorMap/tools/make_vectormap.py --all-sessions
