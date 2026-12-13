@@ -170,3 +170,19 @@ k1-03	180	utility	raylib side of F11/F12: example-loop key check from the keybin
 k1-04	60	utility	tool stacks not showing when the runner opens them: find why (runner vs each stack), fix, headless check of visible/mode
 f1-18	90	utility	settings file (games all, neon on), 3-game try, then the full run (mostly machine time), page check, shrink
 lo-01	60	plan	one page: ways Calc can reach another program (macros in Python/Basic, sockets), a tiny try against a real-time window
+s1-04	30	utility	MENU_SCREENS_BIG_PLAN.md
+s1-05	120	fun	MENU_SCREENS_BIG_PLAN.md
+s1-06	90	utility	MENU_SCREENS_BIG_PLAN.md
+s1-07	75	fun	MENU_SCREENS_BIG_PLAN.md
+s1-08	75	utility	MENU_SCREENS_BIG_PLAN.md
+s1-09	45	fun	MENU_SCREENS_BIG_PLAN.md
+s1-10	90	fun	MENU_SCREENS_BIG_PLAN.md
+s1-11	120	fun	MENU_SCREENS_BIG_PLAN.md
+s1-12	120	fun	MENU_SCREENS_BIG_PLAN.md
+s1-13	75	utility	MENU_SCREENS_BIG_PLAN.md
+s1-14	90	utility	MENU_SCREENS_BIG_PLAN.md
+s1-15	45	utility	MENU_SCREENS_BIG_PLAN.md
+s1-16	90	utility	MENU_SCREENS_BIG_PLAN.md
+s1-17	75	utility	MENU_SCREENS_BIG_PLAN.md
+s1-18	90	fun	MENU_SCREENS_BIG_PLAN.md
+s1-19	120	utility	MENU_SCREENS_BIG_PLAN.md
