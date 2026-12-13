@@ -2,6 +2,11 @@
 
 It takes the place of `HANDOFF_2026-12-13_MENU_MAKER.md` (now in `Previous_Handoffs/`).
 
+## Update 13 Dec, later: s1-05 is built, waits for the owner's look
+Branch `menu-maker-2` in LIB_SCREENS (on `menu-maker-1`); what it does and what was measured: the end of `MENU_SCREENS_BIG_PLAN.md`. t83 to t92 pass.
+Still open: the colour chooser and the effects over a moving game, both in a real OXT-Beyond window. The tube's s1-05 is left open until the
+owner has looked. After that: s1-06 (ready-made actions, grey items). New controls of a later step go into `Mk.AddNew` with a part name of their own.
+
 ## First thing
 1. `python3 -I LIB_DEV/tools/for_review.py feedback` (the owner's notes and the tube), then the end of
    `LIB_LLMIN/LIB_GAMES/GAME_NOTES.txt`.
