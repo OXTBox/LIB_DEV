@@ -1,5 +1,11 @@
 # Handoff: the Menu Screen Maker is next (written 12 Dec 2026, late night)
 
+## Update 13 Dec: step 1 is BUILT, not merged, not pushed
+LIB_SCREENS branch `menu-maker-1` (on top of `menu-maker-plan`). Tests t90 + t91 pass in both engines; typed and clicked in the
+real OXT-Beyond window. Not tried: the File and Anchor popups and the file dialogs by hand, LiveCode's own IDE, the Python window.
+Waits for the owner's look; then step 2 (colours, shadow, glow, Normal / Lit, keys in the picture) on `menu-maker-2`.
+Session maps of 12 Dec are on LIB_VectorMap `session-maps-13dec`.
+
 ## First thing every session
     python3 -I LIB_VectorMap/tools/make_vectormap.py --all-sessions
     python3 -I LIB_VectorMap/tools/make_grid.py
