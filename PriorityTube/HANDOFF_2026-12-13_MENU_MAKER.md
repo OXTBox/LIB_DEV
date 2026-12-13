@@ -16,8 +16,10 @@ Vibecode3D, xt3D_Raylib_Livecode_Bridge), `menu-contrast` (LIB_MENU), `lock-mess
 - NOT merged, NOT pushed, only a plan and this handoff: branch `menu-maker-plan` in LIB_SCREENS and LIB_DEV.
 
 ## Next: s1-03, the Menu Screen Maker (top of the tube)
-1. Read `LIB_SCREENS/MENU_SCREEN_MAKER_PLAN.md`. It has the sketch, the design, the steps, and three questions for the owner.
-2. Look for the owner's answers; step 1 can start without them.
+1. Read `LIB_SCREENS/MENU_SCREEN_MAKER_PLAN.md`. It has the sketch, the design, the steps, and the owner's answers (13 Dec) at the end.
+2. The answers in short: ready-made actions yes, with the three dot menu's items among them and later character, level and
+   save / load menus; a very small set of effect controls; all items look the same. Claude's guesses at what else is missing are
+   listed under them: ask the owner which to keep, no need to wait for it.
 3. Build **step 1**: list, font, size, style, align, text height, anchor, the live picture, save and load. Branch `menu-maker-1`,
    in `LIB_SCREENS/menu_maker/`. The builder goes into `LIB_SCREENS/default/lib_screens.livecodescript`; leave
    `Screens.ShowPause` as it is until step 5.
