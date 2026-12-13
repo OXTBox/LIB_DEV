@@ -169,3 +169,4 @@ m1-01	60	utility	Menu.Environment (OXT-Beyond / LiveCode / built app) + contrast
 k1-03	180	utility	raylib side of F11/F12: example-loop key check from the keybinds file + raylib frames -> GIF; maybe a DLL rebuild
 k1-04	60	utility	tool stacks not showing when the runner opens them: find why (runner vs each stack), fix, headless check of visible/mode
 f1-18	90	utility	settings file (games all, neon on), 3-game try, then the full run (mostly machine time), page check, shrink
+lo-01	60	plan	one page: ways Calc can reach another program (macros in Python/Basic, sockets), a tiny try against a real-time window

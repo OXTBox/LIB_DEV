@@ -178,6 +178,18 @@ function GB.LevelWord pInfo
    return "one (no level menu)"
 end GB.LevelWord
 
+-- a popup menu's text: white in OXT-Beyond, black in LiveCode (owner, 12 Dec 2026; its background is not ours).
+-- Asked just before every popup command, so a built app gets the colour of the engine it runs in.
+function GB.MenuInk
+   local tErr
+   try
+      if the version contains "Beyond" then return "255,255,255"
+   catch tErr
+      -- the Python window has no "the version"
+   end try
+   return "0,0,0"
+end GB.MenuInk
+
 on GB.RightClicked pLine
    GB.UseMe
    if pLine is empty or pLine < 1 or pLine > sCount then exit GB.RightClicked
@@ -186,6 +198,7 @@ on GB.RightClicked pLine
    set the text of button "ReviewMenu" to "Play in Vibecode3D" & return & \
          "Play in xt3d (games bench)" & return & "-" & return & \
          "Open script in Explorer" & return & "Copy script path"
+   set the foregroundColor of button "ReviewMenu" to GB.MenuInk()
    popup button "ReviewMenu"
 end GB.RightClicked
 

@@ -516,13 +516,25 @@ end Player.MakeLabel
 
 -------------------------------------------------------------------- the ... menu
 
+-- a popup menu's text: white in OXT-Beyond, black in LiveCode (owner, 12 Dec 2026; its background is not ours).
+-- Asked just before every popup command, so a built app gets the colour of the engine it runs in.
+function Player.MenuInk
+   local tErr
+   try
+      if the version contains "Beyond" then return "255,255,255"
+   catch tErr
+      -- the Python window has no "the version"
+   end try
+   return "0,0,0"
+end Player.MenuInk
+
 command Player.BuildMenu
    local tText, i
    if there is not a button "PlayerMenu" of me then
-      -- the real menu: hidden, the theme's look, black words (template coloured before the create)
+      -- the real menu: hidden, the theme's look; its words are coloured for the engine when it pops (Player.MenuOpen)
       lock messages
       reset the templateButton
-      set the foregroundColor of the templateButton to "0,0,0"
+      set the foregroundColor of the templateButton to Player.MenuInk()
       create button "PlayerMenu" in card 1 of me
       set the style of button "PlayerMenu" of me to "menu"
       set the menuMode of button "PlayerMenu" of me to "popup"
@@ -595,6 +607,7 @@ command Player.MenuOpen pLabel
    if tMenu is "PlayerMenu" then Player.BuildMenu
    if there is not a button tMenu of me then dispatch "Player.MakeMenu" to me with tMenu   -- a host's own menus
    if there is not a button tMenu of me then exit Player.MenuOpen
+   set the foregroundColor of button tMenu of me to Player.MenuInk()
    popup button tMenu of me at the left of pLabel, the bottom of pLabel
 end Player.MenuOpen
 

@@ -1570,9 +1570,22 @@ command pmMenuSet pTarget, pMenu
    end if
 end pmMenuSet
 
+-- a popup menu's text: white in OXT-Beyond, black in LiveCode (owner, 12 Dec 2026; its background is not ours).
+-- Asked just before every popup command, so a built app gets the colour of the engine it runs in.
+function pmMenuInk
+   local tErr
+   try
+      if the version contains "Beyond" then return "255,255,255"
+   catch tErr
+      -- the Python window has no "the version"
+   end try
+   return "0,0,0"
+end pmMenuInk
+
 command pmPopupMenu pTarget, pMenu
    get pmMenuReady()
    pmMenuSet pTarget, pMenu
+   set the foregroundColor of button "HUD_Popup" to pmMenuInk()
    popup button "HUD_Popup" at the mouseLoc
 end pmPopupMenu
 

@@ -709,9 +709,22 @@ command ptMenuSet pId
    end if
 end ptMenuSet
 
+-- a popup menu's text: white in OXT-Beyond, black in LiveCode (owner, 12 Dec 2026; its background is not ours).
+-- Asked just before every popup command, so a built app gets the colour of the engine it runs in.
+function ptMenuInk
+   local tErr
+   try
+      if the version contains "Beyond" then return "255,255,255"
+   catch tErr
+      -- the Python window has no "the version"
+   end try
+   return "0,0,0"
+end ptMenuInk
+
 command ptPopupMenu pId
    if not ptMenuOn() then ptSay "Menus need LIB_MENU: not found at" && ptMenuLib()
    ptMenuSet pId
+   set the foregroundColor of button "TubeMenu" to ptMenuInk()
    popup button "TubeMenu" at the mouseLoc
 end ptPopupMenu
 
