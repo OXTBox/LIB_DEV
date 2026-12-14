@@ -137,7 +137,7 @@ x1-17	20	fix	one parser check, one golden case
 x1-18	45	fix	compare the export with the in-memory run, find which side moved
 v1-01	45	plan	read your note and the stack, write a plan; no building
 x1-19	90	fix	harvest the dictionary stacks into a word list, measure a sample in LiveCode, parser refuses the same names; closes ISSUES 0029
-s1-03	240	big	a small editor: lay out a quick menu (items, colours, sizes) and save it as a LIB_SCREENS look
+s1-03	420	big	Menu Screen Maker steps 1-4: list + look + picture, colours and effects, actions and pages, scripts (LIB_SCREENS/MENU_SCREEN_MAKER_PLAN.md)
 n-6fb3a57f	180	big	one session (29 Nov) as a prefab city: the data table from git + Tube (~60), the Vibecode3D neon card (~120); LIB_VectorMap/HANDOFF_2026-11-29.md
 t1-01	60	utility	The stamp line in the Tube app + tube_items.py + tube_stamp.py, tests on both engines
 t1-02	90	utility	A launcher stack from your pattern plus $1; built with you in OXT-Beyond, then a test exe
@@ -170,3 +170,19 @@ k1-03	180	utility	raylib side of F11/F12: example-loop key check from the keybin
 k1-04	60	utility	tool stacks not showing when the runner opens them: find why (runner vs each stack), fix, headless check of visible/mode
 f1-18	90	utility	settings file (games all, neon on), 3-game try, then the full run (mostly machine time), page check, shrink
 lo-01	60	plan	one page: ways Calc can reach another program (macros in Python/Basic, sockets), a tiny try against a real-time window
+s1-04	30	utility	MENU_SCREENS_BIG_PLAN.md
+s1-05	120	fun	MENU_SCREENS_BIG_PLAN.md
+s1-06	90	utility	MENU_SCREENS_BIG_PLAN.md
+s1-07	75	fun	MENU_SCREENS_BIG_PLAN.md
+s1-08	75	utility	MENU_SCREENS_BIG_PLAN.md
+s1-09	45	fun	MENU_SCREENS_BIG_PLAN.md
+s1-10	90	fun	MENU_SCREENS_BIG_PLAN.md
+s1-11	120	fun	MENU_SCREENS_BIG_PLAN.md
+s1-12	120	fun	MENU_SCREENS_BIG_PLAN.md
+s1-13	75	utility	MENU_SCREENS_BIG_PLAN.md
+s1-14	90	utility	MENU_SCREENS_BIG_PLAN.md
+s1-15	45	utility	MENU_SCREENS_BIG_PLAN.md
+s1-16	90	utility	MENU_SCREENS_BIG_PLAN.md
+s1-17	75	utility	MENU_SCREENS_BIG_PLAN.md
+s1-18	90	fun	MENU_SCREENS_BIG_PLAN.md
+s1-19	120	utility	MENU_SCREENS_BIG_PLAN.md
