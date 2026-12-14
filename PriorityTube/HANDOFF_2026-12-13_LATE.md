@@ -52,18 +52,14 @@ Tests, all passing on 13 Dec (the last plays all 62 games, about 90 s an engine)
 
 Never tried by me: a game for longer than a few seconds, the Maker in LiveCode's own editor, the Python window.
 
-## Next: s1-22, vector letters as the default (about 3 h)
-**Read `LIB_SCREENS/VECTOR_TEXT_PLAN.md` first**: the owner's idea, what we have, the window, the file, how it is built. In short:
-- The wireframe letters of the games' own screens become the default lettering of a menu, and the fallback when a font is missing.
-- Tabs **VECTOR | FONT** switch between two sets of controls. In VECTOR, Font is a list of ways to draw letters with lines. The FONT side stays as it is, and old
-  menu files stay FONT menus. SCRIPT (s1-14) becomes a third tab later.
-- The letters go into `lib_screens` itself (the Maker has no engine loaded until a game plays). Start from `Term.Font` in
-  `LIB_GAMES/Vibecode3D_Games/Sequencer/sequencer.livecodescript`: the engine's shapes plus the brackets and signs it lacks.
-- Begin with five styles (Plain, Bold, Wide, Slanted, 3D wire), show them to the owner over a game, then add more.
-- An unfilled graphic only feels a click on its lines: each item needs a see-through rectangle for the mouse.
-- The owner's controls are not moved. Show the owner where the tabs go before building much on it.
-- Branch `menu-maker-vector`, from main (bring `vector-text-plan` in first: this note and the plan are on it, in LIB_DEV and LIB_SCREENS, not merged).
-- **Font files wait** (tube s1-23). Tried on 13 Dec: `start using font file` loads an uninstalled font from a local drive, and fails from `\\wsl$`.
+## s1-22, vector letters: BUILT, waits for the owner's look (13 Dec, night)
+LIB_SCREENS `menu-maker-vector` (not merged, not pushed; `vector-text-plan` is in it). `LIB_SCREENS/VECTOR_TEXT_PLAN.md` says what was built.
+- The layout is from the owner's own sketch: tabs Game | Menu | Overlay, inside Menu Font | Vector. `Mk.AddTabs` put every control where the sketch has it.
+- `Mk.Tab`, `Mk.Letters`, `Mk.ShowLetters` are the tabs; `Screens.VectorWord` draws the letters. Styles Plain, Wide, Tall, Dotted, Broken; B I U 3D with each.
+- Old menu files open on Font, as they were. Tests t90 to t94 pass in both engines; the tabs were clicked in a real OXT-Beyond window.
+- Ask the owner: which styles stay, what else belongs on the Game and Overlay tabs, where Line and Spacing should sit.
+- **Font files wait** (tube s1-23): `start using font file` loads an uninstalled font from a local drive, and fails from `\\wsl$`.
+- t93's and t91's trap: a menu starts as Vector now; a test of fonts sets `letters` to `font` first.
 
 ## After that: s1-06, ready-made actions and grey items (about 1.5 h)
 - Branch `menu-maker-3`, from main once vector letters are in.
