@@ -2,6 +2,11 @@
 
 It takes the place of `HANDOFF_2026-12-13_MENU_SCREENS.md` (now in `Previous_Handoffs/`).
 
+## Update, later that night: a game plays under the menu, waits for the owner's look
+LIB_SCREENS branch `menu-maker-game`, LIB_DEV branch `game-under-menu` (tube, this note); not merged, not pushed. What it does and what was measured: the
+end of `MENU_SCREENS_BIG_PLAN.md`. The colour chooser works (the owner), and effects over a moving game cost no frames. Start s1-06 from `menu-maker-game`,
+or from main once it is merged. Overlays are tube s1-21, later.
+
 ## First thing
 1. `python3 -I LIB_DEV/tools/for_review.py feedback` (the owner's notes and the tube), then the end of
    `LIB_LLMIN/LIB_GAMES/GAME_NOTES.txt`.
