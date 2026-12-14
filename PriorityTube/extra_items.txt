@@ -122,3 +122,5 @@ s1-16	open	LIB_SCREENS	Games load menu screens from files: first the pause scree
 s1-17	open	LIB_SCREENS	Menu screens: settings that step left / right and are remembered	Volume, window size, glow, through LIB_CONFIG. Plan: LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md
 s1-18	open	LIB_SCREENS	Ready-made screens: game over, levels, characters, load / save, difficulty, high scores, how to play, credits	Starting points in the Maker; a game joins by answering them. Plan: LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md
 s1-19	open	LIB_SCREENS	Menu screens in the Python window	Effects and moving GIFs there too (a stack's GIF stands still today). Plan: LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md
+s1-20	done	LIB_SCREENS	Menu Screen Maker: a real game plays under the menu	Owner 13 Dec: File > Load... > Game, steered by the recordings made for the GIFs.
+s1-21	open	LIB_SCREENS	Menu Screen Maker: overlays (a layer that works with the menu, the mouse and the console)	Owner 13 Dec: the menu option is there, deeper layers later. Right click or three dot menu. First decide together what an overlay is. Plan: LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md, Later.
