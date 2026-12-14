@@ -1,4 +1,4 @@
-# Handoff: menu screens, next is s1-06 (written 13 Dec 2026, late)
+# Handoff: menu screens, next is vector letters, s1-22 (written 13 Dec 2026, late)
 
 It takes the place of `HANDOFF_2026-12-13_NIGHT.md` (now in `Previous_Handoffs/`).
 
@@ -7,11 +7,12 @@ It takes the place of `HANDOFF_2026-12-13_NIGHT.md` (now in `Previous_Handoffs/`
    `LIB_LLMIN/LIB_GAMES/GAME_NOTES.txt`.
 2. The session maps, on a new branch in LIB_VectorMap: `python3 -I LIB_VectorMap/tools/make_vectormap.py --all-sessions`, then
    `python3 -I LIB_VectorMap/tools/make_grid.py`. Never `--force` while a session runs.
-3. Read `LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md`: the steps, the owner's answers, what is done and measured, and "Later: overlays". Actions: the table near the end of
+3. Read `LIB_SCREENS/VECTOR_TEXT_PLAN.md` (the next step), then `LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md`: the steps, the owner's answers, what is done and measured, and "Later: overlays". Actions: the table near the end of
    `LIB_SCREENS/MENU_SCREEN_MAKER_PLAN.md`.
 
 ## Where things stand
 - Everything of 13 Dec is merged and pushed on the owner's word: LIB_SCREENS, LIB_DEV, LIB_SYSTEM, LIB_VectorMap, and two posts in LIB_PUBLIC.
+  Only the vector letters plan came after that: branch `vector-text-plan` in LIB_SCREENS and LIB_DEV, not merged, not pushed.
 - Done: s1-03, s1-04, s1-05, and s1-20 (a real game plays under the menu). The owner: "everything is looking excellent".
 - The owner saved a second menu of their own, `Data/Default/MyGame/Screens/Antack_Main_Menu.txt`.
 - Not ours to touch: uncommitted files in LIB_BIT (3), LIB_CITY (2), LIB_COMFY (7).
@@ -51,8 +52,21 @@ Tests, all passing on 13 Dec (the last plays all 62 games, about 90 s an engine)
 
 Never tried by me: a game for longer than a few seconds, the Maker in LiveCode's own editor, the Python window.
 
-## Next: s1-06, ready-made actions and grey items (about 1.5 h)
-- Branch `menu-maker-3`, from main.
+## Next: s1-22, vector letters as the default (about 3 h)
+**Read `LIB_SCREENS/VECTOR_TEXT_PLAN.md` first**: the owner's idea, what we have, the window, the file, how it is built. In short:
+- The wireframe letters of the games' own screens become the default lettering of a menu, and the fallback when a font is missing.
+- Tabs **VECTOR | FONT** switch between two sets of controls. In VECTOR, Font is a list of ways to draw letters with lines. The FONT side stays as it is, and old
+  menu files stay FONT menus. SCRIPT (s1-14) becomes a third tab later.
+- The letters go into `lib_screens` itself (the Maker has no engine loaded until a game plays). Start from `Term.Font` in
+  `LIB_GAMES/Vibecode3D_Games/Sequencer/sequencer.livecodescript`: the engine's shapes plus the brackets and signs it lacks.
+- Begin with five styles (Plain, Bold, Wide, Slanted, 3D wire), show them to the owner over a game, then add more.
+- An unfilled graphic only feels a click on its lines: each item needs a see-through rectangle for the mouse.
+- The owner's controls are not moved. Show the owner where the tabs go before building much on it.
+- Branch `menu-maker-vector`, from main (bring `vector-text-plan` in first: this note and the plan are on it, in LIB_DEV and LIB_SCREENS, not merged).
+- **Font files wait** (tube s1-23). Tried on 13 Dec: `start using font file` loads an uninstalled font from a local drive, and fails from `\\wsl$`.
+
+## After that: s1-06, ready-made actions and grey items (about 1.5 h)
+- Branch `menu-maker-3`, from main once vector letters are in.
 - What an item does is a `do:` column in its line of the file (`Exit    do: exit`). The reader keeps it already, in the item's `rest`.
 - The actions are lines in a text file the tool reads, with the three dot menu's names, ending in the same handler in the Game Player.
   An action no game answers says so.
@@ -62,10 +76,7 @@ Never tried by me: a game for longer than a few seconds, the Maker in LiveCode's
 - **Try it on the owner's own menu.** `Antack_Main_Menu.txt` has EASY, MEDIUM, HARD, TRAINER, EXIT: choices only that game knows. So beside the
   ready-made actions there has to be one like "tell the game", with the item's id. Antack's own title screen has the same words
   (`Vibecode3D_Play_Antack.livecodescript`, the `switch` near line 337; its last one is QUIT, not EXIT).
-- With a game loaded, Restart and Pause could really be tried on the hidden stack (`Under.Begin`, `Under.Pause`). Ask the owner first: the
-  plan's word is that a pick in the picture only says what it would do.
-- That menu's font, `AquaDouble12mo16`, may be missing on a player's computer; the Maker only says so on a computer without it. For s1-16: fonts
-  that travel with a game, or a second choice after a comma.
+- **The owner, 13 Dec: nothing ever happens in the main design view.** A pick there only says what it would do, also with a game loaded.
 
 ## Later: overlays (tube s1-21)
 The menu entry is there and says it comes later. The questions to settle with the owner first are in the big plan.
