@@ -775,12 +775,19 @@ end Player.ScreenPick
 
 -------------------------------------------------------------------- menu screens from a file (LIB_SCREENS, s1-06)
 
--- a pick in such a menu: Screens.MenuHost <me>, "Player.MenuDo", "Player.MenuHas". The ready-made actions (LIB_SCREENS/menu_maker/
+-- a pick in such a menu: Screens.MenuHost <me>, "Player.MenuDo", "Player.MenuHas", "Player.MenuList". The ready-made actions (LIB_SCREENS/menu_maker/
 -- menu_actions.txt, those marked "player") are the ... menu's own lines. Everything else is the game's: <Prefix>.MenuPick pId, pDo on
 -- its card. One that nobody answers says so. No game shows a menu from a file yet (tube s1-16)
-on Player.MenuDo pLine, pId, pDo
+on Player.MenuDo pLine, pId, pDo, pName
    local tErr, tAnswer
    switch pDo
+      case "play level"
+         -- a line of a list of levels (s1-08): its name is the one Player.MenuList gave
+         if the uLevels of me > 0 and word -1 of pName is an integer then
+            Player.GoLevel word -1 of pName
+            exit Player.MenuDo
+         end if
+         break
       case "continue"
          if bPaused is true then Player.TogglePause
          exit Player.MenuDo
@@ -821,7 +828,7 @@ on Player.MenuDo pLine, pId, pDo
    end switch
    if the uPrefix of me is not empty then
       try
-         dispatch (the uPrefix of me & ".MenuPick") to card 1 of me with pId, pDo
+         dispatch (the uPrefix of me & ".MenuPick") to card 1 of me with pId, pDo, pName
          put it into tAnswer
       catch tErr
          Player.Failed tErr, "a pick in the menu (" & pId & ")"
@@ -832,6 +839,26 @@ on Player.MenuDo pLine, pId, pDo
    if pDo is empty then put pId into pDo
    Player.Message "This game has no answer to" && quote & pDo & quote, 3000
 end Player.MenuDo
+
+-- a list a menu item is a line for each of ("each: level", s1-08): the names, a line each. Levels the player knows (uLevels);
+-- the rest the game answers: <Prefix>.MenuList(pKind). No answer: none (the menu shows one grey line)
+function Player.MenuList pKind
+   local tErr, tOut, i
+   if pKind is "level" and the uLevels of me > 0 then
+      repeat with i = 1 to the uLevels of me
+         put "Level" && i & return after tOut
+      end repeat
+      return char 1 to -2 of tOut
+   end if
+   if the uPrefix of me is empty then return empty
+   try
+      dispatch function (the uPrefix of me & ".MenuList") to card 1 of me with pKind
+      if it is "handled" then return the result
+   catch tErr
+      Player.LogError tErr, "asking the game for the list of" && pKind
+   end try
+   return empty
+end Player.MenuList
 
 -- what a menu item needs: is it there? What the player doesn't know the game answers: <Prefix>.MenuHas(pNeed). No answer: no
 function Player.MenuHas pNeed
