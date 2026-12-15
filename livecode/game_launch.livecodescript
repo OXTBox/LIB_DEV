@@ -14,6 +14,7 @@ constant kGamesRel = "LIB_GAMES/Vibecode3D_Games"
 constant kToolsRel = "LIB_EDITOR/iGame3D_XT"
 constant kCityRel = "LIB_CITY/editor"
 constant kVectorMapRel = "LIB_DEV/VectorMap"
+constant kScreensGamesRel = "LIB_SCREENS/games"   -- the GAMES list (s1-11): a player of our games, kept out of LIB_GAMES
 constant kEngineRel = "xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.livecodescript"
 constant kPlayerRel = "LIB_DEV/livecode/game_player.livecodescript"
 
@@ -42,6 +43,8 @@ function GL.GameFile pProjects, pName
    put pProjects & "/" & kCityRel & "/Vibecode3D_Play_" & pName & ".livecodescript" into tFile
    if there is a file tFile then return tFile
    put pProjects & "/" & kVectorMapRel & "/Vibecode3D_Play_" & pName & ".livecodescript" into tFile
+   if there is a file tFile then return tFile
+   put pProjects & "/" & kScreensGamesRel & "/Vibecode3D_Play_" & pName & ".livecodescript" into tFile
    if there is a file tFile then return tFile
    return pProjects & "/" & kGamesRel & "/Vibecode3D_Play_" & pName & ".livecodescript"
 end GL.GameFile
