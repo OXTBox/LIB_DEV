@@ -799,6 +799,11 @@ on Player.MenuDo pLine, pId, pDo
       case "console"
          Player.MenuPick "Console"
          exit Player.MenuDo
+      case "screen options"
+      case "sound options"
+         -- a page of its own from a file (LIB_SCREENS/menu_maker/menu_actions.txt, "page" lines); none is shown yet
+         Player.Message "The" && word 1 of pDo && "page comes in a later step (the ... menu has its settings)", 3000
+         exit Player.MenuDo
       case "controls"
          if sInput is true then
             Player.MenuPick "Controls..."
