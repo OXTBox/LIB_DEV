@@ -773,6 +773,81 @@ on Player.ScreenPick pItem
    end switch
 end Player.ScreenPick
 
+-------------------------------------------------------------------- menu screens from a file (LIB_SCREENS, s1-06)
+
+-- a pick in such a menu: Screens.MenuHost <me>, "Player.MenuDo", "Player.MenuHas". The ready-made actions (LIB_SCREENS/menu_maker/
+-- menu_actions.txt, those marked "player") are the ... menu's own lines. Everything else is the game's: <Prefix>.MenuPick pId, pDo on
+-- its card. One that nobody answers says so. No game shows a menu from a file yet (tube s1-16)
+on Player.MenuDo pLine, pId, pDo
+   local tErr, tAnswer
+   switch pDo
+      case "continue"
+         if bPaused is true then Player.TogglePause
+         exit Player.MenuDo
+      case "restart"
+         Player.MenuPick "Reset"
+         exit Player.MenuDo
+      case "exit"
+         Player.MenuPick "Quit"
+         exit Player.MenuDo
+      case "full screen"
+         Player.MenuPick "Options|Full screen"
+         exit Player.MenuDo
+      case "glow"
+         Player.MenuPick "Options|Glow..."
+         exit Player.MenuDo
+      case "console"
+         Player.MenuPick "Console"
+         exit Player.MenuDo
+      case "screen options"
+      case "sound options"
+         -- a page of its own from a file (LIB_SCREENS/menu_maker/menu_actions.txt, "page" lines); none is shown yet
+         Player.Message "The" && word 1 of pDo && "page comes in a later step (the ... menu has its settings)", 3000
+         exit Player.MenuDo
+      case "controls"
+         if sInput is true then
+            Player.MenuPick "Controls..."
+         else
+            Player.Message "The keys of this game can't be changed", 3000
+         end if
+         exit Player.MenuDo
+      case "sounds"
+         if Player.HasAudio() then
+            Player.MenuPick "Sounds..."
+         else
+            Player.Message "The sounds of this game can't be chosen here", 3000
+         end if
+         exit Player.MenuDo
+   end switch
+   if the uPrefix of me is not empty then
+      try
+         dispatch (the uPrefix of me & ".MenuPick") to card 1 of me with pId, pDo
+         put it into tAnswer
+      catch tErr
+         Player.Failed tErr, "a pick in the menu (" & pId & ")"
+         exit Player.MenuDo
+      end try
+      if tAnswer is "handled" then exit Player.MenuDo
+   end if
+   if pDo is empty then put pId into pDo
+   Player.Message "This game has no answer to" && quote & pDo & quote, 3000
+end Player.MenuDo
+
+-- what a menu item needs: is it there? What the player doesn't know the game answers: <Prefix>.MenuHas(pNeed). No answer: no
+function Player.MenuHas pNeed
+   local tErr, tHas
+   if pNeed is "levels" then return the uLevels of me > 0
+   if pNeed is "controls" then return sInput is true
+   if the uPrefix of me is empty then return false
+   try
+      dispatch function (the uPrefix of me & ".MenuHas") to card 1 of me with pNeed
+      if it is "handled" then put the result is true into tHas
+   catch tErr
+      Player.LogError tErr, "asking the game for" && pNeed
+   end try
+   return tHas is true
+end Player.MenuHas
+
 -------------------------------------------------------------------- LIB_AUDIO (choosing sounds)
 
 -- "Sounds..." shows when the hidden AUDIO stack runs (GL.Audio): the game pauses and the AUDIO
