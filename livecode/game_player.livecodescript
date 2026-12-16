@@ -55,6 +55,7 @@ local sConLoaded  -- true once lib_console was looked for (Player.ConsoleLoad); 
 local sConWhy
 local sLoad       -- true when lib_loading is in use (Player.LoadLoading)
 local sScreens    -- true when lib_screens is in use (Player.LoadScreens)
+local sPauseFile  -- true while the pause screen shows from a menu file (s1-16, Player.ScreensUp)
 local sApplied    -- true once this window took the saved options (LIB_CONFIG; once, not on Reset or Levels)
 
 -------------------------------------------------------------------- start / stop
@@ -256,7 +257,7 @@ on Player.Tick
    put empty into sTickMsg
    if sRunning is not true then exit Player.Tick
    -- the pause screen goes with the pause, however the pause ended (bPaused is a global)
-   if sScreens and bPaused is not true and Screens.PauseShown() then Player.ScreensDown
+   if sScreens and bPaused is not true and (sPauseFile is true or Screens.PauseShown()) then Player.ScreensDown
    put kTickMS into tWait
    if gV3DTickMS is a number and gV3DTickMS >= 8 and gV3DTickMS <= 200 then put gV3DTickMS into tWait
    if bPaused is true then
@@ -738,10 +739,22 @@ on Screens.GlowOpen
 end Screens.GlowOpen
 
 command Player.ScreensUp
-   local tErr
+   local tErr, tMenu
    try
       Screens.Host the long id of card 1 of me, the long id of me, "Player.ScreenPick"
-      Screens.ShowPause "RESUME,EXIT"
+      -- s1-16: the pause screen from a menu file (the player's own first: Documents/Data/GUI/Menus/<Game>_pause.txt, then
+      -- default_pause.txt, then ours in LIB_SCREENS/Data); none, or a menu already on the card (the GAMES list): as before
+      put Player.PauseMenu() into tMenu
+      if tMenu is an array then
+         Screens.MenuPainted false
+         Screens.MenuOwnMouse true
+         Screens.MenuHost the long id of me, "Player.MenuDo", "Player.MenuHas", "Player.MenuList"
+         Screens.ClearMenu the long id of card 1 of me
+         Screens.BuildMenu tMenu, the long id of card 1 of me, Player.ViewRect()
+         put true into sPauseFile
+      else
+         Screens.ShowPause "RESUME,EXIT"
+      end if
    catch tErr
       Player.LogError tErr, "showing the pause screen"
       Player.Message "PAUSED   (Escape to go on,  ... for Reset / Levels / Quit)", 0
@@ -755,11 +768,30 @@ command Player.ScreensDown
    local tErr
    if not sScreens then exit Player.ScreensDown
    try
+      if sPauseFile is true then
+         put false into sPauseFile
+         Screens.ClearMenu the long id of card 1 of me
+         Screens.MenuOwnMouse false
+      end if
       if Screens.PauseShown() then Screens.HidePause
       if Screens.GlowShown() then Screens.HideGlow
    catch tErr
    end try
 end Player.ScreensDown
+
+-- s1-16: the pause screen's menu file, read; empty: none there (or it is not a menu), or a menu is on the card already
+function Player.PauseMenu
+   local tFile, tMenu
+   if Screens.MenuShown() then return empty
+   put Screens.MenuFile("pause", the uGame of me) into tFile
+   if tFile is empty then return empty
+   put Screens.LoadMenu(tFile) into tMenu
+   if tMenu["error"] is not empty then
+      Player.LogError tMenu["error"], "reading the pause screen" && tFile
+      return empty
+   end if
+   return tMenu
+end Player.PauseMenu
 
 -- a pick on the pause screen
 on Player.ScreenPick pItem
@@ -985,12 +1017,20 @@ on rawKeyDown pKey
       exit rawKeyDown
    end if
    if pKey is 65307 then
+      -- s1-16: on the pause screen from a file Escape first goes back a page, out of "Are you sure?" or out of a name
+      if sPauseFile is true and Screens.MenuShown() and Screens.MenuKey(pKey) then exit rawKeyDown
       Player.TogglePause true
       exit rawKeyDown
    end if
-   -- the pause screen's keys (Up / Down / Return) while it is up
+   -- the pause screen's keys (Up / Down / Return; a file's: every key it takes) while it is up
    if sScreens and bPaused is true then
-      if Screens.Key(pKey) then exit rawKeyDown
+      if sPauseFile is true and Screens.MenuShown() then
+         if Screens.MenuKey(pKey) then
+            exit rawKeyDown
+         end if
+      else if Screens.Key(pKey) then
+         exit rawKeyDown
+      end if
    end if
    pass rawKeyDown
 end rawKeyDown
