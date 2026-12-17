@@ -195,3 +195,5 @@ st-01	180	big	two parts: bitmap frames as text, then .stykz files (format unknow
 tr-01	240	big	C external + LCB extension, Windows build needs his rebuild
 fo-01	45	utility	survey and a catalogue file
 s1-26	120	utility	a line per action (LIB_INPUT Keys.*), 'press a key' state like s1-15's name box
+xr-01	150	fix	near distance switch in xRay draw loop + XT engine, a setting, tests
+ef-01	240	big	panel (LIB_SCREENS page or window), per object/class effects, saved per game

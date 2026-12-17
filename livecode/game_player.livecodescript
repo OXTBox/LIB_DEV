@@ -730,6 +730,8 @@ end Player.ApplyGlow
 -- Cull.SetDefault also sets the mode now: the change is seen at once. pStep -1 / 1 (0: only asked); the words shown
 on Screens.Setting pKey, pStep
    local tErr, tMode, i
+   -- s1-26: a line of the Controls page shows its keys
+   if pKey begins with "controls:" then return Player.ControlWords(char 10 to -1 of pKey)
    -- s1-17 (owner, 16 Dec: things can be turned off for speed): Antialias = the view's lines smoothed, Effects = particles
    if pKey is "antialias" or pKey is "visual effects" then
       if pStep is not 0 then
@@ -929,6 +931,10 @@ on Player.MenuDo pLine, pId, pDo, pName
          -- s1-17: LIB_SCREENS opens the page file itself; here only when none was found
          Player.Message "No" && word 1 of pDo && "page file here (the ... menu has its settings)", 3000
          exit Player.MenuDo
+      case "controls reset"
+         -- s1-26: the Controls page's last line but one: back to the game's own keys, kept
+         Player.ControlsReset
+         exit Player.MenuDo
       case "controls"
          if sInput is true then
             Player.MenuPick "Controls..."
@@ -962,6 +968,7 @@ end Player.MenuDo
 -- the rest the game answers: <Prefix>.MenuList(pKind). No answer: none (the menu shows one grey line)
 function Player.MenuList pKind
    local tErr, tOut, i
+   if pKind is "control" then return Player.ControlNames()
    if pKind is "level" and the uLevels of me > 0 then
       repeat with i = 1 to the uLevels of me
          put "Level" && i & return after tOut
@@ -1058,6 +1065,101 @@ function Player.FindLib pRelative
    return empty
 end Player.FindLib
 
+-- s1-26 (16 Dec 2026), the Controls page (LIB_SCREENS GUI/Keybind_Editor): a line for each key of the game. Its names are
+-- the lines of LIB_INPUT's own window (an axis has two); a line shows its keys, and the other lines on the same key
+function Player.ControlNames
+   local tOut, tLine, tErr
+   if sInput is not true then return empty
+   set the itemDelimiter to tab
+   try
+      repeat for each line tLine in Input.Lines()
+         put item 1 of tLine & return after tOut
+      end repeat
+   catch tErr
+      return empty
+   end try
+   return char 1 to -2 of tOut
+end Player.ControlNames
+
+-- the action and side of a line's name ("jump,pos"); empty: none
+function Player.ControlRow pName
+   local tLine, tErr
+   if sInput is not true then return empty
+   set the itemDelimiter to tab
+   try
+      repeat for each line tLine in Input.Lines()
+         if item 1 of tLine is pName then return item 2 of tLine
+      end repeat
+   catch tErr
+   end try
+   return empty
+end Player.ControlRow
+
+function Player.ControlWords pName
+   local tRow, tWords, tRaws, tRaw, tLine, tOther, tAlso, tName, tErr
+   put Player.ControlRow(pName) into tRow
+   if tRow is empty then return "-"
+   try
+      put Input.Words(item 1 of tRow, item 2 of tRow) into tWords
+      if tWords is empty then put "nothing" into tWords
+      put Input.Bindings(item 1 of tRow, item 2 of tRow) into tRaws
+      set the itemDelimiter to tab
+      repeat for each line tLine in Input.Conflicts()
+         if item 1 of tLine is not among the items of tRaws then next repeat
+         put item 2 of tLine into tOther
+         set the itemDelimiter to comma
+         repeat for each item tName in tOther
+            if tName is not item 1 of tRow and Input.Title(tName) is not among the items of tAlso then put Input.Title(tName) & comma after tAlso
+         end repeat
+         set the itemDelimiter to tab
+      end repeat
+   catch tErr
+      return "-"
+   end try
+   set the itemDelimiter to comma
+   if tAlso is not empty then
+      delete the last char of tAlso
+      replace comma with ", " in tAlso
+      put "  (also" && tAlso & ")" after tWords
+   end if
+   return tWords
+end Player.ControlWords
+
+-- a key pressed for a line: it takes the place of that line's keyboard and mouse inputs; saved at once
+on Screens.Bind pKey, pCode
+   local tRow, tErr, tWhy
+   if pKey begins with "controls:" then
+      put Player.ControlRow(char 10 to -1 of pKey) into tRow
+      if tRow is empty then return "no such line"
+      try
+         Input.Rebind item 1 of tRow, item 2 of tRow, Input.KeyRaw(pCode)
+         put the result into tWhy
+         if tWhy is empty then
+            Input.Save
+            put the result into tWhy
+         end if
+      catch tErr
+         put "the key could not be changed" into tWhy
+      end try
+      if tWhy is not empty then Player.Message "Controls:" && tWhy, 3000
+      return tWhy
+   end if
+   pass Screens.Bind
+end Screens.Bind
+
+command Player.ControlsReset
+   local tErr
+   if sInput is not true then exit Player.ControlsReset
+   try
+      Input.ResetApp
+      Input.Save
+      if the result is not empty then Player.Message "Controls:" && the result, 3000
+   catch tErr
+      Player.Message "Controls: could not go back to the game's keys", 3000
+   end try
+   Screens.MenuRedraw
+end Player.ControlsReset
+
 -- the ... menu's "Controls...": the game waits (paused) while its controls are changed
 command Player.Controls
    local tErr
@@ -1096,6 +1198,9 @@ end resume
 -- Escape pauses and resumes here; it never reaches the engine (which would stop the game).
 -- GameNotes (a front script) sees keys first, so ` and F2 still open the note box.
 on rawKeyDown pKey
+   -- the note box for the AI (GameNotes, ` or F2) is open: every key is its own, Return saves it (owner, 16 Dec 2026:
+   -- the pause menu took Return and the keys away from it); GameNotes closes it on Escape before this
+   if Player.NoteTyping() then pass rawKeyDown
    if pKey is 65307 and Player.ConsoleTyping() then
       focus on nothing                    -- Escape in the console line: the keys go back to the game
       exit rawKeyDown
@@ -1190,6 +1295,17 @@ function Player.ConsoleShown
 end Player.ConsoleShown
 
 -- true while the console line has the keyboard (the game then waits)
+-- the AI note box (GameNotes' field "GameNote") shows in this window, or has the keys
+function Player.NoteTyping
+   local tErr
+   try
+      if there is a field "GameNote" of card 1 of me and the visible of field "GameNote" of card 1 of me then return true
+      if the focusedObject is not empty and word 1 of the focusedObject is "field" and the short name of the focusedObject is "GameNote" then return true
+   catch tErr
+   end try
+   return false
+end Player.NoteTyping
+
 function Player.ConsoleTyping
    local tErr
    if sConLoaded is not true or sConWhy is not empty then return false
