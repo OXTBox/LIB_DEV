@@ -22,6 +22,8 @@
 
 constant kGamesRel = "LIB_GAMES/Vibecode3D_Games"
 constant kBenchRel = "xt3D_Raylib_Livecode_Bridge/standalone/xt3d_Bench_LibMCP/xt3d_Bench_LibMCP.exe"
+constant kBenchStack = "xt3dTestBenchLibMCP"   -- the bench window (testbench/xt3d_testBench_lib_mcp.livecodescript)
+constant kBenchServer = "xt3d_Bench_LibMCP"    -- the small server window, the .exe's own stack
 constant kBenchPort = 8770     -- LIB_PORTS/ports.tsv: xt3d-bench-mcp
 constant kPingMs = 1500        -- is the bench there? (LIB_PORTS rule 3: a health check waits at most 2 s)
 constant kRunMs = 15000        -- a request to the bench
@@ -328,7 +330,15 @@ on GB.PlayXt3d pName
       wait 4 seconds with messages            -- it opens its window and raylib after the server
    end if
    put "asking the bench to play" && pName into sBusy
-   put "xbListGames" & return & "xbPlayGame" && quote & pName & quote into tCode
+   -- the bench program keeps running when its window is closed (only the small server window stays): open the bench
+   -- window again from its file first (testbench/ beside standalone/), else "can't find handler xbListGames" (owner, 16 Dec)
+   put "if " & quote & kBenchStack & quote && "is not among the lines of the openStacks then" & return & \
+         "set the itemDel to " & quote & "/" & quote & return & \
+         "go stack (item 1 to -4 of the effective filename of stack " & quote & kBenchServer & quote & \
+         " & " & quote & "/testbench/xt3d_testBench_lib_mcp.livecodescript" & quote & ")" & return & \
+         "wait 4 seconds with messages" & return & \
+         "end if" & return into tCode
+   put "xbListGames" & return & "xbPlayGame" && quote & pName & quote after tCode
    put GB.Bench("POST", "/run", tCode, kRunMs) into tReply
    put empty into sBusy
    GB.Say "xt3d games bench:" && pName && tReply
