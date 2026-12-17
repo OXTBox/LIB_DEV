@@ -1198,6 +1198,9 @@ end resume
 -- Escape pauses and resumes here; it never reaches the engine (which would stop the game).
 -- GameNotes (a front script) sees keys first, so ` and F2 still open the note box.
 on rawKeyDown pKey
+   -- the note box for the AI (GameNotes, ` or F2) is open: every key is its own, Return saves it (owner, 16 Dec 2026:
+   -- the pause menu took Return and the keys away from it); GameNotes closes it on Escape before this
+   if Player.NoteTyping() then pass rawKeyDown
    if pKey is 65307 and Player.ConsoleTyping() then
       focus on nothing                    -- Escape in the console line: the keys go back to the game
       exit rawKeyDown
@@ -1292,6 +1295,17 @@ function Player.ConsoleShown
 end Player.ConsoleShown
 
 -- true while the console line has the keyboard (the game then waits)
+-- the AI note box (GameNotes' field "GameNote") shows in this window, or has the keys
+function Player.NoteTyping
+   local tErr
+   try
+      if there is a field "GameNote" of card 1 of me and the visible of field "GameNote" of card 1 of me then return true
+      if the focusedObject is not empty and word 1 of the focusedObject is "field" and the short name of the focusedObject is "GameNote" then return true
+   catch tErr
+   end try
+   return false
+end Player.NoteTyping
+
 function Player.ConsoleTyping
    local tErr
    if sConLoaded is not true or sConWhy is not empty then return false
