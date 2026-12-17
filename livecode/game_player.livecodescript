@@ -57,6 +57,7 @@ local sLoad       -- true when lib_loading is in use (Player.LoadLoading)
 local sScreens    -- true when lib_screens is in use (Player.LoadScreens)
 local sPauseFile  -- true while the pause screen shows from a menu file (s1-16, Player.ScreensUp)
 local sApplied    -- true once this window took the saved options (LIB_CONFIG; once, not on Reset or Levels)
+local sSmooth, sEffects   -- s1-17: the Screen page's Antialias (the view's lines smoothed) and Effects (particles); empty = on
 
 -------------------------------------------------------------------- start / stop
 
@@ -87,6 +88,8 @@ on Player.Start pNoScreen
    put "XT" into gV3DEdition
    put empty into gV3DHas
    Player.SoundStart
+   Player.ApplyHiding
+   Player.ApplyLook
    try
       Vibe.Begin Player.ViewRect()
       dispatch "Game.OnStart" to card 1 of me
@@ -409,7 +412,7 @@ command Player.Draw
       RenderMeshInto word 1 of tLine, tKey, tCol, tBuf, true
    end repeat
    put empty into tOut
-   Particles.Render tOut
+   if sEffects is not false then Particles.Render tOut
    Weapon.Render tOut
    HUD.Render tOut
    repeat for each key tName in tOut
@@ -444,6 +447,7 @@ function Player.Graphic pN
       set the lineSize of graphic tName to 1
       set the opaque of graphic tName to false
       set the traversalOn of graphic tName to false
+      set the antialiased of graphic tName to (sSmooth is not false)
       set the rect of graphic tName to Player.ViewRect()
       set the layer of graphic tName to 1
       unlock messages
@@ -721,6 +725,83 @@ command Player.ApplyGlow
    end try
 end Player.ApplyGlow
 
+-- s1-17: the Screen page's Hiding line (LIB_SCREENS "set: hiding"): the engine's default cull mode (Cull.Default / Cull.SetDefault,
+-- the old Settings HIDING tab's; the engine keeps it only for this run), kept by LIB_CONFIG (section "screens", key "hiding").
+-- Cull.SetDefault also sets the mode now: the change is seen at once. pStep -1 / 1 (0: only asked); the words shown
+on Screens.Setting pKey, pStep
+   local tErr, tMode, i
+   -- s1-17 (owner, 16 Dec: things can be turned off for speed): Antialias = the view's lines smoothed, Effects = particles
+   if pKey is "antialias" or pKey is "visual effects" then
+      if pStep is not 0 then
+         if pKey is "antialias" then
+            put (sSmooth is false) into sSmooth
+            repeat with i = 1 to sGfxCount
+               if there is a graphic ("VB_" & i) of me then set the antialiased of graphic ("VB_" & i) of me to sSmooth
+            end repeat
+         else
+            put (sEffects is false) into sEffects
+         end if
+         if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Set "screens", word 1 of pKey, (Player.LookOn(pKey))
+      end if
+      if Player.LookOn(pKey) then return "ON"
+      return "OFF"
+   end if
+   if pKey is not "hiding" then pass Screens.Setting
+   try
+      put Cull.Default() into tMode
+      if pStep is not 0 then
+         put max(0, min(3, tMode + pStep)) into tMode
+         Cull.SetDefault tMode
+         if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Set "screens", "hiding", tMode
+      end if
+      return Cull.ModeName(tMode)
+   catch tErr
+      pass Screens.Setting
+   end try
+end Screens.Setting
+
+-- "antialias" / "visual effects" on (the standard) or off (kept as screens/antialias, screens/visual)
+function Player.LookOn pKey
+   if pKey is "antialias" then return sSmooth is not false
+   return sEffects is not false
+end Player.LookOn
+
+-- the saved Antialias and Effects (LIB_CONFIG section "screens"), before the game starts
+command Player.ApplyLook
+   local tErr
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.ApplyLook
+   try
+      put (Config.Get("screens", "antialias") is not false) into sSmooth
+      put (Config.Get("screens", "visual") is not false) into sEffects
+   catch tErr
+      Player.LogError tErr, "applying the saved look"
+   end try
+end Player.ApplyLook
+
+-- true when the game's engine can hide what can't be seen (the Hiding line is grey otherwise)
+function Player.HasHiding
+   local tErr
+   try
+      get Cull.ModeNames()
+      return true
+   catch tErr
+      return false
+   end try
+end Player.HasHiding
+
+-- the hiding the player chose on the Screen page, as the engine's default BEFORE the game starts: the engine's Cull.Reset at the
+-- start copies it in, and the game's own Game.OnStart may still choose its own (Cull.SetMode)
+command Player.ApplyHiding
+   local tErr, tMode
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.ApplyHiding
+   try
+      put Config.Get("screens", "hiding") into tMode
+      if tMode is an integer and Player.HasHiding() then Cull.SetDefault tMode
+   catch tErr
+      Player.LogError tErr, "applying the saved hiding"
+   end try
+end Player.ApplyHiding
+
 -- LIB_SCREENS' glow panel, and the saved glow: LiveCode's own glow here (no shaders), so on, amount and size
 on Screens.Glow pOn, pAmount, pSize, pLines, pWipe
    local tErr
@@ -750,6 +831,11 @@ command Player.ScreensUp
          Screens.MenuOwnMouse true
          Screens.MenuHost the long id of me, "Player.MenuDo", "Player.MenuHas", "Player.MenuList"
          Screens.ClearMenu the long id of card 1 of me
+         -- s1-17: Screen / Sound pages: the game's own first (<Game>_screen_options_page.txt), the glow is this game's
+         Screens.GlowGame the uGame of me
+         try
+            Screens.PageGame the uGame of me
+         end try
          Screens.BuildMenu tMenu, the long id of card 1 of me, Player.ViewRect()
          put true into sPauseFile
       else
@@ -840,8 +926,8 @@ on Player.MenuDo pLine, pId, pDo, pName
          exit Player.MenuDo
       case "screen options"
       case "sound options"
-         -- a page of its own from a file (LIB_SCREENS/menu_maker/menu_actions.txt, "page" lines); none is shown yet
-         Player.Message "The" && word 1 of pDo && "page comes in a later step (the ... menu has its settings)", 3000
+         -- s1-17: LIB_SCREENS opens the page file itself; here only when none was found
+         Player.Message "No" && word 1 of pDo && "page file here (the ... menu has its settings)", 3000
          exit Player.MenuDo
       case "controls"
          if sInput is true then
@@ -897,6 +983,8 @@ function Player.MenuHas pNeed
    local tErr, tHas
    if pNeed is "levels" then return the uLevels of me > 0
    if pNeed is "controls" then return sInput is true
+   if pNeed is "hiding" then return Player.HasHiding()
+   if pNeed is among the items of "window,antialias,visual effects" then return true      -- s1-17: the Screen page's lines
    if the uPrefix of me is empty then return false
    try
       dispatch function (the uPrefix of me & ".MenuHas") to card 1 of me with pNeed

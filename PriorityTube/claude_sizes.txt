@@ -191,3 +191,7 @@ s1-22	180	fun	VECTOR_TEXT_PLAN.md
 s1-23	60	utility	VECTOR_TEXT_PLAN.md
 s1-24	60	fun	MENU_SCREENS_BIG_PLAN.md
 s1-25	90	fun	MENU_SCREENS_BIG_PLAN.md; owner 14 Dec: uDead auto-complete, real lists
+st-01	180	big	two parts: bitmap frames as text, then .stykz files (format unknown yet)
+tr-01	240	big	C external + LCB extension, Windows build needs his rebuild
+fo-01	45	utility	survey and a catalogue file
+s1-26	120	utility	a line per action (LIB_INPUT Keys.*), 'press a key' state like s1-15's name box
