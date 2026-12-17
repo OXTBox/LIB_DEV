@@ -87,6 +87,7 @@ on Player.Start pNoScreen
    put "XT" into gV3DEdition
    put empty into gV3DHas
    Player.SoundStart
+   Player.ApplyHiding
    try
       Vibe.Begin Player.ViewRect()
       dispatch "Game.OnStart" to card 1 of me
@@ -96,7 +97,6 @@ on Player.Start pNoScreen
       exit Player.Start
    end try
    Player.ApplyGlow
-   Player.ApplyHiding
    put 1 into sLevel
    put true into sRunning
    put 0 into sFrames
@@ -722,8 +722,9 @@ command Player.ApplyGlow
    end try
 end Player.ApplyGlow
 
--- s1-17: the Screen page's Hiding line (LIB_SCREENS "set: hiding"): the engine's cull mode (Cull.*, Vibecode3D), kept by LIB_CONFIG
--- (section "screens", key "hiding"). pStep -1 / 1 (0: only asked); the words shown. A game with no engine hiding: not answered
+-- s1-17: the Screen page's Hiding line (LIB_SCREENS "set: hiding"): the engine's default cull mode (Cull.Default / Cull.SetDefault,
+-- the old Settings HIDING tab's; the engine keeps it only for this run), kept by LIB_CONFIG (section "screens", key "hiding").
+-- Cull.SetDefault also sets the mode now: the change is seen at once. pStep -1 / 1 (0: only asked); the words shown
 on Screens.Setting pKey, pStep
    local tErr, tMode
    if pKey is not "hiding" then pass Screens.Setting
@@ -751,7 +752,8 @@ function Player.HasHiding
    end try
 end Player.HasHiding
 
--- the hiding the player chose on the Screen page, after the game's own start (a game may still choose its own later)
+-- the hiding the player chose on the Screen page, as the engine's default BEFORE the game starts: the engine's Cull.Reset at the
+-- start copies it in, and the game's own Game.OnStart may still choose its own (Cull.SetMode)
 command Player.ApplyHiding
    local tErr, tMode
    if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.ApplyHiding
