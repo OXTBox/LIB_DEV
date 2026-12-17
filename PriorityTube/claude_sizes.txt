@@ -197,3 +197,4 @@ fo-01	45	utility	survey and a catalogue file
 s1-26	120	utility	a line per action (LIB_INPUT Keys.*), 'press a key' state like s1-15's name box
 xr-01	150	fix	near distance switch in xRay draw loop + XT engine, a setting, tests
 ef-01	240	big	panel (LIB_SCREENS page or window), per object/class effects, saved per game
+hl-01	240	fix	survey ~10 games' building meshes, make them closed solids or add an open-shell rule, both engines, tests
