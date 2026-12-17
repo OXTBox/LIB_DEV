@@ -96,6 +96,7 @@ on Player.Start pNoScreen
       exit Player.Start
    end try
    Player.ApplyGlow
+   Player.ApplyHiding
    put 1 into sLevel
    put true into sRunning
    put 0 into sFrames
@@ -721,6 +722,47 @@ command Player.ApplyGlow
    end try
 end Player.ApplyGlow
 
+-- s1-17: the Screen page's Hiding line (LIB_SCREENS "set: hiding"): the engine's cull mode (Cull.*, Vibecode3D), kept by LIB_CONFIG
+-- (section "screens", key "hiding"). pStep -1 / 1 (0: only asked); the words shown. A game with no engine hiding: not answered
+on Screens.Setting pKey, pStep
+   local tErr, tMode
+   if pKey is not "hiding" then pass Screens.Setting
+   try
+      put Cull.Default() into tMode
+      if pStep is not 0 then
+         put max(0, min(3, tMode + pStep)) into tMode
+         Cull.SetDefault tMode
+         if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Set "screens", "hiding", tMode
+      end if
+      return Cull.ModeName(tMode)
+   catch tErr
+      pass Screens.Setting
+   end try
+end Screens.Setting
+
+-- true when the game's engine can hide what can't be seen (the Hiding line is grey otherwise)
+function Player.HasHiding
+   local tErr
+   try
+      get Cull.ModeNames()
+      return true
+   catch tErr
+      return false
+   end try
+end Player.HasHiding
+
+-- the hiding the player chose on the Screen page, after the game's own start (a game may still choose its own later)
+command Player.ApplyHiding
+   local tErr, tMode
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.ApplyHiding
+   try
+      put Config.Get("screens", "hiding") into tMode
+      if tMode is an integer and Player.HasHiding() then Cull.SetDefault tMode
+   catch tErr
+      Player.LogError tErr, "applying the saved hiding"
+   end try
+end Player.ApplyHiding
+
 -- LIB_SCREENS' glow panel, and the saved glow: LiveCode's own glow here (no shaders), so on, amount and size
 on Screens.Glow pOn, pAmount, pSize, pLines, pWipe
    local tErr
@@ -750,6 +792,11 @@ command Player.ScreensUp
          Screens.MenuOwnMouse true
          Screens.MenuHost the long id of me, "Player.MenuDo", "Player.MenuHas", "Player.MenuList"
          Screens.ClearMenu the long id of card 1 of me
+         -- s1-17: Screen / Sound pages: the game's own first (<Game>_screen_options_page.txt), the glow is this game's
+         Screens.GlowGame the uGame of me
+         try
+            Screens.PageGame the uGame of me
+         end try
          Screens.BuildMenu tMenu, the long id of card 1 of me, Player.ViewRect()
          put true into sPauseFile
       else
@@ -840,8 +887,8 @@ on Player.MenuDo pLine, pId, pDo, pName
          exit Player.MenuDo
       case "screen options"
       case "sound options"
-         -- a page of its own from a file (LIB_SCREENS/menu_maker/menu_actions.txt, "page" lines); none is shown yet
-         Player.Message "The" && word 1 of pDo && "page comes in a later step (the ... menu has its settings)", 3000
+         -- s1-17: LIB_SCREENS opens the page file itself; here only when none was found
+         Player.Message "No" && word 1 of pDo && "page file here (the ... menu has its settings)", 3000
          exit Player.MenuDo
       case "controls"
          if sInput is true then
@@ -897,6 +944,7 @@ function Player.MenuHas pNeed
    local tErr, tHas
    if pNeed is "levels" then return the uLevels of me > 0
    if pNeed is "controls" then return sInput is true
+   if pNeed is "hiding" then return Player.HasHiding()
    if the uPrefix of me is empty then return false
    try
       dispatch function (the uPrefix of me & ".MenuHas") to card 1 of me with pNeed
