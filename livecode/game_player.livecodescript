@@ -57,6 +57,9 @@ local sLoad       -- true when lib_loading is in use (Player.LoadLoading)
 local sScreens    -- true when lib_screens is in use (Player.LoadScreens)
 local sPauseFile  -- true while the pause screen shows from a menu file (s1-16, Player.ScreensUp)
 local sApplied    -- true once this window took the saved options (LIB_CONFIG; once, not on Reset or Levels)
+local sFx, sFxAny, sFxSigs, sFxSigGlow      -- ef-01: effects per object / kind (Player.FxLoad), and their worked out signatures
+local sFxSlot, sFxSlotKey, sFxCount          -- which "VB_FX_n" graphic a batch with effects has
+local sFxKind, sFxObject, sGlowUser          -- who the Effects page is for now; true: the user's own Glow is on
 local sSmooth, sEffects   -- s1-17: the Screen page's Antialias (the view's lines smoothed) and Effects (particles); empty = on
 
 -------------------------------------------------------------------- start / stop
@@ -90,6 +93,7 @@ on Player.Start pNoScreen
    Player.SoundStart
    Player.ApplyHiding
    Player.ApplyLook
+   Player.FxLoad
    try
       Vibe.Begin Player.ViewRect()
       dispatch "Game.OnStart" to card 1 of me
@@ -401,14 +405,25 @@ end Player.LogError
 
 -- every scene object's edges, then the particles, weapon lines and HUD, batched by colour
 command Player.Draw
-   local tBuf, tLine, tKey, tG, tCol, tOut, tName, tUsed, i
+   local tBuf, tLine, tKey, tG, tCol, tOut, tName, tUsed, i, tFx, tGlow, tSig, tFxBuf
    Render.BeginFrame
+   -- ef-01: objects with effects go into batches of their own, "r,g,b|signature"
+   put Player.FxGlowNow() into tGlow
+   if tGlow is not sFxSigGlow then
+      put tGlow into sFxSigGlow
+      put empty into sFxSigs
+   end if
+   put (sFxAny is true or tGlow is not empty) into tFx
    set the itemDel to comma
    repeat for each line tLine in gSceneObjects
       put word 2 of tLine into tKey
       put word 3 of tLine into tG
       if tG is empty then put tKey into tG
       put item 1 to 3 of Vibe.Color(tG) into tCol
+      if tFx then
+         put Player.FxSig(word 1 of tLine, tKey, tGlow) into tSig
+         if tSig is not empty then put "|" & tSig after tCol
+      end if
       RenderMeshInto word 1 of tLine, tKey, tCol, tBuf, true
    end repeat
    put empty into tOut
@@ -418,12 +433,17 @@ command Player.Draw
    repeat for each key tName in tOut
       if tOut[tName] is empty then next repeat
       put item 1 to 3 of Vibe.Color(tName) into tCol
+      if tGlow is not empty then put "|" & tGlow & "/////" after tCol      -- the user's Glow: shots, sparks and words too
       put tOut[tName] after tBuf[tCol]
    end repeat
    if sFrames mod 30 is 0 then Player.Background
    lock screen
    put 0 into tUsed
    repeat for each key tCol in tBuf
+      if tCol contains "|" then
+         put tBuf[tCol] into tFxBuf[tCol]
+         next repeat
+      end if
       add 1 to tUsed
       put Player.Graphic(tUsed) into tG
       if the foregroundColor of graphic tG is not tCol then set the foregroundColor of graphic tG to tCol
@@ -432,13 +452,15 @@ command Player.Draw
    repeat with i = tUsed + 1 to sGfxCount
       if the points of graphic ("VB_" & i) is not empty then set the points of graphic ("VB_" & i) to empty
    end repeat
+   if tFx or sFxCount > 0 then Player.FxDraw tFxBuf
    unlock screen
 end Player.Draw
 
 -- graphic n of the pool (made once, reused every frame)
-function Player.Graphic pN
+function Player.Graphic pN, pPool
    local tName
-   put "VB_" & pN into tName
+   if pPool is empty then put "VB_" into pPool
+   put pPool & pN into tName
    if there is not a graphic tName then
       lock messages
       reset the templateGraphic
@@ -451,7 +473,11 @@ function Player.Graphic pN
       set the rect of graphic tName to Player.ViewRect()
       set the layer of graphic tName to 1
       unlock messages
-      put max(sGfxCount, pN) into sGfxCount
+      if pPool is "VB_" then
+         put max(sGfxCount, pN) into sGfxCount
+      else
+         put max(sFxCount, pN) into sFxCount
+      end if
    end if
    return tName
 end Player.Graphic
@@ -465,6 +491,379 @@ command Player.Background
       if there is a graphic "PlayerMenuDots" of me then set the foregroundColor of graphic "PlayerMenuDots" of me to Player.Contrast()
    end if
 end Player.Background
+
+-------------------------------------------------------------------- effects per object and per kind (tube ef-01, 18 Dec 2026)
+-- LiveCode's graphic effects belong to a graphic, and the view has one graphic a colour. So objects with effects are batched
+-- by colour AND effects, into graphics of their own ("VB_FX_n"); objects without any stay in the plain "VB_n" ones, as before.
+-- The Effects page (LIB_SCREENS "set: effect ...") sets them; kept per game: LIB_CONFIG section "effects_<game>", key
+-- "<who>|<effect>". Who: "all", "kind:<mesh>", "object:<id>": the object wins over its kind, the kind over all. A glow nobody
+-- set is the Screen page's Glow (only when the user turned that on: a game's own style never slows the game here).
+-- sFx[who][effect]; a signature: glow opacity/glow size/glow colour/inner/shadow/overlay/blend, empty = no effects
+
+command Player.FxLoad
+   local tErr, tKey, tSection
+   put empty into sFx
+   put empty into sFxKind
+   put empty into sFxObject
+   put false into sGlowUser
+   if "LIB_CONFIG" is among the lines of the stacksInUse then
+      try
+         put "effects_" & the uGame of me into tSection
+         set the itemDelimiter to "|"
+         repeat for each line tKey in Config.Keys(tSection)
+            put Config.Get(tSection, tKey) into sFx[item 1 of tKey][item 2 of tKey]
+         end repeat
+      catch tErr
+         Player.LogError tErr, "reading the saved effects"
+      end try
+   end if
+   Player.FxChanged
+end Player.FxLoad
+
+command Player.FxChanged
+   put empty into sFxSigs
+   put (the keys of sFx is not empty) into sFxAny
+end Player.FxChanged
+
+-- the Screen page's Glow now, "opacity/size"; empty: off
+function Player.FxGlowNow
+   if sGlowUser is not true or View.Get("glow") is not true then return empty
+   return View.Get("glowOpacity") & "/" & View.Get("glowSize")
+end Player.FxGlowNow
+
+-- one effect of an object: its own, its kind's, everyone's
+function Player.FxValue pKind, pKey, pEffect
+   local tV
+   if pKey is not empty then put sFx["object:" & pKey][pEffect] into tV
+   if tV is empty then put sFx["kind:" & pKind][pEffect] into tV
+   if tV is empty then put sFx["all"][pEffect] into tV
+   return tV
+end Player.FxValue
+
+-- the signature of an object (pGlow: Player.FxGlowNow()), worked out once a kind, and once an object with effects of its own
+function Player.FxSig pKind, pKey, pGlow
+   local tWho, tGlow, tSize, tCol, tV, tOut, tE
+   if sFx["object:" & pKey] is an array then
+      put "object:" & pKey into tWho
+   else
+      put "kind:" & pKind into tWho
+      put empty into pKey
+   end if
+   if sFxSigs[tWho] is not empty then
+      if sFxSigs[tWho] is "none" then return empty
+      return sFxSigs[tWho]
+   end if
+   set the itemDelimiter to "/"
+   put Player.FxValue(pKind, pKey, "glow") into tV
+   put Player.FxValue(pKind, pKey, "size") into tSize
+   if tV is empty and pGlow is not empty then
+      put item 1 of pGlow into tGlow
+      if tSize is empty then
+         put item 2 of pGlow into tSize
+      end if
+   else if tV is a number then
+      put round(tV * 2.55) into tGlow
+   end if
+   if tSize is not a number then put 6 into tSize
+   put Player.FxValue(pKind, pKey, "color") into tCol
+   if tCol is "own" then put empty into tCol
+   if tGlow is empty then
+      put "//" into tOut
+   else
+      put tGlow & "/" & tSize & "/" & tCol into tOut
+   end if
+   repeat for each item tE in "inner/shadow/overlay/blend"
+      put Player.FxValue(pKind, pKey, tE) into tV
+      if tV is "off" then put empty into tV
+      put "/" & tV after tOut
+   end repeat
+   if tOut is "//////" then
+      put "none" into sFxSigs[tWho]
+      return empty
+   end if
+   put tOut into sFxSigs[tWho]
+   return tOut
+end Player.FxSig
+
+-- the batches with effects (pBuf: their keys are "r,g,b|signature"). A batch keeps its graphic from frame to frame: effects
+-- are set only when a graphic gets another batch (setting them is slow); one nobody used this frame is given away
+command Player.FxDraw @pBuf
+   local tKey, tNew, tUsed, n, tFree, tG
+   repeat for each key tKey in pBuf
+      put sFxSlot[tKey] into n
+      if n is an integer and there is a graphic ("VB_FX_" & n) then
+         put true into tUsed[n]
+         set the points of graphic ("VB_FX_" & n) to pBuf[tKey]
+      else
+         put tKey & return after tNew
+      end if
+   end repeat
+   put 1 into tFree
+   repeat for each line tKey in tNew
+      repeat while tUsed[tFree] is true
+         add 1 to tFree
+      end repeat
+      put Player.Graphic(tFree, "VB_FX_") into tG
+      if sFxSlotKey[tFree] is not empty then delete variable sFxSlot[sFxSlotKey[tFree]]
+      put tFree into sFxSlot[tKey]
+      put tKey into sFxSlotKey[tFree]
+      put true into tUsed[tFree]
+      Player.FxStyle tG, tKey
+      set the points of graphic tG to pBuf[tKey]
+   end repeat
+   repeat with n = 1 to sFxCount
+      if tUsed[n] is true then next repeat
+      if there is a graphic ("VB_FX_" & n) and the points of graphic ("VB_FX_" & n) is not empty then set the points of graphic ("VB_FX_" & n) to empty
+   end repeat
+end Player.FxDraw
+
+-- a batch's colour and effects on its graphic. Set one key at a time, as the engine's View.StyleGraphic does
+command Player.FxStyle pG, pKey
+   local tCol, tSig, tDim, tGlowCol
+   set the itemDelimiter to "|"
+   put item 1 of pKey into tCol
+   put item 2 of pKey into tSig
+   set the itemDelimiter to comma
+   put (item 1 of tCol) div 2 & comma & (item 2 of tCol) div 2 & comma & (item 3 of tCol) div 2 into tDim
+   set the itemDelimiter to "/"
+   set the foregroundColor of graphic pG to tCol
+   set the blendLevel of graphic pG to item 7 of tSig + 0
+   set the outerGlow of graphic pG to empty
+   set the innerGlow of graphic pG to empty
+   set the dropShadow of graphic pG to empty
+   set the colorOverlay of graphic pG to empty
+   put Player.FxRGB(item 3 of tSig) into tGlowCol
+   if tGlowCol is empty then put tCol into tGlowCol
+   if item 1 of tSig is not empty then
+      set the outerGlow["color"] of graphic pG to tGlowCol
+      set the outerGlow["blendMode"] of graphic pG to "normal"
+      set the outerGlow["opacity"] of graphic pG to item 1 of tSig
+      set the outerGlow["filter"] of graphic pG to "gaussian"
+      set the outerGlow["size"] of graphic pG to item 2 of tSig
+      set the outerGlow["spread"] of graphic pG to max(0, View.Get("glowSpread") + 0)
+   end if
+   if item 4 of tSig is not empty then
+      set the innerGlow["color"] of graphic pG to "255,255,255"
+      set the innerGlow["blendMode"] of graphic pG to "normal"
+      set the innerGlow["opacity"] of graphic pG to round(item 4 of tSig * 2.55)
+      set the innerGlow["filter"] of graphic pG to "gaussian"
+      set the innerGlow["size"] of graphic pG to 3
+   end if
+   if item 5 of tSig is not empty then
+      -- the line's own colour at half light: a black shadow would not show on a black background
+      set the dropShadow["color"] of graphic pG to tDim
+      set the dropShadow["blendMode"] of graphic pG to "normal"
+      set the dropShadow["opacity"] of graphic pG to round(item 5 of tSig * 2.55)
+      set the dropShadow["filter"] of graphic pG to "gaussian"
+      set the dropShadow["size"] of graphic pG to 3
+      set the dropShadow["distance"] of graphic pG to 8
+      set the dropShadow["angle"] of graphic pG to 45
+   end if
+   if item 6 of tSig is not empty then
+      set the colorOverlay["color"] of graphic pG to Player.FxRGB(item 6 of tSig)
+      set the colorOverlay["blendMode"] of graphic pG to "normal"
+      set the colorOverlay["opacity"] of graphic pG to 255
+   end if
+end Player.FxStyle
+
+function Player.FxRGB pName
+   switch pName
+      case "red"
+         return "255,60,60"
+      case "orange"
+         return "255,150,40"
+      case "yellow"
+         return "255,240,80"
+      case "green"
+         return "80,255,110"
+      case "cyan"
+         return "70,235,255"
+      case "blue"
+         return "80,120,255"
+      case "purple"
+         return "190,90,255"
+      case "white"
+         return "255,255,255"
+   end switch
+   return empty
+end Player.FxRGB
+
+-- the kinds of object in the game now (their meshes), a line each / the objects of one kind
+function Player.FxKinds
+   local tLine, tSeen, tOut
+   repeat for each line tLine in gSceneObjects
+      put true into tSeen[word 1 of tLine]
+   end repeat
+   put the keys of tSeen into tOut
+   sort lines of tOut
+   return tOut
+end Player.FxKinds
+
+function Player.FxObjects pKind
+   local tLine, tOut
+   repeat for each line tLine in gSceneObjects
+      if word 1 of tLine is pKind then put word 2 of tLine & return after tOut
+   end repeat
+   return char 1 to -2 of tOut
+end Player.FxObjects
+
+-- who the page's lines are for now
+function Player.FxWho
+   if sFxKind is empty then return "all"
+   if sFxObject is empty then return "kind:" & sFxKind
+   return "object:" & sFxObject
+end Player.FxWho
+
+-- the values of an effect, low to high; "-": not set here
+function Player.FxValues pEffect, pWho
+   local tOff
+   if pWho is not "all" then put "off," into tOff
+   switch pEffect
+      case "glow"
+         return "-,off,25,50,75,100"
+      case "size"
+         return "-,2,4,8,12,20"
+      case "color"
+         if pWho is not "all" then put "own," into tOff
+         return "-," & tOff & "red,orange,yellow,green,cyan,blue,purple,white"
+      case "overlay"
+         return "-," & tOff & "red,orange,yellow,green,cyan,blue,purple,white"
+      case "inner"
+      case "shadow"
+         return "-," & tOff & "25,50,75,100"
+      case "blend"
+         return "-," & tOff & "10,20,30,40,50,60,70,80,90"
+   end switch
+   return empty
+end Player.FxValues
+
+function Player.FxWords pEffect, pWho, pValue
+   if pValue is empty or pValue is "-" then
+      if pWho begins with "object:" then return "as its kind"
+      if pWho begins with "kind:" then return "as all"
+      if pEffect is "glow" then return "as Screen page"
+      if pEffect is "size" then return "Normal"
+      if pEffect is "color" then return "Its own"
+      return "OFF"
+   end if
+   if pValue is "off" then return "OFF"
+   if pValue is "own" then return "Its own"
+   if pEffect is "size" then return pValue
+   if pValue is a number then return pValue & "%"
+   return toUpper(char 1 of pValue) & char 2 to -1 of pValue
+end Player.FxWords
+
+-- the item pStep away from pNow in a comma list, round at the ends
+function Player.FxStep pList, pNow, pStep
+   local tN, i
+   set the itemDelimiter to comma
+   put 1 into tN
+   repeat with i = 1 to the number of items of pList
+      if item i of pList is pNow then put i into tN
+   end repeat
+   add pStep to tN
+   if tN < 1 then put the number of items of pList into tN
+   if tN > the number of items of pList then put 1 into tN
+   return item tN of pList
+end Player.FxStep
+
+-- a line of the Effects page: its words, stepped by pStep first (0: only asked)
+function Player.FxSetting pKey, pStep
+   local tWho, tE, tV, tList, tLine, tBest, tErr
+   put word 2 of pKey into tE
+   if word 3 of pKey is "longest" then
+      -- the widest the line can get (LIB_SCREENS makes it that wide)
+      put "as Screen page" into tBest
+      if tE is "for" then put Player.FxKinds() into tList
+      if tE is "object" then
+         repeat for each line tLine in gSceneObjects
+            put word 2 of tLine & return after tList
+         end repeat
+      end if
+      repeat for each line tLine in tList
+         if the number of chars of tLine > the number of chars of tBest then put tLine into tBest
+      end repeat
+      return tBest
+   end if
+   if tE is "for" or tE is "object" then
+      if tE is "for" then
+         put Player.FxKinds() into tList
+         put sFxKind into tV
+      else
+         if sFxKind is not empty then put Player.FxObjects(sFxKind) into tList
+         put sFxObject into tV
+      end if
+      if tV is empty then put "-" into tV
+      if pStep is not 0 then
+         replace return with comma in tList
+         if tList is empty then
+            put "-" into tV
+         else
+            put Player.FxStep("-," & tList, tV, pStep) into tV
+         end if
+         if tE is "for" then
+            put empty into sFxObject
+            put tV into sFxKind
+            if tV is "-" then
+               put empty into sFxKind
+            end if
+         else
+            put tV into sFxObject
+            if tV is "-" then put empty into sFxObject
+         end if
+      end if
+      if tV is not "-" then return tV
+      if tE is "for" then return "All objects"
+      return "Every one"
+   end if
+   put Player.FxWho() into tWho
+   put sFx[tWho][tE] into tV
+   if tV is empty then put "-" into tV
+   if pStep is not 0 then
+      put Player.FxStep(Player.FxValues(tE, tWho), tV, pStep) into tV
+      if tV is "-" then
+         delete variable sFx[tWho][tE]
+         if the keys of sFx[tWho] is empty then
+            delete variable sFx[tWho]
+         end if
+      else
+         put tV into sFx[tWho][tE]
+      end if
+      Player.FxChanged
+      if "LIB_CONFIG" is among the lines of the stacksInUse then
+         if tV is "-" then
+            Config.Set "effects_" & the uGame of me, tWho & "|" & tE, empty
+         else
+            Config.Set "effects_" & the uGame of me, tWho & "|" & tE, tV
+         end if
+      end if
+      Player.Redraw
+   end if
+   return Player.FxWords(tE, tWho, tV)
+end Player.FxSetting
+
+-- the page's Reset line: none of this game's effects are left, saved ones too
+command Player.FxReset
+   put empty into sFx
+   if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Clear "effects_" & the uGame of me
+   Player.FxChanged
+   Player.Redraw
+   Screens.SettingsShow
+end Player.FxReset
+
+-- paused, the picture stands still: draw it once more, so a step in the menu shows in the game behind it
+command Player.Redraw
+   local tErr, tWas
+   if bPaused is not true or not Vibe.Playing() or Player.Loading() then exit Player.Redraw
+   put the defaultStack into tWas
+   Player.UseMe
+   try
+      Player.Draw
+   catch tErr
+      Player.LogError tErr, "drawing the paused game"
+   end try
+   if tWas is not empty and there is a stack tWas then set the defaultStack to tWas
+end Player.Redraw
 
 -------------------------------------------------------------------- status and message lines
 -- made when first needed, removed when not
@@ -733,12 +1132,16 @@ on Screens.Setting pKey, pStep
    -- s1-26: a line of the Controls page shows its keys
    if pKey begins with "controls:" then return Player.ControlWords(char 10 to -1 of pKey)
    -- s1-17 (owner, 16 Dec: things can be turned off for speed): Antialias = the view's lines smoothed, Effects = particles
+   if pKey begins with "effect " then return Player.FxSetting(pKey, pStep)      -- ef-01: the Effects page
    if pKey is "antialias" or pKey is "visual effects" then
       if pStep is not 0 then
          if pKey is "antialias" then
             put (sSmooth is false) into sSmooth
             repeat with i = 1 to sGfxCount
                if there is a graphic ("VB_" & i) of me then set the antialiased of graphic ("VB_" & i) of me to sSmooth
+            end repeat
+            repeat with i = 1 to sFxCount
+               if there is a graphic ("VB_FX_" & i) of me then set the antialiased of graphic ("VB_FX_" & i) of me to sSmooth
             end repeat
          else
             put (sEffects is false) into sEffects
@@ -809,6 +1212,8 @@ on Screens.Glow pOn, pAmount, pSize, pLines, pWipe
    local tErr
    try
       dispatch "Neon.User" to card 1 of me with pOn, pAmount, pSize
+      put (pOn is not false) into sGlowUser      -- ef-01: until 18 Dec this never reached the drawn lines
+      Player.Redraw
    catch tErr
       Player.LogError tErr, "setting the glow"
    end try
@@ -926,8 +1331,12 @@ on Player.MenuDo pLine, pId, pDo, pName
       case "console"
          Player.MenuPick "Console"
          exit Player.MenuDo
+      case "effects reset"
+         Player.FxReset
+         exit Player.MenuDo
       case "screen options"
       case "sound options"
+      case "effect options"
          -- s1-17: LIB_SCREENS opens the page file itself; here only when none was found
          Player.Message "No" && word 1 of pDo && "page file here (the ... menu has its settings)", 3000
          exit Player.MenuDo
@@ -991,7 +1400,7 @@ function Player.MenuHas pNeed
    if pNeed is "levels" then return the uLevels of me > 0
    if pNeed is "controls" then return sInput is true
    if pNeed is "hiding" then return Player.HasHiding()
-   if pNeed is among the items of "window,antialias,visual effects" then return true      -- s1-17: the Screen page's lines
+   if pNeed is among the items of "window,antialias,visual effects,object effects" then return true      -- s1-17: the Screen page's lines
    if the uPrefix of me is empty then return false
    try
       dispatch function (the uPrefix of me & ".MenuHas") to card 1 of me with pNeed
