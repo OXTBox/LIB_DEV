@@ -1,0 +1,44 @@
+# HANDOFF 18 Dec 2026, evening (Opus): the Entity Editor BUILT on `entity-editor`, waits for the owner's look
+
+The owner on the Effects page: "menu is bulky and weird for so many options without live update, we should make specific editor stack" and
+"everything should be entity oriented from scripts". His template and pictures: LIB_LLMOUT/Read/LIB_Entity_Editor.
+
+Branches `entity-editor` (made on top of `effects-page` where there was one): LIB_EDITOR, LIB_DEV, LIB_SCREENS, LIB_PUBLIC, LIB_SYSTEM, LIB_ig3d,
+LIB_GAMES, xt3D_Raylib_Livecode_Bridge. **They belong together: merge all eight or none.** Not merged, not pushed.
+`effects-page` is inside it: merging `entity-editor` brings the Glow fix (ISSUES 0063) too.
+
+## What is there
+1. **Script calls** (LIB_ig3d contract_calls, so in the engine library for XT and xRay): `Entity.SetEffect who, effect, settings`, `Entity.GetEffect`,
+   `Entity.ShownEffect`, `Entity.ClearEffects`. Who: an id, `kind:<mesh>`, `all`, `words`, `shots`, `particles`. Kept in gEntityFx.
+2. **The window**: LIB_EDITOR/entity_editor (no new LIB). EFFECTS on the pause screen, or ... > Entities... . It only writes those calls, and
+   shows the line. The game stands still without its menu while it is open; Play lets it run. At the screen's left; the game window
+   moves right when both fit, and back.
+3. The Effects page (LIB_SCREENS GUI/Effect_Options) is gone; its saved values are turned into whole effects at the next start (he has some:
+   effects_BatDuel).
+
+## Choices made for him, easy to change
+- Drawn tabs, not his native Tab Menu (the LIB_THEME house rule). One effect's settings at a time, not five windows.
+- Action and Shape only tell facts. The ? tab is help.
+- One object's effects ARE kept, by id, as on the page he tried (his Duel.Ball_5). Still his question: in a game that makes objects at random
+  the id may be another one next time.
+
+## Tests (both engines)
+LIB_EDITOR/tests/entity_editor_headless.txt 47 (real player + editor, replaces LIB_SCREENS t113), entity_effects_headless.txt 20. Then every
+test file that loads the player, the engine or lib_screens (46 files): failures only in
+- t33, t34, t35, t36: Camera.Reset, the tests' own fault (ISSUES 0065, cause found, one-line fix written there, not applied);
+- t48: pairs today's player with the older engine on V:, passes with the project's engine (so it passes again when V: is refreshed);
+- t85: LIB_ig3d/Data/Core/Vibecode3D_core does not compile; that file was not touched here. Not looked into.
+Script time a frame, 60 objects, no window: 12.1 ms before and after, +0.3 ms with a glow on all of them (painting not in it).
+
+## Not known
+- **Never seen in a real window**: OXT-Beyond was closed. To check: sliders while dragging, Other... (the system's color dialog), the two windows'
+  places, typing a number, fps with effects. Pictures without a window: LIB_LLMOUT/entity_editor_pictures.
+- The Python window: not tried (ISSUES 0064 was open before).
+- His saved Glow is still ON (200%, Bat Duel 400%), so games glow until it is turned off on the Screen page.
+- V: not refreshed.
+
+## A trap
+Making any new stack while the engine library is in use lets the engine hear it open and build its own start scene over the game's. Lock messages
+around the create, and give the new stack empty preOpenStack / openStack / openCard handlers (entity_editor does).
+
+NEXT after the look: click an object in the game to pick it; Action and Shape that change things. Then the tube's order.
