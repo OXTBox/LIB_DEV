@@ -1,10 +1,10 @@
-# HANDOFF 18 Dec 2026, evening (Opus): the Entity Editor BUILT on `entity-editor`, waits for the owner's look
+# HANDOFF 18 Dec 2026, evening (Opus): the Entity Editor MERGED + PUSHED after the owner's look
 
 The owner on the Effects page: "menu is bulky and weird for so many options without live update, we should make specific editor stack" and
 "everything should be entity oriented from scripts". His template and pictures: LIB_LLMOUT/Read/LIB_Entity_Editor.
 
 Branches `entity-editor` (made on top of `effects-page` where there was one): LIB_EDITOR, LIB_DEV, LIB_SCREENS, LIB_PUBLIC, LIB_SYSTEM, LIB_ig3d,
-LIB_GAMES, xt3D_Raylib_Livecode_Bridge. **They belong together: merge all eight or none.** Not merged, not pushed.
+LIB_GAMES, xt3D_Raylib_Livecode_Bridge. Merged together and pushed on the owner's word: "that's all working great".
 `effects-page` is inside it: merging `entity-editor` brings the Glow fix (ISSUES 0063) too.
 
 ## What is there
@@ -20,7 +20,8 @@ LIB_GAMES, xt3D_Raylib_Livecode_Bridge. **They belong together: merge all eight 
 - Drawn tabs, not his native Tab Menu (the LIB_THEME house rule). One effect's settings at a time, not five windows.
 - Action and Shape only tell facts. The ? tab is help.
 - One object's effects ARE kept, by id, as on the page he tried (his Duel.Ball_5). Still his question: in a game that makes objects at random
-  the id may be another one next time.
+  the id may be another one next time. The owner: games may need rewriting around a more dynamic way of drawing; for now we see what goes right
+  and wrong.
 
 ## Tests (both engines)
 LIB_EDITOR/tests/entity_editor_headless.txt 47 (real player + editor, replaces LIB_SCREENS t113), entity_effects_headless.txt 20. Then every
@@ -31,7 +32,7 @@ test file that loads the player, the engine or lib_screens (46 files): failures 
 Script time a frame, 60 objects, no window: 12.1 ms before and after, +0.3 ms with a glow on all of them (painting not in it).
 
 ## Not known
-- **Never seen in a real window**: OXT-Beyond was closed. To check: sliders while dragging, Other... (the system's color dialog), the two windows'
+- Seen by the owner in a real window: works well, settings subtle. Not reported one by one: sliders while dragging, Other... (the system's color dialog), the two windows'
   places, typing a number, fps with effects. Pictures without a window: LIB_LLMOUT/entity_editor_pictures.
 - The Python window: not tried (ISSUES 0064 was open before).
 - His saved Glow is still ON (200%, Bat Duel 400%), so games glow until it is turned off on the Screen page.
