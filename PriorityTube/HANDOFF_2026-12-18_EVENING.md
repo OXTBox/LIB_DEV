@@ -7,20 +7,20 @@ Branches `entity-editor` (made on top of `effects-page` where there was one): LI
 LIB_GAMES, xt3D_Raylib_Livecode_Bridge. Merged together and pushed on the owner's word: "that's all working great".
 `effects-page` is inside it: merging `entity-editor` brings the Glow fix (ISSUES 0063) too.
 
-## After the merge, same evening: the Object tab, BUILT on `object-tab`, waits for the owner's look
+## After the merge, same evening: the Object tab, MERGED + PUSHED on the owner's word
 The owner's list: name, label, opaque, visible, disabled, showName, antialiased, lineSize, dashes, arrows, points, markers. Branch `object-tab` in LIB_EDITOR,
-LIB_DEV, LIB_ig3d, LIB_GAMES, xt3D_Raylib_Livecode_Bridge, LIB_SYSTEM: merge together; not merged, not pushed.
+LIB_DEV, LIB_ig3d, LIB_GAMES, xt3D_Raylib_Livecode_Bridge, LIB_SYSTEM: merged together.
 - Calls: `Entity.SetGraphic who, property, value` (and Get / Shown / Clear). Kept per game, LIB_CONFIG `object_<game>`. What each does: LIB_EDITOR/entity_editor/README.md.
 - The player: properties go into the batch signature; opaque ones into `VB_OP_n`, ordered by distance, HUD above (Player.OpaqueDraw).
 - The owner's look: the tab looks good. Their word: Opaque out of the window for now (objects are drawn together; Entity.SetGraphic still takes it),
-  marker size and shape in (done, same branch); **they look once more, then merge**.
+  marker size and shape in (done, same branch); looked at again, then merged.
 - Their idea for the drawing: many objects in ONE graphic, `points` = where they are, `markerPoints` = the shape (300 bouncing balls = 300 points).
   Probed in both engines: 300 triangles in one graphic, lineSize 0, draws fine. All in it share shape, size and color, flat to the screen.
   Not built: a kind drawn as one marker an object, at its place on the screen.
 - Found: markers draw only in the polygon style, line color = hiliteColor, filling = borderColor; `opaque` does nothing on separate segments, so the
   outline is filled; a message in the editor was wiped within a quarter second ("copied"): now it stays 3 seconds.
 - Tests, both engines: entity_editor 82 (with letters typed into Label), entity_graphic 26, entity_effects 20. The 46 files: the same six fail as below.
-- Not seen in a real window. V: not refreshed.
+- The owner looked at it in a real window. V: not refreshed.
 
 ## What is there
 1. **Script calls** (LIB_ig3d contract_calls, so in the engine library for XT and xRay): `Entity.SetEffect who, effect, settings`, `Entity.GetEffect`,
