@@ -64,6 +64,8 @@ function GB.Projects
 end GB.Projects
 
 function GB.GameFile pName
+   get GL.BaseGame(GB.Projects(), pName)      -- saved as another: the script is the first game's
+   if it is not empty then put it into pName
    return GB.Projects() & "/" & kGamesRel & "/Vibecode3D_Play_" & pName & ".livecodescript"
 end GB.GameFile
 
@@ -131,6 +133,16 @@ on GB.Refresh
          put tName & return after tOut
       end repeat
    end if
+   -- the user's own, saved from a game with "Save game as...", under the games
+   put GL.SavedGames(GB.Projects()) into tFiles
+   set the itemDelimiter to tab
+   repeat for each line tLine in tFiles
+      add 1 to tN
+      put item 1 of tLine into sGames[tN]["name"]
+      put item 2 of tLine into sGames[tN]["base"]
+      put item 1 of tLine & return after tOut
+   end repeat
+   set the itemDelimiter to comma
    delete the last char of tOut
    put tN into sCount
    put tOut into field "Games_List"
@@ -162,6 +174,7 @@ on GB.Clicked pLine
    put sGames[pLine]["modified"] into tWhen
    if tWhen is a number then convert tWhen from seconds to short date and short time
    put sInfo into tI
+   if sGames[pLine]["base"] is not empty then put "   (saved from" && sGames[pLine]["base"] & ")" after tI["title"]
    put tName & "   " & tI["title"] & return & \
          "Last Change: " & tWhen & return & \
          "Genre: " & return & \

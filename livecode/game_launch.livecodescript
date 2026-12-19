@@ -46,8 +46,37 @@ function GL.GameFile pProjects, pName
    if there is a file tFile then return tFile
    put pProjects & "/" & kScreensGamesRel & "/Vibecode3D_Play_" & pName & ".livecodescript" into tFile
    if there is a file tFile then return tFile
+   -- saved by the user as a game of its own: the script of the game it is made from
+   get GL.BaseGame(pProjects, pName)
+   if it is not empty and it is not pName then return GL.GameFile(pProjects, it)
    return pProjects & "/" & kGamesRel & "/Vibecode3D_Play_" & pName & ".livecodescript"
 end GL.GameFile
+
+-- "Save game as..." in the game player makes one: its name and what it is made from are with the user's settings (LIB_CONFIG).
+-- The game a saved one is made from; empty: not a saved one
+function GL.BaseGame pProjects, pName
+   if not GL.UseConfig(pProjects) then return empty
+   return Config.BaseGame(pName)
+end GL.BaseGame
+
+-- the saved games, one a line: name <tab> made from
+function GL.SavedGames pProjects
+   if not GL.UseConfig(pProjects) then return empty
+   return Config.SavedGames()
+end GL.SavedGames
+
+function GL.UseConfig pProjects
+   local tFile, tErr
+   if "LIB_CONFIG" is among the lines of the stacksInUse then return true
+   put pProjects & "/LIB_CONFIG/livecode/lib_config.livecodescript" into tFile
+   if there is not a file tFile then return false
+   try
+      start using stack tFile
+   catch tErr
+      return false
+   end try
+   return true
+end GL.UseConfig
 
 function GL.ReadText pPath
    local tText
@@ -124,8 +153,12 @@ end GL.LoadSkin
 -- the game in its own window. Returns empty, or why it could not.
 -- pQuitOnClose: closing the window quits the app (the Game_Player app sets it)
 function GL.Open pProjects, pName, pQuitOnClose
-   local tFile, tScript, tStack, tPlayer, tEngine, tInfo, tErr
+   local tFile, tScript, tStack, tPlayer, tEngine, tInfo, tErr, tBase
    put GL.GameFile(pProjects, pName) into tFile
+   -- the game it is made from: pName itself, but for one the user saved as another
+   set the itemDelimiter to "/"
+   put item -1 of tFile into tBase
+   put char 17 to -16 of tBase into tBase
    put GL.ReadText(tFile) into tScript
    if tScript is empty then return "No game script:" && tFile
    put pProjects & "/" & kEngineRel into tEngine
@@ -138,8 +171,8 @@ function GL.Open pProjects, pName, pQuitOnClose
       return "The engine library did not load:" && tErr
    end try
    GL.GameNotes pProjects
-   GL.Audio pProjects, pName
-   GL.LoadSkin pProjects, pName
+   GL.Audio pProjects, tBase
+   GL.LoadSkin pProjects, tBase
    put GL.Info(pProjects, pName) into tInfo
    put "Play" && pName into tStack
    if there is a stack tStack then close stack tStack
@@ -153,7 +186,7 @@ function GL.Open pProjects, pName, pQuitOnClose
       delete stack tStack
       return "The player script does not compile:" && tErr
    end if
-   set the name of card 1 of stack tStack to "Play." & pName
+   set the name of card 1 of stack tStack to "Play." & tBase
    set the script of card 1 of stack tStack to tScript
    if the result is not empty then
       put the result into tErr
@@ -161,6 +194,7 @@ function GL.Open pProjects, pName, pQuitOnClose
       return pName && "does not compile:" && tErr
    end if
    set the uGame of stack tStack to pName
+   set the uBase of stack tStack to tBase
    set the uScriptFile of stack tStack to tFile
    set the uPrefix of stack tStack to tInfo["prefix"]
    set the uLevels of stack tStack to tInfo["levels"]

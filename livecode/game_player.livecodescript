@@ -38,7 +38,11 @@
 ## One game per Game_Player app (the engine keeps its state in globals); closing the window
 ## quits that app.
 ## Custom properties set by GL.Open: uGame (name), uScriptFile, uPrefix (for
-## <Prefix>.StartLevel), uLevels (count, 0 = no level menu), uQuitOnClose.
+## <Prefix>.StartLevel), uLevels (count, 0 = no level menu), uQuitOnClose, uBase (the game uGame is made from, when
+## the user saved it under a name of its own with ... > Save game as...; else the same as uGame, or empty).
+## Drawing scripts (19 Dec 2026): a game may keep them in <its script's folder>/<Game>/Data/Scripts/Wireframe/<Kind_Name>/ and
+## ask for them with Mesh.Drawn. The user's own, over those: Documents/My Games/Vibecode3D/Games/<Game>/Data/Scripts/Wireframe/,
+## looked for at every start, written by ... > Save game. The game's own files are never written.
 ######################################################################################
 
 global gEntTyping     -- true while a number is typed in the Entity Editor: the game waits, as for the console
@@ -66,6 +70,7 @@ local sFxGame                                -- the effects the game's own scrip
 local sFxSlot, sFxSlotKey, sFxCount          -- which "VB_FX_n" graphic a batch with effects has
 local sSwapsMine                             -- true once this game has started: gMeshSwaps is about it
 local sShapeGame                             -- the same for Entity.SetShape (the Shape tab)
+local sDrawWhy                               -- the user's drawing scripts that failed at the start, one a line
 local sGfxGame                               -- the same as sFxGame for Entity.SetGraphic (the Entity Editor's Object tab)
 local sOpKey, sOpCount                       -- what each "VB_OP_n" graphic is styled for (Player.OpaqueDraw)
 local sGlowUser                              -- true: the user's own Glow (the Screen page) is on
@@ -111,6 +116,9 @@ on Player.Start pNoScreen
    Shape.Begin
    put tSwaps into gMeshSwaps
    put true into sSwapsMine
+   global gDrawFolder
+   put Player.GameDrawings() into gDrawFolder
+   put empty into sDrawWhy
    try
       Vibe.Begin Player.ViewRect()
       dispatch "Game.OnStart" to card 1 of me
@@ -127,6 +135,10 @@ on Player.Start pNoScreen
    put the milliseconds into sFPSTick
    Player.BuildMenu
    Player.Message the uGame of me, 1500
+   if Shape.Faults() & sDrawWhy is not empty then
+      Player.LogError "drawing scripts:" && Shape.Faults() & sDrawWhy, "drawing"
+      Player.Message "DRAWING SCRIPT: " & line 1 of (Shape.Faults() & sDrawWhy), 6000
+   end if
    try
       Audio.StartMusic
    catch tErr
@@ -587,14 +599,7 @@ command Player.FxLoad
       repeat for each line tKey in Config.Keys(tSection)
          Entity.SetGraphic item 1 of tKey, item 2 of tKey, Config.Get(tSection, tKey)
       end repeat
-      put Player.ShapeSection() into tSection
-      if Config.Keys(tSection) is not empty then get Player.ShapeTools()
-      set the itemDelimiter to "|"
-      repeat for each line tKey in Config.Keys(tSection)
-         -- names and numbers only: a script is never run from the disk
-         if not Player.ShapeKept(Config.Get(tSection, tKey)) then next repeat
-         Entity.SetShape item 1 of tKey, Config.Get(tSection, tKey)
-      end repeat
+      Player.ShapeLoad
    catch tErr
       Player.LogError tErr, "reading the saved effects"
    end try
@@ -652,8 +657,9 @@ command Player.GfxReset
    Player.Redraw
 end Player.GfxReset
 
--- the Shape tab (Entity.SetShape): LIB_CONFIG section "shapes_<game>", key "kind:Rock|shape". Made models and simple shapes; a script
--- of the user's is not kept (the owner, 19 Dec 2026: with the games' rewrite)
+-- the Shape tab (Entity.SetShape): LIB_CONFIG section "shapes_<game>", key "kind:Rock|shape". Made models and simple shapes are kept
+-- at once, as they are written. A script of the user's is a file of its own in Player.UserDrawings(), written by ... > Save game; the
+-- section then says which: "script:rock_002.txt". "own": the game's own shape, though there is such a file.
 function Player.ShapeSection
    return "shapes_" & the uGame of me
 end Player.ShapeSection
@@ -667,20 +673,343 @@ command Player.ShapeKeep pWho
    local tShape
    if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.ShapeKeep
    put Entity.GetShape(pWho) into tShape
+   if tShape contains return then exit Player.ShapeKeep      -- ... > Save game keeps it; until then what was kept stays
    if not Player.ShapeKept(tShape) then put empty into tShape
+   if tShape is empty and Shape.Newest(Player.UserDrawings() & "/" & Shape.FolderName(char 6 to -1 of pWho)) is not empty then put "own" into tShape
    if Config.Get(Player.ShapeSection(), pWho & "|shape") is not tShape then Config.Set Player.ShapeSection(), pWho & "|shape", tShape
 end Player.ShapeKeep
 
 -- no shape of the user's is left, saved ones too; those of the game's own script are back
 command Player.ShapeReset
-   local tKind
-   if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Clear Player.ShapeSection()
+   local tKind, tFolder
+   if "LIB_CONFIG" is among the lines of the stacksInUse then
+      Config.Clear Player.ShapeSection()
+      -- the user's drawing scripts stay on the disk, not used
+      repeat for each line tFolder in Player.DrawnFolders()
+         put Player.KindOfFolder(tFolder) into tKind
+         if tKind is not empty then Config.Set Player.ShapeSection(), "kind:" & tKind & "|shape", "own"
+      end repeat
+   end if
    Entity.ClearShape
    repeat for each key tKind in sShapeGame
       Entity.SetShape "kind:" & tKind, sShapeGame[tKind]
    end repeat
    Player.Redraw
 end Player.ShapeReset
+
+-- the shapes the user kept, over the game's: what the settings say, then every drawing script of theirs the settings say nothing
+-- of ("look for overrides": a file put in the folder is enough). One that fails leaves the game's own shape (Player.Start tells)
+command Player.ShapeLoad
+   local tSection, tKey, tValue, tKind, tFolder
+   put Player.ShapeSection() into tSection
+   if Config.Keys(tSection) is not empty then get Player.ShapeTools()
+   repeat for each line tKey in Config.Keys(tSection)
+      set the itemDelimiter to "|"
+      put Config.Get(tSection, tKey) into tValue
+      if tValue begins with "script:" then
+         Player.ShapeFromFile char 6 to -1 of item 1 of tKey, char 8 to -1 of tValue
+      else if Player.ShapeKept(tValue) then
+         -- names and numbers only: a script is never run from the settings
+         set the itemDelimiter to "|"
+         Entity.SetShape item 1 of tKey, tValue
+      end if
+   end repeat
+   repeat for each line tFolder in Player.DrawnFolders()
+      put Player.KindOfFolder(tFolder) into tKind
+      if tKind is empty or Config.Get(tSection, "kind:" & tKind & "|shape") is not empty then next repeat
+      Player.ShapeFromFile tKind, Shape.Newest(Player.UserDrawings() & "/" & tFolder)
+   end repeat
+end Player.ShapeLoad
+
+-- a drawing script of the user's, from their folder for this game only
+command Player.ShapeFromFile pKind, pFile
+   local tText
+   if pFile is empty or pFile contains "/" or pFile contains "\" or pFile contains ".." then exit Player.ShapeFromFile
+   put Player.DrawingBody(Shape.ReadScript(Player.UserDrawings() & "/" & Shape.FolderName(pKind) & "/" & pFile), pKind) into tText
+   if tText is empty then
+      put pKind & ":" && pFile && "is not there" & return after sDrawWhy
+      exit Player.ShapeFromFile
+   end if
+   if not (tText contains return) then put return & "-- " after tText      -- a script is told by its lines
+   get Player.ShapeTools()
+   Entity.SetShape "kind:" & pKind, tText
+   if the result is not empty then put pKind & ":" && pFile & "," && the result & return after sDrawWhy
+end Player.ShapeFromFile
+
+-- the game this is: the one the user's copy was made from, when it is a copy
+function Player.BaseGame
+   if the uBase of me is not empty then return the uBase of me
+   return the uGame of me
+end Player.BaseGame
+
+-- the game's own drawing scripts, beside its script
+function Player.GameDrawings
+   local tFolder
+   put the uScriptFile of me into tFolder
+   replace "\" with "/" in tFolder
+   if not (tFolder contains "/") then return empty
+   set the itemDelimiter to "/"
+   put Player.BaseGame() & "/Data/Scripts/Wireframe" into item -1 of tFolder
+   return tFolder
+end Player.GameDrawings
+
+-- the user's, for this game. Needs LIB_CONFIG
+function Player.UserDrawings
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then return empty
+   return Config.GamesFolder() & "/" & the uGame of me & "/Data/Scripts/Wireframe"
+end Player.UserDrawings
+
+-- the kinds' folders with a drawing script of the user's in them
+function Player.DrawnFolders
+   local tAll, tName, tOut
+   put Player.UserDrawings() into tAll
+   if tAll is empty or there is not a folder tAll then return empty
+   repeat for each line tName in folders(tAll)
+      if tName begins with "." then next repeat
+      if Shape.Newest(tAll & "/" & tName) is not empty then put tName & return after tOut
+   end repeat
+   return char 1 to -2 of tOut
+end Player.DrawnFolders
+
+-- Duel_Bat -> Duel.Bat: what the script's first line says ("-- Duel.Bat"), else the mesh with that folder's name
+function Player.KindOfFolder pFolder
+   global gMeshCache
+   local tLine, tKind
+   put line 1 of Shape.ReadScript(Player.UserDrawings() & "/" & pFolder & "/" & Shape.Newest(Player.UserDrawings() & "/" & pFolder)) into tLine
+   if word 1 of tLine is "--" and Shape.FolderName(word 2 to -1 of tLine) is pFolder then return word 2 to -1 of tLine
+   repeat for each line tKind in the keys of gMeshCache
+      if Shape.FolderName(tKind) is pFolder then return tKind
+   end repeat
+   return empty
+end Player.KindOfFolder
+
+-- a drawing script without its first line "-- Duel.Bat"
+function Player.DrawingBody pText, pKind
+   if word 1 of line 1 of pText is "--" and word 2 to -1 of line 1 of pText is pKind then delete line 1 of pText
+   return word 1 to -1 of pText
+end Player.DrawingBody
+
+-- what there is to start from for a kind's own script (the Shape tab): the user's last one, else the game's; empty: neither
+function Player.DrawingText pKind
+   local tFolder, tText
+   put Player.UserDrawings() & "/" & Shape.FolderName(pKind) into tFolder
+   if pKind is not empty and Shape.Newest(tFolder) is not empty then
+      put Player.DrawingBody(Shape.ReadScript(tFolder & "/" & Shape.Newest(tFolder)), pKind) into tText
+   end if
+   if tText is empty then put Player.DrawingBody(Shape.Drawing(pKind), pKind) into tText
+   return tText
+end Player.DrawingText
+
+-- true: the own script this kind has now is the one on the disk
+function Player.DrawingSaved pKind
+   local tFile
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then return false
+   put Config.Get(Player.ShapeSection(), "kind:" & pKind & "|shape") into tFile
+   if tFile begins with "script:" then
+      delete char 1 to 7 of tFile
+   else if tFile is empty then
+      put Shape.Newest(Player.UserDrawings() & "/" & Shape.FolderName(pKind)) into tFile
+   else
+      return false
+   end if
+   if tFile is empty then return false
+   set the caseSensitive to true
+   return Player.DrawingBody(Shape.ReadScript(Player.UserDrawings() & "/" & Shape.FolderName(pKind) & "/" & tFile), pKind) is Entity.GetShape("kind:" & pKind)
+end Player.DrawingSaved
+
+-------------------------------------------------------------------- Save game, Save game as... (19 Dec 2026)
+
+-- the effects, models and simple shapes are kept as they are set; what is written here is the user's own drawing scripts. Each
+-- save of a changed one is a new number, the older stay. the result: empty, or why not
+command Player.SaveGame
+   global gEntityShape, gEntityFxN
+   local tKind, tFile, tText, tN, tErr, tWhy
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then
+      Player.Message "NOT SAVED: LIB_CONFIG is not here", 4000
+      return "LIB_CONFIG is not here"
+   end if
+   put 0 into tN
+   set the caseSensitive to true
+   try
+      repeat for each key tKind in gEntityShape
+         put gEntityShape[tKind] into tText
+         if not (tText contains return) then next repeat
+         if tText is sShapeGame[tKind] or Player.DrawingSaved(tKind) then next repeat
+         put Player.DrawingWrite(tKind, tText) into tFile
+         if tFile is empty then
+            put "the file for" && tKind && "could not be written" into tWhy
+            next repeat
+         end if
+         Config.Set Player.ShapeSection(), "kind:" & tKind & "|shape", "script:" & tFile
+         add 1 to tN
+      end repeat
+   catch tErr
+      put line 1 of tErr into tWhy
+      Player.LogError tErr, "saving the game"
+   end try
+   add 1 to gEntityFxN      -- an open Entity Editor says it again: saved
+   if tWhy is not empty then
+      Player.Message "NOT SAVED: " & tWhy, 6000
+      return tWhy
+   end if
+   if tN is 0 then
+      Player.Message "SAVED: " & the uGame of me, 2500
+   else if tN is 1 then
+      Player.Message "SAVED: " & the uGame of me & ", 1 new drawing", 2500
+   else
+      Player.Message "SAVED: " & the uGame of me & "," && tN && "new drawings", 2500
+   end if
+   return empty
+end Player.SaveGame
+
+-- a new file <name>_<next number>.txt; its name, or empty
+function Player.DrawingWrite pKind, pText
+   local tFolder, tNewest, tN, tName
+   put Player.UserDrawings() & "/" & Shape.FolderName(pKind) into tFolder
+   Config.MakeFolder tFolder
+   put Shape.Newest(tFolder) into tNewest
+   set the caseSensitive to true
+   if tNewest is not empty and Player.DrawingBody(Shape.ReadScript(tFolder & "/" & tNewest), pKind) is pText then return tNewest      -- taken off and used again
+   set the caseSensitive to false
+   if not matchText(tNewest, "(?i)_([0-9]+)[.]txt$", tN) then put 0 into tN
+   set the itemDelimiter to "."
+   put toLower(Shape.FolderName(item -1 of pKind)) & "_" & format("%03d", tN + 1) & ".txt" into tName
+   put textEncode("-- " & pKind & return & pText & return, "UTF-8") into url ("binfile:" & tFolder & "/" & tName)
+   if there is a file (tFolder & "/" & tName) then return tName
+   return empty
+end Player.DrawingWrite
+
+-- the game under a name of its own, with all that is set now; the window goes on as that one. It has no copy of the game's script:
+-- game.txt says which game it is made from. pName empty: asked for in the window. the result: empty, or why not
+command Player.SaveGameAs pName
+   local tKey, tWhy, tFrom, tFolder, tFile, tSection, tLine, tErr, tTitle
+   if pName is empty then
+      Player.AskName
+      return empty
+   end if
+   put Player.NameKey(pName) into tKey
+   put Player.NameWrong(tKey) into tWhy
+   if tWhy is not empty then
+      Player.Message "NOT SAVED: " & tWhy, 5000
+      return tWhy
+   end if
+   put the uGame of me into tFrom
+   put Player.UserDrawings() into tFolder
+   try
+      Config.MakeFolder Config.GamesFolder() & "/" & tKey
+      put textEncode("name" & tab & word 1 to -1 of pName & return & "base" & tab & Player.BaseGame() & return & "from" & tab & tFrom & return & "saved" & tab & the seconds & return, "UTF-8") \
+            into url ("binfile:" & Config.GamesFolder() & "/" & tKey & "/game.txt")
+      if Config.BaseGame(tKey) is empty then
+         put "the folder could not be written:" && Config.GamesFolder() into tWhy
+         Player.Message "NOT SAVED: " & tWhy, 6000
+         return tWhy
+      end if
+      repeat for each item tSection in "effects,object,shapes"
+         Config.Clear tSection & "_" & tKey
+         repeat for each line tLine in Config.Keys(tSection & "_" & tFrom)
+            Config.Set tSection & "_" & tKey, tLine, Config.Get(tSection & "_" & tFrom, tLine)
+         end repeat
+      end repeat
+      repeat for each line tLine in Player.DrawnFolders()
+         Config.MakeFolder Config.GamesFolder() & "/" & tKey & "/Data/Scripts/Wireframe/" & tLine
+         repeat for each line tFile in files(tFolder & "/" & tLine)
+            if not (tFile ends with ".txt") then next repeat
+            put url ("binfile:" & tFolder & "/" & tLine & "/" & tFile) into url ("binfile:" & Config.GamesFolder() & "/" & tKey & "/Data/Scripts/Wireframe/" & tLine & "/" & tFile)
+         end repeat
+      end repeat
+   catch tErr
+      Player.LogError tErr, "saving the game as" && tKey
+      Player.Message "NOT SAVED: " & line 1 of tErr, 6000
+      return line 1 of tErr
+   end try
+   if the uBase of me is empty then set the uBase of me to tFrom
+   set the uGame of me to tKey
+   put the title of me into tTitle
+   replace tFrom with tKey in tTitle
+   set the title of me to tTitle
+   Player.SaveGame
+   return the result
+end Player.SaveGameAs
+
+-- the name as a folder, a file and a word on the command line can have it: My Duel -> My_Duel
+function Player.NameKey pName
+   return char 1 to 40 of Shape.FolderName(word 1 to -1 of pName)
+end Player.NameKey
+
+-- why a saved game can't have this name; empty: it can
+function Player.NameWrong pKey
+   local tFolder, tPlace
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then return "LIB_CONFIG is not here"
+   if not matchText(pKey, "[A-Za-z0-9]") then return "the name needs a letter or a digit"
+   if matchText(pKey, "(?i)^(con|prn|aux|nul|com[0-9]|lpt[0-9])$") then return "Windows keeps that name for itself"
+   set the itemDelimiter to "/"
+   put the uScriptFile of me into tFolder
+   delete item -1 of tFolder
+   repeat for each line tPlace in tFolder & return & Player.FindPlace("LIB_GAMES/Vibecode3D_Games") & return & Player.FindPlace("LIB_EDITOR/iGame3D_XT")
+      if tPlace is not empty and there is a file (tPlace & "/Vibecode3D_Play_" & pKey & ".livecodescript") then return "there is a game" && pKey
+   end repeat
+   -- capitals make no other name (a list, so it is so on every kind of disk)
+   if there is a folder Config.GamesFolder() and pKey is among the lines of folders(Config.GamesFolder()) then return pKey && "is there already"
+   return empty
+end Player.NameWrong
+
+-- a folder somewhere above the game's script; empty: none
+function Player.FindPlace pRelative
+   local tFolder
+   put the uScriptFile of me into tFolder
+   set the itemDelimiter to "/"
+   repeat while the number of items of tFolder > 1
+      delete the last item of tFolder
+      if there is a folder (tFolder & "/" & pRelative) then return tFolder & "/" & pRelative
+   end repeat
+   return empty
+end Player.FindPlace
+
+-- the name typed in the window, the game waiting (a built Game_Player has no ask window): Return saves, Escape or an empty name doesn't
+command Player.AskName
+   local tTop
+   Player.NameDone
+   Player.Message "SAVE GAME AS:  a name, then Return     (Escape: don't)", 0
+   put true into gEntTyping
+   put the height of me div 2 + 20 into tTop
+   lock messages
+   reset the templateField
+   set the backgroundColor of the templateField to "20,24,40"
+   set the foregroundColor of the templateField to "255,255,255"
+   create field "PlayerSaveName" in card 1 of me
+   reset the templateField
+   set the rect of field "PlayerSaveName" of me to the width of me div 2 - 180, tTop, the width of me div 2 + 180, tTop + 32
+   set the opaque of field "PlayerSaveName" of me to true
+   set the lockText of field "PlayerSaveName" of me to false
+   set the traversalOn of field "PlayerSaveName" of me to true
+   set the dontWrap of field "PlayerSaveName" of me to true
+   set the textSize of field "PlayerSaveName" of me to 18
+   set the script of field "PlayerSaveName" of me to "on returnInField" & return & "   Player.NameTyped the text of me" & return & "end returnInField" & return & \
+         "on enterInField" & return & "   Player.NameTyped the text of me" & return & "end enterInField"
+   unlock messages
+   set the text of field "PlayerSaveName" of me to "My" && Player.BaseGame()
+   select the text of field "PlayerSaveName" of me
+end Player.AskName
+
+-- after the field's own handler is through: it is deleted
+on Player.NameTyped pName
+   send "Player.NameTaken" && quote & Shape.FolderName(line 1 of pName) & quote to me in 10 milliseconds
+end Player.NameTyped
+
+on Player.NameTaken pName
+   Player.NameDone
+   if pName is empty then exit Player.NameTaken
+   Player.SaveGameAs pName
+end Player.NameTaken
+
+command Player.NameDone
+   if there is not a field "PlayerSaveName" of me then exit Player.NameDone
+   lock messages
+   delete field "PlayerSaveName" of me
+   unlock messages
+   put false into gEntTyping
+   Player.Message empty
+end Player.NameDone
 
 -- iGame3D XT's model makers in use, found from the game's folder (an install has them in Vibecode3D Common/Tools); false: not here
 function Player.ShapeTools
@@ -1311,6 +1640,7 @@ command Player.BuildMenu
    if sScreens then put return & Screens.OptionsMenu(the long id of me) after tText
    if sInput is true then put return & "Controls..." after tText
    if Player.HasAudio() then put return & "Sounds..." after tText
+   put return & "Save game" & return & "Save game as..." after tText
    put return & "Entities..." & return & "Console" after tText
    put return & "-" & return & "Quit" after tText
    set the text of button "PlayerMenu" of me to tText
@@ -1369,6 +1699,12 @@ on Player.MenuPick pItem
          break
       case "Controls..."
          Player.Controls
+         break
+      case "Save game"
+         Player.SaveGame
+         break
+      case "Save game as..."
+         Player.SaveGameAs
          break
       case "Entities..."
          Player.EntityEditor
@@ -1606,7 +1942,7 @@ end Player.ScreensDown
 function Player.PauseMenu
    local tFile, tMenu
    if Screens.MenuShown() then return empty
-   put Screens.MenuFile("pause", the uGame of me) into tFile
+   put Screens.MenuFile("pause", Player.BaseGame()) into tFile
    if tFile is empty then return empty
    put Screens.LoadMenu(tFile) into tMenu
    if tMenu["error"] is not empty then
@@ -1761,7 +2097,7 @@ end Player.HasAudio
 command Player.Sounds
    global bPaused
    if sRunning is true and bPaused is not true then Player.TogglePause
-   if Player.HasAudio() then Audio.Show the uGame of me
+   if Player.HasAudio() then Audio.Show Player.BaseGame()
 end Player.Sounds
 
 -------------------------------------------------------------------- LIB_INPUT (rebindable controls)
@@ -1785,7 +2121,7 @@ command Player.LoadInput
          if tData is not empty then start using stack tData      -- where the bindings are saved
       end if
       start using stack tLib
-      Input.Load the uGame of me, tFile
+      Input.Load Player.BaseGame(), tFile      -- a game saved as another keeps the keys the user gave the first
       put (the result is empty) into sInput
    catch tErr
       put false into sInput
@@ -1942,6 +2278,14 @@ on rawKeyDown pKey
    -- the note box for the AI (GameNotes, ` or F2) is open: every key is its own, Return saves it (owner, 16 Dec 2026:
    -- the pause menu took Return and the keys away from it); GameNotes closes it on Escape before this
    if Player.NoteTyping() then pass rawKeyDown
+   -- a name for "Save game as..." is typed: Escape leaves it, every other key is the field's
+   if there is a field "PlayerSaveName" of me then
+      if pKey is 65307 then
+         Player.NameDone
+         exit rawKeyDown
+      end if
+      pass rawKeyDown
+   end if
    if pKey is 65307 and Player.ConsoleTyping() then
       focus on nothing                    -- Escape in the console line: the keys go back to the game
       exit rawKeyDown
@@ -1976,7 +2320,7 @@ end escapeKey
 -- turn the play card away on Left (ISSUES 0020, Bat Duel, 23 Nov 2026). Games read arrows from the
 -- keysDown; the console line still gets them while it is typed in.
 on arrowKey pKey
-   if Player.ConsoleTyping() then pass arrowKey
+   if Player.ConsoleTyping() or there is a field "PlayerSaveName" of me then pass arrowKey
 end arrowKey
 
 -- a menu label (the "...") is found by where the click was, whatever control or card got it. Its menu pops up
