@@ -27,10 +27,9 @@ Simple shapes: a name and three numbers. Own script: the shape now as a script, 
 - Nobody has seen the tab in a real window: the layout was only tested by its messages.
 - xRay and the Python window: not run. (By reading: xRay leaves faces that are not drawn unfilled, so a lines-only model should show.)
 - iGame3D XT still has its own Skins.ModelMesh: the two should become one (the plan of the first handoff).
-- A shape over an active skin (Skins/<Game>/ACTIVE.txt): not tested.
 - A script that never ends hangs the game. V: not refreshed; an install needs nothing new (the makers are in Vibecode3D Common/Tools), not tried there.
 
 ## Tests (no window, both engines)
-entity_shape_headless 24, entity_editor_headless 119, shape_games.sh ten real games (each kind another shape, played, taken off: the same picture),
+entity_shape_headless 24, entity_shape_skin_headless 4 (a shape over a skin; off: the skin is back), entity_editor_headless 119, shape_games.sh ten real games (each kind another shape, played, taken off: the same picture),
 pick_games.sh, the regression files: the same six fail as before (t33 t34 t35 t36 t48 t85). Contract check clean.
 shape_speed_headless, alone, 60 objects a frame: box 14 ms, robot 23, car 40, a 380-line sphere about 220.
