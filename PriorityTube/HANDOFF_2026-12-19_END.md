@@ -1,7 +1,7 @@
 # HANDOFF 19 Dec 2026, end of the day (Opus): START HERE
 
 Merged and pushed on the owner's word, 19 Dec: click-to-pick, the Shape tab, drawing scripts (Bat Duel, Rock Field), Save game / Save game as...,
-the fix in xtalk_py. Post: LIB_PUBLIC/posts/2026-12-19_drawing_scripts_save_game.md. No branch is waiting.
+the fix in xtalk_py. Post: LIB_PUBLIC/posts/2026-12-19_drawing_scripts_save_game.md (discussion 31). No branch is waiting.
 How it works: LIB_EDITOR/entity_editor/README.md. Details and the owner's words: HANDOFF_2026-12-19.md, _SHAPE.md, _DRAWING.md.
 
 ## NEXT: ds-01, top of the Priority Tube (the owner: "yes put that revision plan at the top of priority tube")
