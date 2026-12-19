@@ -8,13 +8,13 @@ LIB_GAMES, xt3D_Raylib_Livecode_Bridge. Merged together and pushed on the owner'
 `effects-page` is inside it: merging `entity-editor` brings the Glow fix (ISSUES 0063) too.
 
 ## After the merge, same evening: the Object tab, BUILT on `object-tab`, waits for the owner's look
-His list: name, label, opaque, visible, disabled, showName, antialiased, lineSize, dashes, arrows, points, markers. Branch `object-tab` in LIB_EDITOR,
+The owner's list: name, label, opaque, visible, disabled, showName, antialiased, lineSize, dashes, arrows, points, markers. Branch `object-tab` in LIB_EDITOR,
 LIB_DEV, LIB_ig3d, LIB_GAMES, xt3D_Raylib_Livecode_Bridge, LIB_SYSTEM: merge together; not merged, not pushed.
 - Calls: `Entity.SetGraphic who, property, value` (and Get / Shown / Clear). Kept per game, LIB_CONFIG `object_<game>`. What each does: LIB_EDITOR/entity_editor/README.md.
 - The player: properties go into the batch signature; opaque ones into `VB_OP_n`, ordered by distance, HUD above (Player.OpaqueDraw).
 - Found: markers draw only in the polygon style, line color = hiliteColor, filling = borderColor; `opaque` does nothing on separate segments, so the
   outline is filled; a message in the editor was wiped within a quarter second ("copied"): now it stays 3 seconds.
-- Tests, both engines: entity_editor 75, entity_graphic 20, entity_effects 20. The 46 files: the same six fail as below.
+- Tests, both engines: entity_editor 78 (with letters typed into Label), entity_graphic 20, entity_effects 20. The 46 files: the same six fail as below.
 - Not seen in a real window. V: not refreshed.
 
 ## What is there
