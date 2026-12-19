@@ -64,6 +64,8 @@ local sFxAny, sFxSigs, sFxSigGlow, sFxSeen   -- ef-01: the worked out signatures
                                              -- gEntityFxN they were worked out for
 local sFxGame                                -- the effects the game's own script set when it started (Reset goes back to them)
 local sFxSlot, sFxSlotKey, sFxCount          -- which "VB_FX_n" graphic a batch with effects has
+local sGfxGame                               -- the same as sFxGame for Entity.SetGraphic (the Entity Editor's Object tab)
+local sOpKey, sOpCount                       -- what each "VB_OP_n" graphic is styled for (Player.OpaqueDraw)
 local sGlowUser                              -- true: the user's own Glow (the Screen page) is on
 local sEdFrom, sEdLoc                        -- the Entity Editor: what it was opened from (play, pause, menu), where this window was
 local sSmooth, sEffects   -- s1-17: the Screen page's Antialias (the view's lines smoothed) and Effects (particles); empty = on
@@ -100,6 +102,7 @@ on Player.Start pNoScreen
    Player.ApplyHiding
    Player.ApplyLook
    Entity.ClearEffects
+   Entity.ClearGraphic
    try
       Vibe.Begin Player.ViewRect()
       dispatch "Game.OnStart" to card 1 of me
@@ -415,8 +418,8 @@ end Player.LogError
 
 -- every scene object's edges, then the particles, weapon lines and HUD, batched by colour
 command Player.Draw
-   local tBuf, tLine, tKey, tG, tCol, tUsed, i, tFx, tGlow, tSig, tFxBuf
-   global gEntityFx, gEntityFxN
+   local tBuf, tLine, tKey, tG, tCol, tUsed, i, tFx, tGlow, tSig, tFxBuf, tSolid, tSolidKey, tTop
+   global gEntityFx, gEntityGfx, gEntityFxN
    Render.BeginFrame
    -- ef-01: objects with effects go into batches of their own, "r,g,b|signature"
    put Player.FxGlowNow() into tGlow
@@ -424,7 +427,7 @@ command Player.Draw
       put tGlow into sFxSigGlow
       put gEntityFxN into sFxSeen
       put empty into sFxSigs
-      put (the keys of gEntityFx is not empty) into sFxAny
+      put (the keys of gEntityFx is not empty or the keys of gEntityGfx is not empty) into sFxAny
    end if
    put (sFxAny is true or tGlow is not empty) into tFx
    set the itemDel to comma
@@ -435,13 +438,27 @@ command Player.Draw
       put item 1 to 3 of Vibe.Color(tG) into tCol
       if tFx then
          put Player.FxSig(word 1 of tLine, tKey, tGlow) into tSig
-         if tSig is not empty then put "|" & tSig after tCol
+         if tSig is not empty then
+            if tSig is "hidden" then next repeat
+            put "|" & tSig after tCol
+            -- a name, an arrow, a filling: one object, one graphic
+            if tSig contains "solo:" then
+               put "|id:" & tKey after tCol
+               if tSig contains "opaque:" then
+                  put tCol into tSolidKey[tKey]
+                  get Xform.Object(tKey)
+                  put item 12 of it & comma & item 10 to 11 of it && tKey && word 1 of tLine & return after tSolid
+               end if
+            end if
+         end if
       end if
       RenderMeshInto word 1 of tLine, tKey, tCol, tBuf, true
    end repeat
-   Player.DrawFlat "particles", tFx, tGlow, tBuf
-   Player.DrawFlat "shots", tFx, tGlow, tBuf
-   Player.DrawFlat "words", tFx, tGlow, tBuf
+   -- with opaque objects the sparks, the laser and the HUD go into graphics above them
+   put (tSolid is not empty) into tTop
+   Player.DrawFlat "particles", tFx, tGlow, tBuf, tTop
+   Player.DrawFlat "shots", tFx, tGlow, tBuf, tTop
+   Player.DrawFlat "words", tFx, tGlow, tBuf, tTop
    if sFrames mod 30 is 0 then Player.Background
    lock screen
    put 0 into tUsed
@@ -458,13 +475,19 @@ command Player.Draw
    repeat with i = tUsed + 1 to sGfxCount
       if the points of graphic ("VB_" & i) is not empty then set the points of graphic ("VB_" & i) to empty
    end repeat
+   if tTop or sOpCount > 0 then Player.OpaqueDraw tFxBuf, tSolid, tSolidKey
    if tFx or sFxCount > 0 then Player.FxDraw tFxBuf
    unlock screen
 end Player.Draw
 
 -- the sparks, the laser or the HUD's letters into the batches, by colour and by their own effects
-command Player.DrawFlat pWho, pFx, pGlow, @pBuf
+command Player.DrawFlat pWho, pFx, pGlow, @pBuf, pTop
    local tOut, tName, tCol, tSig
+   if pFx then put Player.FxSig(empty, pWho, pGlow) into tSig
+   if tSig is "hidden" then exit Player.DrawFlat
+   if tSig contains "solo:" then put "|id:" & toUpper(pWho) after tSig
+   if pTop then put "|top:" & pWho after tSig
+   if char 1 of tSig is "|" then delete char 1 of tSig
    switch pWho
       case "particles"
          if sEffects is not false then Particles.Render tOut
@@ -476,7 +499,6 @@ command Player.DrawFlat pWho, pFx, pGlow, @pBuf
          HUD.Render tOut
          break
    end switch
-   if pFx then put Player.FxSig(empty, pWho, pGlow) into tSig
    set the itemDelimiter to comma
    repeat for each key tName in tOut
       if tOut[tName] is empty then next repeat
@@ -502,12 +524,18 @@ function Player.Graphic pN, pPool
       set the antialiased of graphic tName to (sSmooth is not false)
       set the rect of graphic tName to Player.ViewRect()
       set the layer of graphic tName to 1
+      if pPool is "VB_OP_" then set the layer of graphic tName to Player.OpaqueLayer()
       unlock messages
-      if pPool is "VB_" then
-         put max(sGfxCount, pN) into sGfxCount
-      else
-         put max(sFxCount, pN) into sFxCount
-      end if
+      switch pPool
+         case "VB_"
+            put max(sGfxCount, pN) into sGfxCount
+            break
+         case "VB_OP_"
+            put max(sOpCount, pN) into sOpCount
+            break
+         default
+            put max(sFxCount, pN) into sFxCount
+      end switch
    end if
    return tName
 end Player.Graphic
@@ -533,9 +561,10 @@ end Player.Background
 
 -- what the user saved for this game, over what its script set
 command Player.FxLoad
-   global gEntityFx
+   global gEntityFx, gEntityGfx
    local tErr, tKey, tSection
    put gEntityFx into sFxGame
+   put gEntityGfx into sGfxGame
    put false into sGlowUser
    if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.FxLoad
    try
@@ -544,6 +573,10 @@ command Player.FxLoad
       set the itemDelimiter to "|"
       repeat for each line tKey in Config.Keys(tSection)
          Entity.SetEffect item 1 of tKey, item 2 of tKey, Config.Get(tSection, tKey)
+      end repeat
+      put Player.GfxSection() into tSection
+      repeat for each line tKey in Config.Keys(tSection)
+         Entity.SetGraphic item 1 of tKey, item 2 of tKey, Config.Get(tSection, tKey)
       end repeat
    catch tErr
       Player.LogError tErr, "reading the saved effects"
@@ -575,6 +608,32 @@ command Player.FxReset
    if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Clear Player.FxSection()
    Player.Redraw
 end Player.FxReset
+
+-- the same three for the Object tab's properties (Entity.SetGraphic): LIB_CONFIG section "object_<game>"
+function Player.GfxSection
+   return "object_" & the uGame of me
+end Player.GfxSection
+
+command Player.GfxKeep pWho, pProp
+   local tP
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.GfxKeep
+   if pProp is empty then put Graphic.Names() into pProp
+   set the caseSensitive to true
+   set the itemDelimiter to comma
+   repeat for each item tP in pProp
+      if (Config.Get(Player.GfxSection(), pWho & "|" & tP) & "|") is not (Entity.GetGraphic(pWho, tP) & "|") then
+         Config.Set Player.GfxSection(), pWho & "|" & tP, Entity.GetGraphic(pWho, tP)
+      end if
+   end repeat
+end Player.GfxKeep
+
+command Player.GfxReset
+   global gEntityGfx
+   Entity.ClearGraphic
+   put sGfxGame into gEntityGfx
+   if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Clear Player.GfxSection()
+   Player.Redraw
+end Player.GfxReset
 
 -- the Effects page of 18 Dec kept "glow 75", "size 12", "color white" ...: turned once into whole effects
 command Player.FxNewWay pSection
@@ -631,14 +690,15 @@ function Player.FxGlowNow
          round(View.Get("glowSize") + 0) & ";spread=" & max(0, round(View.Get("glowSpread") + 0))
 end Player.FxGlowNow
 
+-- (effects first, then what Entity.SetGraphic set: Graphic.Sig; "hidden": not drawn at all)
 -- the signature of an object (its kind and id) or of "words", "shots", "particles" (no kind), worked out once a kind, and
 -- once an object with effects of its own. pGlow: Player.FxGlowNow()
 function Player.FxSig pKind, pKey, pGlow
-   global gEntityFx
+   global gEntityFx, gEntityGfx
    local tWho, tE, tV, tOut
    if pKind is empty then
       put pKey into tWho
-   else if gEntityFx["object:" & pKey] is an array then
+   else if gEntityFx["object:" & pKey] is an array or gEntityGfx["object:" & pKey] is an array then
       put "object:" & pKey into tWho
    else
       put "kind:" & pKind into tWho
@@ -653,6 +713,12 @@ function Player.FxSig pKind, pKey, pGlow
       if tV is empty and tE is "outerGlow" and not Player.FxGlowOff(tWho, pKind) then put pGlow into tV
       if tV is not empty then put tE & ":" & tV & "|" after tOut
    end repeat
+   put Graphic.Sig(tWho) into tV
+   if tV is "hidden" then
+      put "hidden" into sFxSigs[tWho]
+      return "hidden"
+   end if
+   if tV is not empty then put tV & "|" after tOut
    if tOut is empty then
       put "none" into sFxSigs[tWho]
       return empty
@@ -714,6 +780,7 @@ command Player.FxStyle pG, pKey
       put char tAt + 1 to -1 of tOne into tHave[char 1 to tAt - 1 of tOne]
    end repeat
    set the foregroundColor of pG to tCol
+   Player.GfxStyle pG, tCol, tHave
    put Effect.Array(tHave["blendLevel"]) into tA
    set the blendLevel of pG to tA["level"] + 0
    set the itemDelimiter to comma
@@ -728,6 +795,166 @@ command Player.FxStyle pG, pKey
       set the tE of pG to tA
    end repeat
 end Player.FxStyle
+
+-- the Object tab's properties on a graphic; pHave[property] as Graphic.Sig wrote them, what is not there gets its standard (the
+-- graphic may have been another batch's). Markers need the polygon style (a line shows none) and have colours of their own.
+command Player.GfxStyle pG, pCol, @pHave
+   local tP, tV
+   set the itemDelimiter to comma
+   if pHave["markerDrawn"] is true then
+      if the style of pG is not "polygon" then set the style of pG to "polygon"
+      set the markerPoints of pG to replaceText("-2,-2 2,-2 2,2 -2,2 -2,-2", space, return)
+      set the hiliteColor of pG to pCol
+      set the borderColor of pG to pCol
+   else
+      if the style of pG is not "line" then set the style of pG to "line"
+   end if
+   repeat for each item tP in "disabled,showName,startArrow,endArrow,markerDrawn,markerFilled,lineSize,markerLineSize"
+      put pHave[tP] into tV
+      if tV is empty then put Graphic.Standard(tP) into tV
+      if the tP of pG is not tV then set the tP of pG to tV
+   end repeat
+   put pHave["antialiased"] into tV
+   if tV is empty then put (sSmooth is not false) into tV
+   set the antialiased of pG to tV
+   put pHave["dashes"] into tV
+   if tV is "none" then put empty into tV
+   set the dashes of pG to tV
+   if pHave["showName"] is true then
+      if pHave["label"] is empty then
+         put pHave["id"] into tV
+      else
+         get binaryEncode("H*", pHave["label"])
+         put textDecode(it, "UTF-8") into tV
+      end if
+      set the caseSensitive to true
+      if the label of pG is not tV then set the label of pG to tV
+   end if
+end Player.GfxStyle
+
+-- opaque: the object's outline on the screen, filled in the background colour, below its own lines and above what is further
+-- away. The "VB_OP_n" graphics lie above the others, VB_OP_1 on top. In order: the furthest object's filling, its lines, the next one's ...
+-- then the sparks, the laser and the HUD. The plain lines of a nearer object that is NOT opaque are covered too: only opaque ones
+-- are in order of distance (a graphic for every object of a game would be slow).
+--   pBuf: the batches with a signature (what is drawn here is taken out)   pPlaces: a line each: "z,x,y id mesh", as the camera
+--   sees it   pKeys[id]: its batch
+command Player.OpaqueDraw @pBuf, pPlaces, @pKeys
+   local tLine, n, tKey, tBack, tWho, tFar, tMesh, i, tKeys, tPoints
+   put 0 into n
+   put sBG into tBack
+   if tBack is empty then put "0,0,0" into tBack
+   set the itemDelimiter to comma
+   sort lines of pPlaces descending numeric by item 1 of each
+   repeat for each line tLine in pPlaces
+      put pKeys[word 2 of tLine] into tKey
+      if pBuf[tKey] is empty then next repeat         -- out of sight
+      put word 1 of tLine into tFar
+      put sqrt(item 1 of tFar ^ 2 + item 2 of tFar ^ 2 + item 3 of tFar ^ 2) into tFar
+      put Vibe.Mesh(word 3 of tLine) into tMesh
+      if tFar > tMesh["radius"] + 0 then              -- from inside it nothing is filled
+         add 1 to n
+         put tBack & "|fill" into tKeys[n]
+         put Player.Outline(pBuf[tKey]) into tPoints[n]
+      end if
+      add 1 to n
+      put tKey into tKeys[n]
+      put pBuf[tKey] into tPoints[n]
+      delete variable pBuf[tKey]
+   end repeat
+   repeat for each item tWho in "particles,shots,words"
+      if pPlaces is empty then exit repeat
+      repeat for each line tKey in the keys of pBuf
+         if not (tKey ends with ("|top:" & tWho)) then next repeat
+         add 1 to n
+         put tKey into tKeys[n]
+         put pBuf[tKey] into tPoints[n]
+         delete variable pBuf[tKey]
+      end repeat
+   end repeat
+   repeat with i = 1 to n
+      -- VB_OP_1, the top one, first: a new graphic is put below the ones there are
+      Player.OpaqueSet i, tKeys[n - i + 1], tPoints[n - i + 1]
+   end repeat
+   repeat with i = n + 1 to sOpCount
+      if there is a graphic ("VB_OP_" & i) and the points of graphic ("VB_OP_" & i) is not empty then set the points of graphic ("VB_OP_" & i) to empty
+   end repeat
+end Player.OpaqueDraw
+
+command Player.OpaqueSet pN, pKey, pPoints
+   local tG
+   put Player.Graphic(pN, "VB_OP_") into tG
+   -- the same look as the last frame's, whoever it is now: not styled again (the id counts only where it is written)
+   if not (pKey contains "|showName:true") and pKey contains "|id:" then delete char offset("|id:", pKey) to -1 of pKey
+   if sOpKey[pN] is not pKey then
+      put pKey into sOpKey[pN]
+      if pKey ends with "|fill" then
+         Player.FxStyle the long id of graphic tG, char 1 to -6 of pKey
+         set the style of graphic tG to "polygon"
+         set the backgroundColor of graphic tG to the foregroundColor of graphic tG
+         set the opaque of graphic tG to true
+      else
+         set the opaque of graphic tG to false
+         Player.FxStyle the long id of graphic tG, pKey
+      end if
+   end if
+   set the points of graphic tG to pPoints
+end Player.OpaqueSet
+
+-- the layer of a new "VB_OP_n": just above the view's other graphics, so below the ones made before it (VB_OP_1 stays the top
+-- one) and below the menu, the messages and whatever else lies over the view
+function Player.OpaqueLayer
+   local i, tTop
+   put 0 into tTop
+   repeat with i = 1 to max(sGfxCount, sFxCount)
+      if there is a graphic ("VB_" & i) then put max(tTop, the layer of graphic ("VB_" & i)) into tTop
+      if there is a graphic ("VB_FX_" & i) then put max(tTop, the layer of graphic ("VB_FX_" & i)) into tTop
+   end repeat
+   return max(1, tTop)
+end Player.OpaqueLayer
+
+-- the line drawn round all these points (their convex hull), closed
+function Player.Outline pPoints
+   local tLine, tSeen, tAll, tX, tY, i, n, k, tPass, tOut, tLow
+   set the itemDelimiter to comma
+   filter pPoints without empty
+   repeat for each line tLine in pPoints
+      put true into tSeen[tLine]
+   end repeat
+   put the keys of tSeen into tAll
+   if the number of lines of tAll < 3 then return empty
+   sort lines of tAll numeric by item 2 of each
+   sort lines of tAll numeric by item 1 of each
+   put 0 into k
+   repeat with tPass = 1 to 2
+      put k + 1 into tLow
+      put 0 into n
+      repeat for each line tLine in tAll
+         repeat while k > tLow
+            if (tX[k] - tX[k-1]) * (item 2 of tLine - tY[k-1]) - (tY[k] - tY[k-1]) * (item 1 of tLine - tX[k-1]) > 0 then exit repeat
+            subtract 1 from k
+         end repeat
+         add 1 to k
+         put item 1 of tLine into tX[k]
+         put item 2 of tLine into tY[k]
+      end repeat
+      if tPass is 1 then
+         sort lines of tAll descending numeric by item 2 of each
+         sort lines of tAll descending numeric by item 1 of each
+      end if
+   end repeat
+   repeat with i = 1 to k
+      put tX[i] & comma & tY[i] & return after tOut
+   end repeat
+   return tOut & tX[1] & comma & tY[1]
+end Player.Outline
+
+-- an object's points on the screen now, as its graphic has them (the Entity Editor's Object tab); empty: out of sight
+function Player.FxPoints pId
+   local tMesh
+   put Entity.Get(pId, "mesh") into tMesh
+   if tMesh is empty then return empty
+   return RenderMeshPoints(tMesh, pId)
+end Player.FxPoints
 
 -- the kinds of object in the game now, a line each: mesh tab how many / the objects of one kind
 function Player.FxKinds
@@ -1147,8 +1374,11 @@ on Screens.Setting pKey, pStep
                if there is a graphic ("VB_" & i) of me then set the antialiased of graphic ("VB_" & i) of me to sSmooth
             end repeat
             repeat with i = 1 to sFxCount
+               -- one that has its own (the Object tab) keeps it
+               if sFxSlotKey[i] contains "|antialiased:" then next repeat
                if there is a graphic ("VB_FX_" & i) of me then set the antialiased of graphic ("VB_FX_" & i) of me to sSmooth
             end repeat
+            put empty into sOpKey            -- the opaque ones are styled again when drawn
          else
             put (sEffects is false) into sEffects
          end if
