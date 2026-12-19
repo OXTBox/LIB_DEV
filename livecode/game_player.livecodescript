@@ -41,7 +41,7 @@
 ## <Prefix>.StartLevel), uLevels (count, 0 = no level menu), uQuitOnClose, uBase (the game uGame is made from, when
 ## the user saved it under a name of its own with ... > Save game as...; else the same as uGame, or empty).
 ## Drawing scripts (19 Dec 2026): a game may keep them in <its script's folder>/<Game>/Data/Scripts/Wireframe/<Kind_Name>/ and
-## ask for them with Mesh.Drawn. The user's own, over those: Documents/My Games/Vibecode3D/Games/<Game>/Data/Scripts/Wireframe/,
+## ask for them with Mesh.Drawn. The user's own, over those: Documents/Vibecode3D/Data/Games/<Game>/Data/Scripts/Wireframe/,
 ## looked for at every start, written by ... > Save game. The game's own files are never written.
 ######################################################################################
 
@@ -96,6 +96,7 @@ on Player.Start pNoScreen
    Player.LoadScreens
    Player.ScreensDown
    Player.ApplyOptions
+   Player.LookTake
    if sLoad then
       -- a game still open (Reset): its last level goes into the play record as left
       Loading.Host the long id of card 1 of me, the uPrefix of me, Player.ViewRect(), the uGame of me
@@ -819,8 +820,8 @@ end Player.DrawingSaved
 
 -------------------------------------------------------------------- Save game, Save game as... (19 Dec 2026)
 
--- the effects, models and simple shapes are kept as they are set; what is written here is the user's own drawing scripts. Each
--- save of a changed one is a new number, the older stay. the result: empty, or why not
+-- the effects, models and simple shapes are kept as they are set, in the user's settings. What is written here can go to another
+-- computer: the user's own drawing scripts (each save of a changed one is a new number, the older stay) and those settings (look.txt). the result: empty, or why not
 command Player.SaveGame
    global gEntityShape, gEntityFxN
    local tKind, tFile, tText, tN, tErr, tWhy
@@ -843,6 +844,7 @@ command Player.SaveGame
          Config.Set Player.ShapeSection(), "kind:" & tKind & "|shape", "script:" & tFile
          add 1 to tN
       end repeat
+      if tWhy is empty and not Player.LookWrite() then put "look.txt could not be written in" && Config.GamesFolder() into tWhy
    catch tErr
       put line 1 of tErr into tWhy
       Player.LogError tErr, "saving the game"
@@ -861,6 +863,52 @@ command Player.SaveGame
    end if
    return empty
 end Player.SaveGame
+
+-- look.txt: the settings of this game that make its look, "section<tab>key<tab>value" a line. "look_<game>" in the settings knows
+-- the file last written or taken, so that only one from somewhere else is taken. true: written, or there is nothing to write
+function Player.LookWrite
+   local tSection, tKey, tText, tFolder
+   repeat for each item tSection in "effects,object,shapes,neon"
+      repeat for each line tKey in Config.Keys(tSection & "_" & the uGame of me)
+         put tSection & tab & tKey & tab & Config.Get(tSection & "_" & the uGame of me, tKey) & return after tText
+      end repeat
+   end repeat
+   put Config.GamesFolder() & "/" & the uGame of me into tFolder
+   if tText is empty and there is not a file (tFolder & "/look.txt") then return true
+   Config.MakeFolder tFolder
+   put "# the look of" && the uGame of me & ": section, key, value" & return before tText
+   put textEncode(tText, "UTF-8") into url ("binfile:" & tFolder & "/look.txt")
+   if the result is not empty or there is not a file (tFolder & "/look.txt") then return false
+   Config.Set "look_" & the uGame of me, "file", Player.LookMark()
+   return true
+end Player.LookWrite
+
+-- a look.txt that came from another computer: its lines go into the settings, once; what it says nothing of stays
+command Player.LookTake
+   local tLine, tMark, tErr
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.LookTake
+   try
+      put Player.LookMark() into tMark
+      if tMark is empty or tMark is Config.Get("look_" & the uGame of me, "file") then exit Player.LookTake
+      set the itemDelimiter to tab
+      repeat for each line tLine in Shape.ReadScript(Config.GamesFolder() & "/" & the uGame of me & "/look.txt")
+         if item 1 of tLine is not among the words of "effects object shapes neon" or item 2 of tLine is empty then next repeat
+         Config.Set item 1 of tLine & "_" & the uGame of me, item 2 of tLine, item 3 to -1 of tLine
+      end repeat
+      Config.Set "look_" & the uGame of me, "file", tMark
+   catch tErr
+      Player.LogError tErr, "reading look.txt"
+   end try
+end Player.LookTake
+
+-- tells one look.txt from another; empty: there is none
+function Player.LookMark
+   local tFile, tHex
+   put Config.GamesFolder() & "/" & the uGame of me & "/look.txt" into tFile
+   if there is not a file tFile then return empty
+   get binaryDecode("H*", md5Digest(url ("binfile:" & tFile)), tHex)
+   return tHex
+end Player.LookMark
 
 -- a new file <name>_<next number>.txt; its name, or empty
 function Player.DrawingWrite pKind, pText

@@ -1,6 +1,17 @@
-# HANDOFF 19 Dec 2026, third (Opus): drawing scripts apart from the game, Bat Duel first
+# HANDOFF 19 Dec 2026, third (Opus): drawing scripts apart from the game: Bat Duel, Rock Field
 
-Branch `drawing-scripts` in LIB_ig3d, xt3D_Raylib_Livecode_Bridge, LIB_DEV, LIB_EDITOR, LIB_GAMES, LIB_CONFIG, LIB_PUBLIC, LIB_SYSTEM, checked
+**`drawing-scripts` MERGED 19 Dec on his word, not pushed. Rock Field is on branch `rock-field-drawing` (LIB_GAMES, LIB_PUBLIC, LIB_EDITOR), waits for
+his look.** He has used Save game as... in the real window (BatDuelPrism, his own ball) and built GAME_Browser again himself.
+
+## His rule for folders, 19 Dec
+"Documents/My Games/Vibecode3D/Games/<Game> for user/player/game state/logging/saved game (state)/temp type files, ie, there's no file requestor
+choosing a path and/or it's not a core requirement of he app. Documents/Vibecode3D/Data/Games/ for what would be deployable to other computers,
+and/or minimally collected from and easily merged with a previous install."
+Done: drawings, saved games and look.txt are in Documents/Vibecode3D/Data/Games/<Game>/ (Config.GamesFolder); settings stay in My Games. His
+BatDuelPrism was moved there. Not changed: the loading screen keeps a game's last.state in My Games/Vibecode3D/<Game>/, not .../Games/<Game>/;
+LIB_DATA's own root is still Documents/Data.
+
+Was branch `drawing-scripts` in LIB_ig3d, xt3D_Raylib_Livecode_Bridge, LIB_DEV, LIB_EDITOR, LIB_GAMES, LIB_CONFIG, LIB_PUBLIC, LIB_SYSTEM, checked
 out in the real folders. Merge them together. `shape-tab` is merged (19 Dec, his word). NOTHING of 19 Dec is pushed: click-to-pick, shape-tab, this.
 
 ## The owner's words
@@ -15,8 +26,6 @@ out in the real folders. Merge them together. `shape-tab` is merged (19 Dec, his
   GAME_Browser.livecode holds a script built 18 Nov: it lists them only after tools/build_game_browser.lc is run again (not done).
 
 ## Decided by me, to tell or ask him
-- THE FOLDER: Documents/My Games/Vibecode3D/Games/<Game>/, beside the settings. His words of 18 Nov (LIB_PUBLIC/install/LAYOUT.md): saves in
-  Documents/My Games/<Game>/, game edits in Documents/Vibecode3D/Data/Games/. Asked 19 Dec; one function to change: Config.GamesFolder.
 - A saved script, or any file put in that folder, now runs at every start. Never text from the settings file.
 - A saved game holds no copy of the script, only which game it is made from: it gets that game's fixes. Changing the RULES of a copy
   needs a copy of the script: not there.
