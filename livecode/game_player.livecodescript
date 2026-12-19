@@ -1077,6 +1077,28 @@ on Player.EntityEditorGone
    put empty into sEdFrom
 end Player.EntityEditorGone
 
+-- true while a click on the game picks an object for the Entity Editor: it is open, the game stands still, no menu over it.
+-- While the game plays the click is the game's own (Game.OnClick)
+function Player.PicksObjects
+   if sRunning is not true or bPaused is not true or Player.Loading() then return false
+   if there is not a stack "Entity_Editor" then return false
+   if the uOpen of stack "Entity_Editor" is not true then return false
+   if sScreens and Screens.MenuShown() then return false
+   return true
+end Player.PicksObjects
+
+command Player.PickAt pX, pY
+   local tIds, tErr
+   if not Player.PicksObjects() then exit Player.PickAt
+   Player.UseMe
+   try
+      put Scene.ObjectsAt(pX, pY) into tIds
+      dispatch "Ent.PickFrom" to stack "Entity_Editor" with tIds, pX, pY
+   catch tErr
+      Player.LogError tErr, "picking an object in the game"
+   end try
+end Player.PickAt
+
 -- the editor's "Play" / "Hold still": without the plain PAUSED message over the picture
 on Player.EditorPlay
    if sRunning is not true or Player.Loading() then exit Player.EditorPlay
@@ -1906,6 +1928,11 @@ on mouseUp pButton
    end if
    if the short name of the target begins with "PlayerCon" then exit mouseUp   -- the console's own
    if Player.ConsoleTyping() then focus on nothing      -- a click on the game: the keys back to it
+   if Player.PicksObjects() then
+      -- the Entity Editor is open and the game stands still: the click picks the object there
+      if pButton is 1 then Player.PickAt the mouseH, the mouseV
+      exit mouseUp
+   end if
    if sRunning is not true or bPaused is true or Player.Loading() then exit mouseUp
    Player.UseMe
    dispatch "Game.OnClick" to card 1 of me with the mouseH, the mouseV, pButton
