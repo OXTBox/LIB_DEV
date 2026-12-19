@@ -64,6 +64,8 @@ local sFxAny, sFxSigs, sFxSigGlow, sFxSeen   -- ef-01: the worked out signatures
                                              -- gEntityFxN they were worked out for
 local sFxGame                                -- the effects the game's own script set when it started (Reset goes back to them)
 local sFxSlot, sFxSlotKey, sFxCount          -- which "VB_FX_n" graphic a batch with effects has
+local sSwapsMine                             -- true once this game has started: gMeshSwaps is about it
+local sShapeGame                             -- the same for Entity.SetShape (the Shape tab)
 local sGfxGame                               -- the same as sFxGame for Entity.SetGraphic (the Entity Editor's Object tab)
 local sOpKey, sOpCount                       -- what each "VB_OP_n" graphic is styled for (Player.OpaqueDraw)
 local sGlowUser                              -- true: the user's own Glow (the Screen page) is on
@@ -79,7 +81,7 @@ end preOpenStack
 
 -- pNoScreen true: the caller puts up the loading screen itself (Player.GoLevel)
 on Player.Start pNoScreen
-   local tErr
+   local tErr, tSwaps
    Player.StopTimer
    Player.UseMe
    put false into bStill
@@ -103,6 +105,12 @@ on Player.Start pNoScreen
    Player.ApplyLook
    Entity.ClearEffects
    Entity.ClearGraphic
+   -- the swaps seen so far stay known at a new level and at Reset (the Shape tab locks those kinds); another game starts with none
+   global gMeshSwaps
+   if sSwapsMine is true then put gMeshSwaps into tSwaps
+   Shape.Begin
+   put tSwaps into gMeshSwaps
+   put true into sSwapsMine
    try
       Vibe.Begin Player.ViewRect()
       dispatch "Game.OnStart" to card 1 of me
@@ -561,10 +569,11 @@ end Player.Background
 
 -- what the user saved for this game, over what its script set
 command Player.FxLoad
-   global gEntityFx, gEntityGfx
+   global gEntityFx, gEntityGfx, gEntityShape
    local tErr, tKey, tSection
    put gEntityFx into sFxGame
    put gEntityGfx into sGfxGame
+   put gEntityShape into sShapeGame
    put false into sGlowUser
    if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.FxLoad
    try
@@ -577,6 +586,14 @@ command Player.FxLoad
       put Player.GfxSection() into tSection
       repeat for each line tKey in Config.Keys(tSection)
          Entity.SetGraphic item 1 of tKey, item 2 of tKey, Config.Get(tSection, tKey)
+      end repeat
+      put Player.ShapeSection() into tSection
+      if Config.Keys(tSection) is not empty then get Player.ShapeTools()
+      set the itemDelimiter to "|"
+      repeat for each line tKey in Config.Keys(tSection)
+         -- names and numbers only: a script is never run from the disk
+         if not Player.ShapeKept(Config.Get(tSection, tKey)) then next repeat
+         Entity.SetShape item 1 of tKey, Config.Get(tSection, tKey)
       end repeat
    catch tErr
       Player.LogError tErr, "reading the saved effects"
@@ -634,6 +651,58 @@ command Player.GfxReset
    if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Clear Player.GfxSection()
    Player.Redraw
 end Player.GfxReset
+
+-- the Shape tab (Entity.SetShape): LIB_CONFIG section "shapes_<game>", key "kind:Rock|shape". Made models and simple shapes; a script
+-- of the user's is not kept (the owner, 19 Dec 2026: with the games' rewrite)
+function Player.ShapeSection
+   return "shapes_" & the uGame of me
+end Player.ShapeSection
+
+function Player.ShapeKept pShape
+   set the itemDelimiter to ":"
+   return item 1 of pShape is among the words of "gen box prism pyramid sphere" and not (pShape contains return)
+end Player.ShapeKept
+
+command Player.ShapeKeep pWho
+   local tShape
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.ShapeKeep
+   put Entity.GetShape(pWho) into tShape
+   if not Player.ShapeKept(tShape) then put empty into tShape
+   if Config.Get(Player.ShapeSection(), pWho & "|shape") is not tShape then Config.Set Player.ShapeSection(), pWho & "|shape", tShape
+end Player.ShapeKeep
+
+-- no shape of the user's is left, saved ones too; those of the game's own script are back
+command Player.ShapeReset
+   local tKind
+   if "LIB_CONFIG" is among the lines of the stacksInUse then Config.Clear Player.ShapeSection()
+   Entity.ClearShape
+   repeat for each key tKind in sShapeGame
+      Entity.SetShape "kind:" & tKind, sShapeGame[tKind]
+   end repeat
+   Player.Redraw
+end Player.ShapeReset
+
+-- iGame3D XT's model makers in use, found from the game's folder (an install has them in Vibecode3D Common/Tools); false: not here
+function Player.ShapeTools
+   local tName, tFile, tErr
+   repeat for each item tName in "v3d_props,v3d_buildings,v3d_figures"
+      if tName is among the lines of the stacksInUse then next repeat
+      put Player.FindLib("LIB_EDITOR/iGame3D_XT/Tools/" & tName & ".livecodescript") into tFile
+      if tFile is empty then put Player.FindLib("Tools/" & tName & ".livecodescript") into tFile
+      if tFile is empty then return false
+      try
+         start using stack tFile
+      catch tErr
+         return false
+      end try
+   end repeat
+   return true
+end Player.ShapeTools
+
+-- true when the game's script gives objects another mesh while it plays
+function Player.SwapsShapes
+   return the script of card 1 of me contains "Entity.SetMesh"
+end Player.SwapsShapes
 
 -- the Effects page of 18 Dec kept "glow 75", "size 12", "color white" ...: turned once into whole effects
 command Player.FxNewWay pSection
