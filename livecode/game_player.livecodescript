@@ -904,7 +904,7 @@ command Player.SaveGameAs pName
          Player.Message "NOT SAVED: " & tWhy, 6000
          return tWhy
       end if
-      repeat for each item tSection in "effects,object,shapes"
+      repeat for each item tSection in "effects,object,shapes,neon"      -- neon: a glow of its own (LIB_SCREENS)
          Config.Clear tSection & "_" & tKey
          repeat for each line tLine in Config.Keys(tSection & "_" & tFrom)
             Config.Set tSection & "_" & tKey, tLine, Config.Get(tSection & "_" & tFrom, tLine)
@@ -928,8 +928,34 @@ command Player.SaveGameAs pName
    replace tFrom with tKey in tTitle
    set the title of me to tTitle
    Player.SaveGame
-   return the result
+   put the result into tWhy
+   Player.BuildMenu
+   return tWhy
 end Player.SaveGameAs
+
+-- this game and those saved from it, one a line; empty: none was saved
+function Player.Versions
+   local tLine, tOut
+   if not ("LIB_CONFIG" is among the lines of the stacksInUse) then return empty
+   set the itemDelimiter to tab
+   repeat for each line tLine in Config.SavedGames()
+      if item 2 of tLine is Player.BaseGame() then put return & item 1 of tLine after tOut
+   end repeat
+   if tOut is empty then return empty
+   return Player.BaseGame() & tOut
+end Player.Versions
+
+-- another of them in this window, from its start (they share the script)
+command Player.OpenVersion pName
+   local tTitle
+   if pName is not among the lines of Player.Versions() then exit Player.OpenVersion
+   if the uBase of me is empty then set the uBase of me to the uGame of me
+   put the title of me into tTitle
+   replace (the uGame of me) with pName in tTitle
+   set the title of me to tTitle
+   set the uGame of me to pName
+   Player.Start
+end Player.OpenVersion
 
 -- the name as a folder, a file and a word on the command line can have it: My Duel -> My_Duel
 function Player.NameKey pName
@@ -1587,7 +1613,7 @@ function Player.MenuInk
 end Player.MenuInk
 
 command Player.BuildMenu
-   local tText, i
+   local tText, i, tSaved
    if there is not a button "PlayerMenu" of me then
       -- the real menu: hidden, the theme's look; its words are coloured for the engine when it pops (Player.MenuOpen)
       lock messages
@@ -1641,6 +1667,13 @@ command Player.BuildMenu
    if sInput is true then put return & "Controls..." after tText
    if Player.HasAudio() then put return & "Sounds..." after tText
    put return & "Save game" & return & "Save game as..." after tText
+   put Player.Versions() into tSaved
+   if tSaved is not empty then
+      put return & "Saved games" after tText
+      repeat for each line i in tSaved
+         put return & tab & i after tText
+      end repeat
+   end if
    put return & "Entities..." & return & "Console" after tText
    put return & "-" & return & "Quit" after tText
    set the text of button "PlayerMenu" of me to tText
@@ -1705,6 +1738,9 @@ on Player.MenuPick pItem
          break
       case "Save game as..."
          Player.SaveGameAs
+         break
+      case "Saved games"
+         Player.OpenVersion item 2 of pItem
          break
       case "Entities..."
          Player.EntityEditor
@@ -1907,7 +1943,7 @@ command Player.ScreensUp
          -- s1-17: Screen / Sound pages: the game's own first (<Game>_screen_options_page.txt), the glow is this game's
          Screens.GlowGame the uGame of me
          try
-            Screens.PageGame the uGame of me
+            Screens.PageGame Player.BaseGame()
          end try
          Screens.BuildMenu tMenu, the long id of card 1 of me, Player.ViewRect()
          put true into sPauseFile
