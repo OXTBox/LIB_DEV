@@ -803,7 +803,10 @@ command Player.GfxStyle pG, pCol, @pHave
    set the itemDelimiter to comma
    if pHave["markerDrawn"] is true then
       if the style of pG is not "polygon" then set the style of pG to "polygon"
-      set the markerPoints of pG to replaceText("-2,-2 2,-2 2,2 -2,2 -2,-2", space, return)
+      put pHave["markerShape"] into tV
+      if tV is empty then put Graphic.Standard("markerShape") into tV
+      if pHave["markerSize"] is empty then put Graphic.Standard("markerSize") into pHave["markerSize"]
+      set the markerPoints of pG to Graphic.Marker(tV, pHave["markerSize"])
       set the hiliteColor of pG to pCol
       set the borderColor of pG to pCol
    else

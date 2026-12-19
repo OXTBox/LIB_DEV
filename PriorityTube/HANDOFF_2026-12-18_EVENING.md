@@ -12,9 +12,14 @@ The owner's list: name, label, opaque, visible, disabled, showName, antialiased,
 LIB_DEV, LIB_ig3d, LIB_GAMES, xt3D_Raylib_Livecode_Bridge, LIB_SYSTEM: merge together; not merged, not pushed.
 - Calls: `Entity.SetGraphic who, property, value` (and Get / Shown / Clear). Kept per game, LIB_CONFIG `object_<game>`. What each does: LIB_EDITOR/entity_editor/README.md.
 - The player: properties go into the batch signature; opaque ones into `VB_OP_n`, ordered by distance, HUD above (Player.OpaqueDraw).
+- The owner's look: the tab looks good. Their word: Opaque out of the window for now (objects are drawn together; Entity.SetGraphic still takes it),
+  marker size and shape in (done, same branch); **they look once more, then merge**.
+- Their idea for the drawing: many objects in ONE graphic, `points` = where they are, `markerPoints` = the shape (300 bouncing balls = 300 points).
+  Probed in both engines: 300 triangles in one graphic, lineSize 0, draws fine. All in it share shape, size and color, flat to the screen.
+  Not built: a kind drawn as one marker an object, at its place on the screen.
 - Found: markers draw only in the polygon style, line color = hiliteColor, filling = borderColor; `opaque` does nothing on separate segments, so the
   outline is filled; a message in the editor was wiped within a quarter second ("copied"): now it stays 3 seconds.
-- Tests, both engines: entity_editor 78 (with letters typed into Label), entity_graphic 20, entity_effects 20. The 46 files: the same six fail as below.
+- Tests, both engines: entity_editor 82 (with letters typed into Label), entity_graphic 26, entity_effects 20. The 46 files: the same six fail as below.
 - Not seen in a real window. V: not refreshed.
 
 ## What is there
