@@ -1,5 +1,7 @@
 # HANDOFF 19 Dec 2026, second (Opus): the Shape tab, BUILT on `shape-tab`, the owner has looked; kept + locked added after it
 
+**MERGED 19 Dec on the owner's word, not pushed. Go on from HANDOFF_2026-12-19_DRAWING.md.**
+
 Branch `shape-tab` in LIB_EDITOR, LIB_DEV, LIB_ig3d, LIB_GAMES, xt3D_Raylib_Livecode_Bridge, LIB_SYSTEM: checked out in the real folders, so the Game
 Player has it. Merge them together. Not merged, not pushed. Click-to-pick (main in the same repos) is not pushed either.
 
