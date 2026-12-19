@@ -198,3 +198,4 @@ s1-26	120	utility	a line per action (LIB_INPUT Keys.*), 'press a key' state like
 xr-01	150	fix	near distance switch in xRay draw loop + XT engine, a setting, tests
 ef-01	240	big	panel (LIB_SCREENS page or window), per object/class effects, saved per game
 hl-01	240	fix	survey ~10 games' building meshes, make them closed solids or add an open-shell rule, both engines, tests
+ds-01	40	utility	33 mesh lines in nine games, one rule for numbered kinds, a test line a kind, the full regression once

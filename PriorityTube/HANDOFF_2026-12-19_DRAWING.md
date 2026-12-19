@@ -1,8 +1,7 @@
 # HANDOFF 19 Dec 2026, third (Opus): drawing scripts apart from the game: Bat Duel, Rock Field
 
-**`drawing-scripts` MERGED 19 Dec on their word, not pushed. Rock Field is on branch `rock-field-drawing` (LIB_GAMES, LIB_PUBLIC, LIB_EDITOR, LIB_ig3d, xt3D_Raylib_Livecode_Bridge, LIB_DEV,
-LIB_SYSTEM, xtalk_py; merge together), waits for their look.** The owner has used Save game as... in the real window (BatDuelPrism, their own ball) and built GAME_Browser again themselves:
-its stack still holds the 18 Nov script, so it lists no saved games; their change to GAME_Browser.livecode is left uncommitted in LIB_DEV.
+**ALL MERGED + PUSHED 19 Dec on the owner's word. START from HANDOFF_2026-12-19_END.md.** The owner has used Save game as... in the real window (BatDuelPrism, their own ball) and built GAME_Browser again themselves
+with the current script: it lists saved games.
 
 ## The owner's rule for folders, 19 Dec
 "Documents/My Games/Vibecode3D/Games/<Game> for user/player/game state/logging/saved game (state)/temp type files, ie, there's no file requestor
@@ -13,7 +12,7 @@ BatDuelPrism was moved there. Not changed: the loading screen keeps a game's las
 LIB_DATA's own root is still Documents/Data.
 
 Was branch `drawing-scripts` in LIB_ig3d, xt3D_Raylib_Livecode_Bridge, LIB_DEV, LIB_EDITOR, LIB_GAMES, LIB_CONFIG, LIB_PUBLIC, LIB_SYSTEM, checked
-out in the real folders. Merge them together. `shape-tab` is merged (19 Dec, their word). NOTHING of 19 Dec is pushed: click-to-pick, shape-tab, this.
+out in the real folders. Merge them together. `shape-tab` is merged (19 Dec, their word). 
 
 ## The owner's words
 - The path: "I'd prefer Data/Scripts/Wireframe/Kind_Name/shape_name_001.txt I think. On one hand I like clear order of files, on the other
@@ -24,7 +23,6 @@ out in the real folders. Merge them together. `shape-tab` is merged (19 Dec, the
 - `Mesh.Drawn(pKind, w, h, d)` (contract, section 3). The game gives the size its rules use, the script draws in it. Bat Duel looks as before.
 - The Game Player: `Player.ShapeLoad` (the user's over the game's, any game), `Player.SaveGame`, `Player.SaveGameAs`, `Player.AskName`.
 - LIB_CONFIG: `Config.GamesFolder / SavedGames / BaseGame`. Launcher and GAME_Browser open and list saved games; `... > Saved games` in the window.
-  GAME_Browser.livecode holds a script built 18 Nov: it lists them only after tools/build_game_browser.lc is run again (not done).
 
 ## Decided by me, to tell or ask them
 - A saved script, or any file put in that folder, now runs at every start. Never text from the settings file.
