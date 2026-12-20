@@ -1,6 +1,6 @@
 # HANDOFF 20 Dec 2026, s1-18 (Opus): the ready-made screens. START HERE
 
-MERGED 20 Dec on the owner's word (branch `ready-screens` in LIB_SCREENS, LIB_DEV, LIB_PUBLIC, LIB_SYSTEM). Not pushed: no word for that yet (a push also gets a post).
+MERGED and PUSHED 20 Dec on the owner's word, with a post (LIB_PUBLIC/posts/2026-12-20_ready_made_screens.md) (branch `ready-screens` in LIB_SCREENS, LIB_DEV, LIB_PUBLIC, LIB_SYSTEM).
 
 ## What there is
 - Nine screens, text files in `LIB_SCREENS/Data/GUI/Menus` (`default_game_over.txt` ... `default_credits.txt`). What a game answers for each: the MANIFEST.md there.
