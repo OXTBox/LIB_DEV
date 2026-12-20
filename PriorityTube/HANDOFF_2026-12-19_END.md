@@ -1,4 +1,6 @@
-# HANDOFF 19 Dec 2026, end of the day (Opus): START HERE
+# HANDOFF 19 Dec 2026, end of the day (Opus)
+
+**ds-01 is built: START from HANDOFF_2026-12-19_NINE.md.**
 
 Merged and pushed on the owner's word, 19 Dec: click-to-pick, the Shape tab, drawing scripts (Bat Duel, Rock Field), Save game / Save game as...,
 the fix in xtalk_py. Post: LIB_PUBLIC/posts/2026-12-19_drawing_scripts_save_game.md (discussion 31). No branch is waiting.

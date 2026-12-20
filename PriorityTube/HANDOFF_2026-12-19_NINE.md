@@ -15,16 +15,18 @@ LIB_DEV, LIB_SYSTEM. NOT merged, NOT pushed: waits for the owner's look and word
   script is taken away and when the bat ignores its level.
 - drawing_scripts_headless.txt, shape_games.sh with the nine: all pass.
 - 83 older OXT-BEYOND test files before and after: the same result line for line, 4299 pass. 17 of the 83 fail, the same 17 before. t70: 168 pass before and after.
-- Python window: the nine run 520 frames, every script found, none failed.
+- Python window: the nine run 520 frames, every script found, none failed. A picture of each looked at: cannon, gems, lander and fish are
+  pointed, nothing is a box that should not be.
 - Speed: Soft Landing's level start 3 ms before, 4 ms now (18 rocks).
 
 ## Not done, to tell the owner
-- The Shape tab works on one number of a family only (one pit, one rock). A way for the whole family is not built.
+- The Shape tab works on one number of a family only (one pit, one rock). A file of the user's in a family folder (Vine_Pit) is not used, and
+  nobody is told (read from the code, not tried). A way for the whole family is not built.
 - Not seen in the real Game Player window; V: not refreshed. The installer takes the games from LIB_GAMES main: only after the merge.
 - `vibeinstall.py catalog` would add 16 games that catalog.tsv does not list (Bank Shot Bounce, Nine Ball, Meadow Marsh, the Sonnet games ...) and move
   Photon Ball's beta to main. Not taken: the owner's choice.
 - ISSUES 0066: the Python window keeps a hidden stack for each drawing script.
-- 11 more failing older tests than HANDOFF_2026-12-19_END.md names: t15 t17 t21 t23 t26 t29 t30 t39 t46 t56 t82. They failed before this work; the causes
+- The older tests here are 83, a wider pick than the 52 of HANDOFF_2026-12-19_END.md. So 11 more failing ones than it names: t15 t17 t21 t23 t26 t29 t30 t39 t46 t56 t82. They failed before this work; the causes
   were not looked into (t15 t21 t23 t26 stop at Camera.Reset, like 0065).
 
 ## Next (not decided)
