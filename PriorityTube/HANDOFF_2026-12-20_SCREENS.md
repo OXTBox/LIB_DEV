@@ -1,0 +1,28 @@
+# HANDOFF 20 Dec 2026, s1-18 (Opus): the ready-made screens. START HERE
+
+BUILT on branch `ready-screens` in LIB_SCREENS, LIB_DEV, LIB_PUBLIC, LIB_SYSTEM. Not merged, not pushed: waits for the owner's look. Tube bubble s1-18 stays open until then.
+
+## What there is
+- Nine screens, text files in `LIB_SCREENS/Data/GUI/Menus` (`default_game_over.txt` ... `default_credits.txt`). What a game answers for each: the MANIFEST.md there.
+- The Maker: File > Start from > (a name). A new menu without a file; Save asks for a name.
+- An item's Does has them too (Choose: Levels, Characters, Difficulty, Saved games, Save as; Read: High scores, How to play, Credits): a pick opens the
+  screen over the menu, in its look.
+- New in a menu file: `text: yes` = only words, never lit (credits, scores). The arrows and Page keys scroll such a page. In the Maker: Does > Only words, never lit.
+- "and is a line for each" has two more: Your score, The game's keys.
+- Back with nothing behind it is told to the host; the Game Player goes on with the game (as Escape).
+- The long pages show a scroll bar also when the pause screen has none.
+- Mended on the way: a page file's own `line height` was lost; "Its page file > Choose a file..." refused menu files (.txt).
+
+## Tests
+`LIB_SCREENS/tests/t114_ready_screens.txt`, 75 checks an engine, all pass (OXT-Beyond and 9.6.3, no window): every file reads, has all its letters, opens from the
+pause screen in its look and stays on the screen, picks tell the host, words are skipped, keys scroll, the Maker starts from each, and the painted (xRay) drawing of one.
+All older LIB_SCREENS tests give the same counts as before, t92 (the window's layout) too.
+
+## Not tried
+A real window (how it looks, the File menu itself), a real game opening one, the xRay bench, the Python window, an installed copy (the installer's list has the files; not run).
+
+## Choices the owner may want otherwise
+Back is the first line, as in their own examples (the Screen and Sound pages have it last). Play again does not ask "Are you sure?"; Exit does.
+
+## Next
+After the look: merge, then s1-19 (Python window). s1-25 (uDead) is the first game to answer these lists. V: is not refreshed.

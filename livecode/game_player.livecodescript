@@ -2064,6 +2064,8 @@ on Player.MenuDo pLine, pId, pDo, pName
          end if
          break
       case "continue"
+      case "back"
+         -- s1-18: Back with nothing to go back to: the game goes on, as with Escape
          if bPaused is true then Player.TogglePause
          exit Player.MenuDo
       case "restart"
