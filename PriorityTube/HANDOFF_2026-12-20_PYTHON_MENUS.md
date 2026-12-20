@@ -17,6 +17,11 @@ Any game's name works. This is the real Game Player (GL.Open) in the Python wind
 - The language nearer to LiveCode, each measured in 9.6.3 and OXT-Beyond (docs/LIVECODE_FACTS.md, last part): step -1, sort, lineOffset and its
   family, delete stack, a command returning an array, errors through dispatch, measureText, and more.
 
+## The owner's look, 20 Dec
+- Played GameList for 3 minutes, no script error. "The Menu for the 3 Dot Menu in XTplay popups buried about 80% under the right side of the screen."
+  Mended: a popup menu and its submenus stay inside the window, in every stack. Pause, Resume and Window size picked in it, hidden, at their scale 1.25.
+  They have not seen the mended menu yet.
+
 ## Tests
 - `tools/run_xtalk_tests.py --view FILES` runs the LIB_SCREENS tests (the same text files) in Python, side by side.
 - 29 of them: 16 clean. The others:
