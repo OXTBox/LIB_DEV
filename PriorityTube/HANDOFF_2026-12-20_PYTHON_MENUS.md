@@ -8,30 +8,33 @@ BUILT, waits for the owner's look. Branch `python-menus` in xtalk_py, LIB_SYSTEM
 Any game's name works. This is the real Game Player (GL.Open) in the Python window; `tools/xtpy` still plays through the xRay bench.
 
 ## What there is now
-- The pause menu, option pages, GAMES list and the nine ready-made screens draw in the Python window, with their glows. ISSUES 0064 and 0066 fixed.
+- The pause menu, option pages, GAMES list and the nine ready-made screens draw in the Python window, with their glows. ISSUES 0066 fixed; 0064: the pause menu
+  fixed, the stray lines not seen again (cause not proven).
 - A GIF given to an image plays, as in LiveCode (`xtalk/stack/pictures.py`, our own reader, plain Python). A still menu sleeps (0.1% of a core);
   one playing GIF with a glow took 18% without the graphics card, and draws only when its frame changes.
-- Every font on the computer can be used, at LiveCode's size.
+- Every font on the computer can be used. Checked against the real Windows LiveCode: widths 2 to 8% narrower than its own
+  (Arial, Consolas and the like were up to 32% too wide before). This changes such text in every stack, not only the menus.
 - The language nearer to LiveCode, each measured in 9.6.3 and OXT-Beyond (docs/LIVECODE_FACTS.md, last part): step -1, sort, lineOffset and its
   family, delete stack, a command returning an array, errors through dispatch, measureText, and more.
 
 ## Tests
 - `tools/run_xtalk_tests.py --view FILES` runs the LIB_SCREENS tests (the same text files) in Python, side by side.
 - 29 of them: 16 clean. The others:
-  - t91, t93, t105, t107, t109, and the ends of t100 and t114: they need the binary Menu_Screen_Maker.livecode, which Python cannot open. NOT run.
+  - t91, t93, t105, t107, t109, and the ends of t100 and t114: they need the binary Menu_Screen_Maker.livecode, which Python cannot read (it now says so). NOT run.
   - t85: expects no screen, we have one. t95: its own helper uses `export snapshot`, not built in Python.
   - t104, one check: a mistake while a menu's own script runs is caught, but its line number is not known.
-  - t100's "a step under 33 ms" fails now and then when many tests run at once.
-- xtalk_py's own nine test files pass; the stack one grew from 254 to 277 checks.
+  - t100's "a step under 33 ms" fails when many tests run at once; alone it takes 12 to 13 ms.
+- xtalk_py's own nine test files pass; the stack one grew from 254 to 279 checks.
 - All 67 games through the xRay bench, old version beside new: every one starts and plays its 600 frames, the same picture, no new error; Sonnet
   Glaze lost its error (`ceil`). Simple_Test2 and demo have the error they had. The old stacks in XTJSON: one differs, GAD_WORKING_03_16_2026: its
   New Game button now gets further, into parts of its script that neither version can read.
 
 ## Not tried
 - A shown window: every picture was taken from a hidden one. The start command was tried hidden, with the graphics card: 37 to 38 fps.
-- Picking a game in the GAMES list, full screen, the Maker.
+- Full screen, the Maker. (Picking a game in the list, playing, closing it and coming back: tried, hidden, works.)
 
 ## Left open
-- Sound in the Python Game Player: still silent. LIB_AUDIO's hidden stack now opens, and stops at `place` (a group on a card), not built here.
+- Sound in the Python Game Player: still silent. its AUDIO.livecode is a binary stack, which Python cannot read, and the way
+  LIB_AUDIO builds one itself needs `place` (a group on a card), not built here.
 - blendLevel on buttons, fields, scrollbars and groups (ISSUES 0034). `export snapshot`.
 - V: is not refreshed.
