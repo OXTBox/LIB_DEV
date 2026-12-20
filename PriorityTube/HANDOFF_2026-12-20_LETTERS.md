@@ -1,13 +1,13 @@
 # HANDOFF 20 Dec 2026, fo-02 + fo-03 (Opus): the JSON export and the one letter table. START HERE
 
-Both built, tested without a window, committed on branches. NOT merged, NOT pushed: they wait for the owner's look.
+Both MERGED 20 Dec after the owner's look. NOT pushed. After the merge the letter tests, t94 and the export test pass again.
 
 | Bubble | Branch | Repos |
 |---|---|---|
 | fo-02 | `font-json` | LIB_BIT |
 | fo-03 | `letter-table` | LIB_FONT, LIB_SCREENS, LIB_ig3d, LIB_GAMES, xt3D_Raylib_Livecode_Bridge, LIB_PUBLIC, Vibecode3D |
 
-Merge the seven `letter-table` branches together. LIB_FONT is on this computer only: before the others are pushed it needs a GitHub repository (owner's
+LIB_FONT is on this computer only: before the others are pushed it needs a GitHub repository (owner's
 word). Without it a copy from GitHub still works, with the built-in letters.
 
 ## fo-02: BitEditor, File > Export Font As JSON...
@@ -31,7 +31,8 @@ Not tried: the menu pick itself, the file dialog, its Cancel, pasting into the w
 - The Sequencer has `&`.
 
 ## Waits for the owner
-Merge? Push (and LIB_FONT public)? Are the Sigils letters mirrored? May GLfontMaker and the two Python scripts be copied into LIB_FONT?
+Push (and LIB_FONT public, with a post)? Is the 24 Seniors font the right way round (explained to them 20 Dec)? The two Python scripts: no answer yet, so not copied.
+GLfontMaker: obsolete, not copied; its see-through PNG method is written in LIB_FONT/CATALOG.md, section 4.
 
 ## Next
 s1-18 (ready-made screens). V: is not refreshed.

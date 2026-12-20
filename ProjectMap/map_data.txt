@@ -1,4 +1,4 @@
-# map_data.txt made 2026-12-20 00:43 by tools/make_map.py; do not edit (edit board.txt)
+# map_data.txt made 2026-12-20 00:59 by tools/make_map.py; do not edit (edit board.txt)
 Z	ENGINES	ENGINES	0	184	300
 Z	GAMES	GAMES	390	184	630
 Z	BLOCKS	BUILDING BLOCKS	1110	184	1290
@@ -10,181 +10,179 @@ C	Vibecode3D#2	Vibecode3D	has	18	115	262	53	Game notes (` or F2) and in-game com
 C	Vibecode3D#3	Vibecode3D	has	18	172	262	38	iGame3D main UI remade (26-tool toolbar, menus, 755-model library)
 C	Vibecode3D#4	Vibecode3D	demo	18	214	262	38	54 playable games run in it (LIB_GAMES)
 C	Vibecode3D#5	Vibecode3D	done	18	256	262	57	DONE\n- Standalone collected by LIB_BUILD\n- Escape and pause rules, HUDs below the bars, WASD everywhere
-C	Vibecode3D#6	Vibecode3D	review	18	317	262	23	branch letter-table not merged
-C	Vibecode3D#7	Vibecode3D	review	18	344	262	38	3 files wait your review (oldest 2026-11-18) - click to list them
-F	Vibecode3D#7	Vibecode3D	11-18  Vibecode3D_Play_CullingDemo.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\Vibecode3D\examples\Vibecode3D_Play_CullingDemo.livecodescript	0	1
-F	Vibecode3D#7	Vibecode3D	11-19  VIBECODE3D_GUI_v1_LIB_LLM_11152026.livecode [gone]	\\wsl$\Ubuntu\home\igame3d\projects\Vibecode3D	1	1
-F	Vibecode3D#7	Vibecode3D	12-10  VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\Vibecode3D\livecode\VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript	0	1
-P	xt3d	core	0	680	280	67	xt3d	xt3D_Raylib_Livecode_Bridge: xTalk drives raylib 3D (xRay)	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge
+C	Vibecode3D#6	Vibecode3D	review	18	317	262	38	3 files wait your review (oldest 2026-11-18) - click to list them
+F	Vibecode3D#6	Vibecode3D	11-18  Vibecode3D_Play_CullingDemo.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\Vibecode3D\examples\Vibecode3D_Play_CullingDemo.livecodescript	0	1
+F	Vibecode3D#6	Vibecode3D	11-19  VIBECODE3D_GUI_v1_LIB_LLM_11152026.livecode [gone]	\\wsl$\Ubuntu\home\igame3d\projects\Vibecode3D	1	1
+F	Vibecode3D#6	Vibecode3D	12-10  VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\Vibecode3D\livecode\VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript	0	1
+P	xt3d	core	0	653	280	67	xt3d	xt3D_Raylib_Livecode_Bridge: xTalk drives raylib 3D (xRay)	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge
 C	xt3d#1	xt3d	has	18	73	262	23	4898 handlers in 239 scripts
 C	xt3d#2	xt3d	has	18	100	262	38	Games bench runs Thrmnlra unchanged (27 fps)
 C	xt3d#3	xt3d	has	18	142	262	38	Box2DXT physics works outside the IDE (could replace faked physics)
 C	xt3d#4	xt3d	done	18	184	262	57	DONE\n- E13 Walk The Map in the xt3d games bench\n- Engine made again with the contract aliases (18 Nov, Rename Day; t18 t22 t45 pass)
 C	xt3d#5	xt3d	review	18	245	262	53	owner: play one game on the new generated engine in a window (nobody has yet)
-C	xt3d#6	xt3d	review	18	302	262	23	branch letter-table not merged
-C	xt3d#7	xt3d	review	18	329	262	38	158 files wait your review (oldest 2026-11-18) - click to list them
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-18  make_vibe_xt3d.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\make_vibe_xt3d.py	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-18  vibe_engine_xt3d.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\testbench\vibe_engine_xt3d.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-19  e13_xray_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tests\e13_xray_headless.txt	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-19  HOW_TO_TRY_E13_XT3D.txt	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\docs\HOW_TO_TRY_E13_XT3D.txt	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\standalone\README.md	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-22  console_bench_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tests\console_bench_headless.txt	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  core_basic_window.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_basic_window.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  core_input_keys.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_keys.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  core_input_mouse.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_mouse.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  core_3d_camera_mode.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_3d_camera_mode.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  core_3d_camera_free.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_3d_camera_free.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  core_2d_camera.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_2d_camera.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  core_3d_picking.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_3d_picking.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  shapes_basic_shapes.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_basic_shapes.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  shapes_bouncing_ball.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_bouncing_ball.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-26  models_geometric_shapes.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_geometric_shapes.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-28  RELEASE_PREP.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\docs\RELEASE_PREP.md	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-28  ExamplesBrowser_Launcher.livecode	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\ExamplesBrowser_Launcher.livecode	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-28  shapes_pie_chart.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_pie_chart.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  ExamplesBrowser.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\ExamplesBrowser.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  _gui.xtinc	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\_gui.xtinc	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  _lights.xtinc	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\_lights.xtinc	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  core_directory_files.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\core_directory_files.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_animation_blending.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\models_animation_blending.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_loading_vox.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\models_loading_vox.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_basic_lighting.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_basic_lighting.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_cel_shading.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_cel_shading.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_fog_rendering.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_fog_rendering.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_lights_bloom.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_lights_bloom.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_normalmap_rendering.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_normalmap_rendering.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_palette_switch.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_palette_switch.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_simple_mask.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_simple_mask.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_animations.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\text_animations.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_font_spritefont.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\text_font_spritefont.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_sprite_fonts.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\text_sprite_fonts.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_drawing.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_image_drawing.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  check_examples_xt.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\check_examples_xt.py	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  xt3d.lcb	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\xt3d.lcb	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_font_spritefont.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_font_spritefont.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_sprite_fonts.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_sprite_fonts.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_animations.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_animations.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_drawing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_image_drawing.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  core_directory_files.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_directory_files.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_basic_lighting.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_basic_lighting.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_fog_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_fog_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_simple_mask.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_simple_mask.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_palette_switch.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_palette_switch.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_cel_shading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_cel_shading.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_normalmap_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_normalmap_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_lights_bloom.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_lights_bloom.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_loading_vox.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_loading_vox.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_animation_blending.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_animation_blending.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  gen_xt3d.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\gen_xt3d.py	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  PLAN_OUR_EXAMPLES.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\reference\raylib_examples\PLAN_OUR_EXAMPLES.md	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  raylib_examples_survey.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\raylib_examples_survey.py	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  README.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\README.md	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  core_2d_camera_mouse_zoom.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\core_2d_camera_mouse_zoom.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_rlgl_solar_system.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\models_rlgl_solar_system.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_textured_cube.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\models_textured_cube.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_hot_reloading.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_hot_reloading.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rectangle_advanced.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shapes_rectangle_advanced.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rlgl_color_wheel.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shapes_rlgl_color_wheel.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rlgl_triangle.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shapes_rlgl_triangle.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_magnifying_glass.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_magnifying_glass.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_polygon_drawing.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_polygon_drawing.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_portal_window.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_portal_window.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_textured_curve.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_textured_curve.xtpart	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  core_2d_camera_mouse_zoom.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_2d_camera_mouse_zoom.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_rlgl_solar_system.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_rlgl_solar_system.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_textured_cube.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_textured_cube.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_hot_reloading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_hot_reloading.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rectangle_advanced.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_rectangle_advanced.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rlgl_color_wheel.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_rlgl_color_wheel.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rlgl_triangle.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_rlgl_triangle.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_magnifying_glass.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_magnifying_glass.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_polygon_drawing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_polygon_drawing.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_portal_window.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_portal_window.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_textured_curve.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_textured_curve.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_vertex_displacement.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_vertex_displacement.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_depth_writing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_depth_writing.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_depth_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_depth_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_hybrid_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_hybrid_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_shadowmap_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_shadowmap_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_deferred_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_deferred_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_lightmap_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_lightmap_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_skybox_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_skybox_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  hdr_to_png.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\hdr_to_png.py	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  dresden_square_1k.png	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\resources\dresden_square_1k.png	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_font_loading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_font_loading.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_unicode_ranges.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_unicode_ranges.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_codepoints_loading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_codepoints_loading.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_rectangle_bounds.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_rectangle_bounds.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_inline_styling.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_inline_styling.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_unicode_emojis.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_unicode_emojis.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_font_sdf.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_font_sdf.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_font_filters.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_font_filters.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  text_3d_drawing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_3d_drawing.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_text.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_image_text.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_gif_player.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_gif_player.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_kernel.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_image_kernel.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_raw_data.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_raw_data.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  models_first_person_maze.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_first_person_maze.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_processing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_image_processing.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_cellular_automata.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_cellular_automata.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  textures_screen_buffer.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_screen_buffer.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	11-30  shaders_game_of_life.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_game_of_life.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_mesh_generation.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_mesh_generation.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_point_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_point_rendering.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  shapes_top_down_lights.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_top_down_lights.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_mesh_uv_painting.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_mesh_uv_painting.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_procedural_decals.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_procedural_decals.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_decals.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_decals.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  core_drop_files.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_drop_files.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_loading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_loading.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  shapes_math_sine_cosine.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_math_sine_cosine.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  shapes_splines_drawing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_splines_drawing.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  shapes_digital_clock.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_digital_clock.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  core_compute_hash.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_compute_hash.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  audio_module_playing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_module_playing.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  shaders_mesh_instancing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_mesh_instancing.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  shaders_basic_pbr.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_basic_pbr.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_bone_socket.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_bone_socket.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_loading_m3d.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_loading_m3d.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  models_animation_blend_custom.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_animation_blend_custom.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  _raymath.xtinc	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\_raymath.xtinc	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-01  core_automation_events.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_automation_events.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  audio_stream_callback.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_stream_callback.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  audio_stream_effects.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_stream_effects.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  audio_mixed_processor.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_mixed_processor.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  audio_raw_stream.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_raw_stream.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  audio_amp_envelope.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_amp_envelope.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  audio_spectrum_visualizer.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_spectrum_visualizer.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  embedded_files_loading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\others\embedded_files_loading.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_input_gamepad.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_gamepad.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_input_multitouch.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_multitouch.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_input_gestures.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_gestures.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_input_gestures_testbed.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_gestures_testbed.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_highdpi_testbed.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_highdpi_testbed.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_highdpi_demo.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_highdpi_demo.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_monitor_detector.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_monitor_detector.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_keyboard_testbed.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_keyboard_testbed.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_window_flags.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_window_flags.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  textures_clipboard_image.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_clipboard_image.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_custom_frame_control.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_custom_frame_control.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  make_example_xt.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\make_example_xt.py	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_delta_time.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_delta_time.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_custom_logging.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_custom_logging.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_screen_recording.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_screen_recording.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  core_vr_simulator.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_vr_simulator.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  gl_scissor_shapes.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\others\gl_scissor_shapes.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  xt3d_shim.c	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\xt3d_shim.c	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  raylib_opengl_interop.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\others\raylib_opengl_interop.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  shaders_rlgl_compute.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_rlgl_compute.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  rlgl_standalone.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\others\rlgl_standalone.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-02  HANDOFF_X1-16_BRIDGE_CALLS.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\docs\HANDOFF_X1-16_BRIDGE_CALLS.md	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-16  xt3d_testBench_lib_mcp.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\testbench\xt3d_testBench_lib_mcp.livecodescript	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-16  hiding_menu_bench_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tests\hiding_menu_bench_headless.txt	0	1
-F	xt3d#7	xt3D_Raylib_Livecode_Bridge	12-19  vibe_xt3d_overrides.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\testbench\vibe_xt3d_overrides.livecodescript	0	1
-P	iGame3D_2026_CLAUDE	part	0	1085	280	67	iGame3D_2026_CLAUDE	Writable copy of the 2008 iGame3D (Lua) for real-engine tests	\\wsl$\Ubuntu\home\igame3d\projects\iGame3D_2026_CLAUDE
+C	xt3d#6	xt3d	review	18	302	262	38	158 files wait your review (oldest 2026-11-18) - click to list them
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-18  make_vibe_xt3d.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\make_vibe_xt3d.py	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-18  vibe_engine_xt3d.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\testbench\vibe_engine_xt3d.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-19  e13_xray_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tests\e13_xray_headless.txt	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-19  HOW_TO_TRY_E13_XT3D.txt	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\docs\HOW_TO_TRY_E13_XT3D.txt	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\standalone\README.md	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-22  console_bench_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tests\console_bench_headless.txt	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  core_basic_window.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_basic_window.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  core_input_keys.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_keys.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  core_input_mouse.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_mouse.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  core_3d_camera_mode.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_3d_camera_mode.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  core_3d_camera_free.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_3d_camera_free.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  core_2d_camera.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_2d_camera.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  core_3d_picking.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_3d_picking.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  shapes_basic_shapes.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_basic_shapes.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  shapes_bouncing_ball.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_bouncing_ball.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-26  models_geometric_shapes.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_geometric_shapes.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-28  RELEASE_PREP.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\docs\RELEASE_PREP.md	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-28  ExamplesBrowser_Launcher.livecode	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\ExamplesBrowser_Launcher.livecode	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-28  shapes_pie_chart.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_pie_chart.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  ExamplesBrowser.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\ExamplesBrowser.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  _gui.xtinc	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\_gui.xtinc	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  _lights.xtinc	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\_lights.xtinc	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  core_directory_files.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\core_directory_files.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_animation_blending.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\models_animation_blending.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_loading_vox.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\models_loading_vox.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_basic_lighting.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_basic_lighting.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_cel_shading.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_cel_shading.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_fog_rendering.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_fog_rendering.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_lights_bloom.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_lights_bloom.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_normalmap_rendering.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_normalmap_rendering.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_palette_switch.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_palette_switch.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_simple_mask.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_simple_mask.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_animations.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\text_animations.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_font_spritefont.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\text_font_spritefont.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_sprite_fonts.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\text_sprite_fonts.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_drawing.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_image_drawing.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  check_examples_xt.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\check_examples_xt.py	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  xt3d.lcb	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\xt3d.lcb	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_font_spritefont.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_font_spritefont.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_sprite_fonts.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_sprite_fonts.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_animations.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_animations.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_drawing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_image_drawing.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  core_directory_files.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_directory_files.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_basic_lighting.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_basic_lighting.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_fog_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_fog_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_simple_mask.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_simple_mask.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_palette_switch.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_palette_switch.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_cel_shading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_cel_shading.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_normalmap_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_normalmap_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_lights_bloom.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_lights_bloom.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_loading_vox.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_loading_vox.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_animation_blending.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_animation_blending.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  gen_xt3d.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\gen_xt3d.py	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  PLAN_OUR_EXAMPLES.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\reference\raylib_examples\PLAN_OUR_EXAMPLES.md	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  raylib_examples_survey.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\raylib_examples_survey.py	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  README.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\README.md	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  core_2d_camera_mouse_zoom.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\core_2d_camera_mouse_zoom.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_rlgl_solar_system.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\models_rlgl_solar_system.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_textured_cube.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\models_textured_cube.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_hot_reloading.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shaders_hot_reloading.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rectangle_advanced.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shapes_rectangle_advanced.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rlgl_color_wheel.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shapes_rlgl_color_wheel.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rlgl_triangle.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\shapes_rlgl_triangle.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_magnifying_glass.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_magnifying_glass.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_polygon_drawing.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_polygon_drawing.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_portal_window.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_portal_window.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_textured_curve.xtpart	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\textures_textured_curve.xtpart	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  core_2d_camera_mouse_zoom.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_2d_camera_mouse_zoom.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_rlgl_solar_system.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_rlgl_solar_system.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_textured_cube.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_textured_cube.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_hot_reloading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_hot_reloading.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rectangle_advanced.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_rectangle_advanced.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rlgl_color_wheel.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_rlgl_color_wheel.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shapes_rlgl_triangle.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_rlgl_triangle.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_magnifying_glass.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_magnifying_glass.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_polygon_drawing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_polygon_drawing.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_portal_window.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_portal_window.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_textured_curve.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_textured_curve.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_vertex_displacement.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_vertex_displacement.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_depth_writing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_depth_writing.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_depth_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_depth_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_hybrid_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_hybrid_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_shadowmap_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_shadowmap_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_deferred_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_deferred_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_lightmap_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_lightmap_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_skybox_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_skybox_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  hdr_to_png.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\hdr_to_png.py	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  dresden_square_1k.png	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\resources\dresden_square_1k.png	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_font_loading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_font_loading.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_unicode_ranges.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_unicode_ranges.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_codepoints_loading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_codepoints_loading.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_rectangle_bounds.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_rectangle_bounds.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_inline_styling.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_inline_styling.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_unicode_emojis.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_unicode_emojis.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_font_sdf.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_font_sdf.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_font_filters.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_font_filters.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  text_3d_drawing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\text\text_3d_drawing.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_text.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_image_text.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_gif_player.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_gif_player.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_kernel.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_image_kernel.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_raw_data.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_raw_data.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  models_first_person_maze.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_first_person_maze.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_image_processing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_image_processing.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_cellular_automata.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_cellular_automata.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  textures_screen_buffer.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_screen_buffer.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	11-30  shaders_game_of_life.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_game_of_life.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_mesh_generation.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_mesh_generation.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_point_rendering.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_point_rendering.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  shapes_top_down_lights.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_top_down_lights.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_mesh_uv_painting.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_mesh_uv_painting.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_procedural_decals.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_procedural_decals.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_decals.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_decals.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  core_drop_files.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_drop_files.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_loading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_loading.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  shapes_math_sine_cosine.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_math_sine_cosine.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  shapes_splines_drawing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_splines_drawing.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  shapes_digital_clock.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shapes\shapes_digital_clock.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  core_compute_hash.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_compute_hash.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  audio_module_playing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_module_playing.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  shaders_mesh_instancing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_mesh_instancing.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  shaders_basic_pbr.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_basic_pbr.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_bone_socket.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_bone_socket.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_loading_m3d.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_loading_m3d.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  models_animation_blend_custom.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\models\models_animation_blend_custom.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  _raymath.xtinc	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\_parts\_raymath.xtinc	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-01  core_automation_events.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_automation_events.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  audio_stream_callback.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_stream_callback.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  audio_stream_effects.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_stream_effects.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  audio_mixed_processor.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_mixed_processor.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  audio_raw_stream.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_raw_stream.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  audio_amp_envelope.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_amp_envelope.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  audio_spectrum_visualizer.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\audio\audio_spectrum_visualizer.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  embedded_files_loading.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\others\embedded_files_loading.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_input_gamepad.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_gamepad.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_input_multitouch.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_multitouch.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_input_gestures.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_gestures.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_input_gestures_testbed.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_input_gestures_testbed.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_highdpi_testbed.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_highdpi_testbed.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_highdpi_demo.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_highdpi_demo.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_monitor_detector.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_monitor_detector.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_keyboard_testbed.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_keyboard_testbed.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_window_flags.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_window_flags.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  textures_clipboard_image.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\textures\textures_clipboard_image.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_custom_frame_control.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_custom_frame_control.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  make_example_xt.py	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tools\make_example_xt.py	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_delta_time.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_delta_time.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_custom_logging.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_custom_logging.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_screen_recording.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_screen_recording.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  core_vr_simulator.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\core\core_vr_simulator.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  gl_scissor_shapes.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\others\gl_scissor_shapes.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  xt3d_shim.c	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\xt3d_shim.c	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  raylib_opengl_interop.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\others\raylib_opengl_interop.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  shaders_rlgl_compute.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\shaders\shaders_rlgl_compute.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  rlgl_standalone.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\examples_xt\others\rlgl_standalone.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-02  HANDOFF_X1-16_BRIDGE_CALLS.md	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\docs\HANDOFF_X1-16_BRIDGE_CALLS.md	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-16  xt3d_testBench_lib_mcp.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\testbench\xt3d_testBench_lib_mcp.livecodescript	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-16  hiding_menu_bench_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\tests\hiding_menu_bench_headless.txt	0	1
+F	xt3d#6	xt3D_Raylib_Livecode_Bridge	12-19  vibe_xt3d_overrides.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\xt3D_Raylib_Livecode_Bridge\testbench\vibe_xt3d_overrides.livecodescript	0	1
+P	iGame3D_2026_CLAUDE	part	0	1031	280	67	iGame3D_2026_CLAUDE	Writable copy of the 2008 iGame3D (Lua) for real-engine tests	\\wsl$\Ubuntu\home\igame3d\projects\iGame3D_2026_CLAUDE
 C	iGame3D_2026_CLAUDE#1	iGame3D_2026_CLAUDE	has	18	73	262	38	2007 Pro external loads in 7.1.4 32-bit, runs Lua
 C	iGame3D_2026_CLAUDE#2	iGame3D_2026_CLAUDE	block	18	115	262	23	Physics broken: faked in our games
-P	xtalk_py	part	0	1261	280	67	xtalk_py	xTalk runtime in Python + the script corpus	\\wsl$\Ubuntu\home\igame3d\projects\xtalk_py
+P	xtalk_py	part	0	1207	280	67	xtalk_py	xTalk runtime in Python + the script corpus	\\wsl$\Ubuntu\home\igame3d\projects\xtalk_py
 C	xtalk_py#1	xtalk_py	has	18	73	262	23	16043 handlers in 422 scripts
 C	xtalk_py#2	xtalk_py	has	18	100	262	38	Script corpus with INDEX.md (toCorpus / fromXJSON)
 C	xtalk_py#3	xtalk_py	has	18	142	262	53	Interpreter (393 LiveCode answers match) + translator xTalk -> Python (MERGED 25 Nov)
@@ -277,130 +275,129 @@ C	LIB_GAMES#3	LIB_GAMES	demo	18	127	262	38	Thrmnlra typing war, Amazing Couple, 
 C	LIB_GAMES#4	LIB_GAMES	demo	18	169	262	38	Vector Toss (branch vector-toss-dangle)
 C	LIB_GAMES#5	LIB_GAMES	done	18	211	262	147	DONE\n- Round one games\n- Round two games (owner concepts)\n- Spark road trip: 15 games played on the real engine\n- Owner's 15 Nov notes (LTA camera, SquadBuggy snipers)\n- 16 Nov notes: GridSprint crash box + traffic, InterceptorRun homing + rotor + zoom, DeadDays sparks + mouse look + Shift (merged 20 Nov)\n- 9-Ball: Scott Rossi's nine ball (Jim Hurley's physics) rewritten for Vibecode3D and xt3d, credit both: merged 20 Nov\n- Thrmnlra redesign from your 13 Nov feedback (LAUNCH trap, pads + recall by name, bombers, STAND DOWN, launch codes on the Big Board, Strike left to right, their answer right to left, Tab, spoiled LAUNCH): merged 20 Nov\n- DotMazeLean walls drawn by the shared Lean.Walls (LIB_BIT lib_lean), same 208 lines, own copy gone (23 Nov, merged, on V:)
 C	LIB_GAMES#6	LIB_GAMES	block	18	362	262	53	Engine contract (cellmap v3 follow-ups A-92..A-95) before games move to xRay / Box2DXT
-C	LIB_GAMES#7	LIB_GAMES	review	18	419	262	23	branch letter-table not merged
-C	LIB_GAMES#8	LIB_GAMES	review	18	446	262	38	117 files wait your review (oldest 2026-11-14) - click to list them
-F	LIB_GAMES#8	LIB_GAMES	11-14  Vibecode3D_Play_FareDash.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_FareDash.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-14  Vibecode3D_Play_WreckRing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_WreckRing.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-14  Vibecode3D_Play_RampRider.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_RampRider.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-15  banter.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VectorToss\banter.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-15  Vibecode3D_Play_AntackFresh.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_AntackFresh.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-15  GameNotes.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\tools\GameNotes.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-15  Vibecode3D_Play_LightTrailArena.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_LightTrailArena.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-15  Vibecode3D_Play_Antack.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Antack.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-15  Vibecode3D_Play_Face.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Face.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-15  Vibecode3D_Play_Amazing_Couple.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Amazing_Couple.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-16  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\README.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-17  Vibecode3D_Play_ComfyPong2.livecodescript [gone]	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES	1	1
-F	LIB_GAMES#8	LIB_GAMES	11-17  Vibecode3D_Play_ComfyPong3.livecodescript [gone]	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES	1	1
-F	LIB_GAMES#8	LIB_GAMES	11-17  Vibecode3D_Play_BlockCityHustle.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_BlockCityHustle.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-18  Vibecode3D_Play_Hunter.input.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Hunter.input.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  STAMINA_NOTE.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VectorToss\STAMINA_NOTE.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Vibecode3D_Play_VectorToss.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_VectorToss.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  stamina.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\PromptGlaze\stamina.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  stamina_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VectorToss\stamina_test.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Vibecode3D_Play_GridSprint.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_GridSprint.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Vibecode3D_Play_InterceptorRun.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_InterceptorRun.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Vibecode3D_Play_DeadDays.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_DeadDays.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  DESIGN.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\DESIGN.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Map.seq	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Sequences\Map.seq	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Trainer.seq	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Sequences\Trainer.seq	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Peace.seq	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Sequences\Peace.seq	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Drill.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Clips\Drill.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  sequencer.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Sequencer\sequencer.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Hotword.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Sequencer\Clips\Hotword.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Sequencer\README.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Strike.seq	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Sequences\Strike.seq	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Order.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Clips\Order.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Assets.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Clips\Assets.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Flights.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Clips\Flights.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  walls.cellmap	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\PhotonBall\walls.cellmap	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  banter.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\PhotonBall\banter.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  PhotonBall.anims.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Animations\PhotonBall.anims.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  Vibecode3D_Play_PhotonBall.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_PhotonBall.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\PhotonBall\README.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-21  Vibecode3D_Play_DotMaze.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_DotMaze.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-21  PERF.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DotMaze\PERF.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-21  headless_play.sh	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\tools\headless_play.sh	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-21  DotMazeLean_map.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DotMaze\DotMazeLean_map.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Games	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games	1	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_FloppyFlynn.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_FloppyFlynn.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_DotMazeLean.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_DotMazeLean.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_CraterCrawler.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_CraterCrawler.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_MeadowMarsh.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_MeadowMarsh.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\MeadowMarsh\README.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_TabletopRacers.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_TabletopRacers.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_ShaftDescent.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_ShaftDescent.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_ProbeVsCone.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_ProbeVsCone.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_LanternLadders.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_LanternLadders.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LanternLadders\README.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_EagleDive.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_EagleDive.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\EagleDive\README.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_ConeProbe3D.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_ConeProbe3D.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\ConeProbe3D\README.md	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_SquadBuggy.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_SquadBuggy.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_BigBallOfVectors.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_BigBallOfVectors.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-23  Vibecode3D_Play_CorridorLab.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_CorridorLab.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-26  Vibecode3D_Play_uDead.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_uDead.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	11-27  Vibecode3D_Play_Thrmnlra.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Thrmnlra.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-16  Vibecode3D_Play_Hunter.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Hunter.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  engine_stubs.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\tools\engine_stubs.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  bat_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\BatDuel\Data\Scripts\Wireframe\Duel_Bat\bat_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  ball_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\BatDuel\Data\Scripts\Wireframe\Duel_Ball\ball_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  edge_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\BatDuel\Data\Scripts\Wireframe\Duel_Edge\edge_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_BatDuel.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_BatDuel.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  ship_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\RockField\Data\Scripts\Wireframe\Rock_Ship\ship_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  big_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\RockField\Data\Scripts\Wireframe\Rock_Big\big_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  small_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\RockField\Data\Scripts\Wireframe\Rock_Small\small_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  shot_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\RockField\Data\Scripts\Wireframe\Rock_Shot\shot_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_RockField.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_RockField.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_WallBreaker.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_WallBreaker.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_LongWorm.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_LongWorm.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_SkyRaiders.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_SkyRaiders.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_VineRun.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_VineRun.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_CrossTraffic.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_CrossTraffic.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_StackDown.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_StackDown.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_SoftLanding.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_SoftLanding.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_CityShield.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_CityShield.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  Vibecode3D_Play_DeepDive.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_DeepDive.livecodescript	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  block_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CityShield\Data\Scripts\Wireframe\City_Block\block_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  burst_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CityShield\Data\Scripts\Wireframe\City_Burst\burst_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  cross_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CityShield\Data\Scripts\Wireframe\City_Cross\cross_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  streak_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CityShield\Data\Scripts\Wireframe\City_Streak\streak_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  car_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CrossTraffic\Data\Scripts\Wireframe\Cross_Car\car_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  strip_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CrossTraffic\Data\Scripts\Wireframe\Cross_Strip\strip_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  walker_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CrossTraffic\Data\Scripts\Wireframe\Cross_Walker\walker_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  diver_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DeepDive\Data\Scripts\Wireframe\Dive_Diver\diver_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  fish_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DeepDive\Data\Scripts\Wireframe\Dive_Fish\fish_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  line_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DeepDive\Data\Scripts\Wireframe\Dive_Line\line_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  pearl_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DeepDive\Data\Scripts\Wireframe\Dive_Pearl\pearl_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  food_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LongWorm\Data\Scripts\Wireframe\Worm_Food\food_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  rim_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LongWorm\Data\Scripts\Wireframe\Worm_Rim\rim_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  seg_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LongWorm\Data\Scripts\Wireframe\Worm_Seg\seg_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  wall_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LongWorm\Data\Scripts\Wireframe\Worm_Wall\wall_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  bomb_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Bomb\bomb_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  cannon_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Cannon\cannon_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  raider_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Raider\raider_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  shield_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Shield\shield_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  shot_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Shot\shot_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  lander_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SoftLanding\Data\Scripts\Wireframe\Land_Lander\lander_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  rock_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SoftLanding\Data\Scripts\Wireframe\Land_Rock\rock_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  block_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\StackDown\Data\Scripts\Wireframe\Stack_Block\block_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  well_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\StackDown\Data\Scripts\Wireframe\Stack_Well\well_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  floor_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Floor\floor_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  floorend_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_FloorEnd\floorend_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  gem_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Gem\gem_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  log_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Log\log_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  pit_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Pit\pit_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  rope_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Rope\rope_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  runner_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Runner\runner_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  ball_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\WallBreaker\Data\Scripts\Wireframe\Wall_Ball\ball_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  bat_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\WallBreaker\Data\Scripts\Wireframe\Wall_Bat\bat_001.txt	0	1
-F	LIB_GAMES#8	LIB_GAMES	12-19  brick_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\WallBreaker\Data\Scripts\Wireframe\Wall_Brick\brick_001.txt	0	1
-P	PROMPT_GLAZE	core	390	782	280	67	PROMPT_GLAZE	The umbrella game: two vector heroes dropped into every game we build	\\wsl$\Ubuntu\home\igame3d\projects\PROMPT_GLAZE
+C	LIB_GAMES#7	LIB_GAMES	review	18	419	262	38	117 files wait your review (oldest 2026-11-14) - click to list them
+F	LIB_GAMES#7	LIB_GAMES	11-14  Vibecode3D_Play_FareDash.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_FareDash.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-14  Vibecode3D_Play_WreckRing.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_WreckRing.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-14  Vibecode3D_Play_RampRider.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_RampRider.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-15  banter.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VectorToss\banter.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-15  Vibecode3D_Play_AntackFresh.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_AntackFresh.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-15  GameNotes.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\tools\GameNotes.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-15  Vibecode3D_Play_LightTrailArena.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_LightTrailArena.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-15  Vibecode3D_Play_Antack.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Antack.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-15  Vibecode3D_Play_Face.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Face.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-15  Vibecode3D_Play_Amazing_Couple.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Amazing_Couple.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-16  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\README.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-17  Vibecode3D_Play_ComfyPong2.livecodescript [gone]	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES	1	1
+F	LIB_GAMES#7	LIB_GAMES	11-17  Vibecode3D_Play_ComfyPong3.livecodescript [gone]	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES	1	1
+F	LIB_GAMES#7	LIB_GAMES	11-17  Vibecode3D_Play_BlockCityHustle.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_BlockCityHustle.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-18  Vibecode3D_Play_Hunter.input.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Hunter.input.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  STAMINA_NOTE.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VectorToss\STAMINA_NOTE.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Vibecode3D_Play_VectorToss.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_VectorToss.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  stamina.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\PromptGlaze\stamina.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  stamina_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VectorToss\stamina_test.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Vibecode3D_Play_GridSprint.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_GridSprint.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Vibecode3D_Play_InterceptorRun.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_InterceptorRun.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Vibecode3D_Play_DeadDays.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_DeadDays.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  DESIGN.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\DESIGN.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Map.seq	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Sequences\Map.seq	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Trainer.seq	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Sequences\Trainer.seq	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Peace.seq	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Sequences\Peace.seq	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Drill.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Clips\Drill.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  sequencer.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Sequencer\sequencer.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Hotword.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Sequencer\Clips\Hotword.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Sequencer\README.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Strike.seq	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Sequences\Strike.seq	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Order.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Clips\Order.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Assets.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Clips\Assets.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Flights.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Thrmnlra\Data\Clips\Flights.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  walls.cellmap	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\PhotonBall\walls.cellmap	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  banter.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\PhotonBall\banter.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  PhotonBall.anims.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Animations\PhotonBall.anims.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  Vibecode3D_Play_PhotonBall.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_PhotonBall.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\PhotonBall\README.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-21  Vibecode3D_Play_DotMaze.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_DotMaze.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-21  PERF.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DotMaze\PERF.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-21  headless_play.sh	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\tools\headless_play.sh	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-21  DotMazeLean_map.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DotMaze\DotMazeLean_map.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Games	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games	1	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_FloppyFlynn.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_FloppyFlynn.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_DotMazeLean.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_DotMazeLean.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_CraterCrawler.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_CraterCrawler.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_MeadowMarsh.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_MeadowMarsh.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\MeadowMarsh\README.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_TabletopRacers.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_TabletopRacers.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_ShaftDescent.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_ShaftDescent.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_ProbeVsCone.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_ProbeVsCone.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_LanternLadders.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_LanternLadders.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LanternLadders\README.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_EagleDive.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_EagleDive.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\EagleDive\README.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_ConeProbe3D.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_ConeProbe3D.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\ConeProbe3D\README.md	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_SquadBuggy.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_SquadBuggy.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_BigBallOfVectors.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_BigBallOfVectors.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-23  Vibecode3D_Play_CorridorLab.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_CorridorLab.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-26  Vibecode3D_Play_uDead.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_uDead.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	11-27  Vibecode3D_Play_Thrmnlra.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Thrmnlra.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-16  Vibecode3D_Play_Hunter.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_Hunter.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  engine_stubs.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\tools\engine_stubs.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  bat_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\BatDuel\Data\Scripts\Wireframe\Duel_Bat\bat_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  ball_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\BatDuel\Data\Scripts\Wireframe\Duel_Ball\ball_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  edge_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\BatDuel\Data\Scripts\Wireframe\Duel_Edge\edge_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_BatDuel.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_BatDuel.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  ship_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\RockField\Data\Scripts\Wireframe\Rock_Ship\ship_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  big_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\RockField\Data\Scripts\Wireframe\Rock_Big\big_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  small_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\RockField\Data\Scripts\Wireframe\Rock_Small\small_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  shot_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\RockField\Data\Scripts\Wireframe\Rock_Shot\shot_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_RockField.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_RockField.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_WallBreaker.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_WallBreaker.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_LongWorm.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_LongWorm.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_SkyRaiders.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_SkyRaiders.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_VineRun.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_VineRun.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_CrossTraffic.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_CrossTraffic.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_StackDown.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_StackDown.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_SoftLanding.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_SoftLanding.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_CityShield.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_CityShield.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  Vibecode3D_Play_DeepDive.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\Vibecode3D_Play_DeepDive.livecodescript	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  block_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CityShield\Data\Scripts\Wireframe\City_Block\block_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  burst_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CityShield\Data\Scripts\Wireframe\City_Burst\burst_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  cross_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CityShield\Data\Scripts\Wireframe\City_Cross\cross_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  streak_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CityShield\Data\Scripts\Wireframe\City_Streak\streak_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  car_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CrossTraffic\Data\Scripts\Wireframe\Cross_Car\car_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  strip_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CrossTraffic\Data\Scripts\Wireframe\Cross_Strip\strip_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  walker_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\CrossTraffic\Data\Scripts\Wireframe\Cross_Walker\walker_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  diver_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DeepDive\Data\Scripts\Wireframe\Dive_Diver\diver_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  fish_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DeepDive\Data\Scripts\Wireframe\Dive_Fish\fish_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  line_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DeepDive\Data\Scripts\Wireframe\Dive_Line\line_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  pearl_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\DeepDive\Data\Scripts\Wireframe\Dive_Pearl\pearl_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  food_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LongWorm\Data\Scripts\Wireframe\Worm_Food\food_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  rim_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LongWorm\Data\Scripts\Wireframe\Worm_Rim\rim_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  seg_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LongWorm\Data\Scripts\Wireframe\Worm_Seg\seg_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  wall_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\LongWorm\Data\Scripts\Wireframe\Worm_Wall\wall_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  bomb_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Bomb\bomb_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  cannon_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Cannon\cannon_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  raider_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Raider\raider_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  shield_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Shield\shield_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  shot_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SkyRaiders\Data\Scripts\Wireframe\Raid_Shot\shot_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  lander_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SoftLanding\Data\Scripts\Wireframe\Land_Lander\lander_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  rock_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\SoftLanding\Data\Scripts\Wireframe\Land_Rock\rock_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  block_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\StackDown\Data\Scripts\Wireframe\Stack_Block\block_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  well_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\StackDown\Data\Scripts\Wireframe\Stack_Well\well_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  floor_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Floor\floor_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  floorend_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_FloorEnd\floorend_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  gem_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Gem\gem_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  log_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Log\log_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  pit_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Pit\pit_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  rope_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Rope\rope_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  runner_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\VineRun\Data\Scripts\Wireframe\Vine_Runner\runner_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  ball_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\WallBreaker\Data\Scripts\Wireframe\Wall_Ball\ball_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  bat_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\WallBreaker\Data\Scripts\Wireframe\Wall_Bat\bat_001.txt	0	1
+F	LIB_GAMES#7	LIB_GAMES	12-19  brick_001.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAMES\Vibecode3D_Games\WallBreaker\Data\Scripts\Wireframe\Wall_Brick\brick_001.txt	0	1
+P	PROMPT_GLAZE	core	390	755	280	67	PROMPT_GLAZE	The umbrella game: two vector heroes dropped into every game we build	\\wsl$\Ubuntu\home\igame3d\projects\PROMPT_GLAZE
 C	PROMPT_GLAZE#1	PROMPT_GLAZE	has	18	73	262	38	Banter / glossary work feeds GAD tropes
 C	PROMPT_GLAZE#2	PROMPT_GLAZE	done	18	115	262	42	DONE\n- Vector Toss Stamina rules (HANG TIME): built 19 Nov night on LIB_GAMES branch vector-toss-stamina (da8360d), waits for your try
 C	PROMPT_GLAZE#3	PROMPT_GLAZE	block	18	161	262	38	Waits on LIB_GAMES games settling (not now, by plan)
-P	LIB_GAD	core	390	1019	280	67	LIB_GAD	Generic Any Data + our Genetic Anomaly Detector (Galactica-4 as reference)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAD
+P	LIB_GAD	core	390	992	280	67	LIB_GAD	Generic Any Data + our Genetic Anomaly Detector (Galactica-4 as reference)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAD
 C	LIB_GAD#1	LIB_GAD	has	18	73	262	23	325 handlers in 28 scripts
 C	LIB_GAD#2	LIB_GAD	has	18	100	262	23	GAD essence and variable inventory
 C	LIB_GAD#3	LIB_GAD	has	18	127	262	38	Self-writing script system mapped (5 bugs found)
@@ -417,7 +414,7 @@ F	LIB_GAD#7	LIB_GAD	11-18  t_gad_battles.txt	\\wsl$\Ubuntu\home\igame3d\projects
 F	LIB_GAD#7	LIB_GAD	11-18  build_stack.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAD\battles\tools\build_stack.txt	0	1
 F	LIB_GAD#7	LIB_GAD	11-18  NEXT.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAD\battles\NEXT.md	0	1
 F	LIB_GAD#7	LIB_GAD	11-23  Vibecode3D_Play_GeneticAnomaly.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAD\GeneticAnomaly\Vibecode3D_Play_GeneticAnomaly.livecodescript	0	1
-P	LIB_RTS	part	390	1424	280	82	LIB_RTS	The 2008 RTS system rebuilt in xTalk: select, command, the living and the dead	\\wsl$\Ubuntu\home\igame3d\projects\LIB_RTS
+P	LIB_RTS	part	390	1397	280	82	LIB_RTS	The 2008 RTS system rebuilt in xTalk: select, command, the living and the dead	\\wsl$\Ubuntu\home\igame3d\projects\LIB_RTS
 C	LIB_RTS#1	LIB_RTS	has	18	88	262	23	120 handlers in 2 scripts
 C	LIB_RTS#2	LIB_RTS	demo	18	115	262	23	RTS_Demo
 C	LIB_RTS#3	LIB_RTS	block	18	142	262	83	owner: play RTS_Demo two minutes and say whether it was fun (your Demo.PZ error: guarded 18 Nov, branch rts-demo-guard; if it comes back it writes its cause to GAME_NOTES)
@@ -461,54 +458,53 @@ C	LIB_BIT#4	LIB_BIT	done	18	184	262	132	DONE\n- cellmap v2 format\n- cellmap v3 
 C	LIB_BIT#5	LIB_BIT	review	18	320	262	38	owner: play E13 -> M twice -> two_rooms, and Block City
 C	LIB_BIT#6	LIB_BIT	block	18	362	262	83	BUGGED (parked, owner 18 Nov): BitEditor erases the glyphs (ISSUES 0008); needs visual clarification later (heights-floor-ceiling merged 19 Nov with the Slope tab)
 C	LIB_BIT#7	LIB_BIT	review	18	449	262	38	owner: BitEditor, wizard_pool, Scene > Lean Style then Lean: Water Marks Off
-C	LIB_BIT#8	LIB_BIT	review	18	491	262	23	branch font-json not merged
-C	LIB_BIT#9	LIB_BIT	review	18	518	262	38	3 loose files not committed - click to list them
-F	LIB_BIT#9	LIB_BIT	Leaned.cellmap	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\maps\Leaned.cellmap	0	0
-F	LIB_BIT#9	LIB_BIT	two_rooms_cellarLean.cellmap	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\maps\two_rooms\two_rooms_cellarLean.cellmap	0	0
-F	LIB_BIT#9	LIB_BIT	two_rooms_loft_Lean.cellmap	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\maps\two_rooms\two_rooms_loft_Lean.cellmap	0	0
-C	LIB_BIT#10	LIB_BIT	review	18	560	262	38	15 files wait your review (oldest 2026-11-18) - click to list them
-F	LIB_BIT#10	LIB_BIT	11-18  py_fill_test.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\py_fill_test.py	0	1
-F	LIB_BIT#10	LIB_BIT	11-18  lc_fill_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_fill_test.txt	0	1
-F	LIB_BIT#10	LIB_BIT	11-18  lc_heights_from_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_heights_from_test.txt	0	1
-F	LIB_BIT#10	LIB_BIT	11-18  BitEditor_HEIGHTS_TRY.livecode [gone]	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor	1	1
-F	LIB_BIT#10	LIB_BIT	11-18  CELLMAP_V2.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\CELLMAP_V2.md	0	1
-F	LIB_BIT#10	LIB_BIT	11-18  lib_cellmap.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\livecode\lib_cellmap.livecodescript	0	1
-F	LIB_BIT#10	LIB_BIT	11-18  cellmap.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\python\cellmap.py	0	1
-F	LIB_BIT#10	LIB_BIT	11-19  lc_slope_tool_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_slope_tool_test.txt	0	1
-F	LIB_BIT#10	LIB_BIT	11-19  lc_pack_panel_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_pack_panel_test.txt	0	1
-F	LIB_BIT#10	LIB_BIT	11-21  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\README.md	0	1
-F	LIB_BIT#10	LIB_BIT	11-22  lc_lean_seams_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_lean_seams_test.txt	0	1
-F	LIB_BIT#10	LIB_BIT	11-23  lib_lean.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\livecode\lib_lean.livecodescript	0	1
-F	LIB_BIT#10	LIB_BIT	11-23  editor_stack.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\livecode\editor_stack.livecodescript	0	1
-F	LIB_BIT#10	LIB_BIT	12-20  BitEditor.livecode	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\BitEditor.livecode	0	1
-F	LIB_BIT#10	LIB_BIT	12-20  py_font_json_test.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\py_font_json_test.py	0	1
-P	LIB_MAP	part	1110	896	280	67	LIB_MAP	Levels from 1-bit grids for both engines	\\wsl$\Ubuntu\home\igame3d\projects\LIB_MAP
+C	LIB_BIT#8	LIB_BIT	review	18	491	262	38	3 loose files not committed - click to list them
+F	LIB_BIT#8	LIB_BIT	Leaned.cellmap	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\maps\Leaned.cellmap	0	0
+F	LIB_BIT#8	LIB_BIT	two_rooms_cellarLean.cellmap	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\maps\two_rooms\two_rooms_cellarLean.cellmap	0	0
+F	LIB_BIT#8	LIB_BIT	two_rooms_loft_Lean.cellmap	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\maps\two_rooms\two_rooms_loft_Lean.cellmap	0	0
+C	LIB_BIT#9	LIB_BIT	review	18	533	262	38	15 files wait your review (oldest 2026-11-18) - click to list them
+F	LIB_BIT#9	LIB_BIT	11-18  py_fill_test.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\py_fill_test.py	0	1
+F	LIB_BIT#9	LIB_BIT	11-18  lc_fill_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_fill_test.txt	0	1
+F	LIB_BIT#9	LIB_BIT	11-18  lc_heights_from_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_heights_from_test.txt	0	1
+F	LIB_BIT#9	LIB_BIT	11-18  BitEditor_HEIGHTS_TRY.livecode [gone]	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor	1	1
+F	LIB_BIT#9	LIB_BIT	11-18  CELLMAP_V2.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\CELLMAP_V2.md	0	1
+F	LIB_BIT#9	LIB_BIT	11-18  lib_cellmap.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\livecode\lib_cellmap.livecodescript	0	1
+F	LIB_BIT#9	LIB_BIT	11-18  cellmap.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\python\cellmap.py	0	1
+F	LIB_BIT#9	LIB_BIT	11-19  lc_slope_tool_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_slope_tool_test.txt	0	1
+F	LIB_BIT#9	LIB_BIT	11-19  lc_pack_panel_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_pack_panel_test.txt	0	1
+F	LIB_BIT#9	LIB_BIT	11-21  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\README.md	0	1
+F	LIB_BIT#9	LIB_BIT	11-22  lc_lean_seams_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\lc_lean_seams_test.txt	0	1
+F	LIB_BIT#9	LIB_BIT	11-23  lib_lean.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\livecode\lib_lean.livecodescript	0	1
+F	LIB_BIT#9	LIB_BIT	11-23  editor_stack.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\livecode\editor_stack.livecodescript	0	1
+F	LIB_BIT#9	LIB_BIT	12-20  BitEditor.livecode	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\BitEditor.livecode	0	1
+F	LIB_BIT#9	LIB_BIT	12-20  py_font_json_test.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_BIT\editor\tests\py_font_json_test.py	0	1
+P	LIB_MAP	part	1110	869	280	67	LIB_MAP	Levels from 1-bit grids for both engines	\\wsl$\Ubuntu\home\igame3d\projects\LIB_MAP
 C	LIB_MAP#1	LIB_MAP	has	18	73	262	23	17 handlers in 1 scripts
-P	LIB_TRACE	part	1110	1030	280	52	LIB_TRACE	Bitmap -> shapes	\\wsl$\Ubuntu\home\igame3d\projects\LIB_TRACE
+P	LIB_TRACE	part	1110	1003	280	52	LIB_TRACE	Bitmap -> shapes	\\wsl$\Ubuntu\home\igame3d\projects\LIB_TRACE
 C	LIB_TRACE#1	LIB_TRACE	has	18	58	262	23	6 handlers in 1 scripts
-P	LIB_FONT	part	1110	1149	280	82	LIB_FONT	Our ways of making fonts and letters: one catalogue, where each lives and whether it works	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT
-C	LIB_FONT#1	LIB_FONT	done	18	88	262	42	DONE\n- CATALOG.md, first pass (19 Dec, fo-01): lines, squares, outlines, pictures, font files, and the fonts we hold
-C	LIB_FONT#2	LIB_FONT	review	18	134	262	68	fo-02 + fo-03 (20 Dec): the BitEditor exports JSON; one letter table for games and menus; on branches font-json, letter-table
-C	LIB_FONT#3	LIB_FONT	review	18	206	262	23	branch letter-table not merged
-C	LIB_FONT#4	LIB_FONT	review	18	233	262	38	10 files wait your review (oldest 2026-12-19) - click to list them
-F	LIB_FONT#4	LIB_FONT	12-19  CATALOG.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CATALOG.md	0	1
-F	LIB_FONT#4	LIB_FONT	12-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\README.md	0	1
-F	LIB_FONT#4	LIB_FONT	12-19  ABOUT.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\ABOUT.md	0	1
-F	LIB_FONT#4	LIB_FONT	12-19  CLAUDE.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CLAUDE.md	0	1
-F	LIB_FONT#4	LIB_FONT	12-19  font_chain.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\font_chain.txt	0	1
-F	LIB_FONT#4	LIB_FONT	12-19  CONCEPTS.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CONCEPTS.md	0	1
-F	LIB_FONT#4	LIB_FONT	12-20  letters.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\Data\Scripts\GUI\Text\letters.txt	0	1
-F	LIB_FONT#4	LIB_FONT	12-20  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\Data\Scripts\GUI\Text\README.md	0	1
-F	LIB_FONT#4	LIB_FONT	12-20  sync_letters.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tools\sync_letters.py	0	1
-F	LIB_FONT#4	LIB_FONT	12-20  letters_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\letters_headless.txt	0	1
-P	LIB_GENERICA	part	1110	1458	280	67	LIB_GENERICA	A game's words as plain label files: retheme by editing labels	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GENERICA
+P	LIB_FONT	part	1110	1122	280	82	LIB_FONT	Our ways of making fonts and letters: one catalogue, where each lives and whether it works	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT
+C	LIB_FONT#1	LIB_FONT	done	18	88	262	57	DONE\n- CATALOG.md, first pass (19 Dec, fo-01): lines, squares, outlines, pictures, font files, and the fonts we hold\n- fo-02 + fo-03 (20 Dec): the BitEditor exports JSON; one letter table for games and menus
+C	LIB_FONT#2	LIB_FONT	review	18	149	262	38	1 loose file not committed - click to list them
+F	LIB_FONT#2	LIB_FONT	CATALOG.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CATALOG.md	0	0
+C	LIB_FONT#3	LIB_FONT	review	18	191	262	38	10 files wait your review (oldest 2026-12-19) - click to list them
+F	LIB_FONT#3	LIB_FONT	12-19  CATALOG.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CATALOG.md	0	1
+F	LIB_FONT#3	LIB_FONT	12-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\README.md	0	1
+F	LIB_FONT#3	LIB_FONT	12-19  ABOUT.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\ABOUT.md	0	1
+F	LIB_FONT#3	LIB_FONT	12-19  CLAUDE.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CLAUDE.md	0	1
+F	LIB_FONT#3	LIB_FONT	12-19  font_chain.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\font_chain.txt	0	1
+F	LIB_FONT#3	LIB_FONT	12-19  CONCEPTS.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CONCEPTS.md	0	1
+F	LIB_FONT#3	LIB_FONT	12-20  letters.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\Data\Scripts\GUI\Text\letters.txt	0	1
+F	LIB_FONT#3	LIB_FONT	12-20  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\Data\Scripts\GUI\Text\README.md	0	1
+F	LIB_FONT#3	LIB_FONT	12-20  sync_letters.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tools\sync_letters.py	0	1
+F	LIB_FONT#3	LIB_FONT	12-20  letters_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\letters_headless.txt	0	1
+P	LIB_GENERICA	part	1110	1389	280	67	LIB_GENERICA	A game's words as plain label files: retheme by editing labels	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GENERICA
 C	LIB_GENERICA#1	LIB_GENERICA	has	18	73	262	23	10 handlers in 1 scripts
 C	LIB_GENERICA#2	LIB_GENERICA	has	18	100	262	23	Galactica set: 49 lists, 533 labels
 C	LIB_GENERICA#3	LIB_GENERICA	has	18	127	262	23	Sequencer {@list:n}
 C	LIB_GENERICA#4	LIB_GENERICA	review	18	154	262	23	genetic_anomaly overlay is a DRAFT
 C	LIB_GENERICA#5	LIB_GENERICA	review	18	181	262	38	1 file waits your review (oldest 2026-11-18) - click to list them
 F	LIB_GENERICA#5	LIB_GENERICA	11-18  Update.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GENERICA\Data\Example\scriptBlocks\Update.txt	0	1
-P	LIB_LISTS	part	1110	1715	280	52	LIB_LISTS	Game word lists by name (CATALOG.md)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LISTS
+P	LIB_LISTS	part	1110	1646	280	52	LIB_LISTS	Game word lists by name (CATALOG.md)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LISTS
 C	LIB_LISTS#1	LIB_LISTS	has	18	58	262	38	Star names (155) and street, city, people lists
 C	LIB_LISTS#2	LIB_LISTS	review	18	100	262	38	1 file waits your review (oldest 2026-11-17) - click to list them
 F	LIB_LISTS#2	LIB_LISTS	11-17  CATALOG.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LISTS\CATALOG.md	0	1
@@ -730,25 +726,24 @@ C	LIB_ig3d#1	LIB_ig3d	has	18	73	262	23	534 handlers in 9 scripts
 C	LIB_ig3d#2	LIB_ig3d	has	18	100	262	38	iGame3D external API documented (123 commands, 53 functions)
 C	LIB_ig3d#3	LIB_ig3d	done	18	142	262	117	DONE\n- GLOSSARY.md\n- PROCEDURES.md\n- Rename Day merged (18 Nov): 24 calls renamed, 22 aliases, Camera. group; checker 65/65, t45 t46 pass\n- The contract's new calls merged (18 Nov): t49 54 checks on both engines, tried in the xRay bench\n- rename_day.py built, 48 games moved (18 Nov overnight)\n- The suggestion list's face chosen (owner, 22 Nov): a console in the iGame3D XT editor, lower left, like Blender's
 C	LIB_ig3d#4	LIB_ig3d	block	18	263	262	38	owner: say keep / change / later on RELEASE_CHECKLIST.md
-C	LIB_ig3d#5	LIB_ig3d	review	18	305	262	23	branch letter-table not merged
-C	LIB_ig3d#6	LIB_ig3d	review	18	332	262	38	16 files wait your review (oldest 2026-11-14) - click to list them
-F	LIB_ig3d#6	LIB_ig3d	11-14  MAIN_UI_REUSE.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\MAIN_UI_REUSE.md	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-15  GDD_OUTLINE_A88.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\GDD_OUTLINE_A88.md	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-15  v3d_inspector.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\v3d_inspector.livecodescript	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-15  v3d_skins.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\v3d_skins.livecodescript	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-15  v3d_models.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\v3d_models.livecodescript	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-16  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\README.md	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-16  test_contract_check.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\tools\test_contract_check.py	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-18  RENAME_DAY.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\RENAME_DAY.md	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-18  make_names.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\tools\make_names.py	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-18  contract_check.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\tools\contract_check.py	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-18  contract_aliases.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\contract_aliases.livecodescript	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-18  lib_suggest.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\lib_suggest.livecodescript	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-18  suggest_window.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\suggest_window.livecodescript	0	1
-F	LIB_ig3d#6	LIB_ig3d	11-22  lib_console.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\lib_console.livecodescript	0	1
-F	LIB_ig3d#6	LIB_ig3d	12-19  contract_calls.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\contract_calls.livecodescript	0	1
-F	LIB_ig3d#6	LIB_ig3d	12-19  ENGINE_CONTRACT.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\ENGINE_CONTRACT.md	0	1
-P	LIB_GIF	part	2490	1019	280	82	LIB_GIF	Every way we read, show and save GIFs (ABOUT.md) + the GIF Log maker (repeatable galleries)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GIF
+C	LIB_ig3d#5	LIB_ig3d	review	18	305	262	38	16 files wait your review (oldest 2026-11-14) - click to list them
+F	LIB_ig3d#5	LIB_ig3d	11-14  MAIN_UI_REUSE.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\MAIN_UI_REUSE.md	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-15  GDD_OUTLINE_A88.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\GDD_OUTLINE_A88.md	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-15  v3d_inspector.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\v3d_inspector.livecodescript	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-15  v3d_skins.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\v3d_skins.livecodescript	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-15  v3d_models.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\v3d_models.livecodescript	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-16  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\README.md	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-16  test_contract_check.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\tools\test_contract_check.py	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-18  RENAME_DAY.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\RENAME_DAY.md	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-18  make_names.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\tools\make_names.py	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-18  contract_check.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\tools\contract_check.py	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-18  contract_aliases.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\contract_aliases.livecodescript	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-18  lib_suggest.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\lib_suggest.livecodescript	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-18  suggest_window.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\suggest_window.livecodescript	0	1
+F	LIB_ig3d#5	LIB_ig3d	11-22  lib_console.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\lib_console.livecodescript	0	1
+F	LIB_ig3d#5	LIB_ig3d	12-19  contract_calls.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\livecode\contract_calls.livecodescript	0	1
+F	LIB_ig3d#5	LIB_ig3d	12-19  ENGINE_CONTRACT.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_ig3d\ENGINE_CONTRACT.md	0	1
+P	LIB_GIF	part	2490	992	280	82	LIB_GIF	Every way we read, show and save GIFs (ABOUT.md) + the GIF Log maker (repeatable galleries)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GIF
 C	LIB_GIF#1	LIB_GIF	has	18	88	262	23	950 handlers in 46 scripts
 C	LIB_GIF#2	LIB_GIF	has	18	115	262	53	GIF Log maker: settings file -> GIF_LOGS/GIF_LOG_<date>-NNNN, same GIFs every run (2 Dec)
 C	LIB_GIF#3	LIB_GIF	done	18	172	262	57	DONE\n- f1-01 library + ABOUT + tool moved in from xtalk_py (merged 2 Dec)\n- f1-04 small pages by kind; f1-08 all 16 tools recorded from recipes, plain stacks too (3 Dec, branch stack-recorder)
@@ -787,7 +782,7 @@ F	LIB_GIF#5	LIB_GIF	12-11  COMPARE.md [gone]	\\wsl$\Ubuntu\home\igame3d\projects
 F	LIB_GIF#5	LIB_GIF	12-12  index.html	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GIF\GIF_LOGS\GIF_TOOLS_12_12_2026-0001\index.html	0	1
 F	LIB_GIF#5	LIB_GIF	12-14  small_gifs.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GIF\python\small_gifs.py	0	1
 F	LIB_GIF#5	LIB_GIF	12-14  index.html	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GIF\GIF_LOGS\GIF_SMALL_12_14_2026-0001\index.html	0	1
-P	OXT-BEYOND	part	2490	1385	280	67	OXT-BEYOND	The new xTalk IDE (Seth Morrow); MCP bridge lets Claude drive it	\\wsl$\Ubuntu\home\igame3d\projects\OXT-BEYOND
+P	OXT-BEYOND	part	2490	1358	280	67	OXT-BEYOND	The new xTalk IDE (Seth Morrow); MCP bridge lets Claude drive it	\\wsl$\Ubuntu\home\igame3d\projects\OXT-BEYOND
 C	OXT-BEYOND#1	OXT-BEYOND	has	18	73	262	23	186 handlers in 19 scripts
 C	OXT-BEYOND#2	OXT-BEYOND	has	18	100	262	38	Headless runner: 138 checks pass, sockets and processes work
 C	OXT-BEYOND#3	OXT-BEYOND	has	18	142	262	23	MCP bridge connected
@@ -869,12 +864,11 @@ C	LIB_DEV#3	LIB_DEV	has	18	127	262	38	Dev.NewVersion (one dev stack per iteratio
 C	LIB_DEV#4	LIB_DEV	has	18	169	262	38	Project Map (this stack): reviews and blocker notes from the map
 C	LIB_DEV#5	LIB_DEV	done	18	211	262	87	DONE\n- Status Browser + review list\n- Project Map merged (17 Nov)\n- On Git or Not step 4: Commit / Ignore / Delete / Leave on each loose thing\n- Zoom settled in Status Browser, Project Map, On Git or Not and Priority Tube (owner, 18 Nov)
 C	LIB_DEV#6	LIB_DEV	next	18	302	262	23	Your next input on the Project Map
-C	LIB_DEV#7	LIB_DEV	review	18	329	262	38	5 loose files not committed - click to list them
-F	LIB_DEV#7	LIB_DEV	claude_sizes.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\PriorityTube\claude_sizes.txt	0	0
+C	LIB_DEV#7	LIB_DEV	review	18	329	262	38	4 loose files not committed - click to list them
+F	LIB_DEV#7	LIB_DEV	HANDOFF_2026-12-20_LETTERS.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\PriorityTube\HANDOFF_2026-12-20_LETTERS.md	0	0
 F	LIB_DEV#7	LIB_DEV	extra_items.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\PriorityTube\extra_items.txt	0	0
 F	LIB_DEV#7	LIB_DEV	items.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\PriorityTube\items.txt	0	0
 F	LIB_DEV#7	LIB_DEV	board.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\ProjectMap\board.txt	0	0
-F	LIB_DEV#7	LIB_DEV	HANDOFF_2026-12-20_LETTERS.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\PriorityTube\HANDOFF_2026-12-20_LETTERS.md	0	0
 C	LIB_DEV#8	LIB_DEV	review	18	371	262	38	67 files wait your review (oldest 2026-11-14) - click to list them
 F	LIB_DEV#8	LIB_DEV	11-14  Status_Browser.livecode	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\Status_Browser\Status_Browser.livecode	0	1
 F	LIB_DEV#8	LIB_DEV	11-14  Status_Browser_Launcher.livecode	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\livecode\Status_Browser_Launcher.livecode	0	1
@@ -1081,39 +1075,38 @@ F	LIB_USERS#3	LIB_USERS	11-26  20 Terminal here.bat	\\wsl$\Ubuntu\home\igame3d\p
 P	LIB_PUBLIC	part	3540	878	280	67	LIB_PUBLIC	The public page: engines as the interface to vibecoding	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC
 C	LIB_PUBLIC#1	LIB_PUBLIC	has	18	73	262	23	43 handlers in 1 scripts
 C	LIB_PUBLIC#2	LIB_PUBLIC	has	18	100	262	38	Vibecode3D Library.exe launcher, Steam-style install sim
-C	LIB_PUBLIC#3	LIB_PUBLIC	review	18	142	262	23	branch letter-table not merged
-C	LIB_PUBLIC#4	LIB_PUBLIC	review	18	169	262	38	28 files wait your review (oldest 2026-11-23) - click to list them
-F	LIB_PUBLIC#4	LIB_PUBLIC	11-23  catalog.tsv	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\install\catalog.tsv	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	11-23  vibe_launcher.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\launcher\vibe_launcher.livecodescript	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	11-23  2026-11-23_since_the_first_push.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-23_since_the_first_push.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	11-28  index.html	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\index.html	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	11-29  2026-11-29_since_the_last_post.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-29_since_the_last_post.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	11-29  2026-11-29_vectormap.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-29_vectormap.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-02  2026-12-02_raylib_examples_hardware.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-02_raylib_examples_hardware.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-02  2026-12-02_raylib_examples_round_12.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-02_raylib_examples_round_12.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-03  2026-12-03_sequential_runner_and_keybinds.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-03_sequential_runner_and_keybinds.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-06  2026-12-06_push_notes.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-06_push_notes.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-06  POSTED.tsv	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\POSTED.tsv	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-08  2026-12-08_raylib_gif_recording.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-08_raylib_gif_recording.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-08  raylib_core_3d_camera_free_12082026.gif	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\raylib_core_3d_camera_free_12082026.gif	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-09  2026-12-09_neon_glow_and_glow_panel.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-09_neon_glow_and_glow_panel.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-10  2026-12-10_glow_this_game_only.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-10_glow_this_game_only.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-11  2026-12-11_hand_played_gif_gallery.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-11_hand_played_gif_gallery.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-12  2026-12-12_energy_editor_menus_and_popup_colours.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-12_energy_editor_menus_and_popup_colours.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-13  2026-12-13_menu_screen_maker.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-13_menu_screen_maker.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-13  2026-12-13_games_under_the_menu.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-13_games_under_the_menu.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-14  2026-12-14_fade.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_fade.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-14  2026-12-14_menu_actions.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_menu_actions.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-14  2026-12-14_lists.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_lists.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-14  2026-12-14_owner_menus.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_owner_menus.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-15  2026-12-15_menu_pages_are_you_sure.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-15_menu_pages_are_you_sure.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-15  vibeinstall.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\install\vibeinstall.py	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-19  2026-12-19_drawing_scripts_save_game.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_drawing_scripts_save_game.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-19  2026-12-19_nine_games_drawing_scripts.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_nine_games_drawing_scripts.md	0	1
-F	LIB_PUBLIC#4	LIB_PUBLIC	12-19  NineGames_DrawingScripts_12192026.png	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\NineGames_DrawingScripts_12192026.png	0	1
-P	LIB_LLMIN / LLMOUT	part	3540	1123	280	67	LIB_LLMIN / LLMOUT	The inbox (LIB_LLMIN/<project>) and the done pile (LIB_LLMOUT/Read)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LLMIN
+C	LIB_PUBLIC#3	LIB_PUBLIC	review	18	142	262	38	28 files wait your review (oldest 2026-11-23) - click to list them
+F	LIB_PUBLIC#3	LIB_PUBLIC	11-23  catalog.tsv	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\install\catalog.tsv	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	11-23  vibe_launcher.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\launcher\vibe_launcher.livecodescript	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	11-23  2026-11-23_since_the_first_push.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-23_since_the_first_push.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	11-28  index.html	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\index.html	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	11-29  2026-11-29_since_the_last_post.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-29_since_the_last_post.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	11-29  2026-11-29_vectormap.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-29_vectormap.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-02  2026-12-02_raylib_examples_hardware.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-02_raylib_examples_hardware.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-02  2026-12-02_raylib_examples_round_12.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-02_raylib_examples_round_12.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-03  2026-12-03_sequential_runner_and_keybinds.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-03_sequential_runner_and_keybinds.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-06  2026-12-06_push_notes.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-06_push_notes.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-06  POSTED.tsv	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\POSTED.tsv	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-08  2026-12-08_raylib_gif_recording.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-08_raylib_gif_recording.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-08  raylib_core_3d_camera_free_12082026.gif	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\raylib_core_3d_camera_free_12082026.gif	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-09  2026-12-09_neon_glow_and_glow_panel.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-09_neon_glow_and_glow_panel.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-10  2026-12-10_glow_this_game_only.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-10_glow_this_game_only.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-11  2026-12-11_hand_played_gif_gallery.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-11_hand_played_gif_gallery.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-12  2026-12-12_energy_editor_menus_and_popup_colours.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-12_energy_editor_menus_and_popup_colours.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-13  2026-12-13_menu_screen_maker.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-13_menu_screen_maker.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-13  2026-12-13_games_under_the_menu.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-13_games_under_the_menu.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-14  2026-12-14_fade.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_fade.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-14  2026-12-14_menu_actions.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_menu_actions.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-14  2026-12-14_lists.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_lists.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-14  2026-12-14_owner_menus.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_owner_menus.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-15  2026-12-15_menu_pages_are_you_sure.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-15_menu_pages_are_you_sure.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-15  vibeinstall.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\install\vibeinstall.py	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-19  2026-12-19_drawing_scripts_save_game.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_drawing_scripts_save_game.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-19  2026-12-19_nine_games_drawing_scripts.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_nine_games_drawing_scripts.md	0	1
+F	LIB_PUBLIC#3	LIB_PUBLIC	12-19  NineGames_DrawingScripts_12192026.png	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\NineGames_DrawingScripts_12192026.png	0	1
+P	LIB_LLMIN / LLMOUT	part	3540	1096	280	67	LIB_LLMIN / LLMOUT	The inbox (LIB_LLMIN/<project>) and the done pile (LIB_LLMOUT/Read)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LLMIN
 C	LIB_LLMIN / LLMOUT#1	LIB_LLMIN / LLMOUT	has	18	73	262	38	FOR_REVIEW.txt feeds the Status Browser
-P	Unsorted folders	part	3540	1272	280	67	Unsorted folders	LIB_COMPANY, LIB_LUA, LIB_OMEGA, LIB_ARRAY: notes or empty, no git	
+P	Unsorted folders	part	3540	1245	280	67	Unsorted folders	LIB_COMPANY, LIB_LUA, LIB_OMEGA, LIB_ARRAY: notes or empty, no git	
 C	Unsorted folders#1	Unsorted folders	block	18	73	262	38	owner: say what each is for, or let them stay notes
 P	NOW	core	1200	-174	280	52	NOW	Where we are, 17 Nov 2026	
 C	NOW#1	NOW	has	18	58	262	38	Opus alone from here (no Fable time): big things start as a one-page plan

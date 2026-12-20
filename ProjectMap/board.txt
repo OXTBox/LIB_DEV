@@ -156,7 +156,7 @@ link: LIB_BIT
 == LIB_FONT | BLOCKS
 what: Our ways of making fonts and letters: one catalogue, where each lives and whether it works
 done: CATALOG.md, first pass (19 Dec, fo-01): lines, squares, outlines, pictures, font files, and the fonts we hold
-review: fo-02 + fo-03 (20 Dec): the BitEditor exports JSON; one letter table for games and menus; on branches font-json, letter-table
+done: fo-02 + fo-03 (20 Dec): the BitEditor exports JSON; one letter table for games and menus
 link: LIB_BIT, LIB_TRACE, LIB_SCREENS, LIB_XTJSON
 
 == LIB_GENERICA | BLOCKS
