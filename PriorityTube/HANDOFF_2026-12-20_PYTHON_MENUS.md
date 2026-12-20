@@ -1,6 +1,6 @@
 # HANDOFF 20 Dec 2026, s1-19 (Opus): the menu screens in the Python window. START HERE
 
-BUILT, waits for the owner's look. Branch `python-menus` in xtalk_py, LIB_SYSTEM and LIB_DEV. Not merged, not pushed. LIB_SCREENS is unchanged.
+MERGED and PUSHED 20 Dec on the owner's word, with a post (LIB_PUBLIC/posts/2026-12-20_menus_in_the_python_window.md). xtalk_py, LIB_SYSTEM, LIB_DEV. LIB_SCREENS is unchanged.
 
 ## Look at it
     ~/projects/xtalk_py/tools/play_xt.sh GameList          the GAMES list: glows, moving pictures
@@ -20,7 +20,7 @@ Any game's name works. This is the real Game Player (GL.Open) in the Python wind
 ## The owner's look, 20 Dec
 - Played GameList for 3 minutes, no script error. "The Menu for the 3 Dot Menu in XTplay popups buried about 80% under the right side of the screen."
   Mended: a popup menu and its submenus stay inside the window, in every stack. Pause, Resume and Window size picked in it, hidden, at their scale 1.25.
-  They have not seen the mended menu yet.
+  Their second look: "menu fit and submenus fit, merge and push!"
 
 ## Tests
 - `tools/run_xtalk_tests.py --view FILES` runs the LIB_SCREENS tests (the same text files) in Python, side by side.
@@ -43,3 +43,6 @@ Any game's name works. This is the real Game Player (GL.Open) in the Python wind
   LIB_AUDIO builds one itself needs `place` (a group on a card), not built here.
 - blendLevel on buttons, fields, scrollbars and groups (ISSUES 0034). `export snapshot`.
 - V: is not refreshed.
+
+## Next
+s1-21 (Menu Screen Maker: overlays), the top of the Priority Tube.
