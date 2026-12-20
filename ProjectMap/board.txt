@@ -153,6 +153,11 @@ link: LIB_BIT
 what: Bitmap -> shapes
 link: LIB_BIT
 
+== LIB_FONT | BLOCKS
+what: Our ways of making fonts and letters: one catalogue, where each lives and whether it works
+done: CATALOG.md, first pass (19 Dec, fo-01): lines, squares, outlines, pictures, font files, and the fonts we hold
+link: LIB_BIT, LIB_TRACE, LIB_SCREENS, LIB_XTJSON
+
 == LIB_GENERICA | BLOCKS
 what: A game's words as plain label files: retheme by editing labels
 has: Galactica set: 49 lists, 533 labels
