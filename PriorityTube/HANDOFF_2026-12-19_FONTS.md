@@ -11,15 +11,17 @@ The thing to read is `LIB_FONT/CATALOG.md`. Nothing was moved, built or converte
 - EnochianGovernor.ttf against its JSON: 86 of 86 glyphs equal, with the low bit as the left column.
 
 ## Found
-- Nothing of ours writes a .ttf. The BitFontMaker2 web page does the last step.
-- The two Python scripts in LIB_LLMIN/LIB_DEE count a row's bits from the other end: bitmaps_to_json.py makes mirrored letters. Not mended.
+- Nothing of ours writes a .ttf (the BitFontMaker2 web page does), and nothing tested writes the JSON that page wants: the BitEditor saves .font.txt only.
+- The two Python scripts in LIB_LLMIN/LIB_DEE count a row's bits from the other end: bitmaps_to_json.py makes mirrored letters (read, not run). Not mended. If it made
+  the Sigils font, as its page says, that font is a mirror image: the owner can tell by looking.
 - The stroke table of the line letters is kept in four places; the same except ? and , in the xRay bench.
 
 ## Read only, not run
 GLfontMaker, the BitFontMaker stack, the two Python scripts, the xRay font examples.
 
 ## Waits for the owner
-- May GLfontMaker, the BitFontMaker handlers and the two Python scripts be copied into LIB_FONT? (Two of them live only in the read pile, not in git.)
+- Are the Sigils letters mirrored, against the pictures they were drawn from?
+- May GLfontMaker and the two Python scripts be copied into LIB_FONT? (Not in git now. The BitFontMaker stack is: xtalk_py/corpus/originals.)
 - "More to come" in the inbox note: LIB_LLMIN/LIB_FONT is empty and ready.
 
 ## Next
