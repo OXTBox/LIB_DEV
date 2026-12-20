@@ -1,6 +1,7 @@
 # HANDOFF 20 Dec 2026, s1-21 step 1 (Opus): overlays in the Menu Screen Maker. START HERE
 
-NOT merged, NOT pushed: branch `overlays` in LIB_SCREENS, branch `window-bounding-rect` in xtalk_py. They wait for the owner's look.
+NOT merged, NOT pushed: branch `overlays` in LIB_SCREENS, LIB_DEV and LIB_SYSTEM (ISSUES 0068), branch `window-bounding-rect` in
+xtalk_py. They wait for the owner's look.
 
 ## Decided with the owner (20 Dec)
 - An overlay is **a menu file**, shown over the game, under the menu.
@@ -23,9 +24,23 @@ To make an overlay: write it as a menu (New), pick an item, Does > Anything else
 - menu_actions.txt: `console line` (who: console). In the file it reads `do: console line  runs: <the line>`. Two spaces inside a
   line become one.
 - game_under: Under.Click (a real click becomes the game's Game.OnClick) and Under.DoHere (console lines run in the game).
-- Tests: t115 (39 checks), both engines. All 30 LIB_SCREENS tests pass on both engines (t93 and t96 updated for the new parts).
+- Tests: t115 (48 checks), both engines. All 30 LIB_SCREENS tests pass on both engines (t93 and t96 updated for the new parts).
   In Python: 16 clean, as before; t115 needs the binary Maker stack, like t91.
 - DotMaze measured headless: 19 fps with or without the overlay.
+
+- Also covered: a console line with a mistake sets the Maker back as the default stack; the console started after a game keeps
+  working when the game goes (lib_console and lib_suggest are not counted as the game's); with Fade above 0 a click on the veil
+  still reaches the overlay item under it (but the veil dims the overlay too); an overlay file's own fade is set to 0; the console
+  is hidden at open and attached once a session (its properties are saved with the window).
+
+## Not tried
+Nothing was seen in a real window: the F4 key, real clicks and hover over the overlay, the "ask" after Does > Console line.
+Every check ran hidden, on both engines.
+
+## Questions for the owner
+- "The game first": I read it as the click going to the game, and then also to the overlay or menu item under it. Right?
+- An overlay's console lines really run in the Maker. Before this, nothing an item does ever happened in the design view (their
+  rule of 13 Dec). Is that exception all right for overlays?
 
 ## Also (xtalk_py, branch window-bounding-rect)
 LIB_LLMIN/LIB_DEV/GAME_PLAYER_ERRORS.txt, today 4:19: Canyon, opening the Entity Editor: `unknown property "the windowboundingrect"`.
