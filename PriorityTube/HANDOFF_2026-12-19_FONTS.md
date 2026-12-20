@@ -25,5 +25,4 @@ GLfontMaker, the BitFontMaker stack, the two Python scripts, the xRay font examp
 - "More to come" in the inbox note: LIB_LLMIN/LIB_FONT is empty and ready.
 
 ## Next
-The top of the Priority Tube: s1-18 (ready-made screens), unless the owner moves it. PRIORITY_ORDER.txt shows fo-01 until the Tube app is opened
-again: skip it. Still open from the last handoff (HANDOFF_2026-12-19_NINE.md, "Not done"): the V: copy, vibeinstall catalog, whole-family shapes.
+The top of the Priority Tube: s1-18 (ready-made screens), unless the owner moves it. Still open from the last handoff (HANDOFF_2026-12-19_NINE.md, "Not done"): the V: copy, vibeinstall catalog, whole-family shapes.
