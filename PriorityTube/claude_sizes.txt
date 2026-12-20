@@ -199,3 +199,5 @@ xr-01	150	fix	near distance switch in xRay draw loop + XT engine, a setting, tes
 ef-01	240	big	panel (LIB_SCREENS page or window), per object/class effects, saved per game
 hl-01	240	fix	survey ~10 games' building meshes, make them closed solids or add an open-shell rule, both engines, tests
 ds-01	40	utility	33 mesh lines in nine games, one rule for numbered kinds, a test line a kind, the full regression once
+fo-02	10	utility	a menu line, a library function, a test that reads the file back
+fo-03	40	utility	one file, four readers with a built-in copy, styles as scripts, install, the regression
