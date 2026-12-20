@@ -1,4 +1,4 @@
-# map_data.txt made 2026-12-20 00:59 by tools/make_map.py; do not edit (edit board.txt)
+# map_data.txt made 2026-12-20 01:23 by tools/make_map.py; do not edit (edit board.txt)
 Z	ENGINES	ENGINES	0	184	300
 Z	GAMES	GAMES	390	184	630
 Z	BLOCKS	BUILDING BLOCKS	1110	184	1290
@@ -483,10 +483,15 @@ C	LIB_MAP#1	LIB_MAP	has	18	73	262	23	17 handlers in 1 scripts
 P	LIB_TRACE	part	1110	1003	280	52	LIB_TRACE	Bitmap -> shapes	\\wsl$\Ubuntu\home\igame3d\projects\LIB_TRACE
 C	LIB_TRACE#1	LIB_TRACE	has	18	58	262	23	6 handlers in 1 scripts
 P	LIB_FONT	part	1110	1122	280	82	LIB_FONT	Our ways of making fonts and letters: one catalogue, where each lives and whether it works	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT
-C	LIB_FONT#1	LIB_FONT	done	18	88	262	57	DONE\n- CATALOG.md, first pass (19 Dec, fo-01): lines, squares, outlines, pictures, font files, and the fonts we hold\n- fo-02 + fo-03 (20 Dec): the BitEditor exports JSON; one letter table for games and menus
-C	LIB_FONT#2	LIB_FONT	review	18	149	262	38	1 loose file not committed - click to list them
+C	LIB_FONT#1	LIB_FONT	done	18	88	262	72	DONE\n- CATALOG.md, first pass (19 Dec, fo-01): lines, squares, outlines, pictures, font files, and the fonts we hold\n- fo-02 + fo-03 (20 Dec): the BitEditor exports JSON; one letter table for games and menus\n- BitFontMaker2 scripts live here, mended (20 Dec); public on OXTBox
+C	LIB_FONT#2	LIB_FONT	review	18	164	262	38	6 loose files not committed - click to list them
 F	LIB_FONT#2	LIB_FONT	CATALOG.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CATALOG.md	0	0
-C	LIB_FONT#3	LIB_FONT	review	18	191	262	38	10 files wait your review (oldest 2026-12-19) - click to list them
+F	LIB_FONT#2	LIB_FONT	README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\README.md	0	0
+F	LIB_FONT#2	LIB_FONT	bitfontmaker2_reader.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\bitfontmaker2_reader.py	0	0
+F	LIB_FONT#2	LIB_FONT	bitmaps_to_json.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\bitmaps_to_json.py	0	0
+F	LIB_FONT#2	LIB_FONT	README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\README.md	0	0
+F	LIB_FONT#2	LIB_FONT	bitfontmaker2_test.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\bitfontmaker2_test.py	0	0
+C	LIB_FONT#3	LIB_FONT	review	18	206	262	38	14 files wait your review (oldest 2026-12-19) - click to list them
 F	LIB_FONT#3	LIB_FONT	12-19  CATALOG.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\CATALOG.md	0	1
 F	LIB_FONT#3	LIB_FONT	12-19  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\README.md	0	1
 F	LIB_FONT#3	LIB_FONT	12-19  ABOUT.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\ABOUT.md	0	1
@@ -497,14 +502,18 @@ F	LIB_FONT#3	LIB_FONT	12-20  letters.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB
 F	LIB_FONT#3	LIB_FONT	12-20  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\Data\Scripts\GUI\Text\README.md	0	1
 F	LIB_FONT#3	LIB_FONT	12-20  sync_letters.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tools\sync_letters.py	0	1
 F	LIB_FONT#3	LIB_FONT	12-20  letters_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\letters_headless.txt	0	1
-P	LIB_GENERICA	part	1110	1389	280	67	LIB_GENERICA	A game's words as plain label files: retheme by editing labels	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GENERICA
+F	LIB_FONT#3	LIB_FONT	12-20  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\README.md	0	1
+F	LIB_FONT#3	LIB_FONT	12-20  bitmaps_to_json.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\bitmaps_to_json.py	0	1
+F	LIB_FONT#3	LIB_FONT	12-20  bitfontmaker2_reader.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\bitfontmaker2_reader.py	0	1
+F	LIB_FONT#3	LIB_FONT	12-20  bitfontmaker2_test.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\bitfontmaker2_test.py	0	1
+P	LIB_GENERICA	part	1110	1404	280	67	LIB_GENERICA	A game's words as plain label files: retheme by editing labels	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GENERICA
 C	LIB_GENERICA#1	LIB_GENERICA	has	18	73	262	23	10 handlers in 1 scripts
 C	LIB_GENERICA#2	LIB_GENERICA	has	18	100	262	23	Galactica set: 49 lists, 533 labels
 C	LIB_GENERICA#3	LIB_GENERICA	has	18	127	262	23	Sequencer {@list:n}
 C	LIB_GENERICA#4	LIB_GENERICA	review	18	154	262	23	genetic_anomaly overlay is a DRAFT
 C	LIB_GENERICA#5	LIB_GENERICA	review	18	181	262	38	1 file waits your review (oldest 2026-11-18) - click to list them
 F	LIB_GENERICA#5	LIB_GENERICA	11-18  Update.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GENERICA\Data\Example\scriptBlocks\Update.txt	0	1
-P	LIB_LISTS	part	1110	1646	280	52	LIB_LISTS	Game word lists by name (CATALOG.md)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LISTS
+P	LIB_LISTS	part	1110	1661	280	52	LIB_LISTS	Game word lists by name (CATALOG.md)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LISTS
 C	LIB_LISTS#1	LIB_LISTS	has	18	58	262	38	Star names (155) and street, city, people lists
 C	LIB_LISTS#2	LIB_LISTS	review	18	100	262	38	1 file waits your review (oldest 2026-11-17) - click to list them
 F	LIB_LISTS#2	LIB_LISTS	11-17  CATALOG.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LISTS\CATALOG.md	0	1
@@ -864,10 +873,8 @@ C	LIB_DEV#3	LIB_DEV	has	18	127	262	38	Dev.NewVersion (one dev stack per iteratio
 C	LIB_DEV#4	LIB_DEV	has	18	169	262	38	Project Map (this stack): reviews and blocker notes from the map
 C	LIB_DEV#5	LIB_DEV	done	18	211	262	87	DONE\n- Status Browser + review list\n- Project Map merged (17 Nov)\n- On Git or Not step 4: Commit / Ignore / Delete / Leave on each loose thing\n- Zoom settled in Status Browser, Project Map, On Git or Not and Priority Tube (owner, 18 Nov)
 C	LIB_DEV#6	LIB_DEV	next	18	302	262	23	Your next input on the Project Map
-C	LIB_DEV#7	LIB_DEV	review	18	329	262	38	4 loose files not committed - click to list them
+C	LIB_DEV#7	LIB_DEV	review	18	329	262	38	2 loose files not committed - click to list them
 F	LIB_DEV#7	LIB_DEV	HANDOFF_2026-12-20_LETTERS.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\PriorityTube\HANDOFF_2026-12-20_LETTERS.md	0	0
-F	LIB_DEV#7	LIB_DEV	extra_items.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\PriorityTube\extra_items.txt	0	0
-F	LIB_DEV#7	LIB_DEV	items.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\PriorityTube\items.txt	0	0
 F	LIB_DEV#7	LIB_DEV	board.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\ProjectMap\board.txt	0	0
 C	LIB_DEV#8	LIB_DEV	review	18	371	262	38	67 files wait your review (oldest 2026-11-14) - click to list them
 F	LIB_DEV#8	LIB_DEV	11-14  Status_Browser.livecode	\\wsl$\Ubuntu\home\igame3d\projects\LIB_DEV\Status_Browser\Status_Browser.livecode	0	1
@@ -1032,7 +1039,8 @@ P	LIB_SYSTEM	core	3540	260	280	67	LIB_SYSTEM	The rules and the plan: LIB_ALPHA, 
 C	LIB_SYSTEM#1	LIB_SYSTEM	has	18	73	262	38	Night shutdown, operating prompt, model economy, ISSUES tickets
 C	LIB_SYSTEM#2	LIB_SYSTEM	done	18	115	262	72	DONE\n- Operating prompt draft 2, on your word (18 Nov)\n- STATUS archived (13-17 Nov) and rewritten for 18 Nov\n- TODO turned into a DONE list; TODO keeps only what is open (18 Nov)
 C	LIB_SYSTEM#3	LIB_SYSTEM	review	18	191	262	38	Operating prompt draft 2, STATUS, DONE, TODO (18 Nov)
-C	LIB_SYSTEM#4	LIB_SYSTEM	review	18	233	262	38	1 loose file not committed - click to list them
+C	LIB_SYSTEM#4	LIB_SYSTEM	review	18	233	262	38	2 loose files not committed - click to list them
+F	LIB_SYSTEM#4	LIB_SYSTEM	LIB_ALPHA.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_SYSTEM\LIB_ALPHA.md	0	0
 F	LIB_SYSTEM#4	LIB_SYSTEM	STATUS.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_SYSTEM\STATUS.md	0	0
 C	LIB_SYSTEM#5	LIB_SYSTEM	review	18	275	262	38	32 files wait your review (oldest 2026-11-18) - click to list them
 F	LIB_SYSTEM#5	LIB_SYSTEM	11-18  INDEX.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_SYSTEM\ISSUES\INDEX.md	0	1
@@ -1075,38 +1083,41 @@ F	LIB_USERS#3	LIB_USERS	11-26  20 Terminal here.bat	\\wsl$\Ubuntu\home\igame3d\p
 P	LIB_PUBLIC	part	3540	878	280	67	LIB_PUBLIC	The public page: engines as the interface to vibecoding	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC
 C	LIB_PUBLIC#1	LIB_PUBLIC	has	18	73	262	23	43 handlers in 1 scripts
 C	LIB_PUBLIC#2	LIB_PUBLIC	has	18	100	262	38	Vibecode3D Library.exe launcher, Steam-style install sim
-C	LIB_PUBLIC#3	LIB_PUBLIC	review	18	142	262	38	28 files wait your review (oldest 2026-11-23) - click to list them
-F	LIB_PUBLIC#3	LIB_PUBLIC	11-23  catalog.tsv	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\install\catalog.tsv	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	11-23  vibe_launcher.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\launcher\vibe_launcher.livecodescript	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	11-23  2026-11-23_since_the_first_push.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-23_since_the_first_push.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	11-28  index.html	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\index.html	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	11-29  2026-11-29_since_the_last_post.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-29_since_the_last_post.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	11-29  2026-11-29_vectormap.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-29_vectormap.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-02  2026-12-02_raylib_examples_hardware.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-02_raylib_examples_hardware.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-02  2026-12-02_raylib_examples_round_12.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-02_raylib_examples_round_12.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-03  2026-12-03_sequential_runner_and_keybinds.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-03_sequential_runner_and_keybinds.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-06  2026-12-06_push_notes.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-06_push_notes.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-06  POSTED.tsv	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\POSTED.tsv	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-08  2026-12-08_raylib_gif_recording.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-08_raylib_gif_recording.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-08  raylib_core_3d_camera_free_12082026.gif	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\raylib_core_3d_camera_free_12082026.gif	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-09  2026-12-09_neon_glow_and_glow_panel.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-09_neon_glow_and_glow_panel.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-10  2026-12-10_glow_this_game_only.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-10_glow_this_game_only.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-11  2026-12-11_hand_played_gif_gallery.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-11_hand_played_gif_gallery.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-12  2026-12-12_energy_editor_menus_and_popup_colours.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-12_energy_editor_menus_and_popup_colours.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-13  2026-12-13_menu_screen_maker.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-13_menu_screen_maker.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-13  2026-12-13_games_under_the_menu.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-13_games_under_the_menu.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-14  2026-12-14_fade.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_fade.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-14  2026-12-14_menu_actions.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_menu_actions.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-14  2026-12-14_lists.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_lists.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-14  2026-12-14_owner_menus.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_owner_menus.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-15  2026-12-15_menu_pages_are_you_sure.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-15_menu_pages_are_you_sure.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-15  vibeinstall.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\install\vibeinstall.py	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-19  2026-12-19_drawing_scripts_save_game.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_drawing_scripts_save_game.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-19  2026-12-19_nine_games_drawing_scripts.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_nine_games_drawing_scripts.md	0	1
-F	LIB_PUBLIC#3	LIB_PUBLIC	12-19  NineGames_DrawingScripts_12192026.png	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\NineGames_DrawingScripts_12192026.png	0	1
-P	LIB_LLMIN / LLMOUT	part	3540	1096	280	67	LIB_LLMIN / LLMOUT	The inbox (LIB_LLMIN/<project>) and the done pile (LIB_LLMOUT/Read)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LLMIN
+C	LIB_PUBLIC#3	LIB_PUBLIC	review	18	142	262	38	1 loose file not committed - click to list them
+F	LIB_PUBLIC#3	LIB_PUBLIC	2026-12-20_letters_and_fonts.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-20_letters_and_fonts.md	0	0
+C	LIB_PUBLIC#4	LIB_PUBLIC	review	18	184	262	38	29 files wait your review (oldest 2026-11-23) - click to list them
+F	LIB_PUBLIC#4	LIB_PUBLIC	11-23  catalog.tsv	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\install\catalog.tsv	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	11-23  vibe_launcher.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\launcher\vibe_launcher.livecodescript	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	11-23  2026-11-23_since_the_first_push.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-23_since_the_first_push.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	11-28  index.html	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\index.html	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	11-29  2026-11-29_since_the_last_post.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-29_since_the_last_post.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	11-29  2026-11-29_vectormap.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-11-29_vectormap.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-02  2026-12-02_raylib_examples_hardware.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-02_raylib_examples_hardware.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-02  2026-12-02_raylib_examples_round_12.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-02_raylib_examples_round_12.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-03  2026-12-03_sequential_runner_and_keybinds.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-03_sequential_runner_and_keybinds.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-06  2026-12-06_push_notes.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-06_push_notes.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-06  POSTED.tsv	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\POSTED.tsv	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-08  2026-12-08_raylib_gif_recording.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-08_raylib_gif_recording.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-08  raylib_core_3d_camera_free_12082026.gif	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\raylib_core_3d_camera_free_12082026.gif	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-09  2026-12-09_neon_glow_and_glow_panel.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-09_neon_glow_and_glow_panel.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-10  2026-12-10_glow_this_game_only.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-10_glow_this_game_only.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-11  2026-12-11_hand_played_gif_gallery.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-11_hand_played_gif_gallery.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-12  2026-12-12_energy_editor_menus_and_popup_colours.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-12_energy_editor_menus_and_popup_colours.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-13  2026-12-13_menu_screen_maker.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-13_menu_screen_maker.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-13  2026-12-13_games_under_the_menu.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-13_games_under_the_menu.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-14  2026-12-14_fade.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_fade.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-14  2026-12-14_menu_actions.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_menu_actions.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-14  2026-12-14_lists.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_lists.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-14  2026-12-14_owner_menus.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-14_owner_menus.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-15  2026-12-15_menu_pages_are_you_sure.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-15_menu_pages_are_you_sure.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-15  vibeinstall.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\install\vibeinstall.py	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-19  2026-12-19_drawing_scripts_save_game.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_drawing_scripts_save_game.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-19  2026-12-19_nine_games_drawing_scripts.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_nine_games_drawing_scripts.md	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-19  NineGames_DrawingScripts_12192026.png	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\NineGames_DrawingScripts_12192026.png	0	1
+F	LIB_PUBLIC#4	LIB_PUBLIC	12-20  2026-12-20_letters_and_fonts.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-20_letters_and_fonts.md	0	1
+P	LIB_LLMIN / LLMOUT	part	3540	1138	280	67	LIB_LLMIN / LLMOUT	The inbox (LIB_LLMIN/<project>) and the done pile (LIB_LLMOUT/Read)	\\wsl$\Ubuntu\home\igame3d\projects\LIB_LLMIN
 C	LIB_LLMIN / LLMOUT#1	LIB_LLMIN / LLMOUT	has	18	73	262	38	FOR_REVIEW.txt feeds the Status Browser
-P	Unsorted folders	part	3540	1245	280	67	Unsorted folders	LIB_COMPANY, LIB_LUA, LIB_OMEGA, LIB_ARRAY: notes or empty, no git	
+P	Unsorted folders	part	3540	1287	280	67	Unsorted folders	LIB_COMPANY, LIB_LUA, LIB_OMEGA, LIB_ARRAY: notes or empty, no git	
 C	Unsorted folders#1	Unsorted folders	block	18	73	262	38	owner: say what each is for, or let them stay notes
 P	NOW	core	1200	-174	280	52	NOW	Where we are, 17 Nov 2026	
 C	NOW#1	NOW	has	18	58	262	38	Opus alone from here (no Fable time): big things start as a one-page plan
@@ -1119,7 +1130,7 @@ C	GOAL#1	GOAL	next	18	58	262	23	iGame3D XT on itch.io (handle xAction)
 C	GOAL#2	GOAL	next	18	85	262	53	"Does it stand alone, and is it easy and enjoyable enough to put away the old IDE?"
 C	GOAL#3	GOAL	next	18	142	262	38	GAD = Generic Any Data; Genetic Anomaly Detector as the long game
 P	YOU	core	2160	-174	280	67	YOU	The owner: red strings end here when only you can unblock them	
-C	YOU#1	YOU	block	18	73	262	53	owner: 994 files wait your review in all (Status Browser) - click to list them
+C	YOU#1	YOU	block	18	73	262	53	owner: 999 files wait your review in all (Status Browser) - click to list them
 F	YOU#1	?	11-19  README.txt	\\wsl$\Ubuntu\mnt\v\Users\Public\Documents\Data\Users\alex\Menus\File\Open\README.txt	0	1
 F	YOU#1	HOW_TO_USE_APPS.txt	11-20  HOW_TO_USE_APPS.txt	\\wsl$\Ubuntu\home\igame3d\projects\HOW_TO_USE_APPS.txt	0	1
 F	YOU#1	LIB_AUDIO	11-23  PLAN.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_AUDIO\PLAN.md	0	1
@@ -1338,6 +1349,10 @@ F	YOU#1	LIB_FONT	12-20  letters.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT
 F	YOU#1	LIB_FONT	12-20  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\Data\Scripts\GUI\Text\README.md	0	1
 F	YOU#1	LIB_FONT	12-20  sync_letters.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tools\sync_letters.py	0	1
 F	YOU#1	LIB_FONT	12-20  letters_headless.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\letters_headless.txt	0	1
+F	YOU#1	LIB_FONT	12-20  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\README.md	0	1
+F	YOU#1	LIB_FONT	12-20  bitmaps_to_json.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\bitmaps_to_json.py	0	1
+F	YOU#1	LIB_FONT	12-20  bitfontmaker2_reader.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\bitfontmaker2\bitfontmaker2_reader.py	0	1
+F	YOU#1	LIB_FONT	12-20  bitfontmaker2_test.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB_FONT\tests\bitfontmaker2_test.py	0	1
 F	YOU#1	LIB_GAD	11-16  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAD\GeneticAnomaly\README.md	0	1
 F	YOU#1	LIB_GAD	11-18  GAD_Battles.oxtstack	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAD\battles\GAD_Battles.oxtstack	0	1
 F	YOU#1	LIB_GAD	11-18  gad_battles_rules.livecodescript	\\wsl$\Ubuntu\home\igame3d\projects\LIB_GAD\battles\gad_battles_rules.livecodescript	0	1
@@ -1607,6 +1622,7 @@ F	YOU#1	LIB_PUBLIC	12-15  vibeinstall.py	\\wsl$\Ubuntu\home\igame3d\projects\LIB
 F	YOU#1	LIB_PUBLIC	12-19  2026-12-19_drawing_scripts_save_game.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_drawing_scripts_save_game.md	0	1
 F	YOU#1	LIB_PUBLIC	12-19  2026-12-19_nine_games_drawing_scripts.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-19_nine_games_drawing_scripts.md	0	1
 F	YOU#1	LIB_PUBLIC	12-19  NineGames_DrawingScripts_12192026.png	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\screens\NineGames_DrawingScripts_12192026.png	0	1
+F	YOU#1	LIB_PUBLIC	12-20  2026-12-20_letters_and_fonts.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_PUBLIC\posts\2026-12-20_letters_and_fonts.md	0	1
 F	YOU#1	LIB_RAYCAST	11-23  lc_raycast_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_RAYCAST\tests\lc_raycast_test.txt	0	1
 F	YOU#1	LIB_RAYCAST	11-23  README.md	\\wsl$\Ubuntu\home\igame3d\projects\LIB_RAYCAST\README.md	0	1
 F	YOU#1	LIB_RAYCAST	11-23  lc_raycast_behind_test.txt	\\wsl$\Ubuntu\home\igame3d\projects\LIB_RAYCAST\tests\lc_raycast_behind_test.txt	0	1
