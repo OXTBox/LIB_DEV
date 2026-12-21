@@ -28,7 +28,7 @@ Open uDead in the Game Player. Escape: uDead's own pause screen, with LEVELS, CH
   (level, character, high score, score), `uDead.MenuPick` (play level, character, robot; anything else is passed on). R's rush
   is now its own handler, uDead.Rush. Notes in uDead/DESIGN.md.
 - The score is made up from the run, not the 2009 game's: 100 for each living the dead took before the cheat, 10 for each dead
-  standing at the end, less 2 a second. One run headless: 10290 (beyond) / 10320 (9.6.3); the rush takes 19 of the living.
+  standing at the end, less 2 a second. Headless runs scored 10050 to 10630 (the game has chance in it); the rush takes 17 to 22 of the living before the cheat.
 - Game Player (LIB_DEV): `Player.MenuList` asks the game first for every list, `level` too; Level 1..n only when it gives none.
   **The F4 console now reaches the game's own handlers**: a line whose first word is an on / command / function of the game's
   card (`uDead.Run 0`, `uDead.State()`) runs on the card (Player.GameHandles); before, the Game Player's console ran lines in
@@ -36,7 +36,7 @@ Open uDead in the Game Player. Escape: uDead's own pause screen, with LEVELS, CH
 - After a run, LEVELS and a level picked put the game on the 2009 maps for the session: "..." > Level 3 is then SnipersAlley.
 - Each run is named by its date and time to the second; the runs file keeps its header line.
 - LIB_SCREENS: `Data/GUI/Menus/uDead_pause.txt` (the default pause screen plus four lines, lines 46 high so ten fit);
-  MANIFEST.md, the big plan, menu_actions.txt and one Maker tooltip say uDead answers. Test **t116** (25 checks).
+  MANIFEST.md, the big plan, menu_actions.txt and one Maker tooltip say uDead answers. Test **t116** (35 checks).
 - LIB_PUBLIC: installs ship uDead_pause.txt (vibeinstall.py). V: not refreshed.
 
 ## Tests
