@@ -1,7 +1,7 @@
-# HANDOFF 21 Dec 2026, third (Opus): s1-30, the ship shoots the clicked words. START HERE
+# HANDOFF 21 Dec 2026, third (Opus): s1-30, the ship shoots the clicked words. (newer: HANDOFF_2026-12-21_OVERLAY_PLAYER.md)
 
 BUILT on branches `ship-shoots` (LIB_SCREENS, LIB_GAMES, LIB_ig3d, LIB_DEV, LIB_SYSTEM, Vibecode3D: one line of notes). The owner has looked, 21 Dec: "Looks great, better than I expected.
-Timing is fine." NOT merged, NOT pushed: they have not said so yet, ask. The bubble s1-30 is done. The one before: HANDOFF_2026-12-21_SNOW.md.
+Timing is fine." MERGED to main 21 Dec on their word, not pushed. The bubble s1-30 is done. The one before: HANDOFF_2026-12-21_SNOW.md.
 
 ## Look at it
 Close and reopen the Menu Screen Maker first (LIB_SCREENS/menu_maker/Menu_Screen_Maker_Launcher.livecode).

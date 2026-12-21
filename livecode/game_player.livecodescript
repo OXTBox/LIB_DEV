@@ -31,6 +31,10 @@
 ## colour that stands out from the game's background (white on dark, black on light); a click on it pops up
 ## the real menu, a hidden button (PlayerMenu) left in the theme's own look with black words, so the menu
 ## always reads as a menu whatever the game looks like.
+## A game's overlay (LIB_SCREENS, 21 Dec 2026, s1-31): a menu file <Game>_overlay.txt (Documents/Data/GUI/Menus, else LIB_SCREENS/Data)
+## shows over the game while it plays, under every menu. A click on one of its lines picks it, and the game's Game.OnClick does not
+## hear it; its "console line" items run as if typed in the console. ... > Hide overlay / Show overlay. No file: nothing is there.
+## From the console: Player.OverlayTry "C:/.../any_menu.txt".
 ## Pauses the player makes itself (in the background, Sounds..., Controls...) keep the plain message. No
 ## library: the plain PAUSED message, as before.
 ## Status and message lines are made when first needed (Player.Status, Player.Message),
@@ -65,6 +69,8 @@ local sConWhy
 local sLoad       -- true when lib_loading is in use (Player.LoadLoading)
 local sScreens    -- true when lib_screens is in use (Player.LoadScreens)
 local sPauseFile  -- true while the pause screen shows from a menu file (s1-16, Player.ScreensUp)
+local sOver       -- s1-31: true while the game's overlay is up; sOverFile: its file; sOverOff: hidden by the user in this window
+local sOverFile, sOverOff, sOverAt
 local sApplied    -- true once this window took the saved options (LIB_CONFIG; once, not on Reset or Levels)
 local sFxAny, sFxSigs, sFxSigGlow, sFxSeen   -- ef-01: the worked out signatures of what Entity.SetEffect set (gEntityFx), and the
                                              -- gEntityFxN they were worked out for
@@ -136,6 +142,7 @@ on Player.Start pNoScreen
    put 1 into sLevel
    put true into sRunning
    put 0 into sFrames
+   Player.OverlayUp
    put the milliseconds into sFPSTick
    Player.BuildMenu
    Player.Message the uGame of me, 1500
@@ -258,6 +265,7 @@ command Player.Halt pText
       catch tErr
       end try
    end if
+   Player.OverlayDown
    put true into sEnded
    Player.Message pText, 0
 end Player.Halt
@@ -270,6 +278,7 @@ on closeStack
    end if
    Player.LoadingEnd "quit"
    Player.ScreensDown
+   Player.OverlayDown
    if sRunning is true then
       put false into sRunning
       Player.UseMe
@@ -314,6 +323,7 @@ on Player.Tick
    if sRunning is not true then exit Player.Tick
    -- the pause screen goes with the pause, however the pause ended (bPaused is a global)
    if sScreens and bPaused is not true and (sPauseFile is true or Screens.PauseShown()) then Player.ScreensDown
+   if sOver is true then Player.OverlayTick
    put kTickMS into tWait
    if gV3DTickMS is a number and gV3DTickMS >= 8 and gV3DTickMS <= 200 then put gV3DTickMS into tWait
    if bPaused is true then
@@ -519,6 +529,7 @@ command Player.Draw
    end repeat
    if tTop or sOpCount > 0 then Player.OpaqueDraw tFxBuf, tSolid, tSolidKey
    if tFx or sFxCount > 0 or tBig is not empty then Player.FxDraw tFxBuf
+   if sOver is true and bPaused is not true then Screens.OverlayStep
    unlock screen
 end Player.Draw
 
@@ -1784,6 +1795,11 @@ command Player.BuildMenu
       end repeat
    end if
    put return & "Entities..." & return & "Console" after tText
+   if sOver is true then
+      put return & "Hide overlay" after tText
+   else if sOverFile is not empty then
+      put return & "Show overlay" after tText
+   end if
    put return & "-" & return & "Quit" after tText
    set the text of button "PlayerMenu" of me to tText
 end Player.BuildMenu
@@ -1856,6 +1872,16 @@ on Player.MenuPick pItem
          break
       case "Console"
          Player.Console
+         break
+      case "Hide overlay"
+         put true into sOverOff
+         Player.OverlayDown
+         Player.BuildMenu
+         break
+      case "Show overlay"
+         put false into sOverOff
+         Player.OverlayUp
+         Player.BuildMenu
          break
       case "Options"
          if sScreens then Screens.OptionPick the long id of me, pItem
@@ -2082,6 +2108,119 @@ command Player.ScreensDown
    catch tErr
    end try
 end Player.ScreensDown
+
+-------------------------------------------------------------------- the game's overlay (LIB_SCREENS, s1-31, 21 Dec 2026)
+
+-- at every start (Reset, a level): the game's own file, or the one tried last in this window
+command Player.OverlayUp
+   local tErr, tWhy
+   put false into sOver
+   if not sScreens then exit Player.OverlayUp
+   try
+      if sOverFile is empty then put Screens.OverlayFile(Player.BaseGame()) into sOverFile
+      if sOverFile is empty or sOverOff is true then exit Player.OverlayUp
+      Screens.OverlayOpen sOverFile, the long id of card 1 of me, Player.ViewRect(), the long id of me, "Player.OverlayDo", "Player.MenuHas", "Player.MenuList"
+      put the result into tWhy
+      put (tWhy is empty) into sOver
+   catch tErr
+      put line 1 of tErr into tWhy
+   end try
+   if tWhy is not empty then
+      Player.LogError tWhy, "reading the overlay" && sOverFile
+      exit Player.OverlayUp
+   end if
+   put empty into sOverAt
+   Player.OverlayLayer
+   Player.OverlayTick
+end Player.OverlayUp
+
+-- over the game's own drawing, under everything of the player's (the ..., messages, the console, a menu, the loading screen)
+command Player.OverlayLayer
+   local tG, tLayer, tC, i
+   if there is not a group "ScreensOverlay" of card 1 of me then exit Player.OverlayLayer
+   put the long id of group "ScreensOverlay" of card 1 of me into tG
+   put 0 into tLayer
+   repeat with i = 1 to the number of controls of card 1 of me
+      put the long id of control i of card 1 of me into tC
+      if tC is tG or " of " & tG is in tC then next repeat
+      if the short name of tC begins with "VB_" then next repeat
+      put the layer of tC into tLayer
+      exit repeat
+   end repeat
+   if tLayer > 0 and tLayer < the layer of tG then set the layer of tG to tLayer
+end Player.OverlayLayer
+
+command Player.OverlayDown
+   local tErr
+   if sOver is not true then exit Player.OverlayDown
+   put false into sOver
+   try
+      Screens.OverlayClose
+   catch tErr
+   end try
+end Player.OverlayDown
+
+-- each tick: away behind the loading screen, its snow still while the game is paused, the line under the mouse lit
+command Player.OverlayTick
+   local tShow, tAt, tWas, tErr
+   try
+      if there is not a group "ScreensOverlay" of card 1 of me then exit Player.OverlayTick
+      -- made anew (Screens.Effect): it came on top of everything
+      if there is a graphic "PlayerMenuDots" of card 1 of me and the layer of group "ScreensOverlay" of card 1 of me > the layer of graphic "PlayerMenuDots" of card 1 of me then Player.OverlayLayer
+      put not Player.Loading() into tShow
+      if the visible of group "ScreensOverlay" of card 1 of me is not tShow then set the visible of group "ScreensOverlay" of card 1 of me to tShow
+      Screens.OverlayHold bPaused is true or not tShow
+      if bPaused is true or not tShow or the mouseStack is not the short name of me then exit Player.OverlayTick
+      put the defaultStack into tWas
+      Player.UseMe
+      put the mouseLoc into tAt
+      if tWas is not empty and there is a stack tWas then set the defaultStack to tWas
+      if tAt is sOverAt then exit Player.OverlayTick
+      put tAt into sOverAt
+      Screens.OverlayMouse item 1 of tAt, item 2 of tAt
+   catch tErr
+   end try
+end Player.OverlayTick
+
+-- a pick on it. A moment later, out of the overlay's own handler: Reset or Quit take the overlay away
+on Player.OverlayDo pLine, pId, pDo, pName
+   send "Player.OverlayPick pLine, pId, pDo, pName" to me in 0 milliseconds
+end Player.OverlayDo
+
+on Player.OverlayPick pLine, pId, pDo, pName
+   local tRuns, tAnswer, tIn
+   if sRunning is not true then exit Player.OverlayPick
+   if pDo is not "console line" then
+      Player.MenuDo pLine, pId, pDo, pName
+      exit Player.OverlayPick
+   end if
+   put Screens.OverlayRuns(pLine, pId) into tRuns
+   if tRuns is empty then exit Player.OverlayPick
+   Player.ConsoleBuild
+   if sConWhy is not empty then
+      Player.Message sConWhy, 3000
+      exit Player.OverlayPick
+   end if
+   put the long id of field "PlayerConIn" of me into tIn
+   Con.Say tIn, "> " & tRuns
+   put Con.Do(tIn, tRuns) into tAnswer
+   Player.UseMe
+   Con.Say tIn, tAnswer
+   -- the console shows it; hidden, a line of it for a moment
+   if tAnswer is not empty and tAnswer is not "ok" and not Player.ConsoleShown() then Player.Message line 1 of tAnswer, 2500
+end Player.OverlayPick
+
+-- the console's: any menu file over the game, until the window closes; empty: the game's own again
+command Player.OverlayTry pFile
+   if pFile is not empty and there is not a file pFile then return "no file" && pFile
+   Player.OverlayDown
+   put pFile into sOverFile
+   put false into sOverOff
+   Player.OverlayUp
+   if sOverFile is empty then return "no overlay file for" && Player.BaseGame()
+   if sOver is not true then return "not a menu file:" && sOverFile
+   return "overlay:" && sOverFile
+end Player.OverlayTry
 
 -- s1-16: the pause screen's menu file, read; empty: none there (or it is not a menu), or a menu is on the card already
 function Player.PauseMenu
