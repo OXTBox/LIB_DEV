@@ -1,6 +1,6 @@
 # HANDOFF 21 Dec 2026, third (Opus): s1-30, the ship shoots the clicked words. START HERE
 
-BUILT on branches `ship-shoots` (LIB_SCREENS, LIB_GAMES, LIB_ig3d, LIB_DEV, LIB_SYSTEM). Waits for the owner's look: NOT merged, NOT pushed.
+BUILT on branches `ship-shoots` (LIB_SCREENS, LIB_GAMES, LIB_ig3d, LIB_DEV, LIB_SYSTEM, Vibecode3D: one line of notes). Waits for the owner's look: NOT merged, NOT pushed.
 The bubble s1-30 stays open until then. The one before: HANDOFF_2026-12-21_SNOW.md.
 
 ## Look at it
@@ -25,11 +25,13 @@ for the shot; the ship can lie under the words, since the menu and the ship's st
 ## Tests
 New: t119 (both engines). All LIB_SCREENS text tests t83 to t119, LIB_DEV t_dotmaze_dots, LIB_GAMES run_tests: no failures, headless. Rock Field by itself:
 1500 steps with the same keys and the same chance, old script against new: the same play.
+Rock Field in the Game Player checks (t70, pick_games, shape_games) and hidden in the Python window: fine. The menu library in Python: 19 tests, only the
+two failures known from HANDOFF_2026-12-20_PYTHON_MENUS.md (t104, t85). The contract's word files are made anew (LIB_ig3d make_names.py), 65 of 65.
 t89_glow_per_game_xray.py: 1 failure, "Audio.Fill: can't find handler start" (lib_audio in Python; not a file of this work, not looked into).
-Traps: `pLayer` and `tHere` can't be names in xTalk (`player`, `there`); a window made while a game plays under the menu ends that game.
+Traps: `pLayer` and `tHere` can't be names in xTalk (now in livecode-gotchas.md); a new window ends the game under the menu (ISSUES 0070).
 
 ## Not tried
-Claude saw no real window. xRay and the Python window: not tried with shots. V: not refreshed.
+Claude saw no real window (OXT-Beyond was not running). xRay and the Python window: not tried with shots. V: not refreshed.
 
 ## A question for the owner
 Which game next? Any with something that turns or fires can join (City Shield, Bat Duel, Squad Buggy ...).
