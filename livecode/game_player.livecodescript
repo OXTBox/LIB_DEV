@@ -51,6 +51,8 @@ global gSceneObjects, bPaused, bPlaying, bStill, gV3DTickMS   -- gV3DTickMS: a g
 constant kTickMS = 33          -- draw once per engine step (the game only changes every 33 ms)
 constant kPausedMS = 100       -- paused: no drawing, just look for the resume ten times a second
 constant kStillMS = 50         -- still (bStill, set by the game): no step, no drawing until a key or the mouse
+constant kMaxPoints = 65000      -- a graphic takes 65535 points at most (Player.SplitBatch)
+constant kManyChars = 200000     -- fewer characters can't be that many points: a line is 3 of them (the empty line between counts), at least 10 characters
 constant kMenuH = 22
 
 local sAway        -- true while the program is in the background and this player paused it
@@ -107,6 +109,7 @@ on Player.Start pNoScreen
    put "XT" into gV3DEdition
    put empty into gV3DHas
    Player.SoundStart
+   Player.MarkersStart
    Player.ApplyHiding
    Player.ApplyLook
    Entity.ClearEffects
@@ -146,6 +149,18 @@ on Player.Start pNoScreen
    end try
    Player.Tick
 end Player.Start
+
+-- Engine.Has("markers"): a graphic's marker (Entity.SetGraphic "markerDrawn" ...) is really drawn here, so a game may draw many
+-- small things as one graphic with a point for each (Dot Maze's dots). The Python window keeps the property but draws none
+command Player.MarkersStart
+   global gV3DHas
+   local tErr
+   try
+      -- the Python window has no "the version"
+      if the version is not empty then put "markers" into item (the number of items of gV3DHas + 1) of gV3DHas
+   catch tErr
+   end try
+end Player.MarkersStart
 
 -- sound and music (ISSUES 0013): the engine's players, made on this window's card from the
 -- game's own Audio folder or the shared kit (LIB_SFX/kit). No sound files: plays on silent.
@@ -439,7 +454,7 @@ end Player.LogError
 
 -- every scene object's edges, then the particles, weapon lines and HUD, batched by colour
 command Player.Draw
-   local tBuf, tLine, tKey, tG, tCol, tUsed, i, tFx, tGlow, tSig, tFxBuf, tSolid, tSolidKey, tTop
+   local tBuf, tLine, tKey, tG, tCol, tUsed, i, tFx, tGlow, tSig, tFxBuf, tSolid, tSolidKey, tTop, tBig
    global gEntityFx, gEntityGfx, gEntityFxN
    Render.BeginFrame
    -- ef-01: objects with effects go into batches of their own, "r,g,b|signature"
@@ -481,6 +496,12 @@ command Player.Draw
    Player.DrawFlat "shots", tFx, tGlow, tBuf, tTop
    Player.DrawFlat "words", tFx, tGlow, tBuf, tTop
    if sFrames mod 30 is 0 then Player.Background
+   repeat for each key tCol in tBuf
+      if the number of chars of tBuf[tCol] > kManyChars then put tCol & return after tBig
+   end repeat
+   repeat for each line tCol in tBig
+      Player.SplitBatch tBuf, tCol
+   end repeat
    lock screen
    put 0 into tUsed
    repeat for each key tCol in tBuf
@@ -497,9 +518,38 @@ command Player.Draw
       if the points of graphic ("VB_" & i) is not empty then set the points of graphic ("VB_" & i) to empty
    end repeat
    if tTop or sOpCount > 0 then Player.OpaqueDraw tFxBuf, tSolid, tSolidKey
-   if tFx or sFxCount > 0 then Player.FxDraw tFxBuf
+   if tFx or sFxCount > 0 or tBig is not empty then Player.FxDraw tFxBuf
    unlock screen
 end Player.Draw
+
+-- one graphic takes at most 65535 points, more is an error ("graphic : too many points", ISSUES 0069): many objects of one colour
+-- with a detailed shape are more. What is over goes into batches of its own, "r,g,b|...|part:2", drawn as the ones with effects.
+-- Cut only at an empty line, where one stroke ends. Not an opaque object or what lies on top of one (one graphic by design)
+command Player.SplitBatch @pBuf, pKey
+   local tAll, tN, tFrom, tTo, tPart
+   if pKey contains "|opaque:" or pKey contains "|top:" then exit Player.SplitBatch
+   put pBuf[pKey] into tAll
+   put the number of lines of tAll into tN
+   if tN <= kMaxPoints then exit Player.SplitBatch
+   put 1 into tFrom
+   put 0 into tPart
+   repeat while tFrom <= tN
+      put min(tN, tFrom + kMaxPoints - 1) into tTo
+      if tTo < tN then
+         repeat while line tTo of tAll is not empty and tTo > tFrom
+            subtract 1 from tTo
+         end repeat
+         if tTo is tFrom then put tFrom + kMaxPoints - 1 into tTo      -- one endless stroke: cut anywhere
+      end if
+      add 1 to tPart
+      if tPart is 1 then
+         put line tFrom to tTo of tAll into pBuf[pKey]
+      else
+         put line tFrom to tTo of tAll into pBuf[pKey & "|part:" & tPart]
+      end if
+      put tTo + 1 into tFrom
+   end repeat
+end Player.SplitBatch
 
 -- the sparks, the laser or the HUD's letters into the batches, by colour and by their own effects
 command Player.DrawFlat pWho, pFx, pGlow, @pBuf, pTop
@@ -586,6 +636,7 @@ command Player.FxLoad
    local tErr, tKey, tSection
    put gEntityFx into sFxGame
    put gEntityGfx into sGfxGame
+   Player.LockMarked
    put gEntityShape into sShapeGame
    put false into sGlowUser
    if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.FxLoad
@@ -605,6 +656,16 @@ command Player.FxLoad
       Player.LogError tErr, "reading the saved effects"
    end try
 end Player.FxLoad
+
+-- a kind the game's own script draws with markers is many things in one drawing, a point each (Dot Maze's dots): a model from the
+-- Shape tab would be one model for all of them, so that tab is locked for it, as for the kinds a game swaps
+command Player.LockMarked
+   global gMeshSwaps
+   local tWho
+   repeat for each line tWho in the keys of sGfxGame
+      if tWho begins with "kind:" and sGfxGame[tWho]["markerDrawn"] is true then put true into gMeshSwaps[char 6 to -1 of tWho]
+   end repeat
+end Player.LockMarked
 
 function Player.FxSection
    return "effects_" & the uGame of me
@@ -2131,24 +2192,27 @@ on Player.MenuDo pLine, pId, pDo, pName
    Player.Message "This game has no answer to" && quote & pDo & quote, 3000
 end Player.MenuDo
 
--- a list a menu item is a line for each of ("each: level", s1-08): the names, a line each. Levels the player knows (uLevels);
--- the rest the game answers: <Prefix>.MenuList(pKind). No answer: none (the menu shows one grey line)
+-- a list a menu item is a line for each of ("each: level", s1-08): the names, a line each. The game answers first:
+-- <Prefix>.MenuList(pKind) (s1-25: uDead names the maps its robot run reached). No answer: the levels the player knows
+-- (uLevels, "Level n"), else none (the menu shows one grey line)
 function Player.MenuList pKind
    local tErr, tOut, i
    if pKind is "control" then return Player.ControlNames()
+   if the uPrefix of me is not empty then
+      try
+         dispatch function (the uPrefix of me & ".MenuList") to card 1 of me with pKind
+         if it is "handled" then put the result into tOut
+      catch tErr
+         Player.LogError tErr, "asking the game for the list of" && pKind
+      end try
+      if tOut is not empty then return tOut
+   end if
    if pKind is "level" and the uLevels of me > 0 then
       repeat with i = 1 to the uLevels of me
          put "Level" && i & return after tOut
       end repeat
       return char 1 to -2 of tOut
    end if
-   if the uPrefix of me is empty then return empty
-   try
-      dispatch function (the uPrefix of me & ".MenuList") to card 1 of me with pKind
-      if it is "handled" then return the result
-   catch tErr
-      Player.LogError tErr, "asking the game for the list of" && pKind
-   end try
    return empty
 end Player.MenuList
 
@@ -2430,7 +2494,13 @@ on mouseUp pButton
       exit mouseUp
    end if
    if the short name of the target begins with "PlayerCon" then exit mouseUp   -- the console's own
-   if Player.ConsoleTyping() then focus on nothing      -- a click on the game: the keys back to it
+   -- the LLM comment field or the console is being typed in: it has the mouse too (s1-32, the owner: the game gets the mouse
+   -- "unless the commandline/LLM comment field is open"). A click beside the console's line only gives the keys back to the game
+   if Player.NoteTyping() then exit mouseUp
+   if Player.ConsoleTyping() then
+      focus on nothing
+      exit mouseUp
+   end if
    if Player.PicksObjects() then
       -- the Entity Editor is open and the game stands still: the click picks the object there
       if pButton is 1 then Player.PickAt the mouseH, the mouseV
@@ -2612,13 +2682,33 @@ on tabKey
 end tabKey
 
 -- a console line runs here: "this card" is the game's, the engine's calls and Player... handlers work
+-- true when the line's first word (before a bracket) is an on / command / function handler of the game's card script
+function Player.GameHandles pCode
+   local tFirst, tLine
+   put word 1 of pCode into tFirst
+   if offset("(", tFirst) > 0 then put char 1 to offset("(", tFirst) - 1 of tFirst into tFirst
+   if tFirst is empty or not (tFirst contains ".") then return false
+   repeat for each line tLine in the script of card 1 of me
+      if word 2 of tLine is tFirst and word 1 of tLine is among the items of "on,command,function" then return true
+   end repeat
+   return false
+end Player.GameHandles
+
 on Con.DoHere pGlobals, pCode, pIsValue
    local tAnswer, tWas, tErr
    put the defaultStack into tWas
    Player.UseMe
    -- no try here: an error goes up to lib_console, which says it (a catch and throw again is
    -- lost on the 9.6.3 engine); the default stack then stays this window, which does no harm
-   if pIsValue then
+   -- s1-25: a line that starts with one of the game's own handlers (uDead.Run 0) runs on the game's card
+   if Player.GameHandles(pCode) then
+      if pIsValue then
+         put value(pCode, card 1 of me) into tAnswer
+      else
+         send pCode to card 1 of me
+         put the result into tAnswer
+      end if
+   else if pIsValue then
       do pGlobals & cr & "put (" & pCode & ") into tAnswer"
    else
       do pGlobals & cr & pCode
