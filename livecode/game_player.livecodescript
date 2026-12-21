@@ -2131,24 +2131,27 @@ on Player.MenuDo pLine, pId, pDo, pName
    Player.Message "This game has no answer to" && quote & pDo & quote, 3000
 end Player.MenuDo
 
--- a list a menu item is a line for each of ("each: level", s1-08): the names, a line each. Levels the player knows (uLevels);
--- the rest the game answers: <Prefix>.MenuList(pKind). No answer: none (the menu shows one grey line)
+-- a list a menu item is a line for each of ("each: level", s1-08): the names, a line each. The game answers first:
+-- <Prefix>.MenuList(pKind) (s1-25: uDead names the maps its robot run reached). No answer: the levels the player knows
+-- (uLevels, "Level n"), else none (the menu shows one grey line)
 function Player.MenuList pKind
    local tErr, tOut, i
    if pKind is "control" then return Player.ControlNames()
+   if the uPrefix of me is not empty then
+      try
+         dispatch function (the uPrefix of me & ".MenuList") to card 1 of me with pKind
+         if it is "handled" then put the result into tOut
+      catch tErr
+         Player.LogError tErr, "asking the game for the list of" && pKind
+      end try
+      if tOut is not empty then return tOut
+   end if
    if pKind is "level" and the uLevels of me > 0 then
       repeat with i = 1 to the uLevels of me
          put "Level" && i & return after tOut
       end repeat
       return char 1 to -2 of tOut
    end if
-   if the uPrefix of me is empty then return empty
-   try
-      dispatch function (the uPrefix of me & ".MenuList") to card 1 of me with pKind
-      if it is "handled" then return the result
-   catch tErr
-      Player.LogError tErr, "asking the game for the list of" && pKind
-   end try
    return empty
 end Player.MenuList
 
