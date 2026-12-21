@@ -52,7 +52,7 @@ constant kTickMS = 33          -- draw once per engine step (the game only chang
 constant kPausedMS = 100       -- paused: no drawing, just look for the resume ten times a second
 constant kStillMS = 50         -- still (bStill, set by the game): no step, no drawing until a key or the mouse
 constant kMaxPoints = 65000      -- a graphic takes 65535 points at most (Player.SplitBatch)
-constant kManyChars = 260000     -- fewer characters can't be that many points: "1,1" and its return, at least 4 each
+constant kManyChars = 200000     -- fewer characters can't be that many points: a line is 3 of them (the empty line between counts), at least 10 characters
 constant kMenuH = 22
 
 local sAway        -- true while the program is in the background and this player paused it
@@ -636,6 +636,7 @@ command Player.FxLoad
    local tErr, tKey, tSection
    put gEntityFx into sFxGame
    put gEntityGfx into sGfxGame
+   Player.LockMarked
    put gEntityShape into sShapeGame
    put false into sGlowUser
    if not ("LIB_CONFIG" is among the lines of the stacksInUse) then exit Player.FxLoad
@@ -655,6 +656,16 @@ command Player.FxLoad
       Player.LogError tErr, "reading the saved effects"
    end try
 end Player.FxLoad
+
+-- a kind the game's own script draws with markers is many things in one drawing, a point each (Dot Maze's dots): a model from the
+-- Shape tab would be one model for all of them, so that tab is locked for it, as for the kinds a game swaps
+command Player.LockMarked
+   global gMeshSwaps
+   local tWho
+   repeat for each line tWho in the keys of sGfxGame
+      if tWho begins with "kind:" and sGfxGame[tWho]["markerDrawn"] is true then put true into gMeshSwaps[char 6 to -1 of tWho]
+   end repeat
+end Player.LockMarked
 
 function Player.FxSection
    return "effects_" & the uGame of me
