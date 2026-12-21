@@ -1,7 +1,7 @@
 # HANDOFF 21 Dec 2026, third (Opus): s1-30, the ship shoots the clicked words. START HERE
 
-BUILT on branches `ship-shoots` (LIB_SCREENS, LIB_GAMES, LIB_ig3d, LIB_DEV, LIB_SYSTEM, Vibecode3D: one line of notes). Waits for the owner's look: NOT merged, NOT pushed.
-The bubble s1-30 stays open until then. The one before: HANDOFF_2026-12-21_SNOW.md.
+BUILT on branches `ship-shoots` (LIB_SCREENS, LIB_GAMES, LIB_ig3d, LIB_DEV, LIB_SYSTEM, Vibecode3D: one line of notes). The owner has looked, 21 Dec: "Looks great, better than I expected.
+Timing is fine." NOT merged, NOT pushed: they have not said so yet, ask. The bubble s1-30 is done. The one before: HANDOFF_2026-12-21_SNOW.md.
 
 ## Look at it
 Close and reopen the Menu Screen Maker first (LIB_SCREENS/menu_maker/Menu_Screen_Maker_Launcher.livecode).
@@ -33,8 +33,8 @@ Traps: `pLayer` and `tHere` can't be names in xTalk (now in livecode-gotchas.md)
 ## Not tried
 Claude saw no real window (OXT-Beyond was not running). xRay and the Python window: not tried with shots. V: not refreshed.
 
-## A question for the owner
-Which game next? Any with something that turns or fires can join (City Shield, Bat Duel, Squad Buggy ...).
+## The next games, the owner's yes of 21 Dec
+"Your three game candidates for next menu interaction are great": City Shield, Bat Duel, Squad Buggy. Bubble s1-34. Keep the timing as it is.
 
 ## Next in the tube
-s1-31, overlays in the Game Player.
+s1-31, overlays in the Game Player; s1-34, the three games (the Tube app places it).
