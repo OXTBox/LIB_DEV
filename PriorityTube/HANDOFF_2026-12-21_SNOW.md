@@ -1,7 +1,7 @@
 # HANDOFF 21 Dec 2026, second (Opus): s1-28, snow and sparkles. START HERE
 
-BUILT on branch `overlay-effects` (LIB_SCREENS, LIB_DEV, LIB_SYSTEM). Not merged, not pushed: waits for the owner's look. The bubble s1-28
-stays open until then. The one before: HANDOFF_2026-12-21.md.
+MERGED and PUSHED 21 Dec on the owner's word (LIB_SCREENS, LIB_DEV, LIB_SYSTEM, LIB_PUBLIC), with a post
+(LIB_PUBLIC/posts/2026-12-21_snow_and_sparkles.md). The bubble s1-28 is done and off the tube. V: is not refreshed. The one before: HANDOFF_2026-12-21.md.
 
 ## Look at it
 Close and reopen the Menu Screen Maker first (LIB_SCREENS/menu_maker/Menu_Screen_Maker_Launcher.livecode).
@@ -14,8 +14,8 @@ so the words stay clear and keep the mouse)?
 
 ## The owner's first look, 21 Dec: "Busy overlay does slow and/or interfere with the mouseover menu response"
 Done: markers (one graphic, a point a flake), the snow moves in the game's own repaint, the lit line follows the mouse at every step of the
-game. Numbers: the plan's s1-28 part. To compare in a real window: F4, `Screens.EffectDraw "lines"`, then "markers". Waits for a second look:
-is the mouse quick now? If not, the next suspect is the game's own time (DotMaze fills nearly all of its 33 ms a frame).
+game. Numbers: the plan's s1-28 part. To compare in a real window: F4, `Screens.EffectDraw "lines"`, then "markers". The owner said merge and push after
+that, without a word on whether the mouse is quick now. If it is not, the next suspect is the game's own time (DotMaze fills nearly all of its 33 ms a frame).
 
 ## What there is
 LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md, the part s1-28; the head of default/lib_screens.livecodescript, SNOW AND SPARKLES.
