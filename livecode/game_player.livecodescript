@@ -2615,13 +2615,33 @@ on tabKey
 end tabKey
 
 -- a console line runs here: "this card" is the game's, the engine's calls and Player... handlers work
+-- true when the line's first word (before a bracket) is an on / command / function handler of the game's card script
+function Player.GameHandles pCode
+   local tFirst, tLine
+   put word 1 of pCode into tFirst
+   if offset("(", tFirst) > 0 then put char 1 to offset("(", tFirst) - 1 of tFirst into tFirst
+   if tFirst is empty or not (tFirst contains ".") then return false
+   repeat for each line tLine in the script of card 1 of me
+      if word 2 of tLine is tFirst and word 1 of tLine is among the items of "on,command,function" then return true
+   end repeat
+   return false
+end Player.GameHandles
+
 on Con.DoHere pGlobals, pCode, pIsValue
    local tAnswer, tWas, tErr
    put the defaultStack into tWas
    Player.UseMe
    -- no try here: an error goes up to lib_console, which says it (a catch and throw again is
    -- lost on the 9.6.3 engine); the default stack then stays this window, which does no harm
-   if pIsValue then
+   -- s1-25: a line that starts with one of the game's own handlers (uDead.Run 0) runs on the game's card
+   if Player.GameHandles(pCode) then
+      if pIsValue then
+         put value(pCode, card 1 of me) into tAnswer
+      else
+         send pCode to card 1 of me
+         put the result into tAnswer
+      end if
+   else if pIsValue then
       do pGlobals & cr & "put (" & pCode & ") into tAnswer"
    else
       do pGlobals & cr & pCode
