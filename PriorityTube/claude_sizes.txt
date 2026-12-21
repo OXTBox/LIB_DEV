@@ -201,3 +201,9 @@ hl-01	240	fix	survey ~10 games' building meshes, make them closed solids or add 
 ds-01	40	utility	33 mesh lines in nine games, one rule for numbered kinds, a test line a kind, the full regression once
 fo-02	10	utility	a menu line, a library function, a test that reads the file back
 fo-03	40	utility	one file, four readers with a built-in copy, styles as scripts, install, the regression
+s1-27	90	fix	turn the click order round in Mk mouseUp, a rule by what is under the mouse, t115 updated; partitions only as a note for LIB_GUI
+s1-28	120	fun	a small particle layer in the overlay copy, two kinds, frame cost measured, a test
+s1-29	60	utility	Under.MouseLoc relative to the picture, sent while the game runs, a test with the spy
+s1-30	120	fun	one game first (a ship that turns and fires), hit = the clicked item's rect; after s1-29
+s1-31	120	utility	GL.Open loads <Game>_overlay.txt like the menu screens, both engines, tests
+s1-32	60	utility	one "takes the mouse" flag shared by console and comment field, in the Maker and the Game Player

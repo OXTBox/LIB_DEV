@@ -2,7 +2,7 @@
 
 MERGED and PUSHED 20 Dec on the owner's word ("looks great, merge, clear the priority tube bubble, write the handoff and push"),
 with a post (LIB_PUBLIC/posts/2026-12-20_overlays.md). LIB_SCREENS, LIB_DEV, LIB_SYSTEM (ISSUES 0068), xtalk_py, LIB_PUBLIC.
-The s1-21 bubble is done and off the tube (tube rev 151). The later steps of s1-21 (below, Not yet) have no bubble of their own yet.
+The s1-21 bubble is done and off the tube (tube rev 151). The later steps of s1-21 are bubbles s1-27 to s1-32.
 
 ## Next
 The top of the Priority Tube: **s1-25**, real game test: uDead plays itself through, giving the menus real levels, characters
@@ -42,7 +42,13 @@ To make an overlay: write it as a menu (New), pick an item, Does > Anything else
 Nothing was seen in a real window: the F4 key, real clicks and hover over the overlay, the "ask" after Does > Console line.
 Every check ran hidden, on both engines.
 
-## Questions for the owner (still open: their look of 20 Dec was "looks great", these were not answered)
+## The owner's answer, 20 Dec (after the push)
+"A click should go to a menu if a menu is on the screen. Then the overlay. I think it depends on what's under the mouse and/or
+screen partitions if the overlay is some kind of tool palette, top of the screen menu, or GUI application features. Ah we are
+into LIB_GUI territory, I think." So step 1's "game first" is to be turned round (bubble s1-27); the rule by screen parts is
+noted in LIB_GUI/NEXT.md. The rest of s1-21 became bubbles s1-27 to s1-32 (below).
+
+## Questions for the owner (asked 20 Dec; the first is answered above, the second still open)
 - "The game first": I read it as the click going to the game, and then also to the overlay or menu item under it. Right?
 - An overlay's console lines really run in the Maker. Before this, nothing an item does ever happened in the design view (their
   rule of 13 Dec). Is that exception all right for overlays?
@@ -51,7 +57,7 @@ Every check ran hidden, on both engines.
 LIB_LLMIN/LIB_DEV/GAME_PLAYER_ERRORS.txt, today 4:19: Canyon, opening the Entity Editor: `unknown property "the windowboundingrect"`.
 Python now answers 0,0,1536,816. That value is a guess, not measured. 280 of 280 stack checks pass. Not played again.
 
-## Not yet (the next steps of s1-21)
+## Not yet: the next steps of s1-21, now bubbles s1-27 click order, s1-28 sparkles and snow, s1-29 live mouse, s1-30 aiming ship, s1-31 Game Player, s1-32 LLM field
 - Effects: sparkles, snow, a ship that aims at the mouse and shoots the clicked words. The console lines give a start.
 - The game gets real clicks but not the live mouse position. Its keys still come from the recording.
 - No overlays in the Game Player yet (a game's own overlay file). No LLM comment field taking the mouse.
