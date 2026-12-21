@@ -1,7 +1,12 @@
 # HANDOFF 20 Dec 2026, s1-21 step 1 (Opus): overlays in the Menu Screen Maker. START HERE
 
-NOT merged, NOT pushed: branch `overlays` in LIB_SCREENS, LIB_DEV and LIB_SYSTEM (ISSUES 0068), branch `window-bounding-rect` in
-xtalk_py. They wait for the owner's look.
+MERGED and PUSHED 20 Dec on the owner's word ("looks great, merge, clear the priority tube bubble, write the handoff and push"),
+with a post (LIB_PUBLIC/posts/2026-12-20_overlays.md). LIB_SCREENS, LIB_DEV, LIB_SYSTEM (ISSUES 0068), xtalk_py, LIB_PUBLIC.
+The s1-21 bubble is done and off the tube (tube rev 151). The later steps of s1-21 (below, Not yet) have no bubble of their own yet.
+
+## Next
+The top of the Priority Tube: **s1-25**, real game test: uDead plays itself through, giving the menus real levels, characters
+and high scores (plan: LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md). Then hl-01 (Hiding review), s1-23 (fonts that travel with a game).
 
 ## Decided with the owner (20 Dec)
 - An overlay is **a menu file**, shown over the game, under the menu.
@@ -37,7 +42,7 @@ To make an overlay: write it as a menu (New), pick an item, Does > Anything else
 Nothing was seen in a real window: the F4 key, real clicks and hover over the overlay, the "ask" after Does > Console line.
 Every check ran hidden, on both engines.
 
-## Questions for the owner
+## Questions for the owner (still open: their look of 20 Dec was "looks great", these were not answered)
 - "The game first": I read it as the click going to the game, and then also to the overlay or menu item under it. Right?
 - An overlay's console lines really run in the Maker. Before this, nothing an item does ever happened in the design view (their
   rule of 13 Dec). Is that exception all right for overlays?
