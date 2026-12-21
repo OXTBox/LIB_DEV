@@ -207,3 +207,4 @@ s1-29	60	utility	Under.MouseLoc relative to the picture, sent while the game run
 s1-30	120	fun	one game first (a ship that turns and fires), hit = the clicked item's rect; after s1-29
 s1-31	120	utility	GL.Open loads <Game>_overlay.txt like the menu screens, both engines, tests
 s1-32	60	utility	one "takes the mouse" flag shared by console and comment field, in the Maker and the Game Player
+ac-01	120	plan	review lib_console + every place it opens (Game Player, Maker, overlays), then one plan page for the app-wide console; bottom of the tube by their word

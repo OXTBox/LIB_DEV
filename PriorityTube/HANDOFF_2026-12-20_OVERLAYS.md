@@ -48,7 +48,14 @@ screen partitions if the overlay is some kind of tool palette, top of the screen
 into LIB_GUI territory, I think." So step 1's "game first" is to be turned round (bubble s1-27); the rule by screen parts is
 noted in LIB_GUI/NEXT.md. The rest of s1-21 became bubbles s1-27 to s1-32 (below).
 
-## Questions for the owner (asked 20 Dec; the first is answered above, the second still open)
+## The owner's second answer, 20 Dec (evening): yes, console lines may run in the Maker's picture
+"It's always meant to be a consistent console GUI available from every screen of a standalone game (or any app). An average
+user should be able to find their way around modifying games (or the app/document) with what is available and an LLM or
+dedicated person or persons should be able to make a whole game (or app/document) directly from the console, if one wished to
+watch/log/interact with that in real time." New bubble **ac-01 App-Console Review/Plan**, bottom of the tube (their word).
+For now the primary interface of this engine/app is mouse, keyboard, and Claude Code in the Terminal.
+
+## Questions for the owner (asked 20 Dec; both answered above)
 - "The game first": I read it as the click going to the game, and then also to the overlay or menu item under it. Right?
 - An overlay's console lines really run in the Maker. Before this, nothing an item does ever happened in the design view (their
   rule of 13 Dec). Is that exception all right for overlays?
