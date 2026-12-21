@@ -16,8 +16,11 @@ Nothing is lost meanwhile: no block, no point, no soldier. The timing is Rock Fi
 stands far from the words.
 
 ## Look at it: s1-31
-Start any game in the Game Player (GAME_Browser). F4, then: `Player.OverlayTry "<a menu file>"`, for example
-`LIB_SCREENS/tests/fixtures/Overlay_snow.txt` (its whole path). Click its lines; click beside them: the game's; Escape: the pause menu over it, the snow
+Start any game in the Game Player (GAME_Browser). F4, then paste:
+
+    Player.OverlayTry "//wsl$/Ubuntu/home/igame3d/projects/LIB_SCREENS/tests/fixtures/Overlay_snow.txt"
+
+Escape gives the keys back to the game. Click its lines; click beside them: the game's; Escape: the pause menu over it, the snow
 stands still; ... > Hide overlay / Show overlay.
 To give a game one for good: make it in the Maker, save it as `<Game>_overlay.txt` (BatDuel_overlay.txt) in Documents/Data/GUI/Menus. No game of ours
 has one, so nothing changes until then. In the xt3d bench: `xbOverlayTry "<file>"` in its console while a game plays.
@@ -32,12 +35,19 @@ has one, so nothing changes until then. In the xt3d bench: `xbOverlayTry "<file>
 ## Tests
 - t120 (three games, both engines), t121 (the player; OXT-Beyond, 9.6.3 and the Python window), overlay_bench_headless.txt (the bench, no raylib): no failures.
 - The three games by themselves, old script beside new, 1500 steps, 3 seeds: the same play.
-- All LIB_SCREENS tests t83 to t121, t_dotmaze_dots, the bench's four headless tests, t70 (6 games), pick_games, shape_games: no failures.
+- All LIB_SCREENS tests t83 to t121, t_dotmaze_dots, the bench's four headless tests, t70 (6 games, OXT-Beyond only), pick_games, shape_games: no failures.
+
+- Squad Buggy in the player, headless: 11.4 and 11.6 ms a drawing without an overlay, both 11.7 with the snow one.
+- Game Player and bench read their scripts from the files at every start: nothing to rebuild.
+
+## Claude's own choices, to judge
+City Shield: bursts are free, no block falls. Bat Duel: serves by itself, the computer can't score. Squad Buggy: goes on driving, nobody falls.
+The overlay: a click on it does nothing while the game is paused; the bench keeps the game's own glow under it.
 
 ## Not tried
-- No real window was seen: not the shots, not the overlay in the player. The bench's overlay as raylib draws it: not seen.
-- A game that reads the mouse button itself (Squad Buggy) also fires at a click on an overlay line in the Game Player: only Game.OnClick is kept from it.
-- The Python window with shots. V: not refreshed. How much time an overlay costs a frame: not measured in the player.
+- No real window was seen (OXT-Beyond was not running, asked again at the end): not the shots, not the overlay in the player. The bench's overlay as raylib draws it: not seen.
+- A game that reads the mouse button itself (Squad Buggy) also fires at a click on an overlay line in the Game Player: ISSUES 0071.
+- The Python window with shots. V: not refreshed.
 
 ## Next in the tube
 hl-01, the Hiding review (every game with buildings or a map).

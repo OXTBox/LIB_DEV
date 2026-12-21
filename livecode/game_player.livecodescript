@@ -2189,7 +2189,7 @@ end Player.OverlayDo
 
 on Player.OverlayPick pLine, pId, pDo, pName
    local tRuns, tAnswer, tIn
-   if sRunning is not true then exit Player.OverlayPick
+   if sRunning is not true or bPaused is true then exit Player.OverlayPick
    if pDo is not "console line" then
       Player.MenuDo pLine, pId, pDo, pName
       exit Player.OverlayPick
