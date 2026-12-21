@@ -1,0 +1,138 @@
+-- Dot Maze (21 Dec 2026): all dots one graphic with markers (the owner's idea); and a batch with more than 65535 points is drawn
+-- in parts (ISSUES 0069). The real Game Player, no window.
+-- Run: python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_DEV/tests/t_dotmaze_dots.txt
+local tP, tS, tC, tG, tN, tErr, tOut, tBuf, tKey, i, tAll, tT, tWas, tBad
+global gNoMouse, gSceneObjects, gV3DHas
+put true into gNoMouse
+put $HOME & "/projects" into tP
+put tP & "/LIB_DEV/tests/_out_dotmaze" into tOut
+try
+   if there is not a folder tOut then create folder tOut
+   start using stack (tP & "/LIB_CONFIG/livecode/lib_config.livecodescript")
+   Config.UseFolder tOut
+   delete file (tOut & "/shapes_DotMaze.txt")
+   delete file (tOut & "/object_DotMaze.txt")
+   start using stack (tP & "/LIB_DEV/livecode/game_launch.livecodescript")
+   put "Play DotMaze" into tS
+   put ck("opens", GL.Open(tP, "DotMaze", false), empty) & return after tLog
+   wait 120 milliseconds with messages
+   dispatch "Player.StopTimer" to stack tS
+   put the long id of this card of stack tS into tC
+   set the defaultStack to tS
+   put ck("the player says it draws markers", "markers" is among the items of gV3DHas, true) & return after tLog
+   filter gSceneObjects with "Maze.Dot*" into tAll
+   put ck("one object for all the dots", the number of lines of tAll, 1) & return after tLog
+   dispatch "Player.Draw" to stack tS
+   put T.Marked() into tG
+   put ck("one graphic with markers", the number of lines of tG, 1) & return after tLog
+   put ck("polygon, drawn, filled", the style of graphic tG & the markerDrawn of graphic tG & the markerFilled of graphic tG, "polygontruetrue") & return after tLog
+   put the points of graphic tG into tAll
+   filter tAll without empty
+   put item 5 of T.State(tC) into tN
+   put ck("two points a dot (a line of a unit)", the number of lines of tAll, 2 * T.Dots(tC)) & return after tLog
+   put "INFO points" && line 1 to 2 of tAll && "marker" && the markerPoints of graphic tG && T.State(tC) & return after tLog
+   -- every hiding mode keeps the dots
+   repeat with i = 0 to 3
+      global gCullMode
+      put i into gCullMode
+      dispatch "Player.Draw" to stack tS
+      put the points of graphic T.Marked() into tAll
+      filter tAll without empty
+      if the number of lines of tAll < 2 * T.Dots(tC) then put i & ":" & the number of lines of tAll & " " after tBad
+   end repeat
+   put ck("all dots in every hiding mode", tBad, empty) & return after tLog
+   put 0 into gCullMode
+   -- eat
+   put T.Dots(tC) into tWas
+   repeat for each item i in "65361,65362"        -- left out of the middle, then up onto the dots
+      dispatch "Maze.TestKeys" to tC with i
+      repeat 14 times
+         dispatch "Game.OnUpdate" to tC
+      end repeat
+   end repeat
+   dispatch "Player.Draw" to stack tS
+   put the points of graphic T.Marked() into tAll
+   filter tAll without empty
+   put ck("dots eaten are gone from the drawing", T.Dots(tC) < tWas and the number of lines of tAll = 2 * T.Dots(tC), true) & return after tLog
+   put ck("the Shape tab is locked for the dots", Shape.Swaps("Maze.Dots"), true) & return after tLog
+   -- a level change, then the user's own marker, kept over a restart
+   dispatch "Maze.StartLevel" to tC with 2
+   dispatch "Player.Draw" to stack tS
+   put ck("level 2: still one graphic", the number of lines of T.Marked(), 1) & return after tLog
+   Entity.SetGraphic "kind:Maze.Dots", "markerShape", "diamond"
+   dispatch "Player.GfxKeep" to stack tS with "kind:Maze.Dots", "markerShape"
+   dispatch "Player.Start" to stack tS
+   dispatch "Player.StopTimer" to stack tS
+   put ck("your own marker shape is back at the next start", Entity.GetGraphic("kind:Maze.Dots", "markerShape"), "diamond") & return after tLog
+   dispatch "Player.GfxReset" to stack tS
+   put ck("Reset: the game's own, not none", Entity.GetGraphic("kind:Maze.Dots", "markerShape") & Entity.GetGraphic("kind:Maze.Dots", "markerDrawn"), "squaretrue") & return after tLog
+   -- frame time
+   put the milliseconds into tT
+   repeat 20 times
+      dispatch "Player.Draw" to stack tS
+   end repeat
+   put "INFO a drawing: " & (the milliseconds - tT) / 20 && "ms" & return after tLog
+   ---------------------------------------------------------------- too many points
+   put empty into tAll
+   repeat with i = 1 to 40000
+      put cr & (i mod 700) & ",10" & cr & (i mod 500) & ",300" & cr & cr after tAll
+   end repeat
+   put tAll into tBuf["255,0,0"]
+   dispatch "Player.SplitBatch" to stack tS with tBuf, "255,0,0"
+   put 0 into tN
+   put empty into tBad
+   repeat for each key tKey in tBuf
+      if the number of lines of tBuf[tKey] > 65535 then put tKey && "too many;" after tBad
+      put tBuf[tKey] into tAll
+      filter tAll without empty
+      if the number of lines of tAll mod 2 is not 0 then put tKey && "a stroke cut;" after tBad
+      add the number of lines of tAll to tN
+   end repeat
+   put ck("split: nothing lost, no stroke cut, none too big", tN & tBad, 80000) & return after tLog
+   put "INFO parts:" && the number of elements of tBuf & return after tLog
+   -- for real: the scene with a detailed shape on many objects of one colour
+   repeat with i = 1 to 150
+      get Entity.Spawn("Maze.Wall", (i mod 19) * 30 - 270, (i div 19) * 30 - 120, 600, "yellow")
+   end repeat
+   Entity.SetShape "kind:Maze.Wall", "sphere:1,16,16"
+   put "INFO shape:" && the result & return after tLog
+   put empty into tErr
+   try
+      dispatch "Player.Draw" to stack tS
+   catch tErr
+   end try
+   put ck("150 detailed objects of one colour: no error", tErr, empty) & return after tLog
+   put 0 into tN
+   repeat with i = 1 to the number of graphics
+      if the short name of graphic i begins with "VB_" then add the number of lines of the points of graphic i to tN
+   end repeat
+   put "INFO lines of points drawn:" && tN & return after tLog
+   put ck("more than one graphic could hold", tN > 65535, true) & return after tLog
+   Entity.ClearShape
+   dispatch "Player.Draw" to stack tS
+   put 0 into tN
+   repeat with i = 1 to the number of graphics
+      if the short name of graphic i begins with "VB_" then add the number of lines of the points of graphic i to tN
+   end repeat
+   put ck("the shape off again: nothing left over", tN < 30000, true) & return after tLog
+catch tErr
+   put "FAIL threw: " & line 1 to 6 of tErr & return after tLog
+end try
+return tLog
+--HANDLERS--
+function T.Marked
+   local i, tOut
+   repeat with i = 1 to the number of graphics
+      if the markerDrawn of graphic i and the points of graphic i is not empty then put the short name of graphic i & return after tOut
+   end repeat
+   return char 1 to -2 of tOut
+end T.Marked
+function T.State pC
+   return value("Maze.State()", pC)
+end T.State
+function T.Dots pC
+   local tS
+   put T.State(pC) into tS
+   set the itemDelimiter to "|"
+   return word 2 of item 4 of tS
+end T.Dots

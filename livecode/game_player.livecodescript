@@ -51,6 +51,8 @@ global gSceneObjects, bPaused, bPlaying, bStill, gV3DTickMS   -- gV3DTickMS: a g
 constant kTickMS = 33          -- draw once per engine step (the game only changes every 33 ms)
 constant kPausedMS = 100       -- paused: no drawing, just look for the resume ten times a second
 constant kStillMS = 50         -- still (bStill, set by the game): no step, no drawing until a key or the mouse
+constant kMaxPoints = 65000      -- a graphic takes 65535 points at most (Player.SplitBatch)
+constant kManyChars = 260000     -- fewer characters can't be that many points: "1,1" and its return, at least 4 each
 constant kMenuH = 22
 
 local sAway        -- true while the program is in the background and this player paused it
@@ -107,6 +109,7 @@ on Player.Start pNoScreen
    put "XT" into gV3DEdition
    put empty into gV3DHas
    Player.SoundStart
+   Player.MarkersStart
    Player.ApplyHiding
    Player.ApplyLook
    Entity.ClearEffects
@@ -146,6 +149,18 @@ on Player.Start pNoScreen
    end try
    Player.Tick
 end Player.Start
+
+-- Engine.Has("markers"): a graphic's marker (Entity.SetGraphic "markerDrawn" ...) is really drawn here, so a game may draw many
+-- small things as one graphic with a point for each (Dot Maze's dots). The Python window keeps the property but draws none
+command Player.MarkersStart
+   global gV3DHas
+   local tErr
+   try
+      -- the Python window has no "the version"
+      if the version is not empty then put "markers" into item (the number of items of gV3DHas + 1) of gV3DHas
+   catch tErr
+   end try
+end Player.MarkersStart
 
 -- sound and music (ISSUES 0013): the engine's players, made on this window's card from the
 -- game's own Audio folder or the shared kit (LIB_SFX/kit). No sound files: plays on silent.
@@ -439,7 +454,7 @@ end Player.LogError
 
 -- every scene object's edges, then the particles, weapon lines and HUD, batched by colour
 command Player.Draw
-   local tBuf, tLine, tKey, tG, tCol, tUsed, i, tFx, tGlow, tSig, tFxBuf, tSolid, tSolidKey, tTop
+   local tBuf, tLine, tKey, tG, tCol, tUsed, i, tFx, tGlow, tSig, tFxBuf, tSolid, tSolidKey, tTop, tBig
    global gEntityFx, gEntityGfx, gEntityFxN
    Render.BeginFrame
    -- ef-01: objects with effects go into batches of their own, "r,g,b|signature"
@@ -481,6 +496,12 @@ command Player.Draw
    Player.DrawFlat "shots", tFx, tGlow, tBuf, tTop
    Player.DrawFlat "words", tFx, tGlow, tBuf, tTop
    if sFrames mod 30 is 0 then Player.Background
+   repeat for each key tCol in tBuf
+      if the number of chars of tBuf[tCol] > kManyChars then put tCol & return after tBig
+   end repeat
+   repeat for each line tCol in tBig
+      Player.SplitBatch tBuf, tCol
+   end repeat
    lock screen
    put 0 into tUsed
    repeat for each key tCol in tBuf
@@ -497,9 +518,38 @@ command Player.Draw
       if the points of graphic ("VB_" & i) is not empty then set the points of graphic ("VB_" & i) to empty
    end repeat
    if tTop or sOpCount > 0 then Player.OpaqueDraw tFxBuf, tSolid, tSolidKey
-   if tFx or sFxCount > 0 then Player.FxDraw tFxBuf
+   if tFx or sFxCount > 0 or tBig is not empty then Player.FxDraw tFxBuf
    unlock screen
 end Player.Draw
+
+-- one graphic takes at most 65535 points, more is an error ("graphic : too many points", ISSUES 0069): many objects of one colour
+-- with a detailed shape are more. What is over goes into batches of its own, "r,g,b|...|part:2", drawn as the ones with effects.
+-- Cut only at an empty line, where one stroke ends. Not an opaque object or what lies on top of one (one graphic by design)
+command Player.SplitBatch @pBuf, pKey
+   local tAll, tN, tFrom, tTo, tPart
+   if pKey contains "|opaque:" or pKey contains "|top:" then exit Player.SplitBatch
+   put pBuf[pKey] into tAll
+   put the number of lines of tAll into tN
+   if tN <= kMaxPoints then exit Player.SplitBatch
+   put 1 into tFrom
+   put 0 into tPart
+   repeat while tFrom <= tN
+      put min(tN, tFrom + kMaxPoints - 1) into tTo
+      if tTo < tN then
+         repeat while line tTo of tAll is not empty and tTo > tFrom
+            subtract 1 from tTo
+         end repeat
+         if tTo is tFrom then put tFrom + kMaxPoints - 1 into tTo      -- one endless stroke: cut anywhere
+      end if
+      add 1 to tPart
+      if tPart is 1 then
+         put line tFrom to tTo of tAll into pBuf[pKey]
+      else
+         put line tFrom to tTo of tAll into pBuf[pKey & "|part:" & tPart]
+      end if
+      put tTo + 1 into tFrom
+   end repeat
+end Player.SplitBatch
 
 -- the sparks, the laser or the HUD's letters into the batches, by colour and by their own effects
 command Player.DrawFlat pWho, pFx, pGlow, @pBuf, pTop
@@ -2433,7 +2483,13 @@ on mouseUp pButton
       exit mouseUp
    end if
    if the short name of the target begins with "PlayerCon" then exit mouseUp   -- the console's own
-   if Player.ConsoleTyping() then focus on nothing      -- a click on the game: the keys back to it
+   -- the LLM comment field or the console is being typed in: it has the mouse too (s1-32, the owner: the game gets the mouse
+   -- "unless the commandline/LLM comment field is open"). A click beside the console's line only gives the keys back to the game
+   if Player.NoteTyping() then exit mouseUp
+   if Player.ConsoleTyping() then
+      focus on nothing
+      exit mouseUp
+   end if
    if Player.PicksObjects() then
       -- the Entity Editor is open and the game stands still: the click picks the object there
       if pButton is 1 then Player.PickAt the mouseH, the mouseV
