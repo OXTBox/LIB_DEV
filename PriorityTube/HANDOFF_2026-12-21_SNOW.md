@@ -14,8 +14,9 @@ so the words stay clear and keep the mouse)?
 
 ## The owner's first look, 21 Dec: "Busy overlay does slow and/or interfere with the mouseover menu response"
 Done: markers (one graphic, a point a flake), the snow moves in the game's own repaint, the lit line follows the mouse at every step of the
-game. Numbers: the plan's s1-28 part. To compare in a real window: F4, `Screens.EffectDraw "lines"`, then "markers". The owner said merge and push after
-that, without a word on whether the mouse is quick now. If it is not, the next suspect is the game's own time (DotMaze fills nearly all of its 33 ms a frame).
+game. Numbers: the plan's s1-28 part. To compare in a real window: F4, `Screens.EffectDraw "lines"`, then "markers". MERGED. The owner after that: still "a bit
+of a drag" with MORE SNOW and sparkles both on, not as much as before; menus won't be that busy, so no more work on it now. Later: bubble
+s1-33 (bottom of the tube), a live window that gets busier at every roll over, the owner clicks at the first lag and again when it is too awful.
 
 ## What there is
 LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md, the part s1-28; the head of default/lib_screens.livecodescript, SNOW AND SPARKLES.

@@ -12,6 +12,7 @@ Claude's sizes: claude_sizes.txt, hand-kept, one a line:  id TAB minutes TAB kin
 items.txt starts with its stamp line "# tube items rev N | hash | when | claude" (tools/tube_stamp.py), then,
 tab separated:  id  source  minutes  kind  score  title  detail  why
   score = Claude's first order (smaller = higher in the tube): minutes, fun x0.75, utility x0.85;
+  "bottom of the tube" in its why: 1000 more, so a new one starts at the bottom;
   an unsized bubble scores 99999 (it sinks to the bottom until Claude sizes it).
 """
 import hashlib, os, sys
@@ -110,6 +111,8 @@ def main():
         if iid in sz:
             minutes, kind, why = sz[iid]
             score = round(float(minutes) * FACTOR.get(kind, 1.0), 1)
+            if "bottom of the tube" in why:         # the owner's word: a new one starts at the bottom, whatever its size
+                score += 1000
         else:
             minutes, kind, why, score = "?", "unsized", "Claude has not sized it yet", 99999
             if iid not in gone:

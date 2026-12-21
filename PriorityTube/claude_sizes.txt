@@ -208,3 +208,4 @@ s1-30	120	fun	one game first (a ship that turns and fires), hit = the clicked it
 s1-31	120	utility	GL.Open loads <Game>_overlay.txt like the menu screens, both engines, tests
 s1-32	60	utility	one "takes the mouse" flag shared by console and comment field, in the Maker and the Game Player
 ac-01	120	plan	review lib_console + every place it opens (Game Player, Maker, overlays), then one plan page for the app-wide console; bottom of the tube by their word
+s1-33	120	utility	a test window that adds objects at every roll over, a results file in Documents, the limits written down as a rule for menus; bottom of the tube by their word
