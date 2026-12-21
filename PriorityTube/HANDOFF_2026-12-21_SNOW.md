@@ -12,6 +12,11 @@ Close and reopen the Menu Screen Maker first (LIB_SCREENS/menu_maker/Menu_Screen
 To judge: is it smooth in a real window; are the flakes the right size and speed; should sparkles lie over the words (now under them,
 so the words stay clear and keep the mouse)?
 
+## The owner's first look, 21 Dec: "Busy overlay does slow and/or interfere with the mouseover menu response"
+Done: markers (one graphic, a point a flake), the snow moves in the game's own repaint, the lit line follows the mouse at every step of the
+game. Numbers: the plan's s1-28 part. To compare in a real window: F4, `Screens.EffectDraw "lines"`, then "markers". Waits for a second look:
+is the mouse quick now? If not, the next suspect is the game's own time (DotMaze fills nearly all of its 33 ms a frame).
+
 ## What there is
 LIB_SCREENS/MENU_SCREENS_BIG_PLAN.md, the part s1-28; the head of default/lib_screens.livecodescript, SNOW AND SPARKLES.
 
@@ -23,7 +28,7 @@ DotMaze's usual play in the Maker is over after about 2.6 s and starts again 1.5
 clicks it must wait for a running game.
 
 ## Not tried
-A real window (OXT-Beyond was not running). The xRay bench: Screens.MenuScene gives it the lines, nobody has seen them there.
+Claude saw no real window (OXT-Beyond was not running). The xRay bench: Screens.MenuScene gives it the lines, nobody has seen them there.
 
 ## Next in the tube
 s1-30 the ship that aims and shoots the clicked words, s1-31 overlays in the Game Player.
