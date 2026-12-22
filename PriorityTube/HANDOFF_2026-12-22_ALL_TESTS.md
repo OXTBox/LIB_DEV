@@ -25,3 +25,7 @@ the session scratchpad).
 
 ## Next
 His look (and his calls on 0072, 0076, 0077), then tg-03 (xRay games in the bench from ENGINE_TABLE.md).
+
+## Later the same night (his word)
+t56 retired (both copies in tests/retired/, ISSUES 0072 closed); LIB_ig3d Vibecode3D_core fixed (ISSUES 0076). Last run 273 of 275,
+the 2 others ticketed (0074, 0075). He clears tg-03 next.
