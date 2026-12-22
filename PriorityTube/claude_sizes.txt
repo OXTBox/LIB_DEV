@@ -210,3 +210,20 @@ s1-32	60	utility	one "takes the mouse" flag shared by console and comment field,
 ac-01	120	plan	review lib_console + every place it opens (Game Player, Maker, overlays), then one plan page for the app-wide console; bottom of the tube by their word
 s1-33	150	plan	a test window that adds objects at every roll over, a results file in Documents, the limits written down as a rule for menus; bottom of the tube by their word
 s1-34	90	fun	two handlers a game, as Rock Field; test as t119
+tg-01	150	plan	TOP GOAL 1 of the 22 Dec pass (owner's word): The big table: every game, app and example in the three engines (XT, xRay, Python)
+tg-02	240	fix	TOP GOAL 2 of the 22 Dec pass (owner's word): Every test set green again (or each failure on a ticket)
+tg-03	300	big	TOP GOAL 3 of the 22 Dec pass (owner's word): xRay: every game plays in the bench, in a window
+tg-04	120	fix	TOP GOAL 4 of the 22 Dec pass (owner's word): xRay: open tickets and a true STATUS.md
+tg-05	90	utility	TOP GOAL 5 of the 22 Dec pass (owner's word): raylib-xtalk 0.2: a new release zip from master
+tg-06	240	big	TOP GOAL 6 of the 22 Dec pass (owner's word): Python: every game plays (the games survey again, then fixes)
+tg-07	300	fix	TOP GOAL 7 of the 22 Dec pass (owner's word): Python: the open Python tickets
+tg-08	600	big	TOP GOAL 8 of the 22 Dec pass (owner's word): Python: the 227 raylib examples played (x1-20, TOP TO BOTTOM TOTAL PYTHON REVIEW, moved up here)
+tg-09	240	big	TOP GOAL 9 of the 22 Dec pass (owner's word): Python: our own apps open and work
+tg-10	300	big	TOP GOAL 10 of the 22 Dec pass (owner's word): Every part stands alone from GitHub
+tg-11	240	utility	TOP GOAL 11 of the 22 Dec pass (owner's word): A first page for strangers in every part
+tg-12	45	plan	TOP GOAL 12 of the 22 Dec pass (owner's word): Your release questions, on one page
+tg-13	240	big	TOP GOAL 13 of the 22 Dec pass (owner's word): Install from GitHub, never from the projects
+tg-14	120	big	TOP GOAL 14 of the 22 Dec pass (owner's word): The fresh V: install, as a first beta tester gets it
+tg-15	150	utility	TOP GOAL 15 of the 22 Dec pass (owner's word): The Presentation Tube: a tube that remembers the release
+tg-16	180	plan	TOP GOAL 16 of the 22 Dec pass (owner's word): The screenshot sessions (Claude drives the screen, you watch)
+tg-17	240	big	TOP GOAL 17 of the 22 Dec pass (owner's word): The presentation: getting-started pages with your picked pictures
