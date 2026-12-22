@@ -32,7 +32,7 @@ Tabletop Racers' slow mode 3. Mode 3 costs a lot in XT on busy scenes (DeadDays 
 - A test mesh must be `Mesh.Get` (finalized) before Mesh.CullBuild, or it reads as not closed.
 - In a bare Vibe.Begin scene the camera looks toward smaller z: "behind" is a smaller z.
 - First-person games (uDead) show very little in one headless frame: whole-frame counts say little there.
-- t34 and t56 throw on main too (ISSUES 0011).
+- t34 throws on main too (ISSUES 0011); t56 as well, its stack was removed 22 Nov (ISSUES 0072, new).
 
 ## Next in the tube
 After his look: merge on his word; then s1-33.
