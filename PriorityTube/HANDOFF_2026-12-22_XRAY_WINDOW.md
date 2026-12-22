@@ -34,3 +34,11 @@ ENGINE_TABLE.md's tg-03 section is hand-added: tools/engine_table.py would drop 
 
 ## Next
 tg-04 (tickets 0038 0041 0042, a true STATUS.md), after his look.
+
+## After his look (22 Dec, morning)
+His word: stalls were him (0081 closed); Simple_Test2/demo stay; robot lines out of play_record.txt (193 out, his 6 kept, backup in
+logs/xray_window_2026-12-22); greyed lines grey, no glow (LIB_SCREENS branch xray-bench-all, 0080); his three plays as expected;
+glow "intense and ugly": now a real bold font + a soft blurred glow (bridge, kMenuGlow* constants), the first try kept as the look
+hardglowglitchpixel (bridge docs/looks/hardglowglitchpixel, `global gMenuGlowStyle`). NOT merged: his word "don't merge yet".
+Trap: the whole-picture neon pass adds each colour again (x 2.6): menu words are drawn darker first (xbNeonActive).
+Trap: the bench he opened keeps its old script until `tools/gamebench reload`; LIB_SCREENS needs stop using + delete stack too.
