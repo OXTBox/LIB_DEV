@@ -18,7 +18,7 @@
 - **XT on the real engine needs the contract names**: the Vibecode3D source alone has no Camera.Reset and the other new names;
   the runner adds LIB_ig3d contract_calls + contract_aliases in memory, as make_vibe_xt3d.py does. The Game Player itself uses the
   generated library (vibe_engine_xt3d) with its own xTalk drawing: that is the "Game Player" column.
-- **Apps in Python, three stop**: Menu Screen Maker (`do "group"`: Python has no `group` command, maker_script line 927), BitEditor
+- **Apps in Python, three stopped on 22 Dec** (the AUDIO window opens since tg-02 gave xtalk_py `start/stop player`; two left): Menu Screen Maker (`do "group"`: Python has no `group` command, maker_script line 927), BitEditor
   (`save stack`: no `save` in Python, build_editor line 227; its 721 controls were built), AUDIO window (`stop player`, lib_audio
   line 939). The Sound editor itself starts in neither engine here (ISSUES 0050: LIB_SFX is Windows only).
 - **No harvest** of Menu Screen Maker, BitEditor, Comfy Games, Sequential Runner, Energy Editor, AUDIO: Python opened them from

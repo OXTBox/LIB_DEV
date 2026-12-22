@@ -1,6 +1,6 @@
 # ENGINE TABLE: what runs where (tg-01)
 
-Written by `tools/engine_table.py` on 22 Dec 2026 02:12 from the runs below; measured again with `tools/RUN.md`.
+Written by `tools/engine_table.py` on 22 Dec 2026 03:03 from the runs below; measured again with `tools/RUN.md`.
 Every run is hidden (no window on the screen). Each later TOP GOAL step names its rows here.
 
 ## What each column really ran
@@ -116,7 +116,7 @@ XT engine and xRay rules: script ms a frame, no screen. Python: frames a second 
 | Comfy Games | ok | ok |
 | BitEditor | ok | ERROR: opening: CAUGHT can't find handler save [the statement `save stack tS… |
 | Entity Editor | ok | ok |
-| Sound editor / AUDIO window | ok | ERROR: click button "Revert" of stack "AUDIO" -> clicked Revert / script err… |
+| Sound editor / AUDIO window | ok | ok |
 | iGame3D XT | ok | ok |
 | Sequential Runner | ok | ok |
 | Energy Editor | ok | ok |
@@ -137,7 +137,7 @@ Notes:
 - Entity Editor, xt: opened as the Game Player does (Player.EntityEditor) over game Simple_Test1 opened by GL.Open; stack Entity_Editor card 1/1 (card id 1002) rect 20,40,620,660, 168 controls; buttons: ; loading busy: f…
 - Entity Editor, python: opened as the Game Player does (Player.EntityEditor) over game Simple_Test1 opened by GL.Open, after 400 frames (the game has started); open_ms = that dispatch, timed in Python. Waiting with `wait ..…
 - Sound editor / AUDIO window, xt: as the apps open it: lib_audio, Audio.Open (AUDIO.livecode beside it), Audio.Show "Canyon"; Edit... (the Sound editor) clicked on a kit sound; stack AUDIO card 1/1 (Kit) rect 200,32,1100,632, 120 con…
-- Sound editor / AUDIO window, python: AUDIO.livecode is binary: Audio.Open falls back to Audio.Build in memory; then Audio.Show "Canyon"; session 153 ms; app open 85 ms (in xTalk); stack AUDIO: 1 cards, 120 controls on card Kit; buttons:…
+- Sound editor / AUDIO window, python: AUDIO.livecode is binary: Audio.Open falls back to Audio.Build in memory; then Audio.Show "Canyon"; session 212 ms; app open 127 ms (in xTalk); stack AUDIO: 1 cards, 120 controls on card Kit; buttons…
 - iGame3D XT, xt: GL.Open by name (Game_Player.exe Ig3dEditor), the Game Player around it; stack Play Ig3dEditor card 1/1 (Play.Ig3dEditor) rect 0,30,900,630, 0 controls; buttons: ; after 1 s: 45 controls on its card;…
 - iGame3D XT, python: GL.Open by name (as tools/play_xt.py Ig3dEditor), game-shaped editor in the Game Player; session 152 ms; app open 1401 ms (in xTalk); stack Play Ig3dEditor: 1 cards, 46 controls on card Play.Ig3dEdit…
 - Sequential Runner, xt: stack SequentialRunner card 1/1 (card id 1002) rect 200,32,1100,632, 11 controls; buttons: Start/Stop/Clear/AllMenu/OrderMenu/; CLICK ok button "Stop" of stack "SequentialRunner"; run 1.6 s
@@ -182,7 +182,7 @@ Notes:
 - **XT on the real engine needs the contract names**: the Vibecode3D source alone has no Camera.Reset and the other new names;
   the runner adds LIB_ig3d contract_calls + contract_aliases in memory, as make_vibe_xt3d.py does. The Game Player itself uses the
   generated library (vibe_engine_xt3d) with its own xTalk drawing: that is the "Game Player" column.
-- **Apps in Python, three stop**: Menu Screen Maker (`do "group"`: Python has no `group` command, maker_script line 927), BitEditor
+- **Apps in Python, three stopped on 22 Dec** (the AUDIO window opens since tg-02 gave xtalk_py `start/stop player`; two left): Menu Screen Maker (`do "group"`: Python has no `group` command, maker_script line 927), BitEditor
   (`save stack`: no `save` in Python, build_editor line 227; its 721 controls were built), AUDIO window (`stop player`, lib_audio
   line 939). The Sound editor itself starts in neither engine here (ISSUES 0050: LIB_SFX is Windows only).
 - **No harvest** of Menu Screen Maker, BitEditor, Comfy Games, Sequential Runner, Energy Editor, AUDIO: Python opened them from
