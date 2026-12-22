@@ -17,7 +17,10 @@ The one before: HANDOFF_2026-12-22_ALL_TESTS.md (tg-02). This LIB_DEV branch sit
   glow). Now painted; seen right in BatDuel, DeepDive, uDead, title card.
 - xbPaintMenu keeps a paint error (xbPaintError()) and no longer skips EndTextureMode.
 - tools/gamebench never starts a second bench while one runs (it had: two windows, the first unreachable).
-Tests: run_all_tests.sh --only xt3D_Raylib 9/9, --only t122 2/2. Full run_all_tests before merge (LIB_ALPHA 7c) not yet done.
+Tests: whole run_all_tests.sh 273/275 (2 others = 0074, 0075). GAMES list also seen right after the fix.
+Tickets (LIB_SYSTEM branch xray-bench-all, on all-tests): 0078 glow (fixed), 0079 gamebench (fixed), 0080 greyed lines (open),
+0081 two stalls (open, not explained), 0082 robot plays wrote 171 play_record lines + 67 last.state in his REAL Documents (his word).
+ENGINE_TABLE.md's tg-03 section is hand-added: tools/engine_table.py would drop it when the table is written again.
 
 ## His word needed
 - His three in the window (docs/XRAY_WINDOW_RUN.md, last section): Squad Buggy, Deep Dive, Canyon suggested.
