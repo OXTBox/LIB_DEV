@@ -21,6 +21,12 @@ cp xtalk_py/run_files/games_survey.jsonl xtalk_py/run_files/engine_table/python_
 (cd xt3D_Raylib_Livecode_Bridge && python3 -I tools/check_examples_xt.py) > xtalk_py/run_files/engine_table/xray_examples_check.log 2>&1   # about 20 s
 (cd xtalk_py && .venv/bin/python -I ../LIB_DEV/PresentationTube/tools/examples_python.py --jobs 3)
 
+# 4b. the Game Player (GL.Open) in the Python window, hidden, 4 at a time (about 6 min)  -> .../gameplayer_py/summary.txt
+(cd xtalk_py && O=run_files/engine_table/gameplayer_py && mkdir -p $O && ls ../LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_*.livecodescript \
+  | sed 's/.*Vibecode3D_Play_//;s/\.livecodescript//' > $O/names && cat $O/names | WAYLAND_DISPLAY=no-wayland xargs -P4 -I{} sh -c \
+  's=$(date +%s); timeout 150 .venv/bin/python -I tools/play_xt.py {} "frames 600" "key return" "frames 20" "key space" "frames 100" errors > '$O'/{}.out 2>'$O'/{}.err; echo "$? $(( $(date +%s) - s ))" > '$O'/{}.rc' \
+  && cd $O && for g in $(cat names); do echo "$g|$(cut -d' ' -f1 $g.rc)|$(cut -d' ' -f2 $g.rc)|$(sed -n '/^errors$/,$p' $g.out | sed 1d | head -2 | tr '\n' ' ')"; done > summary.txt)
+
 # 5. the table
 python3 -I LIB_DEV/PresentationTube/tools/engine_table.py
 ```

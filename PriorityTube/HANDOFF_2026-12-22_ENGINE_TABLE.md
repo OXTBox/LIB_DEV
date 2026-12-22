@@ -6,14 +6,16 @@ The one before: HANDOFF_2026-12-22_TOP_GOALS.md.
 - **LIB_DEV/PresentationTube/ENGINE_TABLE.md**: 67 games x {XT, xRay rules, Python}, 11 apps x {XT, Python}, 227 raylib examples
   x {xRay check, Python}, a re-timed-alone table, and what the measuring found. Its first section says what each column really ran.
 - Built by PresentationTube/tools/engine_table.py from the runs; measuring again: PresentationTube/tools/RUN.md (about 30 min).
-- Runners: OXT-BEYOND/tests/engine_table/ (engine_table_games.py, apps_run.py + apps_*.py; not in git, like all OXT-BEYOND/tests),
+- Runners (NOT in git, only on this disk): OXT-BEYOND/tests/engine_table/ (engine_table_games.py, apps_run.py + apps_*.py; not in git, like all OXT-BEYOND/tests),
   PresentationTube/tools/examples_python.py.
 
 ## The answers
-- Games: 65 of 67 ok in all three engines; Simple_Test2 + demo stop on the old btn "Next Preset" bug (his word needed).
+- Games: 65 of 67 ok in all four columns (XT engine, Game Player in the Python window, xRay rules, Python bench); Simple_Test2 +
+  demo stop on the old btn "Next Preset" bug in every column, the real Game Player too (his word needed).
 - Apps: 11 of 11 open in XT; Python 8 of 11 (Menu Screen Maker: `group`; BitEditor: `save`; AUDIO: `stop player`).
 - Examples: 227 of 227 in both (xRay check = compile + bridge + stand-in run; Python = 60 frames, no script error).
-- Python speed alone is where it was on 26 Nov (DotMaze 21.5 fps, MeadowMarsh 18, DeadDays 19, StackDown 44).
+- Speed: only 8 games re-timed alone; the four slow ones of 26 Nov are where they were; uDead / VectorToss maybe slower (25 / 24 fps).
+  The big table's numbers were taken 3-4 at a time: not speeds. A quiet Python survey is needed for the end-of-Part-1 baseline.
 
 ## Limits (also in the table)
 - The real xRay (LiveCode + xt3d.dll) cannot run hidden: tg-04, the owner plays three in a window.

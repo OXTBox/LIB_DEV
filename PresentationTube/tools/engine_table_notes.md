@@ -1,8 +1,14 @@
 ## What this measuring found (22 Dec, written by hand: update it with each new measuring)
 
-- **Games**: 65 of 67 run 600 frames in all three engines. The 2 that stop (Simple_Test2, demo) are the known game-script
+- **Speed**: alone, the four slow games of 26 Nov are where they were (DotMaze 21.5 fps now / 16 then, MeadowMarsh 18 / 18, DeadDays
+  19 / 21, SquadBuggy 27 / 26). uDead (25) and VectorToss (24) were in the "35-60" group on 26 Nov: maybe slower now, not checked.
+  The other games have no quiet-machine speed yet: the end-of-Part-1 measuring needs a Python survey with nothing else running.
+- **Input differs**: the Python runs click the mouse (every 90 frames) and hold keys; the XT engine / xRay rules runs only press keys;
+  the Game Player run only waits 600 frames, then Return, Space, 100 frames.
+- **Games**: 65 of 67 run in all four columns. The 2 that stop (Simple_Test2, demo) are the known game-script
   bug: on Space they set the label of btn "Next Preset", which the engine deletes on purpose (GAMES_SURVEY.md, 26 Nov).
-  Same cause in every engine. Not changed without the owner's word.
+  The Vibecode3D engine deletes leftover "Next Preset" buttons (engine source, the "Next*" clean-up), so this stops in the real
+  Game Player too (seen in the Game Player column). Not changed without the owner's word.
 - **Keys did not reach 7 games** in the XT / xRay rules runs (no TestKeys route there): Antack, AntackFresh, Canyon, Face,
   Hunter, Simple_Test1 (none at all), Thrmnlra (presses only). Their "ok" may only mean they sat on their first screen.
 - **CorridorLab and Thrmnlra end with no scene objects** in XT / xRay rules: both draw their own way (the raycaster, the
@@ -10,7 +16,8 @@
 - **Not loaded in the XT / xRay rules runs**: the loading screen, audio, the pause and title screens. The Python runs go through
   the xt3d test bench, which loads them (4 caught errors a game, all in `try` on purpose).
 - **XT on the real engine needs the contract names**: the Vibecode3D source alone has no Camera.Reset and the other new names;
-  the runner adds LIB_ig3d contract_calls + contract_aliases in memory, as make_vibe_xt3d.py does (as the Game Player does).
+  the runner adds LIB_ig3d contract_calls + contract_aliases in memory, as make_vibe_xt3d.py does. The Game Player itself uses the
+  generated library (vibe_engine_xt3d) with its own xTalk drawing: that is the "Game Player" column.
 - **Apps in Python, three stop**: Menu Screen Maker (`do "group"`: Python has no `group` command, maker_script line 927), BitEditor
   (`save stack`: no `save` in Python, build_editor line 227; its 721 controls were built), AUDIO window (`stop player`, lib_audio
   line 939). The Sound editor itself starts in neither engine here (ISSUES 0050: LIB_SFX is Windows only).

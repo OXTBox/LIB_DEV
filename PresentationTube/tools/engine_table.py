@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(PROJ, *a)        # noqa: E731
 SRC = {
     'py_games': P('xtalk_py', 'run_files', 'engine_table', 'python_games_all.jsonl'),   # a copy of games_survey.jsonl (the survey overwrites it)
+    'gp_py': P('xtalk_py', 'run_files', 'engine_table', 'gameplayer_py', 'summary.txt'),   # game|exit|seconds|errors (RUN.md)
     'py_alone': P('xtalk_py', 'run_files', 'engine_table', 'python_games_alone.jsonl'),
     'xt_alone': P('OXT-BEYOND', 'tests', 'engine_table', 'alone_xt.jsonl'),
     'xray_alone': P('OXT-BEYOND', 'tests', 'engine_table', 'alone_xray.jsonl'),
@@ -105,23 +106,33 @@ def main(a):
          'Every run is hidden (no window on the screen). Each later TOP GOAL step names its rows here.', '',
          '## What each column really ran', '',
          '| Column | Engine and host | Proves | Does not prove | Measured |', '|---|---|---|---|---|',
-         '| **XT** | Vibecode3D (pure xTalk engine source) on the OXT-Beyond Linux engine, no screen | the game starts and plays its frames with the real XT engine | the look; speed on a real screen | %s |' % stamp(SRC['xt_games']),
+         '| **XT engine** | the Vibecode3D source + the contract names (LIB_ig3d contract_calls, contract_aliases) in memory, its own game.update / game.render, on the OXT-Beyond Linux engine, no screen | the game plays its frames on the xTalk engine | the Game Player\'s own setup; the look; speed on a real screen | %s |' % stamp(SRC['xt_games']),
+         '| **Game Player** | the Game Player as he plays it (GL.Open: the generated engine library + game_player.livecodescript, loading screen, pause menu), in the Python window, hidden (tools/play_xt.py) | the game starts and plays in the real player setup, menus included | speed; LiveCode\'s own drawing | %s |' % stamp(SRC['gp_py']),
          '| **xRay rules** | the generated xRay engine (vibe_engine_xt3d) on the OXT-Beyond Linux engine, raylib left out (as OXT-BEYOND t60b) | the game and the xRay engine\'s scene building run | anything raylib does (the drawing, the DLL) | %s |' % stamp(SRC['xray_games']),
          '| **Python** | xtalk_py: the game through the xt3d test bench host, drawn by Python\'s raylib 6.2 (tools/games_survey.py) | the xTalk runs in Python and raylib draws it; fps | the LiveCode + xt3d.dll path | %s |' % stamp(SRC['py_games']),
          '', 'The real xRay (LiveCode + xt3d.dll on Windows) cannot run hidden from here: it needs the IDE. That is tg-04 (the owner plays three in a window).',
-         'Speeds: runs went several at a time, so fps numbers are rough; the slow rows are re-timed one at a time (see "Slow").', '']
-    rows, cols = [], {'xt': [], 'xr': [], 'py': []}
+         'Speeds: runs went several at a time, so the numbers in the games table are NOT speeds; see "Re-timed one at a time".', '']
+    gp = {}
+    if os.path.isfile(SRC['gp_py']):
+        for line in open(SRC['gp_py'], encoding='utf-8', errors='replace'):
+            f = line.rstrip('\n').split('|', 3)
+            if len(f) == 4:
+                ok = f[1] == '0' and f[3].startswith('none')
+                gp[f[0]] = ('ok' if ok else 'hang' if f[1] == '124' else 'error', '' if ok else f[3])
+    rows, cols = [], {'xt': [], 'gp': [], 'xr': [], 'py': []}
     for g in games:
         p = py_game(py.get(g))
         x, r = xt.get(g), xr.get(g)
+        q = gp.get(g, (None, ''))
+        cols['gp'].append(q[0])
         cols['xt'].append(x and x.get('result')); cols['xr'].append(r and r.get('result')); cols['py'].append(p[0])
-        rows.append('| %s | %s | %s | %s |' % (g, cell(x and x.get('result'), x and x.get('where'), ms=x and x.get('ms_per_frame')),
+        rows.append('| %s | %s | %s | %s | %s |' % (g, cell(x and x.get('result'), x and x.get('where'), ms=x and x.get('ms_per_frame')), cell(q[0], q[1]),
                                                cell(r and r.get('result'), r and r.get('where'), ms=r and r.get('ms_per_frame')),
                                                cell(p[0], p[1], p[2])))
     L += ['## Games (%d)' % len(games), '',
-          'XT and xRay rules: script ms a frame, no screen (lower bounds). Python: frames a second with raylib drawing. All taken 3-4 at a time.', '',
-          '| | XT | xRay rules | Python |', '|---|---|---|---|',
-          '| **all** | %s | %s | %s |' % (tally(cols['xt']), tally(cols['xr']), tally(cols['py']))] + rows + ['']
+          'XT engine and xRay rules: script ms a frame, no screen. Python: frames a second with raylib drawing. All taken 3-4 at a time: not speeds.', '',
+          '| | XT engine | Game Player (Python window) | xRay rules | Python (xt3d bench) |', '|---|---|---|---|---|',
+          '| **all** | %s | %s | %s | %s |' % (tally(cols['xt']), tally(cols['gp']), tally(cols['xr']), tally(cols['py']))] + rows + ['']
     pa, xa, ra = jsonl(SRC['py_alone'], 'game'), jsonl(SRC['xt_alone'], 'game'), jsonl(SRC['xray_alone'], 'game')
     alone = list(collections.OrderedDict.fromkeys(list(pa) + list(xa) + list(ra)))
     if alone:
@@ -133,7 +144,7 @@ def main(a):
                      '%s (%s + %s)' % (round(x['ms_per_frame'], 1), round(x.get('step_ms') or 0, 1), round(x.get('draw_ms') or 0, 1)) if x else '-',
                      round(r['ms_per_frame'], 1) if r else '-',
                      '%s (%s / %s / %s)' % (p['fps'], p.get('step_ms'), p.get('scene_ms'), p.get('draw_ms')) if p else '-'))
-        L += ['', 'Python alone is about what 26 Nov measured (DotMaze 16, MeadowMarsh 18, DeadDays 21, SquadBuggy 26 fps then): the slow numbers in the big table come from running several at once, not from a step back.', '']
+        L.append('')
     apps = jsonl(SRC['apps'], lambda d: (d.get('app'), d.get('engine')))
     names = list(collections.OrderedDict.fromkeys(k[0] for k in apps))
     L += ['## Our apps (%d)' % len(names), '']
