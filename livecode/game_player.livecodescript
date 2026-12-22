@@ -2349,6 +2349,14 @@ function Player.PauseMenu
    return tMenu
 end Player.PauseMenu
 
+-- s1-02: a click on the menu's veil beside every line (the owner, 21 Dec: the ... could not be clicked over the title card): the
+-- ... lies over the veil and takes no clicks itself, so the menu tells us; anything else there stays nobody's (the game is paused)
+on Screens.MenuMiss pX, pY
+   local tLabel
+   put Player.MenuLabelAt(pX & comma & pY) into tLabel
+   if tLabel is not empty then Player.MenuOpen tLabel
+end Screens.MenuMiss
+
 -- a pick on the pause screen
 on Player.ScreenPick pItem
    switch pItem
