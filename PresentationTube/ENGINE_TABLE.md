@@ -193,3 +193,9 @@ Notes:
   For the next measuring: give the runs their own HOME.
 - **Where the runners live**: OXT-BEYOND/tests/engine_table/ (engine_table_games.py, apps_run.py: not in git, as all of
   OXT-BEYOND/tests); the rest in LIB_DEV/PresentationTube/tools (RUN.md).
+
+## tg-03 (22 Dec 2026, later): the REAL xRay, in a window
+
+All 67 games played in the games bench standalone (LiveCode + xt3d.dll) with his OK: 64 ok, Simple_Test2 / demo the known
+"Next Preset" stop, DotMazeLean one 80 s stall (not reproduced). Rows, speeds and fixes: xt3D_Raylib_Livecode_Bridge
+docs/XRAY_WINDOW_RUN.md (branch xray-bench-all).

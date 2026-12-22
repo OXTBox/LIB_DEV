@@ -1,0 +1,33 @@
+# HANDOFF 22 Dec 2026 (Opus): tg-03 every game in the real xRay window, BUILT (branch xray-bench-all, not merged). START HERE
+
+The one before: HANDOFF_2026-12-22_ALL_TESTS.md (tg-02). This LIB_DEV branch sits on engine-table.
+
+## What there is
+- xt3D_Raylib_Livecode_Bridge branch `xray-bench-all` (on master): docs/XRAY_WINDOW_RUN.md = the results + every game's row +
+  his three-game check; tools/xray_games_window.py (the runner: OPENS A WINDOW, only with his OK).
+- Logs + pictures (bench stack only): ~/projects/logs/xray_window_2026-12-22/ (games.jsonl, shots/). The full-run pause pictures
+  are from BEFORE the glow fix (only RESUME shows); xr_pause_fix4.png, xr_p_*.png, xr_title.png are after.
+
+## The answer
+64 of 67 play in LiveCode + xt3d.dll with no error. Simple_Test2 / demo: the known "Next Preset" bug (his word). DotMazeLean
+(and Canyon in a first try) once gave no answer for ~80 s; reruns ok; the Games list was up after, so the window was likely in use.
+
+## Fixed
+- Pause screen + title card were black on black in xRay (keepsake look: letters drawn by their glow; xbPaintText never drew the
+  glow). Now painted; seen right in BatDuel, DeepDive, uDead, title card.
+- xbPaintMenu keeps a paint error (xbPaintError()) and no longer skips EndTextureMode.
+- tools/gamebench never starts a second bench while one runs (it had: two windows, the first unreachable).
+Tests: run_all_tests.sh --only xt3D_Raylib 9/9, --only t122 2/2. Full run_all_tests before merge (LIB_ALPHA 7c) not yet done.
+
+## His word needed
+- His three in the window (docs/XRAY_WINDOW_RUN.md, last section): Squad Buggy, Deep Dive, Canyon suggested.
+- Greyed menu lines (EFFECTS, CONTROLS when a game lacks them) are invisible in both engines: grey glow or grey letters?
+- Simple_Test2 / demo "Next Preset".
+- Merge.
+
+## Traps learned
+- `item 5 of pLine` after `set the itemDel to comma` reads the wrong piece: read every tab item before switching back.
+- gamebench ping fails while the bench is busy for long; never treat that as "not running".
+
+## Next
+tg-04 (tickets 0038 0041 0042, a true STATUS.md), after his look.
