@@ -34,22 +34,25 @@ and the owner's standing rules. Each line: the detail, where it comes from. Kept
 - Long paths: this PC has LongPathsEnabled=1, a stranger's usually has 0.
 
 ## The first run on someone else's PC
-- The program is not signed: "Windows protected your PC" on every download. Buy a certificate or say so on the page.
+- The program is not signed: "Windows protected your PC" on every download. Decided: accept it for the beta, say so on the page.
 - A clean PC check: no projects folder, no WSL, no OXT-Beyond (RELEASE_CHECKLIST E6; tube p1-02, ISSUES 0018).
 - The persona simulation (escape_sim.py): Dana unzips and plays, Taylor runs it inside the zip, Sam unzips deep / onto a USB stick.
 - Where notes go: the in-game notes (F2) write `Data/Games/<Game>/LIB_LLM/tell_<when>.txt`; a tester pack gathers them
-  (LIB_TEST play_report.py + LIB_BAT tester_pack.bat).
+  (LIB_TEST play_report.py + LIB_BAT tester_pack.bat). Developers: GitHub issues. Later idea (owner): feedback through our
+  apps goes to an LLM more than to the project.
 
 ## Per product
 - **raylib-xtalk:** the shipped .lce comes from the owner's Extension Builder > Package (the repo's .lce files are stale); id
   org.xtalk.raylibxtalk; make_release.py -> dist zip; default branch master; BINDINGS.md PR raysan5/raylib#6456.
 - **Vibecode3D Library:** Library.exe is built in OXT-Beyond (revSaveAsStandalone); libraryfolders.txt relative to the exe.
-- **Comfy Games:** needs ComfyUI and Python; one installer is a bubble of its own (n-cf46e52a). On V: only after the tester notes.
+- **Comfy Games:** needs ComfyUI and Python; one installer is a bubble of its own (n-cf46e52a). Ships in this first beta and on V: (owner 22 Dec).
+- **Game Player kit:** Renameable_Game_Player_Launcher + its scripts ship inside the Library and raylib-xtalk installs, documented.
+- **Always** ship the scripts and stacks with every product (owner 22 Dec).
 - **xtalk_py:** Python 3 + requirements.txt (raylib, imgui-bundle); on Windows the Tk shell needs Windows Python.
 - **iGame3D XT:** held; its own checklist (RELEASE_CHECKLIST.md) waits on nine answers from the owner.
 
 ## The release itself
 - Merge on his word, push on his word, and every push gets a post (LIB_BAT/forum_post.py, OXTBox discussions).
 - Finished bubbles come off the tube before every push.
-- Version numbers: raylib-xtalk 0.1.0 is out; the rest have none yet (ask: 0.9 early access, or 1.0).
+- Version numbers (decided 22 Dec): 0.9 "early access" for everything, raylib-xtalk 0.2 (0.1.0 is out).
 - Pictures: taken in the screenshot sessions (PLAN.md, "The screen"), picked by him.

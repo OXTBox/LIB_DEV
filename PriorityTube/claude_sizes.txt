@@ -227,3 +227,6 @@ tg-14	120	big	TOP GOAL 14 of the 22 Dec pass (owner's word): The fresh V: instal
 tg-15	150	utility	TOP GOAL 15 of the 22 Dec pass (owner's word): The Presentation Tube: a tube that remembers the release
 tg-16	180	plan	TOP GOAL 16 of the 22 Dec pass (owner's word): The screenshot sessions (Claude drives the screen, you watch)
 tg-17	240	big	TOP GOAL 17 of the 22 Dec pass (owner's word): The presentation: getting-started pages with your picked pictures
+tg-18	240	big	TOP GOAL 11.1. of the 22 Dec pass (owner's answers): Product 1: the Game Player kit (Renameable_Game_Player_Launcher and its scripts)
+tg-19	180	big	TOP GOAL 11.2. of the 22 Dec pass (owner's answers): Product 4: the Energy Editor (as soon as raylib-xtalk 0.2 is done)
+tg-20	240	big	TOP GOAL 11.3. of the 22 Dec pass (owner's answers): Product 8: a window for XTJSON (stacks to JSON and back)

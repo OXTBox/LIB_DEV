@@ -1,6 +1,6 @@
 # HANDOFF 22 Dec 2026 (Opus): the TOP GOALS pass is planned. START HERE
 
-Branch `top-goals` in LIB_DEV (and `lag-correction` in LIB_PUBLIC). Not merged, not pushed. Nothing built, installed or pictured.
+MERGED + PUSHED 22 Dec (owner: "merge top-goals ... update your notes and push"). Nothing built, installed or pictured yet.
 The one before: HANDOFF_2026-12-21_LAG.md (s1-33, merged + pushed).
 
 ## The owner's word (22 Dec)
@@ -19,6 +19,13 @@ Also: his lag test clicks were accidents or to finish: don't rely on those value
   RELEASE_DETAILS.md (its first bubbles: what a release must not forget), RELEASE_QUESTIONS.md (ten questions with suggested
   answers: tg-12, needs the owner before tg-13).
 
+## The owner's answers (22 Dec): PresentationTube/RELEASE_QUESTIONS_With_Answers.md
+Products in his order: 1 the Game Player kit (tg-18), 2 Vibecode3D Library, 3 raylib-xtalk 0.2, 4 Energy Editor (tg-19, right after
+raylib-xtalk), 5 xtalk_py, 6 Menu Screen Maker + LIB_SCREENS, 7 Comfy Games (ship now, on V: too), 8 XTJSON with a new window
+(tg-20); iGame3D XT held. Always ship scripts and stacks. Versions 0.9 early access, raylib-xtalk 0.2. Warning accepted; Public
+Desktop; notes via F2 + tester pack, developers via GitHub issues (his idea: feedback to an LLM more than to us). tg-12 and p1-17
+done. tg-16 waits ready: he says when a screenshot session starts. New rule: "TOP GOAL 11.1" slots between 11 and 12.
+
 ## Start with
 tg-01, the big table (ENGINE_TABLE.md): every game, app and example measured now in XT, xRay and Python, hidden, in parallel parts.
 Everything after it names its rows.
@@ -27,4 +34,4 @@ Everything after it names its rows.
 - On this PC games find missing files through //wsl$ (Game.FindFile's fallback): a test of what strangers get must set bNoWSL.
 - V: holds his own folders and private documents: never touch or copy them; the old install goes only through its uninstall.log.
 - The screen: never a whole-screen picture; he opens each session with private windows closed (PLAN.md, "The screen").
-- Discussion 43 (the lag test post) still has the wrong reading of his clicks until he says to correct it online.
+- Discussion 43 corrected online 22 Dec.

@@ -45,17 +45,27 @@ GitHub gives.
   **he tries it by hand, as confused as anyone**, with notes going through the in-game notes (F2) as always. p1-02 / ISSUES 0018 (the
   missing library on the tester's PC) is part of this check.
 
-What "individual parts" could look like for a stranger (to settle in tg-12):
+**The owner's answers (22 Dec, RELEASE_QUESTIONS_With_Answers.md): the products, in this order.**
+Always ship the scripts and stacks too (players and developers both: two "Start here" lines on one page).
 
-| Part | What a stranger downloads | What they need |
-|---|---|---|
-| Vibecode3D Library (the games) | a release zip: Library.exe + games + Common | Windows |
-| raylib-xtalk | release zip (extension + examples) | Windows, LiveCode 9.6.3 or OXT-Beyond |
-| Menu Screen Maker + LIB_SCREENS | the repo (stack + launcher) | LiveCode 9.6.3 or OXT-Beyond |
-| xtalk_py | the repo; Python 3 + requirements.txt | Python, Windows or Linux |
-| Comfy Games | the LIB_COMFY repo / later one installer (n-cf46e52a) | ComfyUI, Python |
-| the libraries (LIB_*) | each repo alone | a host: LiveCode / OXT-Beyond |
-| iGame3D XT | held (RELEASE_CHECKLIST.md section 0) | |
+| # | Product | What a stranger downloads | Bubble |
+|---|---|---|---|
+| 1 | Game Player kit: Renameable_Game_Player_Launcher and the scripts it is built of, organized and documented | inside the Library and raylib-xtalk installs | tg-18 |
+| 2 | Vibecode3D Library (the games; the betas Dead Days, Grid Sprint, Interceptor Run shown) | release zip: Library.exe + games + Common | tg-13, tg-14 |
+| 3 | raylib-xtalk 0.2 | release zip: extension + examples | tg-05 |
+| 4 | Energy Editor (LIB_EMITTERS), as soon as raylib-xtalk is done | the repo + its stack | tg-19 |
+| 5 | xtalk_py (for developers) | the repo; Python 3 + requirements.txt | tg-06 .. tg-09 |
+| 6 | Menu Screen Maker with LIB_SCREENS | the repo (stack + launcher) | tg-10, tg-11 |
+| 7 | Comfy Games: ship it now (owner: "let the world have a taste of it"), on V: too | LIB_COMFY; one installer later (n-cf46e52a) | tg-13, tg-14 |
+| 8 | XTJSON: a window for it first ("time for a GUI") | the repo + the new window | tg-20 |
+| - | iGame3D XT stays held | | |
+
+Decided too: versions 0.9 "early access", raylib-xtalk 0.2 (owner: "follow your lead"); the unsigned-program warning accepted
+and said on the page; the shortcut on the Public Desktop; tester notes through the in-game notes (F2) + the tester pack,
+developers through GitHub issues. The owner's idea for later: in the ideal case a tester's feedback goes through our applications
+**to an LLM** more than to the project (the game notes already write LIB_LLM/tell files: a model could read and answer them).
+The game wishes p1-27 can wait; p1-17 is cleared (the dig was meant for Squad Buggy, done); p1-02 belongs to this pass.
+The screenshot bubble (tg-16) waits ready; the owner says when a session starts.
 
 ## Part 3. Pictures and pages (tg-15 to tg-17)
 - **tg-15 The Presentation Tube** (design below). Its first bubbles come from `RELEASE_DETAILS.md` (written now).
