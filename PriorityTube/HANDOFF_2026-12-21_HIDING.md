@@ -1,6 +1,6 @@
 # HANDOFF 21 Dec 2026, fifth (Opus): hl-01 Hiding review. START HERE
 
-BUILT on branches `hiding-review` in LIB_EDITOR, Vibecode3D, xt3D_Raylib_Livecode_Bridge (its main is `master`), LIB_GAMES,
+MERGED + PUSHED 21 Dec evening on the owner's word (City Editor, VectorMap, Hunter, Canyon stay as they are). Was built on branches `hiding-review` in LIB_EDITOR, Vibecode3D, xt3D_Raylib_Livecode_Bridge (its main is `master`), LIB_GAMES,
 LIB_DEV, LIB_SYSTEM. Not merged, not pushed: waits for the owner's look. The tube bubble hl-01 stays open until then.
 The whole write-up, the table and what is left for the owner: LIB_GAMES/tests/hiding/HIDING_REVIEW.md.
 
