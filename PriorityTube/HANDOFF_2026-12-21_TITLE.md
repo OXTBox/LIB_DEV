@@ -49,3 +49,10 @@ After his look: merge on his word; then s1-23 (fonts) or s1-33 (mouse lag), his 
 - Tests: t122 now 25 checks (OXT-Beyond, 9.6.3, Python); t108 checks the boxes with the green example; t102, t109, t111 and the
   bench pause test updated to the new colours. Whole LIB_SCREENS set + bridge bench tests: all pass, both engines.
 - Trap: in the Python runtime `the long id of the target` has no stack: a test clicking a stack that is not the default one fails.
+
+## DeepDive (his note, 21 Dec night: "a preferences GUI appears on Escape, needs to be arrived at by a pause menu option")
+- LIB_SCREENS Data/GUI/Menus/DeepDive_pause.txt: the default pause + PREFERENCES (a page: Most air, Danger, + the page's Back).
+- `set: game:<name>` lines go to the game: function Game.OnSetting pName, pStep (LIB_ig3d ENGINE_CONTRACT.md; Game Player + bench).
+- DeepDive (LIB_GAMES branch title-card): Game.OnSetting (air 2 s a step, danger 10 %), P = the pause screen, no panel in the
+  Game Player / bench (Dive.HostMenus); the panel stays for other hosts. Still kept for the session only, as before.
+- Tests: LIB_SCREENS t123 (9 checks, three engines); OXT-BEYOND/tests/t76 updated (not in git).
