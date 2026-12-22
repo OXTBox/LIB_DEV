@@ -1,6 +1,7 @@
 # HANDOFF 21 Dec 2026, sixth (Opus): s1-02 the title card. START HERE
 
-BUILT on branches `title-card` in LIB_SCREENS, LIB_DEV and xt3D_Raylib_Livecode_Bridge (its main is `master`). Not merged, not
+MERGED + PUSHED 21 Dec night on the owner's word ("perfect, merge and push!"). Was built on branches `title-card` in LIB_SCREENS, LIB_DEV,
+LIB_GAMES, LIB_ig3d and xt3D_Raylib_Livecode_Bridge (its main is `master`). Tube bubble s1-02 done. (Earlier: not merged, not
 pushed: waits for the owner's look. The tube bubble s1-02 stays open until then. The owner picked s1-02 over s1-33 and s1-23 this session.
 
 ## The owner's answers (21 Dec)
