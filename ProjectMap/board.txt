@@ -30,6 +30,8 @@ what: Where we are going
 next: iGame3D XT on itch.io (handle xAction)
 next: "Does it stand alone, and is it easy and enjoyable enough to put away the old IDE?"
 next: GAD = Generic Any Data; Genetic Anomaly Detector as the long game
+next: TOP GOALS (22 Dec): xRay, Python and every part working in this pass (Priority Tube tg-01..tg-09)
+next: TOP GOALS (22 Dec): the first beta from GitHub, as parts; V: refreshed as a stranger gets it; screenshots and pages (tg-10..tg-17)
 
 == YOU | TOP | core
 what: The owner: red strings end here when only you can unblock them
