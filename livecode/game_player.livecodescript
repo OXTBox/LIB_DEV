@@ -69,6 +69,8 @@ local sConWhy
 local sLoad       -- true when lib_loading is in use (Player.LoadLoading)
 local sScreens    -- true when lib_screens is in use (Player.LoadScreens)
 local sPauseFile  -- true while the pause screen shows from a menu file (s1-16, Player.ScreensUp)
+local sTitle      -- s1-02: "main" or "start" while the title card shows (Player.TitleUp); sTitleDue: show it when the loading
+local sTitleDue, sTitleSeen   -- screen is gone; sTitleSeen: this window looked for the game's own title card once
 local sOver       -- s1-31: true while the game's overlay is up; sOverFile: its file; sOverOff: hidden by the user in this window
 local sOverFile, sOverOff, sOverAt
 local sApplied    -- true once this window took the saved options (LIB_CONFIG; once, not on Reset or Levels)
@@ -143,6 +145,11 @@ on Player.Start pNoScreen
    put true into sRunning
    put 0 into sFrames
    Player.OverlayUp
+   -- s1-02: a game with its own title card opens on it, once a window (not at Reset or a level)
+   if sTitleSeen is not true then
+      put true into sTitleSeen
+      if Player.OwnTitle() then put true into sTitleDue
+   end if
    put the milliseconds into sFPSTick
    Player.BuildMenu
    Player.Message the uGame of me, 1500
@@ -218,6 +225,11 @@ end Player.GoLevel
 -- pScreen true (Escape, ... > Pause): the pause screen when LIB_SCREENS is in use
 on Player.TogglePause pScreen
    if sRunning is not true then exit Player.TogglePause
+   -- s1-02: on the title card going on is PLAY (the ... menu's Resume)
+   if sTitle is not empty and bPaused is true then
+      Player.TitlePlay
+      exit Player.TogglePause
+   end if
    Player.UseMe
    if bPaused is true then
       put false into bPaused
@@ -363,6 +375,11 @@ on Player.Tick
       end try
       if tWas is not empty and there is a stack tWas then set the defaultStack to tWas
       add 1 to sFrames
+      -- s1-02: the game's own title card, over its first picture, once the loading screen is gone
+      if sTitleDue is true and sRunning is true and not Player.Loading() then
+         put false into sTitleDue
+         Player.TitleUp "start"
+      end if
       -- the next frame is due one step after this one STARTED: the time spent stepping and drawing
       -- comes off the wait (it used to come on top, so a frame of 15 ms gave 21 fps, not 30)
       put max(1, tWait - (the milliseconds - tTickStart)) into tWait
@@ -1988,6 +2005,16 @@ on Screens.Setting pKey, pStep
       if Player.LookOn(pKey) then return "ON"
       return "OFF"
    end if
+   -- a game's own setting (DeepDive's MOST AIR, the owner's note 21 Dec): "set: game:<name>" in its menu file; the game answers
+   -- function Game.OnSetting pName, pStep (pStep -1 / 1: a step first; 0: only asked) with the words to show
+   if pKey begins with "game:" then
+      try
+         dispatch function "Game.OnSetting" to card 1 of me with char 6 to -1 of pKey, pStep
+         if it is "handled" and the result is not empty then return the result
+      catch tErr
+      end try
+      return "-"
+   end if
    if pKey is not "hiding" then pass Screens.Setting
    try
       put Cull.Default() into tMode
@@ -2097,6 +2124,7 @@ end Player.ScreensUp
 command Player.ScreensDown
    local tErr
    if not sScreens then exit Player.ScreensDown
+   put empty into sTitle
    try
       if sPauseFile is true then
          put false into sPauseFile
@@ -2108,6 +2136,101 @@ command Player.ScreensDown
    catch tErr
    end try
 end Player.ScreensDown
+
+-------------------------------------------------------------------- the title card (LIB_SCREENS, s1-02, 21 Dec 2026)
+-- MAIN on the pause screen: the game stops (it stays paused) and the title card shows over its last picture; PLAY starts it over.
+-- A game with its own <Game>_title.txt opens on it, once a window (pFrom "start"): PLAY then lets it begin. The file: the player's
+-- own first (Documents/Data/GUI/Menus/<Game>_title.txt, default_title.txt), then ours. Its title "*" is the game's name.
+-- Escape does nothing on it; the ... menu stays above it. the result: empty, or why there is no title card
+
+command Player.TitleUp pFrom
+   local tErr, tMenu
+   if not sScreens or sRunning is not true then return "No title card here"
+   if bPaused is not true then Player.TogglePause
+   Player.ScreensDown
+   Player.Message empty
+   -- a menu already on the card (the GAMES list) stays
+   if Screens.MenuShown() then return "No title card over this game's own menu"
+   put Player.TitleMenu() into tMenu
+   if tMenu is not an array then return "No title card for this game"
+   try
+      Screens.Host the long id of card 1 of me, the long id of me, "Player.ScreenPick"
+      Screens.MenuPainted false
+      Screens.MenuOwnMouse true
+      Screens.MenuHost the long id of me, "Player.MenuDo", "Player.MenuHas", "Player.MenuList"
+      Screens.ClearMenu the long id of card 1 of me
+      Screens.BuildMenu tMenu, the long id of card 1 of me, Player.ViewRect()
+      put true into sPauseFile
+      put pFrom into sTitle
+   catch tErr
+      Player.LogError tErr, "showing the title card"
+      return "No title card: " & line 1 of tErr
+   end try
+   if there is a graphic "PlayerMenuDots" of me then set the layer of graphic "PlayerMenuDots" of me to top
+   Player.BuildMenu
+   return empty
+end Player.TitleUp
+
+-- PLAY: after MAIN the game starts over; at the start the game begins
+command Player.TitlePlay
+   local tFrom
+   put sTitle into tFrom
+   put empty into sTitle
+   if tFrom is "start" then
+      Player.ScreensDown
+      if bPaused is true then Player.TogglePause
+      exit Player.TitlePlay
+   end if
+   put false into bPaused
+   Player.Reset
+end Player.TitlePlay
+
+-- true while the title card shows
+function Player.TitleShown
+   return sTitle is not empty
+end Player.TitleShown
+
+-- the title card's menu file, read, its "*" the game's name; empty: none (or it is not a menu)
+function Player.TitleMenu
+   local tFile, tMenu, tTitle
+   put Screens.MenuFile("title", Player.BaseGame()) into tFile
+   if tFile is empty then return empty
+   put Screens.LoadMenu(tFile) into tMenu
+   if tMenu["error"] is not empty then
+      Player.LogError tMenu["error"], "reading the title card" && tFile
+      return empty
+   end if
+   put tMenu["title"] into tTitle
+   if word 1 of tTitle is "*" then
+      put Player.TitleWords(Player.BaseGame()) into word 1 of tTitle
+      put tTitle into tMenu["title"]
+   end if
+   return tMenu
+end Player.TitleMenu
+
+-- the game has a title card of its own (<Game>_title.txt, not every game's)
+function Player.OwnTitle
+   local tFile
+   if not sScreens then return false
+   try
+      put Screens.MenuFile("title", Player.BaseGame()) into tFile
+   end try
+   return tFile ends with ("/" & Player.BaseGame() & "_title.txt")
+end Player.OwnTitle
+
+-- "DeadDays" -> "Dead Days", "Amazing_Couple" -> "Amazing Couple", "ConeProbe3D" -> "Cone Probe 3D" (as GameList.Title)
+function Player.TitleWords pKey
+   local tOut, tC, tPrev, i
+   replace "_" with space in pKey
+   put 32 into tPrev
+   repeat with i = 1 to the number of chars of pKey
+      put charToNum(char i of pKey) into tC
+      if (tC >= 65 and tC <= 90 and tPrev >= 97 and tPrev <= 122) or (tC >= 48 and tC <= 57 and (tPrev < 48 or tPrev > 57) and tPrev is not 32) then put space after tOut
+      put char i of pKey after tOut
+      put tC into tPrev
+   end repeat
+   return tOut
+end Player.TitleWords
 
 -------------------------------------------------------------------- the game's overlay (LIB_SCREENS, s1-31, 21 Dec 2026)
 
@@ -2236,6 +2359,14 @@ function Player.PauseMenu
    return tMenu
 end Player.PauseMenu
 
+-- s1-02: a click on the menu's veil beside every line (the owner, 21 Dec: the ... could not be clicked over the title card): the
+-- ... lies over the veil and takes no clicks itself, so the menu tells us; anything else there stays nobody's (the game is paused)
+on Screens.MenuMiss pX, pY
+   local tLabel
+   put Player.MenuLabelAt(pX & comma & pY) into tLabel
+   if tLabel is not empty then Player.MenuOpen tLabel
+end Screens.MenuMiss
+
 -- a pick on the pause screen
 on Player.ScreenPick pItem
    switch pItem
@@ -2278,6 +2409,20 @@ on Player.MenuDo pLine, pId, pDo, pName
       case "exit"
          Player.MenuPick "Quit"
          exit Player.MenuDo
+      case "main"
+         -- s1-02: the title card; none found: the pause screen again, and why
+         Player.TitleUp "main"
+         if the result is not empty then
+            Player.ScreensUp
+            Player.Message the result, 3000
+         end if
+         exit Player.MenuDo
+      case "play"
+         if sTitle is not empty then
+            Player.TitlePlay
+            exit Player.MenuDo
+         end if
+         break
       case "full screen"
          Player.MenuPick "Options|Full screen"
          exit Player.MenuDo
@@ -2590,6 +2735,7 @@ on rawKeyDown pKey
    if pKey is 65307 then
       -- s1-16: on the pause screen from a file Escape first goes back a page, out of "Are you sure?" or out of a name
       if sPauseFile is true and Screens.MenuShown() and Screens.MenuKey(pKey) then exit rawKeyDown
+      if sTitle is not empty then exit rawKeyDown     -- s1-02: Escape on the title card does nothing (PLAY, or the ... menu)
       Player.TogglePause true
       exit rawKeyDown
    end if
