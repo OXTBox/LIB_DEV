@@ -1,6 +1,8 @@
 # HANDOFF 21 Dec 2026, seventh (Opus): s1-33 the mouse lag test. START HERE
 
-Built on branch `lag-test` in LIB_SCREENS (LIB_DEV only this note). Not merged, not pushed: waits for the owner's run.
+MERGED + PUSHED 22 Dec on the owner's word: he ran it and found no lag at all ("close this chapter for now"). Tube s1-33 done.
+His runs: menu alone first lag at level 12 (600 flakes + 300 sparkles), too awful at 20; uDead pause over Canyon: the game itself.
+Open: ISSUES 0073 (one file written twice).
 The one before: HANDOFF_2026-12-21_TITLE.md (merged + pushed, discussion 42).
 
 ## Run it (the owner)
