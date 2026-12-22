@@ -2005,6 +2005,16 @@ on Screens.Setting pKey, pStep
       if Player.LookOn(pKey) then return "ON"
       return "OFF"
    end if
+   -- a game's own setting (DeepDive's MOST AIR, the owner's note 21 Dec): "set: game:<name>" in its menu file; the game answers
+   -- function Game.OnSetting pName, pStep (pStep -1 / 1: a step first; 0: only asked) with the words to show
+   if pKey begins with "game:" then
+      try
+         dispatch function "Game.OnSetting" to card 1 of me with char 6 to -1 of pKey, pStep
+         if it is "handled" and the result is not empty then return the result
+      catch tErr
+      end try
+      return "-"
+   end if
    if pKey is not "hiding" then pass Screens.Setting
    try
       put Cull.Default() into tMode
