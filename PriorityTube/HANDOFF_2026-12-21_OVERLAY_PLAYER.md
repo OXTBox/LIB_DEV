@@ -1,5 +1,7 @@
 # HANDOFF 21 Dec 2026, fourth (Opus): s1-34 three more games shoot the words, s1-31 overlays in the Game Player. START HERE
 
+**21 Dec evening: the owner tried the games ("works great"); s1-30, s1-34 and s1-31 MERGED to main and PUSHED (post 2026-12-21_ships_shoot_the_words.md). Next: hl-01.**
+
 `ship-shoots` (s1-30) is MERGED to main in six repos on the owner's word; not pushed (no word on push).
 Both new pieces are BUILT and wait for the owner's look; not merged, not pushed. The bubbles s1-34 and s1-31 stay open until then.
 - s1-34: branch `ship-shoots-2` (LIB_GAMES, LIB_SCREENS, LIB_ig3d).
