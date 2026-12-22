@@ -2,6 +2,8 @@
 
 **21 Dec evening: the owner tried the games ("works great"); s1-30, s1-34 and s1-31 MERGED to main and PUSHED (post 2026-12-21_ships_shoot_the_words.md). Next: hl-01.**
 
+**Owner after the push, real window:** Squad Buggy shoots at everything, overlay lines too (ISSUES 0071, seen now). A bit of lag between click and game update while snow falls: fine for them, "some people are hypersensitive to FPS", noted on s1-33. "No bug there I think."
+
 `ship-shoots` (s1-30) is MERGED to main in six repos on the owner's word; not pushed (no word on push).
 Both new pieces are BUILT and wait for the owner's look; not merged, not pushed. The bubbles s1-34 and s1-31 stay open until then.
 - s1-34: branch `ship-shoots-2` (LIB_GAMES, LIB_SCREENS, LIB_ig3d).
