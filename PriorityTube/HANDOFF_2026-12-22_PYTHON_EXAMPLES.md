@@ -9,12 +9,15 @@ Branches **examples-review** (xtalk_py, LIB_DEV, LIB_BAT, LIB_SYSTEM): NOT merge
 - **His answers arrive in `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv`: read it first, fix what he names.** Each example's log: `xtalk_py/run_files/examples_played/`.
 
 ## Checked hidden (22 Dec)
-- `tools/review_examples.py` (about 2 minutes): each example twice, with keys and mouse, and the way he starts it, on the graphics card.
-  No script error, none swallowed by a `try`, no shader or file that failed to load, no empty picture.
-- 66 pictures that scored low (or nearly empty) looked at beside raylib's own: the same scene at another moment or mouse place. One differs in colour:
-  shaders_deferred_rendering has a black background, raylib's picture a white one; the shader file is raylib's own and its code gives black.
-- Slow, timed alone: models_waving_cubes 17 a second, textures_screen_buffer 22, text_3d_drawing about 30. The time is the xTalk loops, not the drawing.
-  Ten more that looked slow with 12 running at once hold about 50 a second alone.
-- NOT checked: how they feel in a shown window, sound (hidden runs are silent), gamepad, files dropped from Windows, real full screen.
+- `tools/review_examples.py` (about 2 minutes): each example twice, once with keys and mouse, once the way he starts it, on the graphics card.
+  Last run, all 227: no script error, none swallowed by a `try`, no shader or file that failed to load; the only flags left were "slow".
+- Pictures that scored low or were nearly empty were looked at beside raylib's own; the verdicts, and three raylib font warnings that plain raylib
+  or the font itself explains, are in `xtalk_py/data/examples_looked_at.txt`: the tool does not flag those again.
+- Slow, timed one at a time (0088): models_waving_cubes 17 a second, textures_screen_buffer 22, text_3d_drawing 30. The other 23 flagged
+  while 12 ran at once take 17 ms a frame or less alone.
+- The Windows launcher: session 11 run hidden from cmd.exe, 9 of 9, on the RTX 3060.
+- run_all_tests: 282 of 284 ok, not ok without a ticket: 0.
+- NOT tried: a shown window started from Windows, the mouse grab, sound, gamepad, dropped files, clipboard, real full screen.
 
-Fixed: 0087 (the hidden play check showed its window). Next: his sessions; after that tg-09 (our own apps in the Python window).
+Fixed: 0087 (the hidden play check showed its window: about 7 windows flashed on his screen around 21:00). New, open: 0088.
+Next: his sessions; after that tg-09 (our own apps in the Python window).
