@@ -1,6 +1,8 @@
-# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 9 IS NEXT. START HERE
+# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 10 IS NEXT (after 2 of session 9). START HERE
 
-**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 to 8 are played (everything works, 160 of 227). Fix what he names from session 9 on.
+**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 to 9 are played (180 of 227). Fix what he names from session 10 on.
+Two of session 9 come up first: shaders_depth_rendering (Z did nothing: raylib's C only writes it on the screen; ours reads the key now, bridge branch
+examples-review, so NOT in the published raylib-xtalk 0.2.1) and shaders_mandelbrot_set (the arrows work, seen in pictures: 1, then Down four times).
 text_rectangle_bounds ("word wrap OFF still word wrapped": as in the C, OFF breaks at the box's edge in the middle of a
 word, ON between words; checked by pictures). Played again, ok;
 so are sprite stacking and the SDF font.
@@ -9,7 +11,7 @@ Session 2's one remark, where the GIF was saved, is answered and fixed (0092); h
 Its last line about core_input_mouse ("still doesn't want to hide") is answered: he then saw it hide on V:. Nothing to fix there.
 
 ## How he plays
-- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now session 9, shaders_basic_pbr. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
+- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now those two, then session 10. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
 - It runs from `V:\APPS\Raylib_Examples_Python_Windows`, by Windows' own Python. His answers still arrive in the file above.
 - The same as a list: `LIB_DEV/PresentationTube/PYTHON_EXAMPLES_SESSIONS.md` (made by `xtalk_py/tools/example_session.py --list`).
 
@@ -20,7 +22,7 @@ Its last line about core_input_mouse ("still doesn't want to hide") is answered:
 Never switch off in a check what he uses: the first hidden check had the mouse hold off, and its "clean" was worth nothing (0089).
 
 ## Where things stand
-- Branches **examples-review** (xtalk_py, LIB_DEV, LIB_BAT, LIB_SYSTEM): all committed, NOT merged, NOT pushed. tg-08 stays open until he has played.
+- Branches **examples-review** (xtalk_py, LIB_DEV, LIB_BAT, LIB_SYSTEM, and since 23 Dec the bridge): all committed, NOT merged, NOT pushed. tg-08 stays open until he has played.
 - **raylib-xtalk 0.2.1** (0091, the camera swung away at the start): he played it in LiveCode, "it plays right"; merged, pushed, published, post =
   discussion 49. He uploads the zip to itch.io himself. Not played in OXT-Beyond.
 - Tickets: 0089 fixed; 0090 the Linux window's fault, so the sessions moved to Windows; 0091 fixed; **0088 open** (slow loops).
@@ -34,4 +36,4 @@ Never switch off in a check what he uses: the first hidden check had the mouse h
 - Only his play can tell: feel of the mouse, sound, whole screen, gamepad, drops, clipboard.
 
 ## After the sessions
-On his word: merge examples-review in the four repositories, push + post. Then tg-09 (our own apps in the Python window).
+On his word: merge examples-review in the five repositories (bridge: into master), push + post. Then tg-09 (our own apps in the Python window).
