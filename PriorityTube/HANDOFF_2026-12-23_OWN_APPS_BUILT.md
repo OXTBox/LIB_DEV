@@ -34,7 +34,9 @@ tg-10 (the first pages' steps followed on a fresh computer), and the bubbles at 
 - His notes from the games: ISSUES 0095 (glow panel, full screen, sound), 0096 (Entity Editor takes the window). Not started.
 - "Less responsive, WSL?": partly. A drawn frame hidden: 6-15 ms in WSL, 2-7 ms with Windows' own Python; and my tests were loading the PC while he tried.
   DO NOT run test sets while he tests. Way out, not begun: the apps run by Windows' Python, as the raylib examples are (tools/windows_copy.py; imgui-bundle needed).
-- STILL TO RUN before a merge: tools/games_survey.py --frames 600 (stopped half way, for his sake) after the target / number / textChanged / marker changes; and run_all_tests again.
+- After the push: all tests 285 of 287 (0074, 0075), games 65 of 67 as before. The games are about 20% brighter than in the survey of 02:55: not the engine (old and
+  new draw the same, side by side), but a setting the owner saved while playing (My Games/Vibecode3D/Config/screens.txt). The survey reads his real settings: compare
+  only runs made with the same ones.
 
 ## STATUS, the owner's word of 23 Dec: looked over ONCE, NOT READY TO SHIP
 - The Python apps had one pass by the owner. Not every game was tried ("I don't think I tested every game"). Do not call them finished, in a post or a README.
