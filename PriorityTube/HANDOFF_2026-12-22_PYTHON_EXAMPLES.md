@@ -1,11 +1,11 @@
-# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 2 IS NEXT. START HERE
+# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 3 IS NEXT. START HERE
 
-**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Session 1 is done. Fix what he names from session 2 on.
+**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 and 2 are done (session 2: everything works). Fix what he names from session 3 on.
+Session 2's one remark, where the GIF was saved, is answered and fixed (0092); that example comes up once more first.
 Its last line about core_input_mouse ("still doesn't want to hide") is answered: he then saw it hide on V:. Nothing to fix there.
 
 ## How he plays
-- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now session 2, core_keyboard_testbed (Esc is a key
-  there: the window's close box ends it). 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
+- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now core_screen_recording once more, then session 3. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
 - It runs from `V:\APPS\Raylib_Examples_Python_Windows`, by Windows' own Python. His answers still arrive in the file above.
 - The same as a list: `LIB_DEV/PresentationTube/PYTHON_EXAMPLES_SESSIONS.md` (made by `xtalk_py/tools/example_session.py --list`).
 
