@@ -2,6 +2,10 @@
 
 Everything is merged and on GitHub, except this file and the lines that point to it (saved on the PC; they go with the next push).
 
+## Afternoon of 23 December: tg-10 run on the owner's "carry on"
+Results: branch `first-pages`, PresentationTube/TG10_RESULTS.md (copy: LIB_LLMOUT/First_Pages/_TG10_RESULTS.md). Not pushed. Broken for strangers: CityEditor.exe (ISSUES 0097),
+ScriptBlocks (0098), five games without extra projects. The fixes wait for the owner's word; nothing published was changed.
+
 ## Next
 1. **tg-10**: each project's first-page steps followed as a stranger would, from a fresh download. Drafts: 59 pages in LIB_LLMOUT/First_Pages (`_LIST.md` first),
    LIB_DEV branch `first-pages`. Include Vector Toss and Photon Ball from a downloaded copy (their clips went online today, not yet played that way).
@@ -14,8 +18,8 @@ Everything is merged and on GitHub, except this file and the lines that point to
 ## Done on 23 December
 - tg-09: our six apps in the Python window. **Looked over ONCE, NOT READY TO SHIP**; not every game was tried. Details: HANDOFF_2026-12-23_OWN_APPS_BUILT.md.
   tg-09 is still in the tube: the owner takes it off, or not.
-- The owner's finds fixed: list and overlay in the Menu Screen Maker, snow and sparkles, Comfy Games' "Make a new one". The owner has not said yet whether the last
-  two work for them.
+- The owner's finds fixed: list and overlay in the Menu Screen Maker, snow and sparkles, Comfy Games' "Make a new one". The owner tried the last two
+  in Python on 23 Dec, afternoon: snow, sparkles and "Make a new one" work.
 - Tests after the merge: 285 of 287 (0074, 0075 known); games in Python 65 of 67 (demo, Simple_Test2 known).
 - The questions about what may be public: all settled by the owner (LIB_GENERICA is off GitHub and stays off until the owner says so; never push its old history).
 - LIB_MOCAP has all ten clips the games name; LIB_LISTS has eight real lists where pointers were.
