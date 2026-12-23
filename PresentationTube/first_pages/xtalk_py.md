@@ -15,6 +15,6 @@ Run xTalk scripts, the language family of HyperCard, in Python: our games and st
    cd xtalk_py
    ```
 2. Try the language: `python3 -c "from xtalk import Interp; print(Interp().run('return 6 * 7'))"` prints `42`.
-3. Open a window: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then `tools/play_example_xt.sh core_basic_window`. Esc ends it.
+3. Open a window (on Ubuntu, first `sudo apt install python3-venv`): `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then `tools/play_example_xt.sh core_basic_window`. Esc ends it.
 
 **Ask or report:** [Issues](https://github.com/OXTBox/xtalk_py/issues) for bugs, [Discussions](https://github.com/orgs/OXTBox/discussions) for questions.

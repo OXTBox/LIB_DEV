@@ -21,6 +21,6 @@ The Menu Screen Maker, a tool for making game menus by typing a list and picking
    put Screens.LoadMenu("C:/you/LIB_SCREENS/Data/Default/MyGame/Screens/Example.txt") into tMenu
    Screens.BuildMenu tMenu, the long id of this card
    ```
-3. `Screens.ClearMenu` takes it away; `Screens.MenuHost` tells your script what was picked (below).
+3. `Screens.ClearMenu the long id of this card` takes it away; `Screens.MenuHost` tells your script what was picked (below).
 
 **Ask or report:** [Issues](https://github.com/OXTBox/LIB_SCREENS/issues) for bugs, [Discussions](https://github.com/orgs/OXTBox/discussions) for questions.
