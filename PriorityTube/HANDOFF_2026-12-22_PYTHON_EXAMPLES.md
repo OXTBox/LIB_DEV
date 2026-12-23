@@ -5,8 +5,10 @@ Branches **examples-review** (xtalk_py, LIB_DEV, LIB_BAT, LIB_SYSTEM): NOT merge
 ## His first session (22 Dec 21:39): stopped at example 7 because the held mouse made the camera jump and spin (0089)
 - Fixed in the bridge layer for every example that holds the mouse: `xtalk_py/xtalk/xt3d/mouse.py`; test `tests/test_mouse.py`. An example fixed after his word
   comes up again first (`data/examples_play_again.tsv`: add a line there for every example fixed after his word).
-- **22:08: session 1 finished, 19 of 20 ok, 0089 confirmed by his play.** Left: core_input_mouse, H did not hide the pointer (0090): the first fix did not
-  help. On his word a copy for Windows' own Python is on V: (APPS/Raylib_Examples_Python_Windows): waits for his look. Then session 2. Before a merge: run_all_tests once more (0090 came after the last full run).
+- **22:08: session 1 finished, 19 of 20 ok, 0089 confirmed by his play.** Left: core_input_mouse, H did not hide the pointer (0090): the
+  Linux window's fault: he saw it hide on V: by Windows' own Python. So **the sessions now play from V:** (APPS/Raylib_Examples_Python_Windows, made and
+  brought up to date by `xtalk_py/tools/windows_copy.py`: RUN IT AFTER EVERY FIX). play_python_examples.bat starts it; his words arrive in the same
+  file. Next: session 2. All 227 checked hidden on Windows. Ask him: the same start jump in the xRay window (0089). Before a merge: run_all_tests once more (0090 came after the last full run).
 - The hidden check had switched the mouse hold off, so its "clean" said nothing about control. Now a fake hand moves the mouse in every play check.
 - The hidden check still cannot judge: feel and speed of the mouse, sound, whole screen, gamepad, drops, clipboard.
 
