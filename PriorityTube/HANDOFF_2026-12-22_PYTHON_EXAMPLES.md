@@ -1,12 +1,14 @@
-# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 6 IS NEXT. START HERE
+# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 7 IS NEXT (after 3 of session 6). START HERE
 
-**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 to 5 are done (everything works). Fix what he names from session 6 on.
+**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 to 6 are played (everything works). Fix what he names from session 7 on.
+Three of session 6 come up first: textures_sprite_stacking (A / D "no effect": they work, slowly, held; same as the C), text_font_sdf (his wish: which
+one is SDF? the sharp one; checked by pictures), text_inline_styling (it ran, no answer written).
 shapes_top_down_lights: speed test played, 59 a second. Measured hidden on V:, 16 lights: 0.7 ms a frame still, 7 dragging, 10 with F1 (16 = the limit for 60).
 Session 2's one remark, where the GIF was saved, is answered and fixed (0092); he played it again: ok.
 Its last line about core_input_mouse ("still doesn't want to hide") is answered: he then saw it hide on V:. Nothing to fix there.
 
 ## How he plays
-- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now session 6, textures_particles_blending. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
+- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now those three, then session 7. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
 - It runs from `V:\APPS\Raylib_Examples_Python_Windows`, by Windows' own Python. His answers still arrive in the file above.
 - The same as a list: `LIB_DEV/PresentationTube/PYTHON_EXAMPLES_SESSIONS.md` (made by `xtalk_py/tools/example_session.py --list`).
 
