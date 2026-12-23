@@ -1,7 +1,7 @@
-# HANDOFF 22 Dec 2026, late (Opus): tg-07, the open Python tickets: BUILT, not merged, not pushed. START HERE
+# HANDOFF 22 Dec 2026, late (Opus): tg-07, the open Python tickets: MERGED, not pushed. START HERE
 
-Branches python-tickets in xtalk_py, LIB_SYSTEM, LIB_DEV. They wait for his look at the pictures and his merge word.
-(tg-06 is merged and also not pushed.)
+The owner looked at the pictures and said merge (22 Dec): on main in xtalk_py, LIB_SYSTEM, LIB_DEV. tg-06 and tg-07 both wait
+for his push word (one post for each push, LIB_BAT/forum_post.py).
 
 - **0028** a click in a list sends selectionChanged; **0035** the cursor names and infinity; **0037** script locals declared below a handler;
   **0058** a see-through graphic lets the click through, a disabled control too: all measured in LiveCode 9.6.3, most in OXT-Beyond too.
