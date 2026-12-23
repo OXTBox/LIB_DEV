@@ -3,8 +3,10 @@
 Branches **examples-review** (xtalk_py, LIB_DEV, LIB_BAT, LIB_SYSTEM): NOT merged, not pushed. tg-08 stays open until he has played.
 
 ## His first session (22 Dec 21:39): stopped at example 7 because the held mouse made the camera jump and spin (0089)
-- Fixed in the bridge layer for every example that holds the mouse: `xtalk_py/xtalk/xt3d/mouse.py`; test `tests/test_mouse.py`. Waits for his play:
-  the three he named come up again first (`data/examples_play_again.tsv`: add a line there for every example fixed after his word).
+- Fixed in the bridge layer for every example that holds the mouse: `xtalk_py/xtalk/xt3d/mouse.py`; test `tests/test_mouse.py`. An example fixed after his word
+  comes up again first (`data/examples_play_again.tsv`: add a line there for every example fixed after his word).
+- **22:08: session 1 finished, 19 of 20 ok, 0089 confirmed by his play.** Left: core_input_mouse, H did not hide the pointer (0090): fix built, comes up
+  first when he starts again. Then session 2. Before a merge: run_all_tests once more (0090 came after the last full run).
 - The hidden check had switched the mouse hold off, so its "clean" said nothing about control. Now a fake hand moves the mouse in every play check.
 - The hidden check still cannot judge: feel and speed of the mouse, sound, whole screen, gamepad, drops, clipboard.
 
