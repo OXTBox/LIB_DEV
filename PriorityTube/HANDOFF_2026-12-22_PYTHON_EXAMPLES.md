@@ -1,6 +1,6 @@
-# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 11 IS NEXT. START HERE
+# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 12, THE LAST, IS NEXT. START HERE
 
-**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 to 10 are played (200 of 227, everything ok). Fix what he names from session 11 on (11 = 9 examples, 12 = the 18 awkward ones).
+**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 to 11 are played (209 of 227, everything ok). Fix what he names from session 12 on (the 18 awkward ones).
 Two of session 9 were played again, ok: shaders_depth_rendering (Z did nothing: raylib's C only writes it on the screen; ours reads the key now, bridge branch
 examples-review, so NOT in the published raylib-xtalk 0.2.1) and shaders_mandelbrot_set (the arrows work, seen in pictures: 1, then Down four times).
 text_rectangle_bounds ("word wrap OFF still word wrapped": as in the C, OFF breaks at the box's edge in the middle of a
@@ -11,7 +11,7 @@ Session 2's one remark, where the GIF was saved, is answered and fixed (0092); h
 Its last line about core_input_mouse ("still doesn't want to hide") is answered: he then saw it hide on V:. Nothing to fix there.
 
 ## How he plays
-- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now session 11, audio_sound_multi. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
+- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now session 12, the last. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
 - It runs from `V:\APPS\Raylib_Examples_Python_Windows`, by Windows' own Python. His answers still arrive in the file above.
 - The same as a list: `LIB_DEV/PresentationTube/PYTHON_EXAMPLES_SESSIONS.md` (made by `xtalk_py/tools/example_session.py --list`).
 
