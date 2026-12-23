@@ -10,7 +10,7 @@ Branches python-games in xtalk_py, LIB_GAMES, LIB_SYSTEM, LIB_DEV: MERGED on his
 - **Speeds**: xtalk_py/docs/GAMES_SURVEY.md, 22 Dec. Slowest on the graphics card: MeadowMarsh 20 fps, DeadDays 25, VectorToss 28.
 - run_all_tests 2026-12-22 1841, everything in: see LIB_SYSTEM/TESTS_LAST_RUN.md (0 without a ticket).
 
-## His look (5 minutes; he said merge, no word yet on how they played)
+## His look: DONE (22 Dec: "they worked fine the perspective table is a nice touch")
 Nine Ball and Bank Shot Bounce in the Game Player: aim with the mouse, pull past the rails, move the mouse off the table; C for the other view.
 
 ## Open
