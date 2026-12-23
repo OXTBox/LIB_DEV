@@ -29,3 +29,10 @@
   For the next measuring: give the runs their own HOME.
 - **Where the runners live**: OXT-BEYOND/tests/engine_table/ (engine_table_games.py, apps_run.py: not in git, as all of
   OXT-BEYOND/tests); the rest in LIB_DEV/PresentationTube/tools (RUN.md).
+
+## tg-06 (22 Dec 2026, evening): Python, every game again
+
+Python and Game Player columns measured again: 65 of 67 in both, Simple_Test2 / demo as before. The speed question above is answered: uDead
+and VectorToss are slower than on 26 Nov because the glow is drawn now (glow off: uDead 41 fps); on the graphics card, as his launch scripts
+draw: BlockCityHustle 55, uDead 34, DotMaze 33, SquadBuggy 33, VectorToss 28, DeadDays 25, MeadowMarsh 20 fps. Found and fixed: Nine Ball and Bank Shot
+Bounce with the mouse off the table (20 ms a step in LiveCode, now 0.5). Details: xtalk_py/docs/GAMES_SURVEY.md.
