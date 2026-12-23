@@ -1,6 +1,6 @@
-# HANDOFF 22 Dec 2026, night (Opus): tg-06 Python, every game plays: MERGED, not pushed. START HERE
+# HANDOFF 22 Dec 2026, night (Opus): tg-06 Python, every game plays: MERGED + PUSHED. Newest: HANDOFF_2026-12-22_PYTHON_TICKETS.md
 
-Branches python-games in xtalk_py, LIB_GAMES, LIB_SYSTEM, LIB_DEV: MERGED on his word (22 Dec), NOT pushed (push + post only when he says so).
+Branches python-games in xtalk_py, LIB_GAMES, LIB_SYSTEM, LIB_DEV: MERGED on his word (22 Dec), pushed with tg-07 the same day.
 
 - **Games**: 65 of 67 play clean in Python, in the bench survey and in the Game Player. Simple_Test2 and demo: btn "Next Preset", left on his word.
 - **Nine Ball, Bank Shot Bounce**: slow whenever the mouse was off the table, in LiveCode too (about 20 ms a step; now 0.5). XX.ByCorners; the old

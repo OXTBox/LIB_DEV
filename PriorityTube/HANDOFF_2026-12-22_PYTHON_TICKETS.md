@@ -1,7 +1,7 @@
-# HANDOFF 22 Dec 2026, late (Opus): tg-07, the open Python tickets: MERGED, not pushed. START HERE
+# HANDOFF 22 Dec 2026, late (Opus): tg-07, the open Python tickets: MERGED + PUSHED. START HERE
 
-The owner looked at the pictures and said merge (22 Dec): on main in xtalk_py, LIB_SYSTEM, LIB_DEV. tg-06 and tg-07 both wait
-for his push word (one post for each push, LIB_BAT/forum_post.py).
+The owner looked at the pictures and said merge (22 Dec): on main in xtalk_py, LIB_SYSTEM, LIB_DEV. tg-06 and tg-07 pushed
+22 Dec on his word, one post for both: LIB_PUBLIC/posts/2026-12-22_python_games_and_tickets.md.
 
 - **0028** a click in a list sends selectionChanged; **0035** the cursor names and infinity; **0037** script locals declared below a handler;
   **0058** a see-through graphic lets the click through, a disabled control too: all measured in LiveCode 9.6.3, most in OXT-Beyond too.
@@ -10,7 +10,7 @@ for his push word (one post for each push, LIB_BAT/forum_post.py).
 - **0046** Project Map: a still board 53 -> 34 ms a frame, panning 122 -> 75 ms, pictures the same but for the scrollbar strip.
 - **0045** GIFs play (since 20 Dec, now tested); hidden runs draw a steady 60 FPS. **0050** a plain note in the README.
 - New: **0086** four small gaps (a polygon's rect, the `group` command, the star sign in Comfy Games, game drawing runs its slower version).
-- Checked: 67 games as before (errors, frames, share of the picture lit); 227 examples ok; run_all_tests: see LIB_SYSTEM/TESTS_LAST_RUN.md.
+- Checked: 67 games as before (65 clean, Simple_Test2 and demo with their known button; errors, frames, share of the picture lit); 227 examples ok; run_all_tests: see LIB_SYSTEM/TESTS_LAST_RUN.md.
 
 ## His look
 LIB_LLMOUT/tg-07_pictures, _before and _after: Library, ComfyGames, BitEditor, AUDIO (the big changes); ProjectMap, PriorityTube,
