@@ -1,5 +1,9 @@
 # HANDOFF 22 Dec 2026, night (Opus): tg-08, the 227 raylib examples in Python: ready for the owner to play. START HERE
 
+**FIRST (22 Dec, late): raylib-xtalk 0.2.1**, before session 2 (his word: fixed and re-uploaded asap). The camera swing (ISSUES 0091) is in the published 0.2.0.
+Fix + zip ready on bridge branch `mouse-start-jump` (dist/, copy on V:\Users\Public\Desktop); xtalk_py part on examples-review. Waits for his play in
+LiveCode; then on his word: merge, push + post, tag v0.2.1, publish with docs/RELEASE_NOTES_0.2.1.md; he uploads the zip to itch.io.
+
 Branches **examples-review** (xtalk_py, LIB_DEV, LIB_BAT, LIB_SYSTEM): NOT merged, not pushed. tg-08 stays open until he has played.
 
 ## His first session (22 Dec 21:39): stopped at example 7 because the held mouse made the camera jump and spin (0089)
