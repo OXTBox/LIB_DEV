@@ -234,3 +234,5 @@ x1-22	495	fix	Bottom of the tube, the owner's word of 23 Dec (the size keeps it 
 x1-23	60	fix	One dialog in the Python window, for every app; bottom of the tube, the owner's word of 23 Dec
 s1-35	150	fix	A one-page plan, then the layers in lib_screens and the Maker's Overlay tab, tested in both engines and Python; bottom of the tube, the owner's word of 23 Dec
 cg-01	90	fix	LIB_CONFIG keeps the paths; both engines and Python; bottom of the tube, the owner's word of 23 Dec
+doc-01	480	big	Collect, write, then the test with an LLM that knows nothing of us, and again until its game runs; bottom of the tube, the owner's word of 23 Dec
+li-01	180	big	1.7 MB in about 280 files; names and sorting; bottom of the tube, the owner's word of 23 Dec

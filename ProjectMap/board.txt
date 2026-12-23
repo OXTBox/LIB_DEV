@@ -191,7 +191,7 @@ has: mocap_skin.py skins a procedural body
 link: LIB_BVH
 
 == LIB_BVH | BLOCKS
-what: The BVH motion library (local only: rights unsettled)
+what: The BVH motion library (Animazoo stays local)
 has: Animazoo, FreeBVH, iGame3D, Harold Lloyd clips
 done: Cut the Harold Lloyd take into climb / hang / recover for DeadDays (19 Nov night: climb 1-44, hang 132-182, recover 45-108; DeadDays temple step, branches deaddays-lloyd-take in LIB_GAMES + LIB_MOCAP, not merged)
 done: Film title checked by you: "Safety Last!" (1923), credit in the header
