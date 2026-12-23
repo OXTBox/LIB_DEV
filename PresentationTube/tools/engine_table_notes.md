@@ -18,11 +18,8 @@
 - **XT on the real engine needs the contract names**: the Vibecode3D source alone has no Camera.Reset and the other new names;
   the runner adds LIB_ig3d contract_calls + contract_aliases in memory, as make_vibe_xt3d.py does. The Game Player itself uses the
   generated library (vibe_engine_xt3d) with its own xTalk drawing: that is the "Game Player" column.
-- **Apps in Python, three stopped on 22 Dec** (the AUDIO window opens since tg-02 gave xtalk_py `start/stop player`; two left): Menu Screen Maker (`do "group"`: Python has no `group` command, maker_script line 927), BitEditor
-  (`save stack`: no `save` in Python, build_editor line 227; its 721 controls were built), AUDIO window (`stop player`, lib_audio
-  line 939). The Sound editor itself starts in neither engine here (ISSUES 0050: LIB_SFX is Windows only).
-- **No harvest** of Menu Screen Maker, BitEditor, Comfy Games, Sequential Runner, Energy Editor, AUDIO: Python opened them from
-  their scripts. Popup buttons were not clicked (no screen: `popup` throws).
+- **Apps in Python**: two stopped on 22 Dec (Menu Screen Maker for `group`, BitEditor for `save`), none since tg-09, 23 Dec (below).
+- **Sequential Runner, Energy Editor, AUDIO** are opened by Python from their scripts, the six of tg-09 from today's stacks.
 - **The real xRay (LiveCode + xt3d.dll)** was not run: it cannot run hidden. tg-04.
 - **Stray writes**: XT runs of the Entity Editor and iGame3D XT add to `~/Documents/My Games/Vibecode3D/play_record.txt` in the
   Linux home (not his Windows Documents); one Prompt & Glaze game wrote `~/Documents/Data/Games/PROMPT_GLAZE/stamina.txt` there.
@@ -36,3 +33,9 @@ Python and Game Player columns measured again: 65 of 67 in both, Simple_Test2 / 
 and VectorToss are slower than on 26 Nov because the glow is drawn now (glow off: uDead 41 fps); on the graphics card, as his launch scripts
 draw: BlockCityHustle 55, uDead 34, DotMaze 33, SquadBuggy 33, VectorToss 28, DeadDays 25, MeadowMarsh 20 fps. Found and fixed: Nine Ball and Bank Shot
 Bounce with the mouse off the table (20 ms a step in LiveCode, now 0.5). Details: xtalk_py/docs/GAMES_SURVEY.md.
+
+## tg-09 (23 Dec 2026): our own apps in Python
+
+11 of 11 open. The six of tg-09 (Library, Menu Screen Maker, Project Map, Priority Tube, Comfy Games, BitEditor) are now read from today's stacks
+(`xtalk_py/tools/harvest_own_apps.py`, half a second, no window) and compared with the real engine control by control after each of 69 steps
+(`xtalk_py/tools/own_apps_check.py`, part of `tests/test_own_apps.py`): the same. What is missing: `xtalk_py/README.md`.

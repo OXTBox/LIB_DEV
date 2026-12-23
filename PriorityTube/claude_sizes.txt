@@ -230,3 +230,7 @@ tg-17	240	big	TOP GOAL 17 of the 22 Dec pass (owner's word): The presentation: g
 tg-18	240	big	TOP GOAL 11.1. of the 22 Dec pass (owner's answers): Product 1: the Game Player kit (Renameable_Game_Player_Launcher and its scripts)
 tg-19	180	big	TOP GOAL 11.2. of the 22 Dec pass (owner's answers): Product 4: the Energy Editor (as soon as raylib-xtalk 0.2 is done)
 tg-20	240	big	TOP GOAL 11.3. of the 22 Dec pass (owner's answers): Product 8: a window for XTJSON (stacks to JSON and back)
+x1-22	495	fix	Bottom of the tube, the owner's word of 23 Dec (the size keeps it there; the work itself about 4 h): how the Python engine copies arrays
+x1-23	60	fix	One dialog in the Python window, for every app; bottom of the tube, the owner's word of 23 Dec
+s1-35	150	fix	A one-page plan, then the layers in lib_screens and the Maker's Overlay tab, tested in both engines and Python; bottom of the tube, the owner's word of 23 Dec
+cg-01	90	fix	LIB_CONFIG keeps the paths; both engines and Python; bottom of the tube, the owner's word of 23 Dec
