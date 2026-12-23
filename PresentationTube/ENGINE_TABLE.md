@@ -1,6 +1,6 @@
 # ENGINE TABLE: what runs where (tg-01)
 
-Written by `tools/engine_table.py` on 22 Dec 2026 03:03 from the runs below; measured again with `tools/RUN.md`.
+Written by `tools/engine_table.py` on 22 Dec 2026 18:41 from the runs below; measured again with `tools/RUN.md`.
 Every run is hidden (no window on the screen). Each later TOP GOAL step names its rows here.
 
 ## What each column really ran
@@ -8,9 +8,9 @@ Every run is hidden (no window on the screen). Each later TOP GOAL step names it
 | Column | Engine and host | Proves | Does not prove | Measured |
 |---|---|---|---|---|
 | **XT engine** | the Vibecode3D source + the contract names (LIB_ig3d contract_calls, contract_aliases) in memory, its own game.update / game.render, on the OXT-Beyond Linux engine, no screen | the game plays its frames on the xTalk engine | the Game Player's own setup; the look; speed on a real screen | 22 Dec 2026 01:43 |
-| **Game Player** | the Game Player as he plays it (GL.Open: the generated engine library + game_player.livecodescript, loading screen, pause menu), in the Python window, hidden (tools/play_xt.py) | the game starts and plays in the real player setup, menus included | speed; LiveCode's own drawing | 22 Dec 2026 02:11 |
+| **Game Player** | the Game Player as he plays it (GL.Open: the generated engine library + game_player.livecodescript, loading screen, pause menu), in the Python window, hidden (tools/play_xt.py) | the game starts and plays in the real player setup, menus included | speed; LiveCode's own drawing | 22 Dec 2026 18:41 |
 | **xRay rules** | the generated xRay engine (vibe_engine_xt3d) on the OXT-Beyond Linux engine, raylib left out (as OXT-BEYOND t60b) | the game and the xRay engine's scene building run | anything raylib does (the drawing, the DLL) | 22 Dec 2026 01:50 |
-| **Python** | xtalk_py: the game through the xt3d test bench host, drawn by Python's raylib 6.2 (tools/games_survey.py) | the xTalk runs in Python and raylib draws it; fps | the LiveCode + xt3d.dll path | 22 Dec 2026 01:51 |
+| **Python** | xtalk_py: the game through the xt3d test bench host, drawn by Python's raylib 6.2 (tools/games_survey.py) | the xTalk runs in Python and raylib draws it; fps | the LiveCode + xt3d.dll path | 22 Dec 2026 18:17 |
 
 The real xRay (LiveCode + xt3d.dll on Windows) cannot run hidden from here: it needs the IDE. That is tg-04 (the owner plays three in a window).
 Speeds: runs went several at a time, so the numbers in the games table are NOT speeds; see "Re-timed one at a time".
@@ -22,88 +22,90 @@ XT engine and xRay rules: script ms a frame, no screen. Python: frames a second 
 | | XT engine | Game Player (Python window) | xRay rules | Python (xt3d bench) |
 |---|---|---|---|---|
 | **all** | ok 65, error 2 | ok 65, error 2 | ok 65, error 2 | ok 65, error 2 |
-| Amazing_Couple | ok 28 ms | ok | ok 4 ms | ok 13.4 fps |
-| Antack | ok 4 ms | ok | ok 1 ms | ok 16.7 fps |
-| AntackFresh | ok 4 ms | ok | ok 1 ms | ok 16.7 fps |
-| BankShotBounce | ok 14 ms | ok | ok 3 ms | ok 11.4 fps |
-| BatDuel | ok 4 ms | ok | ok 1 ms | ok 16.5 fps |
-| BigBallOfVectors | ok 14 ms | ok | ok 2 ms | ok 16.4 fps |
-| BlockCityHustle | ok 30 ms | ok | ok 4 ms | ok 12.6 fps |
-| BounceRally | ok 21 ms | ok | ok 4 ms | ok 14.6 fps |
-| Canyon | ok 11 ms | ok | ok 2 ms | ok 16.6 fps |
-| CityShield | ok 10 ms | ok | ok 2 ms | ok 16.4 fps |
-| CoastRoad | ok 19 ms | ok | ok 4 ms | ok 15.4 fps |
-| ComfyPong1 | ok 7 ms | ok | ok 1 ms | ok 16.9 fps |
-| ConeProbe3D | ok 15 ms | ok | ok 2 ms | ok 14.1 fps |
-| CorridorLab | ok 7 ms | ok | ok 3 ms | ok 13.2 fps |
-| CraterCrawler | ok 19 ms | ok | ok 5 ms | ok 12.8 fps |
-| CrossTraffic | ok 9 ms | ok | ok 2 ms | ok 14.8 fps |
+| Amazing_Couple | ok 28 ms | ok | ok 4 ms | ok 8.2 fps |
+| Antack | ok 4 ms | ok | ok 1 ms | ok 10.5 fps |
+| AntackFresh | ok 4 ms | ok | ok 1 ms | ok 10.8 fps |
+| BankShotBounce | ok 14 ms | ok | ok 3 ms | ok 7.6 fps |
+| BatDuel | ok 4 ms | ok | ok 1 ms | ok 8.4 fps |
+| BigBallOfVectors | ok 14 ms | ok | ok 2 ms | ok 9.9 fps |
+| BlockCityHustle | ok 30 ms | ok | ok 4 ms | ok 8.8 fps |
+| BounceRally | ok 21 ms | ok | ok 4 ms | ok 9.1 fps |
+| Canyon | ok 11 ms | ok | ok 2 ms | ok 9.7 fps |
+| CityShield | ok 10 ms | ok | ok 2 ms | ok 9.8 fps |
+| CoastRoad | ok 19 ms | ok | ok 4 ms | ok 9.5 fps |
+| ComfyPong1 | ok 7 ms | ok | ok 1 ms | ok 9.9 fps |
+| ConeProbe3D | ok 15 ms | ok | ok 2 ms | ok 9.7 fps |
+| CorridorLab | ok 7 ms | ok | ok 3 ms | ok 8.8 fps |
+| CraterCrawler | ok 19 ms | ok | ok 5 ms | ok 9.5 fps |
+| CrossTraffic | ok 9 ms | ok | ok 2 ms | ok 10.4 fps |
 | DeadDays | ok 111 ms | ok | ok 19 ms | ok 6.7 fps |
-| DeepDive | ok 12 ms | ok | ok 2 ms | ok 12.4 fps |
-| DodgeTunnel | ok 11 ms | ok | ok 2 ms | ok 13.6 fps |
-| DotMaze | ok 93 ms | ok | ok 14 ms | ok 7.8 fps |
-| DotMazeLean | ok 24 ms | ok | ok 1 ms | ok 17.6 fps |
-| EagleDive | ok 38 ms | ok | ok 5 ms | ok 12.6 fps |
-| Face | ok 19 ms | ok | ok 1 ms | ok 19.4 fps |
-| FareDash | ok 29 ms | ok | ok 3 ms | ok 14.4 fps |
-| FloppyFlynn | ok 24 ms | ok | ok 5 ms | ok 14.6 fps |
-| FuelLine | ok 18 ms | ok | ok 4 ms | ok 16.2 fps |
-| GridSprint | ok 22 ms | ok | ok 6 ms | ok 13.2 fps |
-| Hunter | ok 17 ms | ok | ok 3 ms | ok 15.2 fps |
-| InterceptorRun | ok 30 ms | ok | ok 6 ms | ok 13.1 fps |
-| JaiAlaiBlock | ok 16 ms | ok | ok 3 ms | ok 14.1 fps |
-| LanternLadders | ok 20 ms | ok | ok 4 ms | ok 14.5 fps |
-| LightTrailArena | ok 9 ms | ok | ok 2 ms | ok 13.8 fps |
-| LongWorm | ok 5 ms | ok | ok 1 ms | ok 16.5 fps |
-| MatrixLock | ok 9 ms | ok | ok 1 ms | ok 16.1 fps |
-| MeadowMarsh | ok 125 ms | ok | ok 19 ms | ok 7.2 fps |
-| NeonDriftWastes | ok 28 ms | ok | ok 5 ms | ok 14.0 fps |
-| NineBall | ok 25 ms | ok | ok 4 ms | ok 11.7 fps |
-| PhotonBall | ok 30 ms | ok | ok 7 ms | ok 9.6 fps |
-| ProbeVsCone | ok 19 ms | ok | ok 4 ms | ok 15.5 fps |
-| PromptAndGlazeMaze | ok 27 ms | ok | ok 1 ms | ok 16.4 fps |
-| RampRider | ok 21 ms | ok | ok 5 ms | ok 13.7 fps |
-| RockField | ok 5 ms | ok | ok 1 ms | ok 16.7 fps |
-| ShaftDescent | ok 21 ms | ok | ok 4 ms | ok 12.3 fps |
-| Simple_Test1 | ok 7 ms | ok | ok 1 ms | ok 16.8 fps |
-| Simple_Test2 | ERROR 12 ms: frame 256: rawKeyDown line 290 (game) [error 89/77/449] hint: rawKeyD… | ERROR: rawKeyDown card "Play.Simple_Test2" of stack "Play Simple_Test2" XtEr… | ERROR 2 ms: frame 256: rawKeyDown line 290 (game) [error 89/77/449] hint: rawKeyD… | ERROR 14.7 fps: ["rawKeyDown", "card id 1002 of stack \"xt3dTestBenchLibMCP\"", "XtEr… |
-| SkyRaiders | ok 20 ms | ok | ok 4 ms | ok 13.3 fps |
-| SoftLanding | ok 13 ms | ok | ok 3 ms | ok 14.1 fps |
-| SonnetArcade | ok 9 ms | ok | ok 3 ms | ok 10.0 fps |
-| SonnetGlaze | ok 5 ms | ok | ok 2 ms | ok 13.4 fps |
-| SonnetPassword | ok 12 ms | ok | ok 4 ms | ok 12.0 fps |
-| SonnetRain | ok 5 ms | ok | ok 2 ms | ok 13.1 fps |
-| SonnetRuntime | ok 12 ms | ok | ok 2 ms | ok 12.7 fps |
-| SonnetSquad | ok 6 ms | ok | ok 2 ms | ok 13.2 fps |
-| SquadBuggy | ok 28 ms | ok | ok 12 ms | ok 9.6 fps |
-| StackDown | ok 2 ms | ok | ok 1 ms | ok 16.6 fps |
-| TabletopRacers | ok 11 ms | ok | ok 5 ms | ok 12.6 fps |
-| Thrmnlra | ok 0 ms | ok | ok 1 ms | ok 16.5 fps |
-| TrenchRun | ok 7 ms | ok | ok 3 ms | ok 12.9 fps |
-| VectorBlobApocalypse | ok 6 ms | ok | ok 1 ms | ok 14.6 fps |
-| VectorPong3D | ok 1 ms | ok | ok 1 ms | ok 15.1 fps |
-| VectorToss | ok 8 ms | ok | ok 5 ms | ok 8.7 fps |
-| VineRun | ok 2 ms | ok | ok 1 ms | ok 15.7 fps |
-| WallBreaker | ok 8 ms | ok | ok 4 ms | ok 13.7 fps |
-| WreckRing | ok 4 ms | ok | ok 2 ms | ok 16.4 fps |
-| demo | ERROR 4 ms: frame 256: rawKeyDown line 290 (game) [error 89/77/449] hint: rawKeyD… | ERROR: rawKeyDown card "Play.demo" of stack "Play demo" XtError: no such obj… | ERROR 2 ms: frame 256: rawKeyDown line 290 (game) [error 89/77/449] hint: rawKeyD… | ERROR 18.1 fps: ["rawKeyDown", "card id 1002 of stack \"xt3dTestBenchLibMCP\"", "XtEr… |
-| uDead | ok 12 ms | ok | ok 10 ms | ok 14.5 fps |
-| uDead_CullTest | ok 12 ms | ok | ok 10 ms | ok 14.6 fps |
+| DeepDive | ok 12 ms | ok | ok 2 ms | ok 10.2 fps |
+| DodgeTunnel | ok 11 ms | ok | ok 2 ms | ok 10.5 fps |
+| DotMaze | ok 93 ms | ok | ok 14 ms | ok 7.6 fps |
+| DotMazeLean | ok 24 ms | ok | ok 1 ms | ok 10.5 fps |
+| EagleDive | ok 38 ms | ok | ok 5 ms | ok 8.6 fps |
+| Face | ok 19 ms | ok | ok 1 ms | ok 10.5 fps |
+| FareDash | ok 29 ms | ok | ok 3 ms | ok 9.5 fps |
+| FloppyFlynn | ok 24 ms | ok | ok 5 ms | ok 9.3 fps |
+| FuelLine | ok 18 ms | ok | ok 4 ms | ok 9.4 fps |
+| GridSprint | ok 22 ms | ok | ok 6 ms | ok 8.6 fps |
+| Hunter | ok 17 ms | ok | ok 3 ms | ok 9.3 fps |
+| InterceptorRun | ok 30 ms | ok | ok 6 ms | ok 8.8 fps |
+| JaiAlaiBlock | ok 16 ms | ok | ok 3 ms | ok 8.7 fps |
+| LanternLadders | ok 20 ms | ok | ok 4 ms | ok 8.9 fps |
+| LightTrailArena | ok 9 ms | ok | ok 2 ms | ok 8.4 fps |
+| LongWorm | ok 5 ms | ok | ok 1 ms | ok 9.3 fps |
+| MatrixLock | ok 9 ms | ok | ok 1 ms | ok 9.0 fps |
+| MeadowMarsh | ok 125 ms | ok | ok 19 ms | ok 5.7 fps |
+| NeonDriftWastes | ok 28 ms | ok | ok 5 ms | ok 9.1 fps |
+| NineBall | ok 25 ms | ok | ok 4 ms | ok 7.8 fps |
+| PhotonBall | ok 30 ms | ok | ok 7 ms | ok 6.6 fps |
+| ProbeVsCone | ok 19 ms | ok | ok 4 ms | ok 9.0 fps |
+| PromptAndGlazeMaze | ok 27 ms | ok | ok 1 ms | ok 9.8 fps |
+| RampRider | ok 21 ms | ok | ok 5 ms | ok 8.3 fps |
+| RockField | ok 5 ms | ok | ok 1 ms | ok 9.4 fps |
+| ShaftDescent | ok 21 ms | ok | ok 4 ms | ok 8.5 fps |
+| Simple_Test1 | ok 7 ms | ok | ok 1 ms | ok 9.5 fps |
+| Simple_Test2 | ERROR 12 ms: frame 256: rawKeyDown line 290 (game) [error 89/77/449] hint: rawKeyD… | ERROR: rawKeyDown card "Play.Simple_Test2" of stack "Play Simple_Test2" XtEr… | ERROR 2 ms: frame 256: rawKeyDown line 290 (game) [error 89/77/449] hint: rawKeyD… | ERROR 9.3 fps: ["rawKeyDown", "card id 1002 of stack \"xt3dTestBenchLibMCP\"", "XtEr… |
+| SkyRaiders | ok 20 ms | ok | ok 4 ms | ok 9.3 fps |
+| SoftLanding | ok 13 ms | ok | ok 3 ms | ok 9.8 fps |
+| SonnetArcade | ok 9 ms | ok | ok 3 ms | ok 8.1 fps |
+| SonnetGlaze | ok 5 ms | ok | ok 2 ms | ok 9.5 fps |
+| SonnetPassword | ok 12 ms | ok | ok 4 ms | ok 9.2 fps |
+| SonnetRain | ok 5 ms | ok | ok 2 ms | ok 9.4 fps |
+| SonnetRuntime | ok 12 ms | ok | ok 2 ms | ok 9.4 fps |
+| SonnetSquad | ok 6 ms | ok | ok 2 ms | ok 9.7 fps |
+| SquadBuggy | ok 28 ms | ok | ok 12 ms | ok 8.3 fps |
+| StackDown | ok 2 ms | ok | ok 1 ms | ok 10.9 fps |
+| TabletopRacers | ok 11 ms | ok | ok 5 ms | ok 9.8 fps |
+| Thrmnlra | ok 0 ms | ok | ok 1 ms | ok 11.1 fps |
+| TrenchRun | ok 7 ms | ok | ok 3 ms | ok 10.4 fps |
+| VectorBlobApocalypse | ok 6 ms | ok | ok 1 ms | ok 10.9 fps |
+| VectorPong3D | ok 1 ms | ok | ok 1 ms | ok 11.0 fps |
+| VectorToss | ok 8 ms | ok | ok 5 ms | ok 8.0 fps |
+| VineRun | ok 2 ms | ok | ok 1 ms | ok 10.8 fps |
+| WallBreaker | ok 8 ms | ok | ok 4 ms | ok 10.2 fps |
+| WreckRing | ok 4 ms | ok | ok 2 ms | ok 10.8 fps |
+| demo | ERROR 4 ms: frame 256: rawKeyDown line 290 (game) [error 89/77/449] hint: rawKeyD… | ERROR: rawKeyDown card "Play.demo" of stack "Play demo" XtError: no such obj… | ERROR 2 ms: frame 256: rawKeyDown line 290 (game) [error 89/77/449] hint: rawKeyD… | ERROR 11.9 fps: ["rawKeyDown", "card id 1002 of stack \"xt3dTestBenchLibMCP\"", "XtEr… |
+| uDead | ok 12 ms | ok | ok 10 ms | ok 11.7 fps |
+| uDead_CullTest | ok 12 ms | ok | ok 10 ms | ok 12.9 fps |
 
 ### Re-timed one at a time (a quiet machine, 600 frames)
 
 | Game | XT ms a frame (step + draw) | xRay rules ms a frame | Python fps (step / scene / draw ms) |
 |---|---|---|---|
-| DotMaze | 34.8 (2.4 + 32.4) | 14.8 | 21.5 (1.5 / 7.49 / 35.48) |
-| MeadowMarsh | 47.6 (4.9 + 42.7) | 19.1 | 18.0 (4.72 / 8.9 / 40.08) |
-| DeadDays | 40.4 (3.4 + 37.0) | 18.6 | 19.3 (2.36 / 10.1 / 37.47) |
-| SquadBuggy | 16.1 (3.4 + 12.7) | 12.3 | 26.6 (2.99 / 3.97 / 28.62) |
-| VectorToss | - | - | 24.2 (2.62 / 1.18 / 35.41) |
+| DotMaze | 34.8 (2.4 + 32.4) | 14.8 | 24.8 (1.51 / 7.53 / 29.25) |
+| MeadowMarsh | 47.6 (4.9 + 42.7) | 19.1 | 17.6 (4.92 / 9.25 / 40.56) |
+| DeadDays | 40.4 (3.4 + 37.0) | 18.6 | 19.8 (2.42 / 10.24 / 35.75) |
+| SquadBuggy | 16.1 (3.4 + 12.7) | 12.3 | 25.9 (3.08 / 4.1 / 29.22) |
+| VectorToss | - | - | 23.7 (2.71 / 1.22 / 36.23) |
 | BatDuel | - | - | 38.7 (0.25 / 0.71 / 22.65) |
-| uDead | 12.0 (5.2 + 6.8) | 10.2 | 25.3 (5.84 / 3.41 / 28.29) |
+| uDead | 12.0 (5.2 + 6.8) | 10.2 | 26.9 (6.04 / 3.04 / 25.94) |
 | StackDown | 3.1 (0.4 + 2.6) | 1.3 | 44.4 (0.33 / 0.78 / 19.06) |
+| BlockCityHustle | 11.9 (0.8 + 11.1) | 3.8 | 35.2 (0.61 / 2.13 / 23.59) |
+| CorridorLab | - | - | 33.6 (3.12 / 0.25 / 19.68) |
+| PhotonBall | - | - | 22.1 (3.9 / 1.45 / 37.8) |
 | EagleDive | 13.7 (1.2 + 12.5) | 5.3 | - |
-| BlockCityHustle | 11.9 (0.8 + 11.1) | 3.8 | - |
 
 ## Our apps (11)
 
@@ -194,8 +196,9 @@ Notes:
 - **Where the runners live**: OXT-BEYOND/tests/engine_table/ (engine_table_games.py, apps_run.py: not in git, as all of
   OXT-BEYOND/tests); the rest in LIB_DEV/PresentationTube/tools (RUN.md).
 
-## tg-03 (22 Dec 2026, later): the REAL xRay, in a window
+## tg-06 (22 Dec 2026, evening): Python, every game again
 
-All 67 games played in the games bench standalone (LiveCode + xt3d.dll) with his OK: 64 ok, Simple_Test2 / demo the known
-"Next Preset" stop, DotMazeLean one 80 s stall (not reproduced). Rows, speeds and fixes: xt3D_Raylib_Livecode_Bridge
-docs/XRAY_WINDOW_RUN.md (branch xray-bench-all).
+Python and Game Player columns measured again: 65 of 67 in both, Simple_Test2 / demo as before. The speed question above is answered: uDead
+and VectorToss are slower than on 26 Nov because the glow is drawn now (glow off: uDead 41 fps); on the graphics card, as his launch scripts
+draw: BlockCityHustle 55, uDead 34, DotMaze 33, SquadBuggy 33, VectorToss 28, DeadDays 25, MeadowMarsh 20 fps. Found and fixed: Nine Ball and Bank Shot
+Bounce with the mouse off the table (20 ms a step in LiveCode, now 0.5). Details: xtalk_py/docs/GAMES_SURVEY.md.
