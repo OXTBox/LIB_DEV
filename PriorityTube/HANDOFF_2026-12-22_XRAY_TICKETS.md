@@ -1,8 +1,8 @@
-# HANDOFF 22 Dec 2026, afternoon (Opus): tg-04 built, waits for his rebuild. START HERE
+# HANDOFF 22 Dec 2026, afternoon (Opus): tg-04 MERGED + PUSHED. START HERE
 
 The one before: HANDOFF_2026-12-22_MERGED.md.
-Branch **xray-tickets** in: xt3D_Raylib_Livecode_Bridge, xtalk_py, LIB_SYSTEM, LIB_DEV. Not merged, not pushed. The bridge folder is
-left on the branch, so build.bat builds it.
+Branch **xray-tickets** in: xt3D_Raylib_Livecode_Bridge, xtalk_py, LIB_SYSTEM, LIB_DEV. MERGED and PUSHED the same afternoon on his word
+("merge and push then carry on to tg-05"); he had rebuilt (16:39) and packaged (16:46); his DLL passes tests/lcrun/run.sh.
 
 ## What was done
 - 0038: the default font has one handle (shim `xt_live_Font`), also after the window is closed and opened again.
@@ -29,8 +29,10 @@ under that load, 14.5 ms alone three times (new ticket 0085, now on the KNOWN li
 added, so it says "Not ok without a ticket: 1": that is t76.
 Examples: 227 of 227 check_examples_xt; 227 of 227 in the Python engine with raylib's pictures and 227 of 227 without.
 
+Second whole run before the merge (8 at a time): 273 of 275, 0 without a ticket.
+
 ## Next
-After his word: tg-04 done on the tube, then tg-05 (0.2 zip; needs his Extension Builder > Package first).
+tg-05: branch raylib-xtalk-0.2 in the bridge.
 For tg-05: README.md of the bridge still says 132 examples, 493 functions and "rlgl not included": now 227, 564 + 154 helpers, rlgl partly in.
 Not asked yet: report 0084 to raylib?
 Open: 0082 (test plays write his real Documents), 0083 (t24 under load).
