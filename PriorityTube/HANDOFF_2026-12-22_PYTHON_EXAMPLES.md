@@ -2,6 +2,12 @@
 
 Branches **examples-review** (xtalk_py, LIB_DEV, LIB_BAT, LIB_SYSTEM): NOT merged, not pushed. tg-08 stays open until he has played.
 
+## His first session (22 Dec 21:39): stopped at example 7 because the held mouse made the camera jump and spin (0089)
+- Fixed in the bridge layer for every example that holds the mouse: `xtalk_py/xtalk/xt3d/mouse.py`; test `tests/test_mouse.py`. Waits for his play:
+  the three he named come up again first (`data/examples_play_again.tsv`: add a line there for every example fixed after his word).
+- The hidden check had switched the mouse hold off, so its "clean" said nothing about control. Now a fake hand moves the mouse in every play check.
+- The hidden check still cannot judge: feel and speed of the mouse, sound, whole screen, gamepad, drops, clipboard.
+
 ## What is there for him
 - `LIB_BAT/play_python_examples.bat` (double-click): 12 sessions, about 20 examples each. It says what each should show and its keys, opens it,
   then takes his word (Enter = good, or what was wrong). It goes on where he stopped. Session 12 = the awkward ones (whole screen, gamepad, drops, touch).
@@ -17,7 +23,7 @@ Branches **examples-review** (xtalk_py, LIB_DEV, LIB_BAT, LIB_SYSTEM): NOT merge
   while 12 ran at once take 17 ms a frame or less alone.
 - The Windows launcher: session 11 run hidden from cmd.exe, 9 of 9, on the RTX 3060.
 - run_all_tests: 282 of 284 ok, not ok without a ticket: 0.
-- NOT tried: a shown window started from Windows, the mouse grab, sound, gamepad, dropped files, clipboard, real full screen.
+- NOT tried: sound, gamepad, dropped files, clipboard, real full screen.
 
 Fixed: 0087 (the hidden play check showed its window: about 7 windows flashed on his screen around 21:00). New, open: 0088.
 Next: his sessions; after that tg-09 (our own apps in the Python window).
