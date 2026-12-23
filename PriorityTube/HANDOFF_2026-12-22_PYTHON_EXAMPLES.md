@@ -1,12 +1,12 @@
-# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 5 IS NEXT. START HERE
+# HANDOFF 22 Dec 2026, late (Opus): tg-08, the 227 raylib examples in Python: SESSION 6 IS NEXT. START HERE
 
-**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 to 4 are done (everything works). Fix what he names from session 5 on.
-shapes_top_down_lights comes up once more first, his wish, as a speed test. Measured hidden on V:, 16 lights: 0.7 ms a frame still, 7 dragging, 10 with F1 (16 = the limit for 60).
+**First thing:** read `LIB_LLMIN/xtalk_py/EXAMPLES_PLAYED.tsv` (his words, one line per example). Sessions 1 to 5 are done (everything works). Fix what he names from session 6 on.
+shapes_top_down_lights: speed test played, 59 a second. Measured hidden on V:, 16 lights: 0.7 ms a frame still, 7 dragging, 10 with F1 (16 = the limit for 60).
 Session 2's one remark, where the GIF was saved, is answered and fixed (0092); he played it again: ok.
 Its last line about core_input_mouse ("still doesn't want to hide") is answered: he then saw it hide on V:. Nothing to fix there.
 
 ## How he plays
-- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now shapes_top_down_lights once more, then session 5. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
+- `LIB_BAT/play_python_examples.bat` (double-click): opens at the next example without an answer, now session 6, textures_particles_blending. 12 sessions, about 20 each; 12 = the awkward ones (whole screen, gamepad, drops, touch).
 - It runs from `V:\APPS\Raylib_Examples_Python_Windows`, by Windows' own Python. His answers still arrive in the file above.
 - The same as a list: `LIB_DEV/PresentationTube/PYTHON_EXAMPLES_SESSIONS.md` (made by `xtalk_py/tools/example_session.py --list`).
 
@@ -21,7 +21,8 @@ Never switch off in a check what he uses: the first hidden check had the mouse h
 - **raylib-xtalk 0.2.1** (0091, the camera swung away at the start): he played it in LiveCode, "it plays right"; merged, pushed, published, post =
   discussion 49. He uploads the zip to itch.io himself. Not played in OXT-Beyond.
 - Tickets: 0089 fixed; 0090 the Linux window's fault, so the sessions moved to Windows; 0091 fixed; **0088 open** (slow loops).
-- Slow by themselves on Windows, known: models_waving_cubes 15 a second, textures_screen_buffer 22, text_3d_drawing 26.
+- Slow by themselves on Windows, known: models_waving_cubes 15 a second, textures_screen_buffer 22, text_3d_drawing 26,
+  textures_bunnymark 14 on average up to about 6000 bunnies (his play 23 Dec, fans loud; in 0088).
 
 ## Checked
 - All 227 hidden on Windows (V:) and in Linux: no script errors, no missing files, only "slow" flags. The 18 examples that hold the mouse were checked
