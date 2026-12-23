@@ -4,7 +4,7 @@ Everything is merged and on GitHub, except this file and the lines that point to
 
 ## Afternoon of 23 December: tg-10 run on the owner's "carry on"
 Results: branch `first-pages`, PresentationTube/TG10_RESULTS.md (copy: LIB_LLMOUT/First_Pages/_TG10_RESULTS.md). Not pushed. Broken for strangers: CityEditor.exe (ISSUES 0097),
-ScriptBlocks (0098), five games without extra projects. The fixes wait for the owner's word; nothing published was changed.
+ScriptBlocks (0098), nine games without extra projects (five of them do not play at all). The fixes wait for the owner's word; nothing published was changed.
 
 ## Next
 1. **tg-10**: each project's first-page steps followed as a stranger would, from a fresh download. Drafts: 59 pages in LIB_LLMOUT/First_Pages (`_LIST.md` first),
