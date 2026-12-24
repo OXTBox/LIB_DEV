@@ -1,8 +1,8 @@
-# START HERE: the Energy Editor's three additions are BUILT, they wait for the owner's try (24 December 2026, Opus)
+# START HERE: the Energy Editor's three additions are MERGED, the three zips rebuilt (24 December 2026, Opus)
 
-**ed-01, ed-02, ed-03 built, on branch `energy-port-console` in LIB_EMITTERS, LIB_PUBLIC, LIB_PORTS, LIB_MCP. NOT merged, NOT pushed, NOT uploaded.**
-- Try: `V:\itch_test\Energy_Editor-0.9\Energy_Editor.exe` (built from the branch; the zip is beside it). The two bigger zips are still the old ones.
-- Next, on the owner's word: merge the four branches, set ed-01..03 done, build all three zips from main, `sweep.py FOLDER tool` on the two big ones. A push needs its post.
+**ed-01, ed-02, ed-03 and the slider fix: merged to main on the owner's word (LIB_EMITTERS, LIB_PUBLIC, LIB_PORTS, LIB_MCP). NOT pushed, NOT uploaded.**
+- All three zips in V:\itch_test built from main after the merge. sweep.py tool: 5 of 5 tools in both big ones, 0 script errors. The games were not swept again.
+- Next: push (with its post, LIB_BAT/forum_post.py) and upload on the owner's word; then tg-19's picture, em-01 (the editor in Python), fa-01.
 - New at the very bottom of the tube: e3-01 "Plan Energy Editor 3D" (the owner's title; nothing else said about it yet).
 
 What was made
@@ -18,7 +18,7 @@ All test sets: 286 of 289; t48 and t104 have their tickets (0074, 0075); t101 (a
 The owner tried (24 Dec): the console's drag and Tab, the AI port and Copy how to connect: all fine. Claude made the "green lightning ball" through the port; the owner saved it.
 Fixed after that: picking a power moved its sliders, and each wrote its rounded value into the power (about 25 settings that belong to the element or form; Save wrote them too).
 Now Ed.ShowKey holds the sliders' messages back; t87 checks it. Zip rebuilt. Powers saved before the fix (green_lightning_ball) keep their extra lines: harmless.
-NOT tried: the Game Browser opening it with its own port on (only imitated in t87); Python.
+Opened with somebody else's port on (as the Game Browser does it): used and left alone, tried in the real Vibecode3D.exe. NOT tried: Python.
 Traps: the 9.6.3 test server hangs on any socket (t06b too). Windows asks about the network for each new .exe path that listens: test scripts can be run by the already allowed
 `V:\itch_test\Vibecode3D-0.9\Vibecode3D.exe "V:\...\some.livecodescript"`. PowerShell's Add-Type needs `$env:LIB=""` here.
 
