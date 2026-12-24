@@ -17,3 +17,20 @@ when	note	what	ms	more
 2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	Explorer opens C:\Users\Public	284
 2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	Explorer opens \\wsl.localhost\Ubuntu\home\igame3d\projects\LIB_DEV	302
 2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	the PowerShell and Explorer part (180000 = it never came to an end)	2580
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	start a program from WSL (1)	36
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	start a program from WSL (2)	38
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	start a program from WSL (3)	36
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	open programs	0	PriorityTube
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	memory in MB, not ms: free in Windows	8086
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	memory in MB, not ms: taken by WSL (vmmem)	1093
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	memory in MB, not ms: page file in use	71
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	start a program (1)	13
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	start a program (2)	8
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	start a program (3)	6
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	list a Windows folder	3
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	list the WSL folder	6
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	Explorer opens C:\Users\Public	473
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	Explorer opens \\wsl.localhost\Ubuntu\home\igame3d\projects\LIB_DEV	342
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	Explorer opens C:\Users\Public	316
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	Explorer opens \\wsl.localhost\Ubuntu\home\igame3d\projects\LIB_DEV	319
+2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	the PowerShell and Explorer part (180000 = it never came to an end)	1871

@@ -40,4 +40,9 @@ First job: a baseline, then find the culprit.
 - node.exe (the OXT-Beyond helper) was running during the good baseline, so it alone does not slow Windows.
 - speed_test.ps1 now also logs Windows' free memory, WSL's share and the page file, so the next slow moment tests the memory idea.
 - Same symptom, 18 Nov: LIB_SYSTEM/ISSUES/0001 (then put down to an old WSL; WSL is now 3.0.5, so that cause should be gone).
-- Next: step 3 (tube open, then again after 30 minutes).
+- **Tube open, several minutes (22:5x): as fast as closed** (0.04 s, Explorer 0.3-0.5 s; the owner sees the same). The tube is not the cause on its own.
+- The owner: before the restart Explorer kept hanging and even `exit` in WSL hung. .wslconfig was saved AFTER the restart, twice (the first was badly formatted).
+  Whether Windows was already quick before the file was in place is not known.
+- sp-01 is off the tube on the owner's word ("we'll move on"). If it comes back: note the clock, run speed_test.sh at once, and look for a new dump in
+  C:\ProgramData\McAfee\wps\dumps. About :17-:25 past 1, 5, 9, 13, 17, 21 points to McAfee.
+- Older hand-offs: the owner moved them to PriorityTube/Previous_Handoffs.
