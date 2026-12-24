@@ -1,0 +1,45 @@
+## LIB_GAMES (26 s)
+WHAT: This is instructions for setting up and playing LIB_GAMES, a collection of small vector games, plus developer setup using xTalk/LIB_DEV and related repos.
+FIRST: Make an empty folder, open a command window in it, and clone LIB_GAMES, LIB_DEV, LIB_SCREENS, and raylib-xtalk as xt3D_Raylib_Livecode_Bridge.
+STUCK: Cloning, because it requires Git, which I have never used and may not have installed.
+WORDS: xTalk IDE, OXT-Beyond, livecode script, GL.Open, Vibecode3D_Play_Canyon.livecodescript.
+TRY: no.
+
+## LIB_ARRAY (65 s)
+
+
+## LIB_SCREENS (150 s)
+NO ANSWER 
+
+## LIB_COMFY (150 s)
+NO ANSWER 
+
+## LIB_DEV (150 s)
+NO ANSWER 
+
+## raylib-xtalk (160 s)
+NO ANSWER 
+
+## LIB_PUBLIC (86 s)
+WHAT: This is the front page of LIB_PUBLIC, the home of the Vibecode3D Library, a Windows window that lists and plays vector games (0.9, early access), and of its news posts, with no download yet.
+FIRST: Follow the first page of LIB_GAMES to play a game today, since the Library itself is not downloadable here.
+STUCK: nowhere
+WORDS: Vibecode3D, LIB_GAMES, vibe_launcher.livecodescript, LAYOUT.md, posts/
+TRY: yes
+
+## LIB_EMITTERS (118 s)
+
+
+## xtalk_py (96 s)
+WHAT: xtalk_py is a Python implementation of the xTalk language family (HyperCard scripts), early access for developers.
+FIRST: Create ~/projects, clone xtalk_py and raylib-xtalk as xt3D_Raylib_Livecode_Bridge, then cd xtalk_py.
+STUCK: nowhere—the page gives the commands, though I may need the repos and Python setup.
+WORDS: HyperCard, xt3D_Raylib_Livecode_Bridge, LIB_GAMES, LIB_DEV, core_basic_window.
+TRY: yes.
+
+## LIB_XTJSON (138 s)
+
+
+## LIB_BAT (113 s)
+
+

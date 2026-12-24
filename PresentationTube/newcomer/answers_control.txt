@@ -1,0 +1,27 @@
+Sam, told he never used Git / page as posted #1
+   TRY yes
+   STUCK git clone in step 1, because I have never used Git and only have the page instructions.
+Sam, told he never used Git / page as posted #2
+   TRY ?
+   STUCK ?
+Sam, nothing said about Git / page as posted #1
+   TRY Yes
+   STUCK Nowhere.
+Sam, nothing said about Git / page as posted #2
+   TRY yes
+   STUCK nowhere: the required steps, warnings, and names are all given on the page.
+Alex, uses Git / page as posted #1
+   TRY yes.
+   STUCK The first likely blocker is the developer step using an xTalk IDE/OXT-Beyond, because the page names it but does not explain how to set it up.
+Alex, uses Git / page as posted #2
+   TRY ?
+   STUCK ?
+Sam, told he never used Git / zip and double-click #1
+   TRY yes
+   STUCK Nowhere; I can download, unzip, and run a Windows game.
+Sam, told he never used Git / zip and double-click #2
+   TRY yes
+   STUCK nowhere.
+control finished
+
+[exited with code 0]
