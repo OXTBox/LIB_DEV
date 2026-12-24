@@ -1,7 +1,6 @@
-# START HERE: em-01, the Energy Editor in the Python window, is BUILT and waits for the owner's look (24 December 2026, Opus)
+# START HERE: em-01, the Energy Editor in the Python window, is MERGED (24 December 2026, Opus)
 
-**On branches `energy-editor-python` (xtalk_py, LIB_BAT, LIB_SYSTEM, LIB_DEV). Not merged, not pushed. LIB_EMITTERS was not changed, so the three zips are still current.**
-Those four folders stand on that branch now, so the owner can try it as it is.
+**The owner tried it ("great work"); merged to main and pushed on their word, 24 Dec, with a post. LIB_EMITTERS was not changed, so the three zips are still current; the owner uploads them and makes the itch.io pages (texts: LIB_PUBLIC/itch/pages/ITCH_PAGES.html). NEXT: fa-01.**
 
 Try it: `LIB_BAT/open_python_app.bat`, number 8 (7 is kept for the Face Studio). It is the real app: Save writes into the owner's Documents/Data/Emitters/Powers.
 
@@ -12,7 +11,7 @@ differences named with their reasons in tools/own_apps_check.py.
 What does not
 - Help > AI port: says it can not start (no network ports in Python). Choosing a colour in the system's dialog: x1-23.
 - Speed: 22 ms a frame at rest, 21 to 52 while a power flies, the duel 50 (about 20 a second). Ticket 0100.
-- No person has tried it.
+- The owner found "real glow" hard to see: it works, but is faint (compared off and on in Python, not with OXT-Beyond).
 
 Fixed in the Python runtime on the way, so it touches every game and app: groups fit their controls (0093), text margins and tab stops, sliders, borders and highlight,
 points lists, `select ... of tField` (the F4 console mixed up its first letters in every game), `send "arrowKey down"`, `the controlAtLoc`, and escapeKey / functionKey, which never came.
@@ -22,7 +21,7 @@ Tests 24 Dec: 286 of 289, each of the three with a ticket (0074, 0075, 0101 new:
 was written after it. Games: 66 of 68, the same two as before (Simple_Test2, demo). Examples: 227 of 227 with no script error. t86 passes in Python; t87 all but its four port checks.
 
 Next
-1. The owner's look at number 8; then merge on their word, take em-01 off the tube, post with a push.
+1. Done: the look, the merge, the push. New at the tube's bottom: gw-01.
 2. fa-01, the Face Studio in Python: LIB_FACE/face_studio.livecodescript is a bare script too: a line in SCRIPTS (tools/harvest_own_apps.py), the key in open_app.sh, steps in
    own_apps_check.py, number 7 in the .bat, data/oxt_stacks.txt if it wants the dark look.
 3. The itch.io upload still waits for the owner's word (HANDOFF_2026-12-24_ENERGY_EDITOR.md).
