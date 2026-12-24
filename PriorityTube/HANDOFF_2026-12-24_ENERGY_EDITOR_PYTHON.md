@@ -1,4 +1,4 @@
-# START HERE: em-01, the Energy Editor in the Python window, is MERGED (24 December 2026, Opus)
+# (newer: HANDOFF_2026-12-24_FACE_STUDIO_PYTHON.md) em-01, the Energy Editor in the Python window, is MERGED (24 December 2026, Opus)
 
 **The owner tried it ("great work"); merged to main and pushed on their word, 24 Dec, with a post. LIB_EMITTERS was not changed, so the three zips are still current; the owner uploads them and makes the itch.io pages (texts: LIB_PUBLIC/itch/pages/ITCH_PAGES.html). NEXT: fa-01.**
 
