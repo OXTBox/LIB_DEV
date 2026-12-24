@@ -64,7 +64,7 @@ end GL.BaseGame
 function GL.SavedGames pProjects
    local tLine, tOut, tMakers, tLook
    if not GL.UseConfig(pProjects) then return empty
-   put there is a file (pProjects & "/LIB_EDITOR/iGame3D_XT/Tools/v3d_props.livecodescript") into tMakers
+   put there is a file (pProjects & "/LIB_DATA/Tools/v3d_props.livecodescript") into tMakers
    set the itemDelimiter to tab
    repeat for each line tLine in Config.SavedGames()
       -- only what can be played as it was saved: its game is here, and so are the makers of its made models

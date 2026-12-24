@@ -1174,12 +1174,13 @@ command Player.NameDone
    Player.Message empty
 end Player.NameDone
 
--- iGame3D XT's model makers in use, found from the game's folder (an install has them in Vibecode3D Common/Tools); false: not here
+-- iGame3D XT's model makers in use, found from the game's folder (LIB_DATA/Tools; an install has them in Vibecode3D Common/Tools); false: not here
 function Player.ShapeTools
    local tName, tFile, tErr
    repeat for each item tName in "v3d_props,v3d_buildings,v3d_figures"
       if tName is among the lines of the stacksInUse then next repeat
-      put Player.FindLib("LIB_EDITOR/iGame3D_XT/Tools/" & tName & ".livecodescript") into tFile
+      put Player.FindLib("LIB_DATA/Tools/" & tName & ".livecodescript") into tFile
+      if tFile is empty then put Player.FindLib("LIB_EDITOR/iGame3D_XT/Tools/" & tName & ".livecodescript") into tFile
       if tFile is empty then put Player.FindLib("Tools/" & tName & ".livecodescript") into tFile
       if tFile is empty then return false
       try
