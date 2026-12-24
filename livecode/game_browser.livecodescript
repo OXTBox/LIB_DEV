@@ -615,6 +615,19 @@ function GB.Tools
    return tOut
 end GB.Tools
 
+-- the list scrolled to its tools, the first one picked
+on GB.ToTools
+   local i
+   GB.UseMe
+   repeat with i = 1 to sCount
+      if sGames[i]["kind"] is not "tool" then next repeat
+      set the hilitedLine of field "Games_List" to i
+      set the vScroll of field "Games_List" to the formattedHeight of field "Games_List"
+      GB.Clicked i
+      exit repeat
+   end repeat
+end GB.ToTools
+
 command GB.ShowOther pLine
    if sGames[pLine]["kind"] is "tool" then
       put sGames[pLine]["name"] & return & return & sGames[pLine]["about"] & return & return & \
