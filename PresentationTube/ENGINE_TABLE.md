@@ -205,3 +205,5 @@ Bounce with the mouse off the table (20 ms a step in LiveCode, now 0.5). Details
 11 of 11 open. The six of tg-09 (Library, Menu Screen Maker, Project Map, Priority Tube, Comfy Games, BitEditor) are now read from today's stacks
 (`xtalk_py/tools/harvest_own_apps.py`, half a second, no window) and compared with the real engine control by control after each of 69 steps
 (`xtalk_py/tools/own_apps_check.py`, part of `tests/test_own_apps.py`): the same. What is missing: `xtalk_py/README.md`.
+
+em-01 (24 Dec 2026): the Energy Editor is the seventh (12 of 12 open): a bare script, no stack file. Same as the real engine but for listed differences; no AI port, 20 to 45 fps.
