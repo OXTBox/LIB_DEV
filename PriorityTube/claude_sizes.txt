@@ -247,3 +247,4 @@ el-01	90	utility	very bottom of the tube, place 4: the owner's word of 23 Dec
 ed-01	20	fix	TOP GOAL 0.1: the owner's word of 24 Dec, before the Energy Editor's zip goes out
 ed-02	60	fix	TOP GOAL 0.2: the owner's word of 24 Dec, before the Energy Editor's zip goes out
 ed-03	90	fix	TOP GOAL 0.3: the owner's word of 24 Dec, before the Energy Editor's zip goes out
+e3-01	60	plan	very bottom of the tube, place 5: the owner's word of 24 Dec
