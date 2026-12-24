@@ -1,0 +1,45 @@
+-- it-01: the Game Browser's tools, AI port and one-program mode (the itch.io downloads)
+--   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_DEV/tests/t_browser_kit.txt
+global gVibeKit
+put "/home/igame3d/projects" into tP
+put specialFolderPath("temporary") & "/t_browser_kit" into tDir
+if there is not a folder tDir then create folder tDir
+put empty into gVibeKit
+lock messages
+go invisible stack (tP & "/LIB_DEV/livecode/GAME_Browser.livecode")
+unlock messages
+put textDecode(url ("binfile:" & tP & "/LIB_DEV/livecode/game_browser.livecodescript"), "UTF-8") into tScript
+set the script of stack "GAME_Browser" to tScript
+put ck("compiles", the result, empty) & return after tLog
+start using stack (tP & "/LIB_CONFIG/livecode/lib_config.livecodescript")
+send "Config.UseFolder" && quote & tDir & quote to stack "lib_config"
+-- the makers' own copy: tools, no AI port line
+dispatch "GB.Refresh" to stack "GAME_Browser"
+put ck("tools under the games", "Energy Editor" is among the lines of field "Games_List" of stack "GAME_Browser", true) & return after tLog
+put ck("no AI port line here", field "Games_List" of stack "GAME_Browser" contains "AI port", false) & return after tLog
+-- one program
+put "V:/x/Vibecode3D.exe" into gVibeKit["exe"]
+put "V:/x/Vibecode3D.livecodescript" into gVibeKit["front"]
+put false into gVibeKit["bench"]
+dispatch "GB.Refresh" to stack "GAME_Browser"
+put ck("AI port is the last line, off", the last line of field "Games_List" of stack "GAME_Browser", "AI port: off") & return after tLog
+put value("GB.State()", stack "GAME_Browser") into tState
+put ck("the tools are not counted as games", word 1 of tState < the number of lines of field "Games_List" of stack "GAME_Browser" - 6, true) & return after tLog
+dispatch "GB.ToTools" to stack "GAME_Browser"
+put ck("Tools button picks the first tool", field "LLMNote" of stack "GAME_Browser" begins with "Menu Screen Maker", true) & return after tLog
+put ck("port number to begin with", value("GB.Port()", stack "GAME_Browser"), 8771) & return after tLog
+send "GB.PortSet 80" to stack "GAME_Browser"
+put ck("a low port is refused", value("GB.Port()", stack "GAME_Browser"), 8771) & return after tLog
+send "GB.PortSet 9123" to stack "GAME_Browser"
+put ck("the port can be changed", value("GB.Port()", stack "GAME_Browser"), 9123) & return after tLog
+put ck("changing it does not turn it on", value("GB.PortOn()", stack "GAME_Browser"), false) & return after tLog
+send "GB.PlayXt3d" && quote & "Canyon" & quote to stack "GAME_Browser"
+put ck("no raylib in this download: it says so", field "LLMNote" of stack "GAME_Browser" begins with "This download has no raylib", true) & return after tLog
+send "GB.PortSwitch true" to stack "GAME_Browser"
+put ck("on", the last line of field "Games_List" of stack "GAME_Browser", "AI port: ON (9123)") & return after tLog
+put ck("remembered", value("Config.Get(" & quote & "ai_port" & quote & "," & quote & "on" & quote & ",false)", stack "lib_config"), true) & return after tLog
+send "GB.PortSwitch false" to stack "GAME_Browser"
+put ck("off again", the last line of field "Games_List" of stack "GAME_Browser", "AI port: off") & return after tLog
+put empty into gVibeKit
+delete file (tDir & "/ai_port.txt")
+return tLog
