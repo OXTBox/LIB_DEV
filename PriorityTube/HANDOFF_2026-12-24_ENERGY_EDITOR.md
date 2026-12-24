@@ -1,8 +1,8 @@
 # START HERE: the Energy Editor's three additions are MERGED, the three zips rebuilt (24 December 2026, Opus)
 
-**ed-01, ed-02, ed-03 and the slider fix: merged to main on the owner's word (LIB_EMITTERS, LIB_PUBLIC, LIB_PORTS, LIB_MCP). NOT pushed, NOT uploaded.**
+**ed-01, ed-02, ed-03 and the slider fix: merged to main on the owner's word (LIB_EMITTERS, LIB_PUBLIC, LIB_PORTS, LIB_MCP). PUSHED 24 Dec with a post. NOT uploaded.**
 - All three zips in V:\itch_test built from main after the merge. sweep.py tool: 5 of 5 tools in both big ones, 0 script errors. The games were not swept again.
-- Next: push (with its post, LIB_BAT/forum_post.py) and upload on the owner's word; then tg-19's picture, em-01 (the editor in Python), fa-01.
+- Next: the upload to itch.io on the owner's word (tg-19; the pictures of the 23rd are fine, the owner says; which one goes in the README is not picked), em-01 (the editor in Python), fa-01.
 - New at the very bottom of the tube: e3-01 "Plan Energy Editor 3D" (the owner's title; nothing else said about it yet).
 
 What was made
