@@ -242,3 +242,4 @@ ts-01	240	utility	very bottom of the tube, place 3: the owner's word of 23 Dec
 it-01	300	big	TOP GOAL 8.1: the owner's word of 23 Dec, answered the same evening; plan first
 fa-01	90	fix	TOP GOAL 8.2: the owner's word of 23 Dec, to finish tg-09
 em-01	120	fix	TOP GOAL 8.3: the owner's word of 23 Dec, to finish tg-09
+sp-01	45	fix	TOP GOAL 0.1: the owner's word of 23 Dec, night: first thing after the restart
