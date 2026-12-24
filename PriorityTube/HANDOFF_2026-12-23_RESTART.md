@@ -25,3 +25,19 @@ First job: a baseline, then find the culprit.
   pages and their pictures (tg-16) are the owner's word away. A push needs its post (LIB_BAT/forum_post.py) and is only on their word.
 - LIB_DEV/GAME_Browser/GAME_Browser.exe still has the older script inside: the owner saves it as a standalone again.
 - Next in the tube after this: fa-01 LIB_FACE in Python, em-01 the Energy Editor in Python.
+
+## After the restart (23 Dec, 22:32): step 2 done
+- The owner made `C:\Users\<owner>\.wslconfig` (6 GB, 4 processors, 2 GB swap, autoMemoryReclaim=gradual) from the note now in LIB_LLMOUT/Read/LIB_HELP. It is in effect (seen inside WSL).
+- Baseline, tube closed (speed_tests.tsv): program start from WSL 0.04 s (was 20 s), folder in Explorer 0.3-0.5 s (was about 30 s). Windows had 10 of 16 GB free.
+- Restart AND .wslconfig came together, so this does not say which one helped.
+- For the memory idea (item 1): nothing proves it. Against it: exact 10.0 / 20.0 s waits, processor 6 %, WSL idle, no low-memory warning (2004) in the Windows log 17:00-22:12.
+  Windows' own memory use during the slow time was never measured.
+- **Main suspect now: McAfee.** Its framework (mc-fw-host.exe) HUNG at 21:21:44 and wrote two dumps of itself, 600 MB and 111 MB, named `..._hang...dmp`
+  (C:\ProgramData\McAfee\wps\dumps). At 21:27 every program start took 20 s. Windows' log has 10 such `-dump` starts since 16 Dec, all at about :20-:23 past
+  1, 5, 13, 17 or 21 o'clock: a few minutes after its own 4-hourly job (mc-sustainability, :17). Strong in time, not proven: the hang could also be a result of the
+  slowness. Next such moments: 01:17-01:25, 05:17-05:25. Test then with speed_test.sh, tube closed.
+- Defender is OFF; McAfee and Malwarebytes both run. Norton is only a leftover entry from 2022 (nothing on disk). Exclusions, if any, go into McAfee / Malwarebytes.
+- node.exe (the OXT-Beyond helper) was running during the good baseline, so it alone does not slow Windows.
+- speed_test.ps1 now also logs Windows' free memory, WSL's share and the page file, so the next slow moment tests the memory idea.
+- Same symptom, 18 Nov: LIB_SYSTEM/ISSUES/0001 (then put down to an old WSL; WSL is now 3.0.5, so that cause should be gone).
+- Next: step 3 (tube open, then again after 30 minutes).

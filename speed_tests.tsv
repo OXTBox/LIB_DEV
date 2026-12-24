@@ -3,3 +3,17 @@ when	note	what	ms	more
 2026-12-23 21:27	before the restart, tube closed	start a program from WSL (2)	20042
 2026-12-23 21:27	before the restart, tube closed	start a program from WSL (3)	20043
 2026-12-23 21:33	before the restart, tube closed	the PowerShell and Explorer part	420016	not one line came: stopped after 7 minutes
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	start a program from WSL (1)	36
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	start a program from WSL (2)	37
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	start a program from WSL (3)	35
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	open programs	0	
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	start a program (1)	72
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	start a program (2)	7
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	start a program (3)	7
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	list a Windows folder	53
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	list the WSL folder	61
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	Explorer opens C:\Users\Public	530
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	Explorer opens \\wsl.localhost\Ubuntu\home\igame3d\projects\LIB_DEV	326
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	Explorer opens C:\Users\Public	284
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	Explorer opens \\wsl.localhost\Ubuntu\home\igame3d\projects\LIB_DEV	302
+2026-12-23 22:32	after the restart, tube closed, .wslconfig 6GB	the PowerShell and Explorer part (180000 = it never came to an end)	2580
