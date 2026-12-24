@@ -8,8 +8,15 @@ ScriptBlocks (0098), nine games without extra projects (five of them do not play
 **The owner's answers, same afternoon:** ScriptBlocks and the City Editor do not ship (tube sb-01, ce-01 at the very bottom; also ts-01 terminal scripts, fa-01 LIB_FACE in Python).
 get_everything (.bat and .sh): + LIB_FACE, LIB_FONT, LIB_CONFIG, LIB_GENERICA; - LIB_CITY, LIB_SCRIPTBLOCKS; LIB_GIF without GIF_LOGS. Both tried: 57 projects.
 LIB_BAT/TERMINAL_SCRIPTS.md is the list of scripts. **LIB_GENERICA is public again** with a new history of one commit; the old history is in
-~/git_backup_LIB_GENERICA_2026-12-23_PRIVATE_never_push. All pushed 23 Dec on the owner's word, with one post (posts/2026-12-23_57_projects.md); the branch first-pages is still on the PC only. tg-10 is off the tube.
+~/git_backup_LIB_GENERICA_2026-12-23_PRIVATE_never_push. All pushed 23 Dec on the owner's word, with one post (posts/2026-12-23_57_projects.md); the first pages followed the same evening (below). tg-10 is off the tube.
 The test folder is V:\tg10_fresh now (START_HERE.txt in it), its test hooks taken out. The 32 test lines in play_record.txt stay (owner).
+
+## Evening of 23 December: the first pages are up
+- The owner: post them as they are (too much to read). 57 pages now stand on top of the READMEs, with the one-line descriptions on GitHub; the older text is under "More about this
+  project". Not posted: LIB_CITY and LIB_SCRIPTBLOCKS (they do not ship). tg-11 is off the tube; the picture slots wait for tg-16.
+- Up too: ComfyGames.livecode (with the settings for building the program), ComfyPhoton1, three BitEditor maps. Not up, the owner's word: ComfyGames.exe, saved cities.
+- Top of the tube: it-01 (itch.io downloads: three questions for the owner), fa-01 LIB_FACE in Python, em-01 the Energy Editor in Python, then tg-09.
+- The owner's idea: a small local model as a test user of the pages. First try: Spark, no window; script and answers in PresentationTube/newcomer/.
 
 ## Next
 1. **tg-10**: each project's first-page steps followed as a stranger would, from a fresh download. Drafts: 59 pages in LIB_LLMOUT/First_Pages (`_LIST.md` first),

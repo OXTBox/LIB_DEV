@@ -239,4 +239,6 @@ li-01	180	big	1.7 MB in about 280 files; names and sorting; bottom of the tube, 
 sb-01	90	plan	very bottom of the tube, place 1: the owner's word of 23 Dec
 ce-01	120	plan	very bottom of the tube, place 2: the owner's word of 23 Dec
 ts-01	240	utility	very bottom of the tube, place 3: the owner's word of 23 Dec
-fa-01	90	fix	very bottom of the tube, place 4: the owner's word of 23 Dec
+it-01	150	plan	TOP GOAL 8.1: the owner's word of 23 Dec, needs answers first
+fa-01	90	fix	TOP GOAL 8.2: the owner's word of 23 Dec, to finish tg-09
+em-01	120	fix	TOP GOAL 8.3: the owner's word of 23 Dec, to finish tg-09
