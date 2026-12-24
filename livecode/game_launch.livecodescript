@@ -62,8 +62,20 @@ end GL.BaseGame
 
 -- the saved games, one a line: name <tab> made from
 function GL.SavedGames pProjects
+   local tLine, tOut, tMakers, tLook
    if not GL.UseConfig(pProjects) then return empty
-   return Config.SavedGames()
+   put there is a file (pProjects & "/LIB_EDITOR/iGame3D_XT/Tools/v3d_props.livecodescript") into tMakers
+   set the itemDelimiter to tab
+   repeat for each line tLine in Config.SavedGames()
+      -- only what can be played as it was saved: its game is here, and so are the makers of its made models
+      if there is not a file GL.GameFile(pProjects, item 1 of tLine) then next repeat
+      if not tMakers then
+         put GL.ReadText(Config.GamesFolder() & "/" & item 1 of tLine & "/look.txt") into tLook
+         if tLook contains (tab & "gen:") then next repeat
+      end if
+      put tLine & return after tOut
+   end repeat
+   return char 1 to -2 of tOut
 end GL.SavedGames
 
 function GL.UseConfig pProjects

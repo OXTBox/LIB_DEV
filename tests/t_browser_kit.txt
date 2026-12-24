@@ -13,9 +13,30 @@ set the script of stack "GAME_Browser" to tScript
 put ck("compiles", the result, empty) & return after tLog
 start using stack (tP & "/LIB_CONFIG/livecode/lib_config.livecodescript")
 send "Config.UseFolder" && quote & tDir & quote to stack "lib_config"
+-- the window: no note field, the details the whole right side, a line about running under it all
+dispatch "GB.Layout" to stack "GAME_Browser"
+put (there is a field "Feedback" of stack "GAME_Browser") or (there is a button "Submit" of stack "GAME_Browser") or (there is a graphic "FeedbackDrag" of stack "GAME_Browser") into tWas
+put ck("the note field and its button are gone", tWas, false) & return after tLog
+put ck("the line about running", field "RunHint" of stack "GAME_Browser", "Right Click or Enter to Run Selected") & return after tLog
+put the height of stack "GAME_Browser" into tHigh
+put ck("34 pixels taller, 542 wide", tHigh & "," & the width of stack "GAME_Browser", "539,542") & return after tLog
+put ck("the details are as tall as the list reaches", the bottom of field "LLMNote" of stack "GAME_Browser", the bottom of field "Games_List" of stack "GAME_Browser") & return after tLog
+dispatch "GB.Layout" to stack "GAME_Browser"
+put ck("a second time changes nothing", the height of stack "GAME_Browser", tHigh) & return after tLog
+send "GB.Place 800,700" to stack "GAME_Browser"
+put ck("it follows the window", the rect of field "LLMNote" of stack "GAME_Browser", "190,2,794,664") & return after tLog
+send "GB.Place 542,539" to stack "GAME_Browser"
+-- saved games: only those that can be played as they were saved
+repeat for each item tG in "Good,NoGame"
+   create folder (tDir & "/Games")
+   create folder (tDir & "/Games/" & tG)
+   put "name" & tab & tG & return & "base" & tab & item (offset(tG, "Good") + 1) of "NotHere_At_All,Canyon" & return into url ("file:" & tDir & "/Games/" & tG & "/game.txt")
+end repeat
 -- the makers' own copy: tools, no AI port line
 dispatch "GB.Refresh" to stack "GAME_Browser"
 put ck("tools under the games", "Energy Editor" is among the lines of field "Games_List" of stack "GAME_Browser", true) & return after tLog
+put field "Games_List" of stack "GAME_Browser" into tList
+put ck("a saved game is listed only while its own game is here", ("Good" is among the lines of tList) & "," & ("NoGame" is among the lines of tList), "true,false") & return after tLog
 put ck("no AI port line here", field "Games_List" of stack "GAME_Browser" contains "AI port", false) & return after tLog
 -- one program
 put "V:/x/Vibecode3D.exe" into gVibeKit["exe"]
@@ -33,6 +54,12 @@ put ck("a low port is refused", value("GB.Port()", stack "GAME_Browser"), 8771) 
 send "GB.PortSet 9123" to stack "GAME_Browser"
 put ck("the port can be changed", value("GB.Port()", stack "GAME_Browser"), 9123) & return after tLog
 put ck("changing it does not turn it on", value("GB.PortOn()", stack "GAME_Browser"), false) & return after tLog
+-- Enter and Return from anywhere in the window: on the last line it turns the AI port on and off
+set the hilitedLine of field "Games_List" of stack "GAME_Browser" to the number of lines of field "Games_List" of stack "GAME_Browser"
+send "returnKey" to card 1 of stack "GAME_Browser"
+put ck("Return runs the selected line", the last line of field "Games_List" of stack "GAME_Browser", "AI port: ON (9123)") & return after tLog
+send "enterKey" to card 1 of stack "GAME_Browser"
+put ck("Enter too", the last line of field "Games_List" of stack "GAME_Browser", "AI port: off") & return after tLog
 send "GB.PlayXt3d" && quote & "Canyon" & quote to stack "GAME_Browser"
 put ck("no raylib in this download: it says so", field "LLMNote" of stack "GAME_Browser" begins with "This download has no raylib", true) & return after tLog
 send "GB.PortSwitch true" to stack "GAME_Browser"

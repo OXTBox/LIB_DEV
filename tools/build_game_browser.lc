@@ -26,21 +26,18 @@ put the result into tErrList
 set the lockText of field "Games_List" to true
 set the listBehavior of field "Games_List" to true
 set the dontWrap of field "Games_List" to true
-put empty into field "Feedback"
 if there is a button "VibeCheck" and there is a button "xt3dCheck" then
   if not (the hilite of button "VibeCheck") and not (the hilite of button "xt3dCheck") then set the hilite of button "VibeCheck" to true
 end if
 set the script of button "Refresh" to "on mouseUp" & return & "  GB.Refresh" & return & "end mouseUp"
-set the script of button "Submit" to "on mouseUp" & return & "  GB.Submit" & return & "end mouseUp"
-set the script of button "TellClaude" to "on mouseUp" & return & "  GB.TellClaude" & return & "end mouseUp"
-set the label of button "TellClaude" to "Tell Claude"
 set the style of button "ReviewMenu" to "menu"
 set the menuMode of button "ReviewMenu" to "popup"
 set the visible of button "ReviewMenu" to false
 set the script of button "ReviewMenu" to "on menuPick pItem" & return & "  GB.MenuPicked pItem" & return & "end menuPick"
-set the title of stack tS to "FOR BILL GAME_Browser | double-click a game to play, right-click for the engine"
+set the title of stack tS to "FOR OWNER | GAME_Browser | double-click a game to play, right-click for the engine"
 set the script of stack tS to textDecode(URL ("binfile:" & tDev & "/livecode/game_browser.livecodescript"), "UTF-8")
 put the result into tErrStack
+dispatch "GB.Layout" to stack tS      -- no note field, the details the whole right side, the line about running
 set the fileName of stack tS to tDev & "/livecode/GAME_Browser.livecode"
 save stack tS
 put the fileName of stack tS & " | list script: " & tErrList & " | stack script: " & tErrStack & " | arrowKey kept: " & (tArrow is not empty) into tOut

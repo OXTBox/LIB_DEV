@@ -8,9 +8,9 @@
 ##          (Vibecode3d / xt3d / both; none ticked = Vibecode3D).
 ##          Right-click: pick the engine (Vibecode3D / xt3d games bench),
 ##          Open script in Explorer, Copy script path.
-##   RIGHT  top: what the game's script says (levels, keys, rules, paths)
-##          bottom: your note about the game; Submit adds it to LIB_LLMIN/LIB_GAMES/GAME_NOTES.txt,
-##          the same inbox as the in-game notes (` or F2), marked BROWSER.
+##   RIGHT  what the game's script says (levels, keys, rules, paths). Notes about a game are written in the game (` or F2).
+##   BELOW  how to run the selected line: right-click, Enter or Return (whatever has the focus).
+##   GB.Layout turns the owner's older layout (with a note field) into this one; GB.Place fits it to the window.
 ##   TOOLS (23 Dec 2026, it-01): under the games, from browser_tools.txt beside this script; double-click opens one.
 ##   AI PORT: the last line. Off until the user turns it on (right-click: on / off, change the number, copy how to
 ##          connect). Kept by LIB_CONFIG section "ai_port". While on, the browser answers on the port and the game
@@ -18,7 +18,6 @@
 ##   ONE PROGRAM (the itch.io downloads): a launcher script sets the global gVibeKit before opening this stack:
 ##          ["exe"] the program, ["front"] its script: games, tools and the raylib bench are all started as
 ##          a second copy of that program. ["bench"] false: no raylib in this download. Empty: works as before.
-##   Tell Claude: a line in LIB_LLMIN/LIB_DEV/TELL_CLAUDE.txt, which the AI watches.
 ## Engines (the browser never opens a game window itself)
 ##   Vibecode3D   starts the Game_Player app (LIB_DEV/Game_Player/Game_Player.exe <Game>): a window
 ##                "Play <Game>" on the Vibecode3D engine library; its ... menu: Pause, Reset,
@@ -33,17 +32,98 @@ constant kBenchStack = "xt3dTestBenchLibMCP"   -- the bench window (testbench/xt
 constant kBenchServer = "xt3d_Bench_LibMCP"    -- the small server window, the .exe's own stack
 constant kBenchPort = 8770     -- LIB_PORTS/ports.tsv: xt3d-bench-mcp
 constant kPingMs = 1500        -- is the bench there? (LIB_PORTS rule 3: a health check waits at most 2 s)
+constant kWide = 542, kHintHigh = 34
 constant kRunMs = 15000        -- a request to the bench
 
 local sGameCount   -- the games alone; sCount is every line of the list (headings and tools too)
-local sGames, sCount, sCurrent, sLastSent, sInfo
+local sGames, sCount, sCurrent, sInfo
+local sSplit   -- where the list ends and the details begin (the bar between them drags it)
 local sHttp    -- [socket] ["state"] empty / done / error, ["data"]: GB.Http's requests in flight
 local sBusy    -- what the browser is waiting for (one bench request at a time)
-local sDraft   -- [game] the Feedback field's text for that game (kept while you switch games)
 
 on openStack
+   GB.Layout
    GB.Refresh
+   focus on field "Games_List"
 end openStack
+
+on resizeStack pWide, pHigh
+   GB.Place pWide, pHigh
+   pass resizeStack
+end resizeStack
+
+-- the list's own handlers catch these while it has the focus; here they work after a click anywhere else too
+on returnKey
+   GB.PlayCurrent
+end returnKey
+
+on enterKey
+   GB.PlayCurrent
+end enterKey
+
+-------------------------------------------------------------------- the window
+
+command GB.Layout
+   local tName, tScript
+   GB.UseMe
+   if there is a field "RunHint" then
+      GB.Place the width of stack "GAME_Browser", the height of stack "GAME_Browser"
+      exit GB.Layout
+   end if
+   repeat for each item tName in "Feedback,FeedbackLabel"
+      if there is a field tName then delete field tName
+   end repeat
+   if there is a button "Submit" then delete button "Submit"
+   if there is a graphic "FeedbackDrag" then delete graphic "FeedbackDrag"
+   if there is a graphic "SideDrag" then
+      set the script of graphic "SideDrag" to "on mouseDown" & return & "   GB.SideMove" & return & "end mouseDown"
+   end if
+   if there is a button "TellClaude" then
+      set the label of button "TellClaude" to "Tools"
+      set the script of button "TellClaude" to "on mouseUp" & return & "   GB.ToTools" & return & "end mouseUp"
+   end if
+   -- the owner's right-arrow key opens the window to its full width
+   put the script of field "Games_List" into tScript
+   replace "to 450" with "to" && kWide in tScript
+   set the script of field "Games_List" to tScript
+   create field "RunHint"
+   set the lockText of field "RunHint" to true
+   set the traversalOn of field "RunHint" to false
+   set the opaque of field "RunHint" to false
+   set the showBorder of field "RunHint" to false
+   set the borderWidth of field "RunHint" to 0
+   set the hScrollbar of field "RunHint" to false
+   set the vScrollbar of field "RunHint" to false
+   set the textAlign of field "RunHint" to "center"
+   set the textSize of field "RunHint" to 14
+   set the foregroundColor of field "RunHint" to "128,255,128"
+   put "Right Click or Enter to Run Selected" into field "RunHint"
+   set the width of stack "GAME_Browser" to kWide
+   set the height of stack "GAME_Browser" to the height of stack "GAME_Browser" + kHintHigh
+   GB.Place the width of stack "GAME_Browser", the height of stack "GAME_Browser"
+end GB.Layout
+
+-- list | bar | details, the line about running under them
+command GB.Place pWide, pHigh
+   local tLow
+   if there is not a field "RunHint" of stack "GAME_Browser" then exit GB.Place
+   GB.UseMe
+   if sSplit is empty then put 186 into sSplit
+   put pHigh - kHintHigh - 2 into tLow
+   set the rect of field "Games_List" to 0, 50, sSplit - 4, tLow
+   set the rect of field "LLMNote" to sSplit + 4, 2, max(pWide - 6, sSplit + 200), tLow
+   if there is a graphic "SideDrag" then set the rect of graphic "SideDrag" to sSplit - 4, 1, sSplit + 4, tLow
+   if there is a button "TellClaude" then set the topRight of button "TellClaude" to sSplit - 4, 1
+   set the rect of field "RunHint" to 0, tLow + 6, pWide, pHigh
+end GB.Place
+
+-- the bar between the list and the details follows the mouse
+on GB.SideMove
+   GB.UseMe
+   put max(180, min(the mouseH, the width of stack "GAME_Browser" - 200)) into sSplit
+   GB.Place the width of stack "GAME_Browser", the height of stack "GAME_Browser"
+   if the mouse is down then send "GB.SideMove" to stack "GAME_Browser" in 33 milliseconds
+end GB.SideMove
 
 -- run from a launcher standalone: closing the browser quits the app
 on closeStack
@@ -87,22 +167,6 @@ function GB.ReadText pPath
    return tText
 end GB.ReadText
 
-command GB.AppendLine pPath, pLine
-   local tText
-   put GB.ReadText(pPath) into tText
-   if tText is not empty and the last char of tText is not return then put return after tText
-   put pLine & return after tText
-   put textEncode(tText, "UTF-8") into URL ("binfile:" & pPath)
-end GB.AppendLine
-
-function GB.Inbox pLib, pName
-   local tDir
-   put GB.Projects() & "/LIB_LLMIN/" & pLib into tDir
-   if there is not a folder tDir then create folder tDir
-   return tDir & "/" & pName
-end GB.Inbox
-
--- //wsl$/... -> \\wsl$\... for Windows
 function GB.Win pPath
    replace "/" with "\" in pPath
    return pPath
@@ -181,7 +245,7 @@ on GB.Refresh
    put empty into sInfo
    put sGameCount && "games in" && kGamesRel & return & return & \
          "Click a game: its details here." & return & \
-         "Double-click or Return: play it on the engine(s) ticked above (none = Vibecode3D)." & return & \
+         "Double-click, Enter or Return: play it on the engine(s) ticked above (none = Vibecode3D)." & return & \
          "Right-click: pick the engine (Vibecode3D or xt3d games bench)." & return & \
          "Under the games: the tools." & return & \
          "In the game window: ... (top right) for Pause, Reset, Levels, Quit; Escape pauses." into field "LLMNote"
@@ -196,12 +260,6 @@ on GB.Clicked pLine
    if sGames[pLine]["kind"] is "head" then
       put empty into sCurrent
       exit GB.Clicked
-   end if
-   if pLine is not sCurrent then
-      -- the Feedback field follows the selected game (the owner: it stayed stuck on one item)
-      if sCurrent is not empty then put field "Feedback" into sDraft[sGames[sCurrent]["name"]]
-      put sDraft[sGames[pLine]["name"]] into field "Feedback"
-      put "Feedback" into field "FeedbackLabel"
    end if
    put pLine into sCurrent
    put sGames[pLine]["name"] into tName
@@ -754,21 +812,6 @@ function GB.PortHowTo
          "The games are text files in" && GB.Win(GB.Projects() & "/" & kGamesRel)
 end GB.PortHowTo
 
--- a note in a download: beside the in-game notes, Documents/Data/Games/<Game>/LIB_LLM
-function GB.NoteFile pGame
-   local tDir, tPart
-   if pGame is "(general)" then put "General" into pGame
-   put specialFolderPath("documents") into tDir
-   if tDir is empty then return empty
-   set the itemDelimiter to comma
-   repeat for each item tPart in "Data,Games," & pGame & ",LIB_LLM"
-      put "/" & tPart after tDir
-      if there is not a folder tDir then create folder tDir
-   end repeat
-   if there is not a folder tDir then return empty
-   return tDir & "/browser_notes.txt"
-end GB.NoteFile
-
 -- the AI port's /run lands here, so it can use this stack's own handlers
 on DevServer.Exec pCode
    local tErr
@@ -784,52 +827,12 @@ function DevServer.Eval pCode
    return value(pCode)
 end DevServer.Eval
 
--------------------------------------------------------------------- feedback
-
 -- a message at the top of the details panel
 command GB.Say pText
    GB.UseMe
    put pText & return & "------" & return before field "LLMNote"
    set the vScroll of field "LLMNote" to 0
 end GB.Say
-
--- your note about the selected game goes to the game notes inbox, marked BROWSER
-on GB.Submit
-   local tText, tGame, tFile
-   GB.UseMe
-   put field "Feedback" into tText
-   if tText is empty then exit GB.Submit
-   put field "Feedback" into sLastSent
-   replace return with " / " in tText
-   replace "|" with "/" in tText
-   if sCurrent is empty then
-      put "(general)" into tGame
-   else
-      put sGames[sCurrent]["name"] into tGame
-   end if
-   if GB.InKit() then
-      put GB.NoteFile(tGame) into tFile
-      if tFile is empty then
-         GB.Say "The note could not be saved: no Documents folder found."
-         exit GB.Submit
-      end if
-      GB.AppendLine tFile, the short date && the long time && "|" && tGame && "| BROWSER |" && tText
-      GB.Say "Your note is in" && GB.Win(tFile)
-      put "Saved" && the short time into field "FeedbackLabel"
-      exit GB.Submit
-   end if
-   GB.AppendLine GB.Inbox("LIB_GAMES", "GAME_NOTES.txt"), the short date && the long time && "|" && tGame && "| BROWSER |" && tText
-   put "Saved" && the short time into field "FeedbackLabel"
-end GB.Submit
-
-on GB.TellClaude
-   local tText
-   GB.UseMe
-   put field "Feedback" into tText
-   if tText is not empty and tText is not sLastSent then GB.Submit
-   GB.AppendLine GB.Inbox("LIB_DEV", "TELL_CLAUDE.txt"), the short date && the long time & tab & "tell" & tab & "GAME_Browser: game notes"
-   put "Told Claude" && the short time into field "FeedbackLabel"
-end GB.TellClaude
 
 -- tests: one line
 function GB.State

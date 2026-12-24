@@ -4,4 +4,3 @@ BitEditor	LIB_BIT/editor/BitEditor.livecode	Draw maps on a grid and see them as 
 Energy Editor	LIB_EMITTERS/energy_editor.livecodescript	Make powers from an element and a form, and try them on two stick figures.
 Face Studio	LIB_FACE/face_studio.livecodescript	Make faces: a library, a maker, and looks to draw them in.
 Comfy Games	LIB_COMFY/Player/ComfyGames.livecode	Games made from a recipe. Make a new one needs Python 3 on your computer.
-Vibecode3D (November)	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_742PM.livecode	The engine in its own window as it was on 11 November 2026, with Canyon, Hunter and Demo inside. The games above run on the newer engine.

@@ -89,8 +89,8 @@ this is the short way in.
 - **Double-click or Return:** play it on the engine(s) ticked at the top (Vibecode3d, xt3d, both;
   none ticked = Vibecode3D).
 - **Right-click:** Play in Vibecode3D / Play in xt3d (games bench) / Open script in Explorer / Copy script path.
-- **Feedback + Submit:** your note goes to `LIB_LLMIN/LIB_GAMES/GAME_NOTES.txt` (the same inbox as
-  the in-game notes), marked BROWSER. **Tell Claude** wakes the AI, as in the Status_Browser.
+- **Enter or Return** does the same wherever you clicked last. **Tools** jumps to the tools, under the games.
+- Notes about a game are written in the game itself (` or F2). A saved game is listed only while the game it is made from is here.
 
 A game never runs inside the browser:
 - **Vibecode3D** starts the **Game_Player** app (`Game_Player.exe <Game>`), one program per game.
