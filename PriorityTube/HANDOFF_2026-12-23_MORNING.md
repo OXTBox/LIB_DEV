@@ -4,7 +4,12 @@ Everything is merged and on GitHub, except this file and the lines that point to
 
 ## Afternoon of 23 December: tg-10 run on the owner's "carry on"
 Results: branch `first-pages`, PresentationTube/TG10_RESULTS.md (copy: LIB_LLMOUT/First_Pages/_TG10_RESULTS.md). Not pushed. Broken for strangers: CityEditor.exe (ISSUES 0097),
-ScriptBlocks (0098), nine games without extra projects (five of them do not play at all). The fixes wait for the owner's word; nothing published was changed.
+ScriptBlocks (0098), nine games without extra projects (five of them do not play at all). 
+**The owner's answers, same afternoon:** ScriptBlocks and the City Editor do not ship (tube sb-01, ce-01 at the very bottom; also ts-01 terminal scripts, fa-01 LIB_FACE in Python).
+get_everything (.bat and .sh): + LIB_FACE, LIB_FONT, LIB_CONFIG, LIB_GENERICA; - LIB_CITY, LIB_SCRIPTBLOCKS; LIB_GIF without GIF_LOGS. Both tried: 57 projects.
+LIB_BAT/TERMINAL_SCRIPTS.md is the list of scripts. **LIB_GENERICA is public again** with a new history of one commit; the old history is in
+~/git_backup_LIB_GENERICA_2026-12-23_PRIVATE_never_push. Everything else here is NOT pushed, and the post for LIB_GENERICA is not written: do both together on the owner's word.
+The test folder is V:\tg10_fresh now (START_HERE.txt in it), its test hooks taken out. Not answered: remove the 32 test lines from play_record.txt?
 
 ## Next
 1. **tg-10**: each project's first-page steps followed as a stranger would, from a fresh download. Drafts: 59 pages in LIB_LLMOUT/First_Pages (`_LIST.md` first),
@@ -21,7 +26,7 @@ ScriptBlocks (0098), nine games without extra projects (five of them do not play
 - The owner's finds fixed: list and overlay in the Menu Screen Maker, snow and sparkles, Comfy Games' "Make a new one". The owner tried the last two
   in Python on 23 Dec, afternoon: snow, sparkles and "Make a new one" work.
 - Tests after the merge: 285 of 287 (0074, 0075 known); games in Python 65 of 67 (demo, Simple_Test2 known).
-- The questions about what may be public: all settled by the owner (LIB_GENERICA is off GitHub and stays off until the owner says so; never push its old history).
+- The questions about what may be public: all settled by the owner (LIB_GENERICA: public again 23 Dec, on the owner's word; never push its old history).
 - LIB_MOCAP has all ten clips the games name; LIB_LISTS has eight real lists where pointers were.
 - Posts: OXTBox discussions 51 to 54.
 

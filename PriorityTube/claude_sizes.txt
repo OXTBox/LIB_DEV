@@ -236,3 +236,7 @@ s1-35	150	fix	A one-page plan, then the layers in lib_screens and the Maker's Ov
 cg-01	90	fix	LIB_CONFIG keeps the paths; both engines and Python; bottom of the tube, the owner's word of 23 Dec
 doc-01	480	big	Collect, write, then the test with an LLM that knows nothing of us, and again until its game runs; bottom of the tube, the owner's word of 23 Dec
 li-01	180	big	1.7 MB in about 280 files; names and sorting; bottom of the tube, the owner's word of 23 Dec
+sb-01	90	plan	very bottom of the tube, place 1: the owner's word of 23 Dec
+ce-01	120	plan	very bottom of the tube, place 2: the owner's word of 23 Dec
+ts-01	240	utility	very bottom of the tube, place 3: the owner's word of 23 Dec
+fa-01	90	fix	very bottom of the tube, place 4: the owner's word of 23 Dec

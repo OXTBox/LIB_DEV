@@ -13,6 +13,7 @@ items.txt starts with its stamp line "# tube items rev N | hash | when | claude"
 tab separated:  id  source  minutes  kind  score  title  detail  why
   score = Claude's first order (smaller = higher in the tube): minutes, fun x0.75, utility x0.85;
   "bottom of the tube" in its why: 1000 more, so a new one starts at the bottom;
+  "very bottom of the tube, place N" in its why: 9000 + N, under all the others, in that order;
   "TOP GOAL n" (or n.m, to slot one between) in its why: -1000 + n, so the owner's top goals start at the top, in order (22 Dec 2026);
   an unsized bubble scores 99999 (it sinks to the bottom until Claude sizes it).
 """
@@ -112,7 +113,10 @@ def main():
         if iid in sz:
             minutes, kind, why = sz[iid]
             score = round(float(minutes) * FACTOR.get(kind, 1.0), 1)
-            if "bottom of the tube" in why:         # the owner's word: a new one starts at the bottom, whatever its size
+            low = re.search(r"very bottom of the tube, place (\d+)", why)   # below all the others, in this order
+            if low:
+                score = 9000 + int(low.group(1))
+            elif "bottom of the tube" in why:       # the owner's word: a new one starts at the bottom, whatever its size
                 score += 1000
             top = re.search(r"TOP GOAL (\d+(?:\.\d+)?)", why)  # the owner's top goals (22 Dec): above everything, in their own order
             if top:
