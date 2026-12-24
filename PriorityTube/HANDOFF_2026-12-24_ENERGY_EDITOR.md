@@ -1,4 +1,25 @@
-# START HERE: three things for the Energy Editor before its zip goes out (24 December 2026, Opus)
+# START HERE: the Energy Editor's three additions are BUILT, they wait for the owner's try (24 December 2026, Opus)
+
+**ed-01, ed-02, ed-03 built, on branch `energy-port-console` in LIB_EMITTERS, LIB_PUBLIC, LIB_PORTS, LIB_MCP. NOT merged, NOT pushed, NOT uploaded.**
+- Try: `V:\itch_test\Energy_Editor-0.9\Energy_Editor.exe` (built from the branch; the zip is beside it). The two bigger zips are still the old ones.
+- Next, on the owner's word: merge the four branches, set ed-01..03 done, build all three zips from main, `sweep.py FOLDER tool` on the two big ones. A push needs its post.
+- New at the very bottom of the tube: e3-01 "Plan Energy Editor 3D" (the owner's title; nothing else said about it yet).
+
+What was made
+- ed-01: Ed.PickSoon / Ed.PickLit. Works while the list has the keyboard (after a click in it).
+- ed-02: Help > AI port asks first (what it allows), then port 8773, check mark, Help > Copy how to connect. Closing the editor closes only a port it opened itself.
+  LIB_MCP got `DevServer.Port()`. Opened from the Game Browser with its port on, that port is used and left alone.
+- ed-03: View > Console, F4 or `; one group, dragged by its bar, kept in the window. Words: LIB_EMITTERS/powers/console_words.txt (run_tests.py checks each name).
+  While it is hidden the word list is the 3D engine's again. Escape in the line gives the keys back. The old CmdLine field is gone.
+
+Tested: t87 (new) and t86 in both engines; library tests; the program itself with real key messages: arrows one by one, many quickly, past the end; Space and 1-9 after them;
+F4, typing with fill-in, Return, Escape; an AI's calls on the port; closing (port and program end).
+NOT tried: a real mouse on the console's bar, the Tab menu, the menus and the "Turn on?" box by hand; the Game Browser opening it with its own port on (only imitated in t87); Python.
+Traps: the 9.6.3 test server hangs on any socket (t06b too). Windows asks about the network for each new .exe path that listens: test scripts can be run by the already allowed
+`V:\itch_test\Vibecode3D-0.9\Vibecode3D.exe "V:\...\some.livecodescript"`. PowerShell's Add-Type needs `$env:LIB=""` here.
+
+---
+# The job as it was given (history)
 
 The owner's word: "too soon on that zip". Nothing of this is built. Top of the tube, in this order: **ed-01, ed-02, ed-03**. Then build the three zips again.
 Nothing is pushed or uploaded; both wait for the owner's word (a push needs its post, LIB_BAT/forum_post.py). Work on a branch; merge on their word.
