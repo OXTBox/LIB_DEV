@@ -20,6 +20,9 @@ The user turned the AI port on in the Game Browser. You can make and change game
    text the browser shows: a line with `CONTROLS`, a line with `RULES`. Send it to `/compile` first.
 3. On PORT, `/run`: `GB.Refresh`, then `GB.PlayVibe "<Name>"`. (`GB.PlayXt3d "<Name>"` draws it with raylib, in the raylib download.)
 4. On PORT + 1, `/snap` shows it; `C:\LIB_MCP\livecode_errors.txt` has every script error.
+   To ask the game itself something: `/eval?in=server` with `value("Prefix.State()", card 1 of stack "Play <Name>")`. Give your game a
+   `<Prefix>.State` function, and a `<Prefix>.TestKeys` handler that stands in for the keysDown, and you can play it from here.
+   `Vibecode3D_Play_SoftLanding.livecodescript` shows both.
 5. Changed it? Close the game (`/run` with `quit`) and start it again. One game at a time has the port.
 
 **Manners.** Write only inside this folder unless the user asks. Copy a game before you change it. Ask before you delete anything.
