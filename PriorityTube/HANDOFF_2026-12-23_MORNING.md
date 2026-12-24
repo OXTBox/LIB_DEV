@@ -1,4 +1,4 @@
-# START HERE: hand-off of 23 December 2026, 07:00
+# Hand-off of 23 December 2026, 07:00 (newer: HANDOFF_2026-12-23_EVENING.md, start there)
 
 Everything is merged and on GitHub, except this file and the lines that point to it (saved on the PC; they go with the next push).
 
