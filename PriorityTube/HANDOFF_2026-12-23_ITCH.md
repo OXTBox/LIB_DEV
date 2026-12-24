@@ -31,9 +31,10 @@ how much can be made entirely from these programs. Ray closed raylib 6505 and 65
 - Looked for in LIB_DATA/Tools first: the Game Player, the raylib engine, Dead Days, Meadow Marsh. The downloads had no makers before, so those two games drew
   plain boxes there.
 - The raylib bench plays a game saved in the Game Player, with its shapes (xbSavedShapes); its glow effects and marker looks stay the Game Player's.
-- Builds with this: V:\itch_test\new (the owner had the older raylib one open).
-- Windows: every program start waited 10.0 s that night, also inside cmd.exe; the WSL folders themselves answered in 0.01 s. Cause not found.
-- The release plan is LIB_DEV/PresentationTube (PLAN.md); whether it becomes a LIB_PRESENTATION of its own: asked.
+- Both folders and zips in V:\itch_test have this (checked in the Entity Editor's Shape tab there: Made models lists its groups).
+- Windows: every program start waited 10.0 s that night, also inside cmd.exe; the WSL folders themselves answered in 0.01 s. Cause not found; the owner saw Windows' network access question waiting, sometimes behind other windows. Test from the same
+  folder each time: a new copy of a program that opens a port makes Windows ask again.
+- The release plan is LIB_DEV/PresentationTube (PLAN.md); it stays there (owner).
 
 ## Not done
 - After the window X on a raylib bench the program once had not ended after 20 s on a busy PC: look again.
