@@ -1,5 +1,7 @@
 # START HERE: tg-19, the Energy Editor as a download (23 December 2026, night, Opus)
 
+**Newer: start from HANDOFF_2026-12-24_ENERGY_EDITOR.md** (three additions before the zip goes out). This file is the history of the 23rd.
+
 **MERGED to main on the owner's word (23 Dec, 23:53). NOT pushed, NOT uploaded.** All three zips in V:\itch_test are built from main after the merge. Checked as the real
 .exe files (sweep.py): the five tools in both bigger downloads, five games in each, 0 script errors. The whole set of 63 games was not run again.
 
