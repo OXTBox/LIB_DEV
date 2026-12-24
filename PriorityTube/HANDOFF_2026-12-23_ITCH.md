@@ -22,9 +22,18 @@ how much can be made entirely from these programs. Ray closed raylib 6505 and 65
 - The November window is out of the downloads and removed from Vibecode3D/livecode (two copies of one file; git keeps them). `...647PM.livecodescript` is the engine's source: it stays.
 - Game Browser: no Feedback / Submit; the details are the whole right side; 34 pixels taller with "Right Click or Enter to Run Selected"; Enter and Return run the
   selected line from anywhere; it follows the window's size. In the script (GB.Layout, GB.Place), so the build and the launcher both get it.
-- A saved game is listed only if its own game is here, and, where iGame3D XT is missing, only if it uses no made model ("gen:"): RockFieldCrates (crates were saved,
-  the maker of crates is not in the downloads) and My_ComfyPhoton... (its base game is a Comfy game) are no longer listed.
+- A saved game is listed only if its own game is here: My_ComfyPhoton... (its base is a Comfy game) is not listed. RockFieldCrates is (next section).
 - BitEditor: menu words white on dark in OXT-Beyond, dark on light in LiveCode (Ed.MenuInk); rebuilt.
+
+## LIB_DATA carries the shared data (23 Dec, night, the owner's word)
+- iGame3D XT's Data (Levels, Models, Scripts, Text) is copied loose into LIB_DATA, as if LIB_DATA were called "Data"; the makers (v3d_props, v3d_buildings,
+  v3d_figures) into LIB_DATA/Tools: the crates come from there, not from XT's Data. `LIB_DATA/tests/same_as_xt.py` (`--copy`) keeps the copies equal.
+- Looked for in LIB_DATA/Tools first: the Game Player, the raylib engine, Dead Days, Meadow Marsh. The downloads had no makers before, so those two games drew
+  plain boxes there.
+- The raylib bench plays a game saved in the Game Player, with its shapes (xbSavedShapes); its glow effects and marker looks stay the Game Player's.
+- Builds with this: V:\itch_test\new (the owner had the older raylib one open).
+- Windows: every program start waited 10.0 s that night, also inside cmd.exe; the WSL folders themselves answered in 0.01 s. Cause not found.
+- The release plan is LIB_DEV/PresentationTube (PLAN.md); whether it becomes a LIB_PRESENTATION of its own: asked.
 
 ## Not done
 - After the window X on a raylib bench the program once had not ended after 20 s on a busy PC: look again.
