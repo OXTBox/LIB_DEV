@@ -28,6 +28,7 @@ function GL.Projects pFrom
    repeat while the number of items of tPath > 1
       delete item -1 of tPath
       if there is a folder (tPath & "/LIB_LLMOUT") then return tPath
+      if there is a file (tPath & "/LIB_DEV/livecode/game_launch.livecodescript") then return tPath   -- a download has no LIB_LLMOUT
    end repeat
    return "//wsl$/Ubuntu/home/igame3d/projects"
 end GL.Projects

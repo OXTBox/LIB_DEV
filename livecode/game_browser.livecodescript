@@ -11,6 +11,13 @@
 ##   RIGHT  top: what the game's script says (levels, keys, rules, paths)
 ##          bottom: your note about the game; Submit adds it to LIB_LLMIN/LIB_GAMES/GAME_NOTES.txt,
 ##          the same inbox as the in-game notes (` or F2), marked BROWSER.
+##   TOOLS (23 Dec 2026, it-01): under the games, from browser_tools.txt beside this script; double-click opens one.
+##   AI PORT: the last line. Off until the user turns it on (right-click: on / off, change the number, copy how to
+##          connect). Kept by LIB_CONFIG section "ai_port". While on, the browser answers on the port and the game
+##          last started on the next one (gVibeKit play mode only).
+##   ONE PROGRAM (the itch.io downloads): a launcher script sets the global gVibeKit before opening this stack:
+##          ["exe"] the program, ["front"] its script: games, tools and the raylib bench are all started as
+##          a second copy of that program. ["bench"] false: no raylib in this download. Empty: works as before.
 ##   Tell Claude: a line in LIB_LLMIN/LIB_DEV/TELL_CLAUDE.txt, which the AI watches.
 ## Engines (the browser never opens a game window itself)
 ##   Vibecode3D   starts the Game_Player app (LIB_DEV/Game_Player/Game_Player.exe <Game>): a window
@@ -28,6 +35,7 @@ constant kBenchPort = 8770     -- LIB_PORTS/ports.tsv: xt3d-bench-mcp
 constant kPingMs = 1500        -- is the bench there? (LIB_PORTS rule 3: a health check waits at most 2 s)
 constant kRunMs = 15000        -- a request to the bench
 
+local sGameCount   -- the games alone; sCount is every line of the list (headings and tools too)
 local sGames, sCount, sCurrent, sLastSent, sInfo
 local sHttp    -- [socket] ["state"] empty / done / error, ["data"]: GB.Http's requests in flight
 local sBusy    -- what the browser is waiting for (one bench request at a time)
@@ -59,6 +67,7 @@ function GB.Projects
    repeat while the number of items of tPath > 1
       delete item -1 of tPath
       if there is a folder (tPath & "/LIB_LLMOUT") then return tPath
+      if there is a file (tPath & "/LIB_DEV/livecode/game_launch.livecodescript") then return tPath
    end repeat
    return "//wsl$/Ubuntu/home/igame3d/projects"
 end GB.Projects
@@ -142,16 +151,39 @@ on GB.Refresh
       put item 2 of tLine into sGames[tN]["base"]
       put item 1 of tLine & return after tOut
    end repeat
+   put tN into sGameCount
+   -- the tools, then the AI port
+   put GB.Tools() into tFiles
+   if tFiles is not empty then
+      add 1 to tN
+      put "head" into sGames[tN]["kind"]
+      put "--- TOOLS ---" & return after tOut
+   end if
+   repeat for each line tLine in tFiles
+      add 1 to tN
+      put "tool" into sGames[tN]["kind"]
+      put item 1 of tLine into sGames[tN]["name"]
+      put item 2 of tLine into sGames[tN]["path"]
+      put item 3 of tLine into sGames[tN]["about"]
+      put item 1 of tLine & return after tOut
+   end repeat
+   if GB.InKit() then
+      add 1 to tN
+      put "port" into sGames[tN]["kind"]
+      put "AI port" into sGames[tN]["name"]
+      put GB.PortLabel() & return after tOut
+   end if
    set the itemDelimiter to comma
    delete the last char of tOut
    put tN into sCount
    put tOut into field "Games_List"
    put empty into sCurrent
    put empty into sInfo
-   put tN && "games in" && kGamesRel & return & return & \
+   put sGameCount && "games in" && kGamesRel & return & return & \
          "Click a game: its details here." & return & \
          "Double-click or Return: play it on the engine(s) ticked above (none = Vibecode3D)." & return & \
          "Right-click: pick the engine (Vibecode3D or xt3d games bench)." & return & \
+         "Under the games: the tools." & return & \
          "In the game window: ... (top right) for Pause, Reset, Levels, Quit; Escape pauses." into field "LLMNote"
 end GB.Refresh
 
@@ -161,6 +193,10 @@ on GB.Clicked pLine
    local tName, tI, tWhen
    GB.UseMe
    if pLine is empty or pLine < 1 or pLine > sCount then exit GB.Clicked
+   if sGames[pLine]["kind"] is "head" then
+      put empty into sCurrent
+      exit GB.Clicked
+   end if
    if pLine is not sCurrent then
       -- the Feedback field follows the selected game (the owner: it stayed stuck on one item)
       if sCurrent is not empty then put field "Feedback" into sDraft[sGames[sCurrent]["name"]]
@@ -169,6 +205,10 @@ on GB.Clicked pLine
    end if
    put pLine into sCurrent
    put sGames[pLine]["name"] into tName
+   if sGames[pLine]["kind"] is not empty then
+      GB.ShowOther pLine
+      exit GB.Clicked
+   end if
    GB.UseLaunch
    put GL.Info(GB.Projects(), tName) into sInfo
    put sGames[pLine]["modified"] into tWhen
@@ -206,13 +246,25 @@ function GB.MenuInk
 end GB.MenuInk
 
 on GB.RightClicked pLine
+   local tItems
    GB.UseMe
    if pLine is empty or pLine < 1 or pLine > sCount then exit GB.RightClicked
    set the hilitedLine of field "Games_List" to pLine
    GB.Clicked pLine
-   set the text of button "ReviewMenu" to "Play in Vibecode3D" & return & \
-         "Play in xt3d (games bench)" & return & "-" & return & \
-         "Open script in Explorer" & return & "Copy script path"
+   if sCurrent is empty then exit GB.RightClicked
+   switch sGames[sCurrent]["kind"]
+      case "tool"
+         set the text of button "ReviewMenu" to "Open this tool" & return & "Show in Explorer"
+         break
+      case "port"
+         set the text of button "ReviewMenu" to "Turn the AI port" && GB.OnOff(not GB.PortOn()) & return & \
+               "Change the port number..." & return & "Copy how to connect"
+         break
+      default
+         put "Play in Vibecode3D" & return into tItems
+         if GB.HasBench() then put "Play in xt3d (games bench)" & return after tItems
+         set the text of button "ReviewMenu" to tItems & "-" & return & "Open script in Explorer" & return & "Copy script path"
+   end switch
    set the foregroundColor of button "ReviewMenu" to GB.MenuInk()
    popup button "ReviewMenu"
 end GB.RightClicked
@@ -221,6 +273,25 @@ on GB.MenuPicked pItem
    GB.UseMe
    if sCurrent is empty then exit GB.MenuPicked
    switch pItem
+      case "Open this tool"
+         GB.OpenTool sCurrent
+         break
+      case "Show in Explorer"
+         GB.Explore GB.Projects() & "/" & sGames[sCurrent]["path"]
+         break
+      case "Turn the AI port on"
+         GB.PortSwitch true
+         break
+      case "Turn the AI port off"
+         GB.PortSwitch false
+         break
+      case "Change the port number..."
+         GB.PortAsk
+         break
+      case "Copy how to connect"
+         set the clipboardData["text"] to GB.PortHowTo()
+         GB.Say "Copied: paste it to your AI."
+         break
       case "Play in Vibecode3D"
          GB.PlayVibe sGames[sCurrent]["name"]
          break
@@ -244,6 +315,14 @@ on GB.PlayCurrent
    get the hilitedLine of field "Games_List"
    if it is a number and it is not sCurrent then GB.Clicked it
    if sCurrent is empty then exit GB.PlayCurrent
+   if sGames[sCurrent]["kind"] is "tool" then
+      GB.OpenTool sCurrent
+      exit GB.PlayCurrent
+   end if
+   if sGames[sCurrent]["kind"] is "port" then
+      GB.PortSwitch (not GB.PortOn())
+      exit GB.PlayCurrent
+   end if
    put (there is a button "VibeCheck" and the hilite of button "VibeCheck") into tVibe
    put (there is a button "xt3dCheck" and the hilite of button "xt3dCheck") into tXt
    if tVibe or not tXt then GB.PlayVibe sGames[sCurrent]["name"]
@@ -263,6 +342,10 @@ end GB.Explore
 on GB.PlayVibe pName
    local tExe
    GB.UseMe
+   if GB.InKit() then
+      GB.StartKit "play", pName, "Starting" && pName && "in its own window."
+      exit GB.PlayVibe
+   end if
    put GB.PlayerExe() into tExe
    if tExe is empty then
       GB.Say "The Game_Player app is not built yet (once only, see LIB_DEV/README.md):" & return & \
@@ -314,6 +397,14 @@ end GB.PlayerExe
 on GB.PlayXt3d pName
    local tExe, tCode, tReply, tStart
    GB.UseMe
+   if GB.InKit() then
+      if GB.HasBench() then
+         GB.StartKit "bench", pName, "Starting" && pName && "in the raylib games bench."
+      else
+         GB.Say "This download has no raylib in it: see raylib-xtalk at xaction.itch.io."
+      end if
+      exit GB.PlayXt3d
+   end if
    if sBusy is not empty then
       GB.Say "Still waiting for the bench (" & sBusy & "); try again in a moment."
       exit GB.PlayXt3d
@@ -478,6 +569,208 @@ on socketError pSock, pErr
    end if
 end socketError
 
+-------------------------------------------------------------------- one program (the itch.io downloads), tools, AI port
+
+function GB.InKit
+   global gVibeKit
+   return gVibeKit["exe"] is not empty
+end GB.InKit
+
+function GB.HasBench
+   global gVibeKit
+   return gVibeKit["bench"] is not false
+end GB.HasBench
+
+-- a second copy of the one program: <exe> <its script> play|bench|tool <name> [port]
+command GB.StartKit pWhat, pName, pSay
+   global gVibeKit
+   local tCmd, tErr
+   if the platform is not "Win32" then
+      GB.Say "Games start on Windows only."
+      exit GB.StartKit
+   end if
+   set the cursor to busy
+   put quote & GB.Win(gVibeKit["exe"]) & quote && quote & GB.Win(gVibeKit["front"]) & quote && pWhat && quote & pName & quote into tCmd
+   if GB.PortOn() then put " " & GB.Port() + 1 after tCmd
+   open process tCmd for neither
+   put the result into tErr
+   if tErr is "process is already open" then
+      GB.Say pName && "is already open."
+   else if tErr is not empty then
+      GB.Say pName && "did not start:" && tErr
+   else
+      GB.Say pSay
+   end if
+end GB.StartKit
+
+-- browser_tools.txt: name <tab> file, from the projects folder <tab> what it is. Only those that are there.
+function GB.Tools
+   local tLine, tOut
+   set the itemDelimiter to tab
+   repeat for each line tLine in GB.ReadText(GB.Projects() & "/LIB_DEV/livecode/browser_tools.txt")
+      if tLine is empty or char 1 of tLine is "#" then next repeat
+      if there is not a file (GB.Projects() & "/" & item 2 of tLine) then next repeat
+      put tLine & return after tOut
+   end repeat
+   return tOut
+end GB.Tools
+
+command GB.ShowOther pLine
+   if sGames[pLine]["kind"] is "tool" then
+      put sGames[pLine]["name"] & return & return & sGames[pLine]["about"] & return & return & \
+            "Double-click or Return: open it." & return & return & \
+            "Path:" & return & "  " & GB.Win(GB.Projects() & "/" & sGames[pLine]["path"]) into field "LLMNote"
+   else
+      put GB.PortText() into field "LLMNote"
+   end if
+   set the vScroll of field "LLMNote" to 0
+end GB.ShowOther
+
+-- in the one program: a copy of it; here: the Script_Launcher, which opens any stack it is given
+command GB.OpenTool pLine
+   local tExe
+   if GB.InKit() then
+      GB.StartKit "tool", sGames[pLine]["path"], "Opening" && sGames[pLine]["name"] & "."
+      exit GB.OpenTool
+   end if
+   put GB.Projects() & "/LIB_DEV/Script_Launcher/Windows x86-64/Script_Launcher.exe" into tExe
+   if there is not a file tExe then
+      GB.Say "Not built here:" && GB.Win(tExe)
+      exit GB.OpenTool
+   end if
+   GB.Start tExe, GB.Win(GB.Projects() & "/" & sGames[pLine]["path"])
+   GB.Say "Opening" && sGames[pLine]["name"] & "."
+end GB.OpenTool
+
+function GB.OnOff pOn
+   if pOn then return "on"
+   return "off"
+end GB.OnOff
+
+function GB.PortOn
+   local tErr
+   try
+      return DevServer.Running()
+   catch tErr
+      return false
+   end try
+end GB.PortOn
+
+function GB.Port
+   local tPort
+   put 8771 into tPort
+   if GL.UseConfig(GB.Projects()) then put Config.Get("ai_port", "port", 8771) into tPort
+   if tPort is not an integer or tPort < 1024 or tPort > 65534 then return 8771
+   return tPort
+end GB.Port
+
+function GB.PortLabel
+   if GB.PortOn() then return "AI port: ON (" & GB.Port() & ")"
+   return "AI port: off"
+end GB.PortLabel
+
+command GB.PortShow
+   put GB.PortLabel() into line sCount of field "Games_List"
+   if sCurrent is sCount then put GB.PortText() into field "LLMNote"
+end GB.PortShow
+
+-- pOn; remembered: a browser closed with the port on opens with it on
+command GB.PortSwitch pOn
+   local tLib, tSaid
+   GB.UseMe
+   if pOn then
+      put GB.Projects() & "/LIB_MCP/livecode/lib_mcp.livecodescript" into tLib
+      if there is not a file tLib then
+         GB.Say "Not found:" && GB.Win(tLib)
+         exit GB.PortSwitch
+      end if
+      if "LIB_MCP" is not among the lines of the stacksInUse then start using stack tLib
+      DevServer.Start GB.Port(), "GAME_Browser"
+      put the result into tSaid
+      GB.UseMe
+   else if GB.PortOn() then
+      DevServer.Stop
+      put "The AI port is closed. A game already open keeps its own until you close it." into tSaid
+   end if
+   if GL.UseConfig(GB.Projects()) then Config.Set "ai_port", "on", GB.PortOn()
+   GB.PortShow
+   GB.Say tSaid
+end GB.PortSwitch
+
+on GB.PortAsk
+   ask "Port number for the AI (1024 to 65534). A game uses the next one up." with GB.Port()
+   if the result is "Cancel" or it is empty then exit GB.PortAsk
+   GB.PortSet it
+end GB.PortAsk
+
+command GB.PortSet pPort
+   GB.UseMe
+   if pPort is not an integer or pPort < 1024 or pPort > 65534 then
+      GB.Say "A port is a whole number from 1024 to 65534."
+      exit GB.PortSet
+   end if
+   if not GL.UseConfig(GB.Projects()) then exit GB.PortSet
+   Config.Set "ai_port", "port", pPort
+   if GB.PortOn() then GB.PortSwitch true
+   GB.PortShow
+end GB.PortSet
+
+-- as the browser opens: on again if it was left on
+command GB.PortStart
+   if not GB.InKit() then exit GB.PortStart
+   if not GL.UseConfig(GB.Projects()) then exit GB.PortStart
+   if Config.Get("ai_port", "on", false) is true then GB.PortSwitch true
+end GB.PortStart
+
+function GB.PortText
+   return "AI port:" && GB.OnOff(GB.PortOn()) & "   number:" && GB.Port() & return & return & \
+         "Lets an AI on this computer make and change games here: it can write a game, start it, look at it" & return & \
+         "and read the errors." & return & return & \
+         "Double-click or Return: turn it" && GB.OnOff(not GB.PortOn()) & "." & return & \
+         "Right-click: change the number, or copy how to connect (paste that to your AI)." & return & return & \
+         "BEFORE YOU TURN IT ON: a program that uses it can run any script, with the same rights as you: read," & return & \
+         "change and delete files. It answers this computer only, and only with the password in its token file" & return & \
+         "(new each time). Turn it off when you are done."
+end GB.PortText
+
+function GB.PortHowTo
+   return "Vibecode3D is running on this computer and listens on http://127.0.0.1:" & GB.Port() & return & \
+         "Every request needs the header X-Token: line 1 of C:\LIB_MCP\devtoken_" & GB.Port() & ".txt" & return & \
+         "A game started from the browser listens on" && GB.Port() + 1 && "(its own token file, the same way)." & return & \
+         "Read this first:" && GB.Win(GB.Projects() & "/LIB_DEV/livecode/FOR_AI.md") & return & \
+         "The games are text files in" && GB.Win(GB.Projects() & "/" & kGamesRel)
+end GB.PortHowTo
+
+-- a note in a download: beside the in-game notes, Documents/Data/Games/<Game>/LIB_LLM
+function GB.NoteFile pGame
+   local tDir, tPart
+   if pGame is "(general)" then put "General" into pGame
+   put specialFolderPath("documents") into tDir
+   if tDir is empty then return empty
+   set the itemDelimiter to comma
+   repeat for each item tPart in "Data,Games," & pGame & ",LIB_LLM"
+      put "/" & tPart after tDir
+      if there is not a folder tDir then create folder tDir
+   end repeat
+   if there is not a folder tDir then return empty
+   return tDir & "/browser_notes.txt"
+end GB.NoteFile
+
+-- the AI port's /run lands here, so it can use this stack's own handlers
+on DevServer.Exec pCode
+   local tErr
+   try
+      do pCode
+      return the result
+   catch tErr
+      return "ERROR:" & return & tErr
+   end try
+end DevServer.Exec
+
+function DevServer.Eval pCode
+   return value(pCode)
+end DevServer.Eval
+
 -------------------------------------------------------------------- feedback
 
 -- a message at the top of the details panel
@@ -489,7 +782,7 @@ end GB.Say
 
 -- your note about the selected game goes to the game notes inbox, marked BROWSER
 on GB.Submit
-   local tText, tGame
+   local tText, tGame, tFile
    GB.UseMe
    put field "Feedback" into tText
    if tText is empty then exit GB.Submit
@@ -500,6 +793,17 @@ on GB.Submit
       put "(general)" into tGame
    else
       put sGames[sCurrent]["name"] into tGame
+   end if
+   if GB.InKit() then
+      put GB.NoteFile(tGame) into tFile
+      if tFile is empty then
+         GB.Say "The note could not be saved: no Documents folder found."
+         exit GB.Submit
+      end if
+      GB.AppendLine tFile, the short date && the long time && "|" && tGame && "| BROWSER |" && tText
+      GB.Say "Your note is in" && GB.Win(tFile)
+      put "Saved" && the short time into field "FeedbackLabel"
+      exit GB.Submit
    end if
    GB.AppendLine GB.Inbox("LIB_GAMES", "GAME_NOTES.txt"), the short date && the long time && "|" && tGame && "| BROWSER |" && tText
    put "Saved" && the short time into field "FeedbackLabel"
@@ -516,5 +820,5 @@ end GB.TellClaude
 
 -- tests: one line
 function GB.State
-   return sCount & " games|current " & sCurrent & "|" & sInfo["prefix"] & "|" & sInfo["levels"]
+   return sGameCount & " games|current " & sCurrent & "|" & sInfo["prefix"] & "|" & sInfo["levels"]
 end GB.State
