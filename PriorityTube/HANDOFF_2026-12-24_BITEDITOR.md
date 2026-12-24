@@ -19,7 +19,7 @@ Checked: 294 of 296 tests, both others have old tickets (0074, 0075); after that
 The port from outside: paint, undo, read a layer, an error, closing. Not tried: the port in OXT-Beyond itself, and GET /snap of BitEditor through it.
 
 Open
-- ISSUES 0104, the Face Studio's "millions of lines": not reproduced. Ask which window, look and source. fa-01 is not merged before that.
+- ISSUES 0104, the Face Studio's "millions of lines": the owner: Python window, Glow on, very slow, fans running. FIRST thing in the morning, together with them. fa-01 is not merged before that.
 - A copy of BitEditor for others needs `editor/help` and the folder LIB_HELP beside LIB_BIT. LIB_HELP is not on GitHub: it must go there with the push.
 - The Energy Editor's help could move to LIB_HELP (not asked for).
 
