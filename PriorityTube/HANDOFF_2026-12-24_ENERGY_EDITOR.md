@@ -15,7 +15,10 @@ What was made
 Tested: t87 (new) and t86 in both engines; library tests; the program itself with real key messages: arrows one by one, many quickly, past the end; Space and 1-9 after them;
 F4, typing with fill-in, Return, Escape; an AI's calls on the port; closing (port and program end).
 All test sets: 286 of 289; t48 and t104 have their tickets (0074, 0075); t101 (a speed check in the Python engine) missed its limit with six tests at once and passes alone.
-NOT tried: a real mouse on the console's bar, the Tab menu, the menus and the "Turn on?" box by hand; the Game Browser opening it with its own port on (only imitated in t87); Python.
+The owner tried (24 Dec): the console's drag and Tab, the AI port and Copy how to connect: all fine. Claude made the "green lightning ball" through the port; the owner saved it.
+Fixed after that: picking a power moved its sliders, and each wrote its rounded value into the power (about 25 settings that belong to the element or form; Save wrote them too).
+Now Ed.ShowKey holds the sliders' messages back; t87 checks it. Zip rebuilt. Powers saved before the fix (green_lightning_ball) keep their extra lines: harmless.
+NOT tried: the Game Browser opening it with its own port on (only imitated in t87); Python.
 Traps: the 9.6.3 test server hangs on any socket (t06b too). Windows asks about the network for each new .exe path that listens: test scripts can be run by the already allowed
 `V:\itch_test\Vibecode3D-0.9\Vibecode3D.exe "V:\...\some.livecodescript"`. PowerShell's Add-Type needs `$env:LIB=""` here.
 
