@@ -300,9 +300,16 @@ on closeStack
       catch tErr
       end try
    end if
-   -- the Game_Player app: this window was its only job, so end the program now (a message
-   -- sent to this window would never arrive: destroyStack removes it as it closes)
-   if the uQuitOnClose of me is true and the environment is "standalone application" then quit
+   -- the Game_Player app: this window was its only job, so end the program. Not from in here: quitting
+   -- while this window closes crashed a program built in OXT-Beyond (ISSUES 0110). A message to this window would never arrive
+   -- (destroyStack removes it as it closes), so GameLaunch gets it; without that library, quit here as before
+   if the uQuitOnClose of me is true and the environment is "standalone application" then
+      if "GameLaunch" is among the lines of the stacksInUse then
+         send "GL.Quit" to stack "GameLaunch" in 50 milliseconds
+      else
+         quit
+      end if
+   end if
    pass closeStack
 end closeStack
 
