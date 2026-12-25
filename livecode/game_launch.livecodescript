@@ -228,6 +228,11 @@ function GL.Open pProjects, pName, pQuitOnClose
    return empty
 end GL.Open
 
+-- the game's window has closed and was the program's only job (game_player's closeStack sends this)
+on GL.Quit
+   if the environment is "standalone application" then quit
+end GL.Quit
+
 -- LIB_AUDIO: the hidden AUDIO stack opens (once), gets a card per game, and this game's sounds
 -- start filling its players one per tick, before the window is even made. A launcher may call it
 -- as soon as a game name is clicked. No LIB_AUDIO, or bNoAudio: the engine's own way (or silence).
