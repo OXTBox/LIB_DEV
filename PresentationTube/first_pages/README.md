@@ -19,7 +19,7 @@ screenshot sessions (tg-16). Nothing here is in a repo's README yet.
 | [LIB_COMFY](LIB_COMFY.md) | Comfy Games: small vector games built from parts, by one button or as ComfyUI node graphs. Early access |
 | [LIB_CONFIG](LIB_CONFIG.md) | keep |
 | [LIB_DATA](LIB_DATA.md) | xTalk library: one Data folder for models, games, logs and more, sorted by kind |
-| [LIB_DEV](LIB_DEV.md) | The Game Player kit: rename one small program after a game and it plays it. Plus our planning boards |
+| [LIB_DEV](LIB_DEV.md) | The Game Player kit: the window our vector games play in. Plus our planning boards |
 | [LIB_EDITOR](LIB_EDITOR.md) | The Entity Editor: change glow, colour and shape in a running xTalk game. Plus 15 level-editing lessons |
 | [LIB_EMITTERS](LIB_EMITTERS.md) | keep |
 | [LIB_FACE](LIB_FACE.md) | keep |

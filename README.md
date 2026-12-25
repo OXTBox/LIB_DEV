@@ -2,25 +2,26 @@
 
 The Game Player kit, the window and small program that play one of our games each, plus the boards we plan our own work with (0.9, early access).
 
-<!-- PICTURE SLOT: one game in the Game Player with its pause screen up; beside it GameList.exe renamed as three games -->
+<!-- PICTURE SLOT: one game in the Game Player with its pause screen up; beside it the list of games -->
 
-**You need:** Windows to play, and three neighbours in the same folder: [LIB_GAMES](https://github.com/OXTBox/LIB_GAMES), [LIB_SCREENS](https://github.com/OXTBox/LIB_SCREENS) and [raylib-xtalk](https://github.com/OXTBox/raylib-xtalk) (it holds the engine file), saved under the folder name `xt3D_Raylib_Livecode_Bridge`. Developers also need an xTalk IDE such as OXT-Beyond.
+**You need:** Windows to play, and four neighbours in the same folder: [LIB_GAMES](https://github.com/OXTBox/LIB_GAMES), [LIB_SCREENS](https://github.com/OXTBox/LIB_SCREENS), [LIB_GIF](https://github.com/OXTBox/LIB_GIF) (the list of games) and [raylib-xtalk](https://github.com/OXTBox/raylib-xtalk) (it holds the engine file), saved under the folder name `xt3D_Raylib_Livecode_Bridge`. Developers also need an xTalk IDE such as OXT-Beyond.
 
 **Start it:**
 
 **Players**
-1. Make an empty folder, open a command window in it, and get the four parts (needs [Git](https://git-scm.com)):
+1. Make an empty folder, open a command window in it, and get the five parts (needs [Git](https://git-scm.com)):
    ```
    git clone https://github.com/OXTBox/LIB_GAMES
    git clone https://github.com/OXTBox/LIB_DEV
    git clone https://github.com/OXTBox/LIB_SCREENS
+   git clone --depth 1 https://github.com/OXTBox/LIB_GIF
    git clone https://github.com/OXTBox/raylib-xtalk xt3D_Raylib_Livecode_Bridge
    ```
-2. In `LIB_SCREENS/games`, copy `GameList.exe` (it is this kit's launcher, already built) and name the copy after a game, such as `Canyon.exe`. It works anywhere inside your folder.
-3. Double-click it. Windows warns that the program is not signed: choose **More info**, then **Run anyway**. The **...** at the top right has Pause, Reset, Levels and Quit.
+2. In `LIB_SCREENS/games`, double-click `GameList.exe`. Windows warns that the program is not signed: choose **More info**, then **Run anyway**.
+3. Pick a game in the list. The **...** at the top right of a game has Pause, Reset, Levels and Quit.
 
 **Developers**
-1. Get the four parts as above. The kit is three scripts in `livecode/`: `launcher_game_player` finds the folder and the game's name, `game_launch` opens the game, `game_player` is its window.
+1. Get the parts as above. The kit is three scripts in `livecode/`: `launcher_game_player` finds the folder and the game's name, `game_launch` opens the game, `game_player` is its window.
 2. In the IDE's Message Box, with your own folder:
    ```
    start using stack "C:/you/games/LIB_DEV/livecode/game_launch.livecodescript"
@@ -107,24 +108,7 @@ A game never runs inside the browser:
 3. File > Save as Standalone Application into `LIB_DEV/Game_Player` (the browser looks in
    `LIB_DEV/Game_Player`, `LIB_DEV/Game_Player/Windows x86-64` and `LIB_LLMIN/LIB_DEV/Game_Player`).
 It loads the player, the engine library and the game from disk at every start, so updates need
-no rebuild.
-
-### One game, one exe: copy and rename (29 Nov 2026)
-Copy `Game_Player.exe`, rename the copy after a game, and it plays that game: `VectorMap.exe` plays
-VectorMap, `CityEditor.exe` the City Editor, from any folder (the Desktop, a shortcut). A name on the
-command line still wins; `Game_Player.exe` itself (or Windows' "Game_Player - Copy") plays what the browser
-asks. Games are found in LIB_GAMES, LIB_EDITOR/iGame3D_XT, LIB_CITY/editor and LIB_DEV/VectorMap.
-Build it from `livecode/Renameable_Game_Player_Launcher.livecode` (owner, 30 Nov; script =
-`livecode/launcher_game_player.livecodescript`, `Launcher.NameFromProgram`). Any name holding Game_Player,
-Game Player or Launcher plays no game. No paths are baked in: the projects folder is the nearest folder above
-the exe that holds `LIB_DEV/livecode/game_launch.livecodescript`. Test:
-`tests/t_launcher_name.txt` on both headless engines.
-
-**Script_Launcher** (stacks that are not games, 30 Nov): build `livecode/Script_Launcher.livecode` once, copy
-the exe, rename the copy after a stack beside it: `ExamplesBrowser.exe` opens `ExamplesBrowser.livecodescript`,
-else `.oxtstack`, else `.livecode`, from its own folder only. A copy of the stack file named
-`ExamplesBrowser_Launcher.livecode` does the same in the IDE and then frees itself. `$1` (a name or a path) wins.
-The exe quits when the last window closes. Test: `tests/t_script_launcher.txt`; try folder `tests/script_launcher_try`.
+no rebuild. Games are found in LIB_GAMES, LIB_EDITOR/iGame3D_XT, LIB_CITY/editor and LIB_DEV/VectorMap.
 
 | File | What |
 |---|---|
