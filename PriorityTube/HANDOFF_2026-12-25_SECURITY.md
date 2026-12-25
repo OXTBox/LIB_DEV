@@ -3,6 +3,14 @@
 The owner, 25 December: (1) take the renaming steps off the GitHub pages: yes. (2) "Yes, actually let's do a security step on the itch.io uploads." Both are at the top of the tube.
 **Nothing goes up to itch.io before sc-01 is done**, tg-19 (Energy Editor) included: the three zips in `V:\itch_test` have the old launcher.
 
+## Where it stands (25 December, later, Opus)
+- **rn-01 DONE on branch `simpler-first-steps`** (LIB_GAMES, LIB_DEV, LIB_ARRAY, LIB_EDITOR, LIB_CITY, LIB_VectorMap), not merged, not pushed. With the four projects alone GameList.exe
+  shows an EMPTY list: its names come from LIB_GIF/tags. So LIB_GIF is now a fifth part on the pages. Tried from a fresh download in C:\rn01_fresh: 63 games, Canyon plays, the list is back, clean end, 3 of 3.
+  At the push: LIB_DEV's one-line description on GitHub also says "rename one small program" (a repo setting, not a file).
+- **sc-01, branch `itch-launcher`** (LIB_PUBLIC, LIB_COMFY, and LIB_DEV on top of game-player-kit): the program's script, the launcher's lists, make_itch, sweep, hidden test all written and passing.
+  Added: a port number on the command line only counts when the user has the AI port on. "-" is allowed in names (saved games may have it).
+  Building: V:\itch_test\program_build, stack Itch_Program. Then: copy the exe to LIB_PUBLIC/itch/program/build, `make_itch.py ... --ref itch-launcher`, the Windows tests below.
+
 ## rn-01: the GitHub pages (first, small)
 | Page | Where (25 Dec) |
 |---|---|
