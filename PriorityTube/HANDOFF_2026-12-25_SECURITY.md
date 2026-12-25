@@ -1,4 +1,6 @@
-# START HERE: rn-01 and sc-01, the security step (25 December 2026, Opus)
+# rn-01 and sc-01, the security step (25 December 2026, Opus): DONE, see the end
+
+**The state now is at the end of this file ("Done 25 Dec, morning").** Everything between tells how it came to be.
 
 The owner, 25 December: (1) take the renaming steps off the GitHub pages: yes. (2) "Yes, actually let's do a security step on the itch.io uploads." Both are at the top of the tube.
 **Nothing goes up to itch.io before sc-01 is done**, tg-19 (Energy Editor) included: the three zips in `V:\itch_test` have the old launcher.
@@ -24,7 +26,7 @@ The owner, 25 December: (1) take the renaming steps off the GitHub pages: yes. (
 
 - **The owner tried the three downloads: they work as expected.** His wish, done: new numbers and a change log in the projects folder of each zip, a registry of all that goes out
   (LIB_PUBLIC/Changes, README there). Trial zips now in V:\itch_test: Vibecode3D 0.9.1, raylib-xtalk-games 0.2.2, Energy_Editor 0.9.1 (same program; attack test and 60 closings run again, clean).
-- **Already public with the OLD launcher:** xaction.itch.io/vibecode3dgames and /raylibxtalkgames, published 24 Dec 17:30. To be replaced first after the merge.
+- **Already public with the OLD launcher:** xaction.itch.io/vibecode3dgames and /raylibxtalkgames, published 24 Dec 17:30. Open to the owner only since 25 Dec; replaced by the new zips.
 - The web version (LIB_WEB, a cloud session of his) will stand beside the downloads, which are for offline use.
 
 ## rn-01: the GitHub pages (first, small)
@@ -83,10 +85,10 @@ A check that says "these files were changed since the download" is possible (a l
 
 ## Done 25 Dec, morning (rn-01, sc-01 and raylib-xtalk)
 
-- `simpler-first-steps`, `itch-launcher` and `examples-download` are MERGED into main (LIB_GAMES, LIB_ARRAY, LIB_EDITOR, LIB_CITY, LIB_VectorMap, LIB_DEV, LIB_PUBLIC, LIB_COMFY). **Not pushed.**
+- `simpler-first-steps`, `itch-launcher` and `examples-download` are MERGED into main (LIB_GAMES, LIB_ARRAY, LIB_EDITOR, LIB_CITY, LIB_VectorMap, LIB_DEV, LIB_PUBLIC, LIB_COMFY). Pushed 25 Dec.
 - The owner's raylib-xtalk upload is now the product `raylib-xtalk-examples` 0.2.2 (`make_itch.py examples`): the GitHub release 0.2.1, our program, raylib's example files.
   It loads raylib from its own `extension` folder; the first upload needed C:\xt3d, which only the authors' PC has.
 - Final zips, all with the same program (md5 9e0c4863...), in V:\itch_test: Vibecode3D 0.9.1, raylib-xtalk-games 0.2.2, Energy_Editor 0.9.1, raylib-xtalk-examples 0.2.2. Registry: `LIB_PUBLIC/Changes/OUTBOUND.tsv`.
 - Tests on these zips: planted script ran in none; 70 of 70 closed with exit code 0; games 64 + 64 and tools 5 + 5 start, 0 script errors; 11 sample examples of 227 run (a test copy). Full test set 298 of 300 (tickets 0074, 0075).
-- Next: the owner uploads; then `python3 -I LIB_PUBLIC/itch/make_itch.py posted <zip> <url>` for each. Push only on the owner's word (tube, post, LIB_DEV's GitHub description first).
+- Next: the owner uploads; then `python3 -I LIB_PUBLIC/itch/make_itch.py posted <zip> <url>` for each.
 - The first raylib-xtalk upload was on 24 Dec (owner). raylib's example files stay in: nothing is sold and no donations are taken (owner, 25 Dec).
