@@ -90,5 +90,5 @@ A check that says "these files were changed since the download" is possible (a l
   It loads raylib from its own `extension` folder; the first upload needed C:\xt3d, which only the authors' PC has.
 - Final zips, all with the same program (md5 9e0c4863...), in V:\itch_test: Vibecode3D 0.9.1, raylib-xtalk-games 0.2.2, Energy_Editor 0.9.1, raylib-xtalk-examples 0.2.2. Registry: `LIB_PUBLIC/Changes/OUTBOUND.tsv`.
 - Tests on these zips: planted script ran in none; 70 of 70 closed with exit code 0; games 64 + 64 and tools 5 + 5 start, 0 script errors; 11 sample examples of 227 run (a test copy). Full test set 298 of 300 (tickets 0074, 0075).
-- Next: the owner uploads; then `python3 -I LIB_PUBLIC/itch/make_itch.py posted <zip> <url>` for each.
+- UPLOADED 25 Dec, all four, and marked in the registry: xaction.itch.io raylib-xtalk, raylibxtalkgames, vibecode3dgames, energy-editor-2d. The numbers are closed: the next build needs a new Version line in Changes. tg-19 done.
 - The first raylib-xtalk upload was on 24 Dec (owner). raylib's example files stay in: nothing is sold and no donations are taken (owner, 25 Dec).
