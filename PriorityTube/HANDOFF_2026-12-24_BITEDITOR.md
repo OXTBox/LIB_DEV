@@ -18,6 +18,10 @@ Try it: `LIB_BIT/editor/BitEditor.livecode` in OXT-Beyond, and number 6 of `LIB_
 Checked: 294 of 296 tests, both others have old tickets (0074, 0075); after that run only tests, READMEs and records changed. Help with real mouse clicks in 9.6.3 on Windows.
 The port from outside: paint, undo, read a layer, an error, closing. Not tried: the port in OXT-Beyond itself, and GET /snap of BitEditor through it.
 
+**The owner tried it (Python window, 24 Dec) and parked BitEditor**: ISSUES 0105 (Python: painting works now and then, only left to right), 0106 (the ghost shows
+no glyph), 0107 (extrusions have no bottom, hidden lines hide too much). Choosing a ramp and a height on the Slope tab seems to work. Next for it is be-05, the
+"3DBitEditor Ground-Up Rework Plan", at the bottom of the tube above be-01 to be-03: review the plan together first. Do not fix or merge these before that.
+
 Open
 - ISSUES 0104, the Face Studio's "millions of lines": the owner: Python window, Glow on, very slow, fans running. FIRST thing in the morning, together with them. fa-01 is not merged before that.
 - A copy of BitEditor for others needs `editor/help` and the folder LIB_HELP beside LIB_BIT. LIB_HELP is not on GitHub: it must go there with the push.
