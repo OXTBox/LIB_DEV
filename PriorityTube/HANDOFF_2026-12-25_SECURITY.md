@@ -22,6 +22,11 @@ The owner, 25 December: (1) take the renaming steps off the GitHub pages: yes. (
   - The owner decides: a warning when files were changed since the download? (my advice: no); tg-09 off the tube?; the older posts that tell of renaming.
   - Left for the owner to delete: C:\rn01_fresh, V:\itch_test\attack_try, V:\itch_test\program_build\build1.
 
+- **The owner tried the three downloads: they work as expected.** His wish, done: new numbers and a change log in the projects folder of each zip, a registry of all that goes out
+  (LIB_PUBLIC/Changes, README there). Trial zips now in V:\itch_test: Vibecode3D 0.9.1, raylib-xtalk-games 0.2.2, Energy_Editor 0.9.1 (same program; attack test and 60 closings run again, clean).
+- **Already public with the OLD launcher:** xaction.itch.io/vibecode3dgames and /raylibxtalkgames, published 24 Dec 17:30. To be replaced first after the merge.
+- The web version (LIB_WEB, a cloud session of his) will stand beside the downloads, which are for offline use.
+
 ## rn-01: the GitHub pages (first, small)
 | Page | Where (25 Dec) |
 |---|---|
