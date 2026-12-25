@@ -10,8 +10,8 @@ Start here: the map of OXTBox, a family of game engines, vector games and tools 
 
 **Players: start here**
 1. Download [get_everything.bat](https://github.com/OXTBox/LIB_BAT/blob/main/get_everything.bat) (the download button at the top right of that page), put it in an empty folder and double-click it. It makes a folder `projects` with all the parts.
-2. In `projects/LIB_SCREENS/games`, copy `GameList.exe` and name the copy `Canyon.exe`. Leave it in that folder.
-3. Double-click `Canyon.exe`. Windows warns that the program is not signed: choose **More info**, then **Run anyway**. Other games work the same way: their names are in `projects/LIB_GAMES/Vibecode3D_Games`, after `Vibecode3D_Play_`.
+2. In `projects/LIB_SCREENS/games`, double-click `GameList.exe`. Windows warns that the program is not signed: choose **More info**, then **Run anyway**.
+3. Pick a game in the list, such as Canyon: arrow keys and Return, or a click. Close the game and the list is back.
 
 **Developers: start here**
 1. Take only the part you want; each first page says what it needs:
