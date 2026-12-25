@@ -254,3 +254,5 @@ be-02	90	fix	TOP GOAL 0.2: the owner's word of 24 Dec, "make that on top of the 
 be-03	60	fix	TOP GOAL 0.3: the owner's word of 24 Dec, an MCP port for BitEditor
 be-04	45	fix	TOP GOAL 0.4: the owner's word of 24 Dec, before fa-01 is merged
 be-05	90	plan	very bottom of the tube, place 7: the owner's word of 24 Dec, right above the BitEditor bubbles
+rn-01	30	fix	TOP GOAL 0.01: the owner's word of 25 Dec, on top of the tube
+sc-01	120	fix	TOP GOAL 0.02: the owner's word of 25 Dec, on top of the tube; before tg-19 is uploaded
