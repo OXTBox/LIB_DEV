@@ -34,3 +34,6 @@ when	note	what	ms	more
 2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	Explorer opens C:\Users\Public	316
 2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	Explorer opens \\wsl.localhost\Ubuntu\home\igame3d\projects\LIB_DEV	319
 2026-12-23 22:59	tube open several minutes, .wslconfig 6GB	the PowerShell and Explorer part (180000 = it never came to an end)	1871
+2026-12-24 21:37	the owner felt it slow; 20 s hangs	start a program from WSL (1)	20034
+2026-12-24 21:37	the owner felt it slow; 20 s hangs	start a program from WSL (2)	20054
+2026-12-24 21:37	the owner felt it slow; 20 s hangs	start a program from WSL (3)	20045
