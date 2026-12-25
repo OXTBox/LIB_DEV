@@ -7,9 +7,16 @@ The owner, 25 December: (1) take the renaming steps off the GitHub pages: yes. (
 - **rn-01 DONE on branch `simpler-first-steps`** (LIB_GAMES, LIB_DEV, LIB_ARRAY, LIB_EDITOR, LIB_CITY, LIB_VectorMap), not merged, not pushed. With the four projects alone GameList.exe
   shows an EMPTY list: its names come from LIB_GIF/tags. So LIB_GIF is now a fifth part on the pages. Tried from a fresh download in C:\rn01_fresh: 63 games, Canyon plays, the list is back, clean end, 3 of 3.
   At the push: LIB_DEV's one-line description on GitHub also says "rename one small program" (a repo setting, not a file).
-- **sc-01, branch `itch-launcher`** (LIB_PUBLIC, LIB_COMFY, and LIB_DEV on top of game-player-kit): the program's script, the launcher's lists, make_itch, sweep, hidden test all written and passing.
-  Added: a port number on the command line only counts when the user has the AI port on. "-" is allowed in names (saved games may have it).
-  Building: V:\itch_test\program_build, stack Itch_Program. Then: copy the exe to LIB_PUBLIC/itch/program/build, `make_itch.py ... --ref itch-launcher`, the Windows tests below.
+- **sc-01 BUILT and tried on Windows, branch `itch-launcher`** (LIB_PUBLIC, LIB_COMFY, and LIB_DEV on top of game-player-kit), not merged, not pushed. **The owner tries the three new downloads next.**
+  - One program for all three (LIB_PUBLIC/itch/program, README there), built in OXT-Beyond. New zips in V:\itch_test; the old three are in Previous_BUILDS/2026-12-24_old_launcher_do_not_upload.
+  - A planted script: the old program ran it (renamed, and by file); the new ones never, in 24 tries (tests/attack_windows.py). Each refusal shows a message, but for one: with the engine's own word
+    `-ui` first, nothing is seen and nothing runs.
+  - Closing: 60 of 60 with exit code 0 (browser, game, Comfy game, tool, Energy Editor, raylib bench). Sweep: 64 of 64 games and 5 of 5 tools in both big downloads, 0 script errors.
+    Started from the browser itself: game, tool, bench, Comfy Games and a game from its list.
+  - Added: a port number on the command line only counts when the user has the AI port on (tried: off = shut). "-" is allowed in names (saved games may have it).
+  - The builder asks to save even after revIDESetUnedited when the stack is new: only the owner can answer it.
+  - After the merge: build the zips again from main (no --ref) before the upload, so that they hold what GitHub holds.
+  - Left for the owner to delete: C:\rn01_fresh (the fresh download of rn-01).
 
 ## rn-01: the GitHub pages (first, small)
 | Page | Where (25 Dec) |
@@ -63,4 +70,4 @@ A check that says "these files were changed since the download" is possible (a l
 - Branch `game-player-kit` in LIB_DEV, not merged, not pushed: starter game, tests, launcher and player fixes, the private guide. Details: end of HANDOFF_2026-12-24_NIGHT_RESTART.md.
 - The owner answered "Don't Save" to the builder's question; right, the work copy was already saved.
 - To try, for the owner: `V:\itch_test\Game_Player_Kit_try\GemHop.exe`. Still unanswered: can tg-09 leave the tube?
-- Tests: @@TESTS@@
+- Tests: see TESTS_LAST_RUN.md in LIB_SYSTEM.
