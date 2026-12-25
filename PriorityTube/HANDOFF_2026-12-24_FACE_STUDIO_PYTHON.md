@@ -2,6 +2,9 @@
 
 **It waits for the owner's look. On branches `face-studio-python` (xtalk_py, LIB_BAT, LIB_SYSTEM, LIB_DEV): not merged, not pushed. LIB_FACE was not changed.**
 
+**24 Dec, evening: ISSUES 0104 (be-04) found and fixed on this branch**: drawing the lines, not the Glow; a frame takes 10 ms of processor time (23). The owner tries it again next.
+BitEditor is parked (be-05), but its branch bit-editor-feedback sits on this one: merge face-studio-python alone.
+
 Try it: `LIB_BAT/open_python_app.bat`, number 7. It is the real app: Save face and Preset + write into the owner's Documents/Data/Grids/Faces.
 
 What was compared
