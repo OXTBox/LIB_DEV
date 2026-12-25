@@ -7,7 +7,7 @@ The owner, 25 December: (1) take the renaming steps off the GitHub pages: yes. (
 - **rn-01 DONE on branch `simpler-first-steps`** (LIB_GAMES, LIB_DEV, LIB_ARRAY, LIB_EDITOR, LIB_CITY, LIB_VectorMap), not merged, not pushed. With the four projects alone GameList.exe
   shows an EMPTY list: its names come from LIB_GIF/tags. So LIB_GIF is now a fifth part on the pages. Tried from a fresh download in C:\rn01_fresh: 63 games, Canyon plays, the list is back, clean end, 3 of 3.
   At the push: LIB_DEV's one-line description on GitHub also says "rename one small program" (a repo setting, not a file).
-- **sc-01 BUILT and tried on Windows, branch `itch-launcher`** (LIB_PUBLIC, LIB_COMFY, and LIB_DEV on top of game-player-kit), not merged, not pushed. **The owner tries the three new downloads next.**
+- **sc-01 BUILT and tried on Windows, branch `itch-launcher`** (LIB_PUBLIC, LIB_COMFY, LIB_DEV), not merged, not pushed. In LIB_DEV it holds only the 0110 fix of game-player-kit, not the private kit page. **The owner tries the three new downloads next.**
   - One program for all three (LIB_PUBLIC/itch/program, README there), built in OXT-Beyond. New zips in V:\itch_test; the old three are in Previous_BUILDS/2026-12-24_old_launcher_do_not_upload.
   - A planted script: the old program ran it (renamed, and by file); the new ones never, in 24 tries (tests/attack_windows.py). Each refusal shows a message, but for one: with the engine's own word
     `-ui` first, nothing is seen and nothing runs.
@@ -15,8 +15,12 @@ The owner, 25 December: (1) take the renaming steps off the GitHub pages: yes. (
     Started from the browser itself: game, tool, bench, Comfy Games and a game from its list.
   - Added: a port number on the command line only counts when the user has the AI port on (tried: off = shut). "-" is allowed in names (saved games may have it).
   - The builder asks to save even after revIDESetUnedited when the stack is new: only the owner can answer it.
-  - After the merge: build the zips again from main (no --ref) before the upload, so that they hold what GitHub holds.
-  - Left for the owner to delete: C:\rn01_fresh (the fresh download of rn-01).
+  - `ask` tried too (the browser's port question): seen, waits, closes; exit 0.
+  - The zips in V:\itch_test are for trying: made with `--ref itch-launcher,simpler-first-steps`. After the merge: build again from main (no --ref), compare with the tried folders, run
+    itch/tests/attack_windows.py, close_windows.py and sweep.py, and only then the upload.
+  - The `game-player-kit` branch still waits: starter game, private guide, 0109's launcher fix. Its README line "copy, rename, play" must not reach main.
+  - The owner decides: a warning when files were changed since the download? (my advice: no); tg-09 off the tube?; the older posts that tell of renaming.
+  - Left for the owner to delete: C:\rn01_fresh, V:\itch_test\attack_try, V:\itch_test\program_build\build1.
 
 ## rn-01: the GitHub pages (first, small)
 | Page | Where (25 Dec) |
