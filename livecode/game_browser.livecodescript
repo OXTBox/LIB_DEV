@@ -639,7 +639,7 @@ function GB.HasBench
    return gVibeKit["bench"] is not false
 end GB.HasBench
 
--- a second copy of the one program: <exe> <its script> play|bench|tool <name> [port]
+-- a second copy of the one program: <exe> play|bench|tool <name> [port] (it takes these words and no file: LIB_PUBLIC/itch/program)
 command GB.StartKit pWhat, pName, pSay
    global gVibeKit
    local tCmd, tErr
@@ -648,7 +648,7 @@ command GB.StartKit pWhat, pName, pSay
       exit GB.StartKit
    end if
    set the cursor to busy
-   put quote & GB.Win(gVibeKit["exe"]) & quote && quote & GB.Win(gVibeKit["front"]) & quote && pWhat && quote & pName & quote into tCmd
+   put quote & GB.Win(gVibeKit["exe"]) & quote && pWhat && quote & pName & quote into tCmd
    if GB.PortOn() then put " " & GB.Port() + 1 after tCmd
    open process tCmd for neither
    put the result into tErr
