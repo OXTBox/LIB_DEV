@@ -1,6 +1,6 @@
 # START HERE: BitEditor, the owner's notes of 24 December 2026 (Opus)
 
-**Built, waits for the owner's look. Nothing merged, nothing pushed.** Branch `bit-editor-feedback` in LIB_BIT, xtalk_py, LIB_SYSTEM, LIB_DEV, LIB_PORTS; the new
+**MERGED and PUSHED on the owner's word, evening of 24 December 2026, with LIB_HELP public on OXTBox.** What follows is as it was built. Branch `bit-editor-feedback` in LIB_BIT, xtalk_py, LIB_SYSTEM, LIB_DEV, LIB_PORTS; the new
 folder LIB_HELP (its own repo, main, local only). In xtalk_py, LIB_SYSTEM and LIB_DEV this branch sits on top of `face-studio-python` (fa-01): merging it brings fa-01 along.
 
 Try it: `LIB_BIT/editor/BitEditor.livecode` in OXT-Beyond, and number 6 of `LIB_BAT/open_python_app.bat` (the Python window).
@@ -20,11 +20,11 @@ The port from outside: paint, undo, read a layer, an error, closing. Not tried: 
 
 **The owner tried it (Python window, 24 Dec) and parked BitEditor**: ISSUES 0105 (Python: painting works now and then, only left to right), 0106 (the ghost shows
 no glyph), 0107 (extrusions have no bottom, hidden lines hide too much). Choosing a ramp and a height on the Slope tab seems to work. Next for it is be-05, the
-"3DBitEditor Ground-Up Rework Plan", at the bottom of the tube above be-01 to be-03: review the plan together first. Do not fix or merge these before that.
+"3DBitEditor Ground-Up Rework Plan", at the bottom of the tube above be-01 to be-03: review the plan together first. Do not fix these before that.
 
 Open
 - ISSUES 0104, the Face Studio's "millions of lines": the owner: Python window, Glow on, very slow, fans running. FIRST thing in the morning, together with them. fa-01 is not merged before that.
 - A copy of BitEditor for others needs `editor/help` and the folder LIB_HELP beside LIB_BIT. LIB_HELP is not on GitHub: it must go there with the push.
 - The Energy Editor's help could move to LIB_HELP (not asked for).
 
-Next: the owner's look; on their word merge; on their word push, with a post, after cleaning the tube (be-01 to be-03, x1-22).
+Next: the tube from the top. be-01 to be-03 and x1-22 stay in the tube until the rework plan is reviewed.
