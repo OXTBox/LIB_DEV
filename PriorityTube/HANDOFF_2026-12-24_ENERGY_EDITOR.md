@@ -7,7 +7,7 @@
 
 **tg-19, evening of 24 December:** ready for the owner's upload. The zip in V:\itch_test is whole and the same as main (52 project files compared). A fresh GitHub copy of
 LIB_EMITTERS + LIB_POWERBAR alone passes t86 and fires all 17 powers, in OXT-Beyond and 9.6.3; the console says which project it misses. Pictures proposed, not picked yet:
-V:\itch_test\Pictures_Energy_Editor (cover 630 x 500 and five, from the set of the 23rd). Open: the owner's upload, and the picture for the README's slot (1_chain_lightning proposed).
+V:\itch_test\Pictures_Energy_Editor (cover 630 x 500 and five, from the set of the 23rd). The README has its picture (1_chain_lightning, as LIB_EMITTERS/screens/energy_editor.png). Open: the owner's upload.
 The Vibecode3D and raylib zips still hold the BitEditor of before 24 Dec. Before they are built again, LIB_HELP goes into KEEP in make_itch.py (BitEditor's Help needs it).
 
 What was made
