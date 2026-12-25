@@ -89,4 +89,4 @@ A check that says "these files were changed since the download" is possible (a l
 - Final zips, all with the same program (md5 9e0c4863...), in V:\itch_test: Vibecode3D 0.9.1, raylib-xtalk-games 0.2.2, Energy_Editor 0.9.1, raylib-xtalk-examples 0.2.2. Registry: `LIB_PUBLIC/Changes/OUTBOUND.tsv`.
 - Tests on these zips: planted script ran in none; 70 of 70 closed with exit code 0; games 64 + 64 and tools 5 + 5 start, 0 script errors; 11 sample examples of 227 run (a test copy). Full test set 298 of 300 (tickets 0074, 0075).
 - Next: the owner uploads; then `python3 -I LIB_PUBLIC/itch/make_itch.py posted <zip> <url>` for each. Push only on the owner's word (tube, post, LIB_DEV's GitHub description first).
-- Open: the date of the first raylib-xtalk upload (23 Dec is a guess, in the change log and the registry); some of raylib's example files are CC-BY-NC or have no known licence.
+- The first raylib-xtalk upload was on 24 Dec (owner). raylib's example files stay in: nothing is sold and no donations are taken (owner, 25 Dec).
