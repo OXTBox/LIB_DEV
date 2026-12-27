@@ -1,0 +1,16 @@
+# audit_list.txt - what the audit looks at. The Syntax Audit stack edits this file; you can too.
+# on or off | kind | where (from the projects folder) | what to do
+#   language   count the xTalk, engine and raylib words its scripts use
+#   raylib     compare the raylib names used with all there are
+#   engine     compare the Vibecode3D names defined with those the games use
+#   python     how each of those runs in Python, and with what library
+#   physics    what a 2D or 3D physics engine would replace
+#   ask        a question in words, for Claude (nothing a program can count)
+on | language | Vibecode3D | the engine and its editor
+on | language | xt3D_Raylib_Livecode_Bridge | raylib-xtalk: test bench, demos and the raylib examples
+on | language | LIB_GAMES | every game
+on | language | THE REST | every other project of the LIB_ARRAY
+on | engine | Vibecode3D | engine functions and commands, defined and used
+on | raylib | xt3D_Raylib_Livecode_Bridge | raylib functions, used and never used
+on | python | xtalk_py | the Python equivalent of everything counted
+on | physics | LIB_GAMES | what a physics engine would replace

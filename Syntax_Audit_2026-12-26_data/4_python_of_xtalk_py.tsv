@@ -1,0 +1,395 @@
+kind	library	name	uses
+keyword	-	return	2889
+keyword	-	if	2844
+keyword	-	def	1770
+keyword	-	a if c else b	824
+keyword	-	for	315
+keyword	-	generator	195
+keyword	-	list comprehension	174
+keyword	-	raise	165
+keyword	-	try	147
+keyword	-	from ... import	140
+keyword	-	while	110
+keyword	-	import	61
+keyword	-	lambda	60
+keyword	-	continue	53
+keyword	-	class	43
+keyword	-	pass	33
+keyword	-	break	29
+keyword	-	set comprehension	17
+keyword	-	dict comprehension	17
+keyword	-	with	15
+keyword	-	del	10
+keyword	-	global	2
+keyword	-	nonlocal	1
+built-in function	-	len	813
+built-in function	-	str	298
+built-in function	-	int	294
+built-in function	-	isinstance	177
+built-in function	-	max	121
+built-in function	-	getattr	111
+built-in function	-	min	92
+built-in function	-	float	87
+built-in function	-	range	74
+built-in function	-	id	73
+built-in function	-	next	53
+built-in function	-	list	50
+built-in function	-	set	40
+built-in function	-	type	37
+built-in function	-	enumerate	35
+built-in function	-	round	35
+built-in function	-	open	31
+built-in function	-	abs	27
+built-in function	-	zip	26
+built-in function	-	sorted	26
+built-in function	-	super	23
+built-in function	-	hasattr	22
+built-in function	-	any	20
+built-in function	-	bool	19
+built-in function	-	tuple	19
+built-in function	-	bytes	18
+built-in function	-	ord	15
+built-in function	-	sum	15
+built-in function	-	frozenset	12
+built-in function	-	dict	12
+built-in function	-	bytearray	9
+built-in function	-	chr	8
+built-in function	-	print	8
+built-in function	-	all	7
+built-in function	-	setattr	6
+built-in function	-	iter	5
+built-in function	-	repr	5
+built-in function	-	reversed	4
+built-in function	-	compile	2
+built-in function	-	object	2
+built-in function	-	map	2
+built-in function	-	exec	1
+built-in function	-	ValueError	1
+built-in function	-	staticmethod	1
+built-in function	-	dir	1
+built-in function	-	complex	1
+built-in function	-	callable	1
+built-in function	-	globals	1
+library	ast	literal_eval	2
+library	base64	b64encode	1
+library	base64	b64decode	1
+library	cffi	FFI	1
+library	cmath	exp	1
+library	cmath	pi	1
+library	copy	deepcopy	8
+library	ctypes	byref	6
+library	ctypes	c_uint	4
+library	ctypes	c_int	3
+library	ctypes	create_string_buffer	3
+library	ctypes	c_char_p	2
+library	ctypes	WINFUNCTYPE	1
+library	ctypes	CFUNCTYPE	1
+library	ctypes	WinDLL	1
+library	ctypes	CDLL	1
+library	ctypes	util	1
+library	datetime	datetime	3
+library	fnmatch	translate	1
+library	glob	glob	1
+library	hashlib	sha1	2
+library	hashlib	new	1
+library	heapq	heapify	2
+library	heapq	heappush	1
+library	heapq	heappop	1
+library	html	entities	1
+library	imgui_bundle	Key	21
+library	imgui_bundle	ImVec2	12
+library	imgui_bundle	WindowFlags_	9
+library	imgui_bundle	backends	4
+library	imgui_bundle	get_io	3
+library	imgui_bundle	begin	3
+library	imgui_bundle	end	3
+library	imgui_bundle	Cond_	3
+library	imgui_bundle	text_colored	3
+library	imgui_bundle	is_key_pressed	3
+library	imgui_bundle	selectable	3
+library	imgui_bundle	ImVec4	3
+library	imgui_bundle	set_next_window_pos	2
+library	imgui_bundle	set_next_window_focus	2
+library	imgui_bundle	create_context	1
+library	imgui_bundle	get_style	1
+library	imgui_bundle	new_frame	1
+library	imgui_bundle	render	1
+library	imgui_bundle	set_next_window_size_constraints	1
+library	imgui_bundle	push_style_var	1
+library	imgui_bundle	get_window_size	1
+library	imgui_bundle	pop_style_var	1
+library	imgui_bundle	push_text_wrap_pos	1
+library	imgui_bundle	text_unformatted	1
+library	imgui_bundle	pop_text_wrap_pos	1
+library	imgui_bundle	begin_child	1
+library	imgui_bundle	end_child	1
+library	imgui_bundle	destroy_context	1
+library	imgui_bundle	set_next_window_size	1
+library	imgui_bundle	get_draw_data	1
+library	imgui_bundle	is_mouse_down	1
+library	imgui_bundle	StyleVar_	1
+library	imgui_bundle	is_mouse_clicked	1
+library	imgui_bundle	get_item_rect_min	1
+library	imgui_bundle	get_item_rect_max	1
+library	imgui_bundle	set_next_item_width	1
+library	imgui_bundle	input_text	1
+library	imgui_bundle	button	1
+library	imgui_bundle	ChildFlags_	1
+library	imgui_bundle	text	1
+library	imgui_bundle	separator	1
+library	imgui_bundle	set_keyboard_focus_here	1
+library	imgui_bundle	InputTextFlags_	1
+library	imgui_bundle	same_line	1
+library	imgui_bundle	begin_menu	1
+library	imgui_bundle	end_menu	1
+library	imgui_bundle	menu_item	1
+library	importlib	util	1
+library	json	dump	4
+library	json	load	4
+library	linecache	cache	2
+library	math	floor	18
+library	math	ceil	12
+library	math	trunc	8
+library	math	sin	7
+library	math	cos	6
+library	math	sqrt	5
+library	math	isinf	5
+library	math	pi	3
+library	math	radians	3
+library	math	fmod	2
+library	math	atan	2
+library	math	copysign	2
+library	math	inf	1
+library	math	tan	1
+library	math	asin	1
+library	math	acos	1
+library	math	atan2	1
+library	math	exp	1
+library	math	log	1
+library	math	log10	1
+library	math	hypot	1
+library	numpy	uint8	2
+library	numpy	frombuffer	1
+library	os	path	154
+library	os	environ	18
+library	os	makedirs	10
+library	os	name	4
+library	os	listdir	3
+library	os	getpid	2
+library	os	replace	2
+library	os	remove	1
+library	os	stat	1
+library	os	sep	1
+library	platform	release	2
+library	random	randint	2
+library	random	seed	1
+library	raylib	Color	40
+library	raylib	Vector2	34
+library	raylib	Rectangle	18
+library	raylib	BLACK	17
+library	raylib	draw_rectangle	14
+library	raylib	is_key_pressed	13
+library	raylib	ffi	13
+library	raylib	WHITE	12
+library	raylib	get_screen_width	11
+library	raylib	draw_rectangle_rec	11
+library	raylib	draw_rectangle_lines_ex	9
+library	raylib	get_screen_height	9
+library	raylib	rl_draw_render_batch_active	8
+library	raylib	draw_line_ex	8
+library	raylib	is_key_down	7
+library	raylib	begin_drawing	6
+library	raylib	end_drawing	6
+library	raylib	is_mouse_button_down	6
+library	raylib	set_trace_log_level	5
+library	raylib	set_window_position	5
+library	raylib	get_mouse_position	5
+library	raylib	draw_texture_pro	5
+library	raylib	BLANK	5
+library	raylib	unload_texture	5
+library	raylib	load_render_texture	5
+library	raylib	set_window_size	4
+library	raylib	clear_window_state	4
+library	raylib	clear_background	4
+library	raylib	is_mouse_button_pressed	4
+library	raylib	get_char_pressed	4
+library	raylib	KEY_ESCAPE	4
+library	raylib	set_texture_filter	4
+library	raylib	TEXTURE_FILTER_BILINEAR	4
+library	raylib	unload_image	4
+library	raylib	KEY_LEFT_SHIFT	4
+library	raylib	KEY_LEFT_CONTROL	4
+library	raylib	LOG_WARNING	3
+library	raylib	FLAG_WINDOW_HIDDEN	3
+library	raylib	get_window_position	3
+library	raylib	rl_push_matrix	3
+library	raylib	rl_scalef	3
+library	raylib	KEY_BACKSPACE	3
+library	raylib	KEY_ENTER	3
+library	raylib	KEY_LEFT	3
+library	raylib	KEY_RIGHT	3
+library	raylib	KEY_TAB	3
+library	raylib	unload_font	3
+library	raylib	measure_text_ex	3
+library	raylib	rl_pop_matrix	3
+library	raylib	draw_triangle	3
+library	raylib	load_texture_from_image	3
+library	raylib	get_frame_time	3
+library	raylib	KEY_RIGHT_SHIFT	3
+library	raylib	KEY_RIGHT_CONTROL	3
+library	raylib	KEY_A	3
+library	raylib	get_time	3
+library	raylib	begin_texture_mode	3
+library	raylib	end_texture_mode	3
+library	raylib	draw_line	3
+library	raylib	unload_render_texture	3
+library	raylib	FLAG_WINDOW_RESIZABLE	2
+library	raylib	set_target_fps	2
+library	raylib	begin_scissor_mode	2
+library	raylib	set_mouse_position	2
+library	raylib	rl_translatef	2
+library	raylib	end_scissor_mode	2
+library	raylib	update_texture	2
+library	raylib	KEY_F2	2
+library	raylib	get_mouse_wheel_move	2
+library	raylib	KEY_DELETE	2
+library	raylib	KEY_KP_ENTER	2
+library	raylib	KEY_UP	2
+library	raylib	KEY_DOWN	2
+library	raylib	KEY_HOME	2
+library	raylib	KEY_END	2
+library	raylib	window_should_close	2
+library	raylib	rl_set_blend_factors	2
+library	raylib	begin_blend_mode	2
+library	raylib	BLEND_CUSTOM	2
+library	raylib	draw_texture_rec	2
+library	raylib	end_blend_mode	2
+library	raylib	get_mouse_delta	2
+library	raylib	set_window_state	2
+library	raylib	LOG_ERROR	2
+library	raylib	load_font_ex	2
+library	raylib	draw_text_ex	2
+library	raylib	gen_image_color	2
+library	raylib	load_texture	2
+library	raylib	is_mouse_button_released	2
+library	raylib	KEY_LEFT_ALT	2
+library	raylib	disable_event_waiting	2
+library	raylib	hide_cursor	2
+library	raylib	show_cursor	2
+library	raylib	draw_rectangle_rounded_lines_ex	2
+library	raylib	DARKGRAY	2
+library	raylib	draw_circle_v	2
+library	raylib	FLAG_WINDOW_UNDECORATED	2
+library	raylib	draw_rectangle_rounded	2
+library	raylib	fade	2
+library	raylib	begin_shader_mode	2
+library	raylib	end_shader_mode	2
+library	raylib	set_shader_value	2
+library	raylib	set_shader_value_texture	2
+library	raylib	SetTraceLogLevel	2
+library	raylib	GetScreenWidth	2
+library	raylib	GetScreenHeight	2
+library	raylib	init_window	1
+library	raylib	set_exit_key	1
+library	raylib	set_window_min_size	1
+library	raylib	set_window_max_size	1
+library	raylib	measure_text	1
+library	raylib	draw_text	1
+library	raylib	draw_texture	1
+library	raylib	set_window_title	1
+library	raylib	close_window	1
+library	raylib	set_config_flags	1
+library	raylib	set_clipboard_text	1
+library	raylib	get_current_monitor	1
+library	raylib	poll_input_events	1
+library	raylib	get_glyph_index	1
+library	raylib	draw_triangle_strip	1
+library	raylib	load_image_from_memory	1
+library	raylib	get_key_pressed	1
+library	raylib	is_window_resized	1
+library	raylib	get_clipboard_text	1
+library	raylib	get_monitor_width	1
+library	raylib	get_monitor_height	1
+library	raylib	disable_cursor	1
+library	raylib	get_font_default	1
+library	raylib	draw_text_codepoint	1
+library	raylib	KEY_SPACE	1
+library	raylib	KEY_GRAVE	1
+library	raylib	KEY_F1	1
+library	raylib	draw_ellipse_lines	1
+library	raylib	draw_circle_lines_v	1
+library	raylib	KEY_EQUAL	1
+library	raylib	KEY_KP_ADD	1
+library	raylib	KEY_Z	1
+library	raylib	is_key_pressed_repeat	1
+library	raylib	KEY_C	1
+library	raylib	KEY_V	1
+library	raylib	KEY_X	1
+library	raylib	load_image_from_screen	1
+library	raylib	export_image	1
+library	raylib	enable_cursor	1
+library	raylib	draw_ellipse	1
+library	raylib	PIXELFORMAT_UNCOMPRESSED_R8G8B8A8	1
+library	raylib	KEY_MINUS	1
+library	raylib	KEY_KP_SUBTRACT	1
+library	raylib	enable_event_waiting	1
+library	raylib	KEY_ZERO	1
+library	raylib	KEY_KP_0	1
+library	raylib	load_shader	1
+library	raylib	SHADER_UNIFORM_FLOAT	1
+library	raylib	unload_shader	1
+library	raylib	SHADER_UNIFORM_VEC2	1
+library	raylib	SHADER_UNIFORM_VEC4	1
+library	raylib	is_shader_valid	1
+library	raylib	get_shader_location	1
+library	raylib	LOG_INFO	1
+library	raylib	SetMousePosition	1
+library	raylib	new	1
+library	raylib	LOG_NONE	1
+library	raylib	PlayAutomationEvent	1
+library	raylib	HideCursor	1
+library	raylib	ShowCursor	1
+library	raylib	GetMousePosition	1
+library	raylib	GetMouseDelta	1
+library	raylib	DisableCursor	1
+library	raylib	EnableCursor	1
+library	raylib	IsWindowReady	1
+library	raylib	NULL	1
+library	raylib	string	1
+library	re	match	17
+library	re	sub	14
+library	re	compile	9
+library	re	S	8
+library	re	I	6
+library	re	escape	3
+library	re	findall	3
+library	re	search	3
+library	re	error	2
+library	re	split	1
+library	re	X	1
+library	re	finditer	1
+library	re	M	1
+library	shutil	rmtree	3
+library	shutil	copy	1
+library	struct	unpack	21
+library	struct	pack	9
+library	struct	error	3
+library	subprocess	run	5
+library	subprocess	DEVNULL	3
+library	subprocess	TimeoutExpired	2
+library	subprocess	Popen	1
+library	subprocess	STDOUT	1
+library	subprocess	SubprocessError	1
+library	sys	stderr	2
+library	sys	executable	1
+library	time	localtime	6
+library	time	perf_counter	6
+library	time	strftime	5
+library	time	mktime	3
+library	time	time	2
+library	time	sleep	1
+library	traceback	extract_tb	1
+library	warnings	catch_warnings	2
+library	warnings	simplefilter	2
+library	zlib	decompress	1
+library	zlib	compress	1

@@ -1,0 +1,129 @@
+raylib name	group	why
+SetWindowIcons	core	takes an array of images
+BeginVrStereoMode	core	replaced by the xt3d helper of the same name
+LoadVrStereoConfig	core	replaced by the xt3d helper of the same name
+UnloadVrStereoConfig	core	replaced by the xt3d helper of the same name
+SetShaderValue	core	parameter type const void *
+SetShaderValueV	core	replaced by the xt3d helper of the same name
+LoadRandomSequence	core	return type int *
+UnloadRandomSequence	core	parameter type int *
+TraceLog	core	variable arguments
+SetTraceLogCallback	core	callback parameter
+MemAlloc	core	return type void *
+MemRealloc	core	parameter type void *
+MemFree	core	parameter type void *
+LoadFileData	core	parameter type int *
+UnloadFileData	core	parameter type unsigned char *
+SaveFileData	core	parameter type const void *
+ExportDataAsCode	core	parameter type const unsigned char *
+LoadFileText	core	return type char *
+UnloadFileText	core	parameter type char *
+SetLoadFileDataCallback	core	callback parameter
+SetSaveFileDataCallback	core	callback parameter
+SetLoadFileTextCallback	core	callback parameter
+SetSaveFileTextCallback	core	callback parameter
+LoadDirectoryFiles	core	return type FilePathList
+LoadDirectoryFilesEx	core	return type FilePathList
+UnloadDirectoryFiles	core	parameter type FilePathList
+LoadDroppedFiles	core	replaced by the xt3d helper of the same name
+UnloadDroppedFiles	core	parameter type FilePathList
+CompressData	core	parameter type const unsigned char *
+DecompressData	core	parameter type const unsigned char *
+EncodeDataBase64	core	replaced by the xt3d helper of the same name
+DecodeDataBase64	core	replaced by the xt3d helper of the same name
+ComputeCRC32	core	replaced by the xt3d helper of the same name
+ComputeMD5	core	replaced by the xt3d helper of the same name
+ComputeSHA1	core	replaced by the xt3d helper of the same name
+ComputeSHA256	core	replaced by the xt3d helper of the same name
+LoadAutomationEventList	core	replaced by the xt3d helper of the same name
+UnloadAutomationEventList	core	replaced by the xt3d helper of the same name
+ExportAutomationEventList	core	replaced by the xt3d helper of the same name
+SetAutomationEventList	core	replaced by the xt3d helper of the same name
+StartAutomationEventRecording	core	replaced by the xt3d helper of the same name
+StopAutomationEventRecording	core	replaced by the xt3d helper of the same name
+PlayAutomationEvent	core	replaced by the xt3d helper of the same name
+DrawLineStrip	shapes	replaced by the xt3d helper of the same name
+DrawTriangleFan	shapes	replaced by the xt3d helper of the same name
+DrawTriangleStrip	shapes	replaced by the xt3d helper of the same name
+DrawSplineLinear	shapes	replaced by the xt3d helper of the same name
+DrawSplineBasis	shapes	replaced by the xt3d helper of the same name
+DrawSplineCatmullRom	shapes	replaced by the xt3d helper of the same name
+DrawSplineBezierQuadratic	shapes	replaced by the xt3d helper of the same name
+DrawSplineBezierCubic	shapes	replaced by the xt3d helper of the same name
+CheckCollisionPointPoly	shapes	parameter type const Vector2 *
+CheckCollisionLines	shapes	parameter type Vector2 *
+LoadImageAnim	textures	replaced by the xt3d helper of the same name
+LoadImageAnimFromMemory	textures	parameter type const unsigned char *
+LoadImageFromMemory	textures	parameter type const unsigned char *
+ExportImageToMemory	textures	parameter type int *
+ImageKernelConvolution	textures	replaced by the xt3d helper of the same name
+LoadImageColors	textures	replaced by the xt3d helper of the same name
+LoadImagePalette	textures	parameter type int *
+UnloadImageColors	textures	parameter type Color *
+UnloadImagePalette	textures	parameter type Color *
+ImageDrawLineStrip	textures	parameter type const Vector2 *
+ImageDrawTriangleFan	textures	parameter type const Vector2 *
+ImageDrawTriangleStrip	textures	parameter type const Vector2 *
+UpdateTexture	textures	replaced by the xt3d helper of the same name
+UpdateTextureRec	textures	replaced by the xt3d helper of the same name
+GetPixelColor	textures	parameter type const void *
+SetPixelColor	textures	parameter type void *
+LoadFontEx	text	replaced by the xt3d helper of the same name
+LoadFontFromMemory	text	parameter type const unsigned char *
+LoadFontData	text	parameter type const unsigned char *
+GenImageFontAtlas	text	parameter type const GlyphInfo *
+UnloadFontData	text	parameter type GlyphInfo *
+DrawTextCodepoints	text	parameter type const int *
+MeasureTextCodepoints	text	parameter type const int *
+GetGlyphInfo	text	return type GlyphInfo
+LoadUTF8	text	parameter type const int *
+UnloadUTF8	text	parameter type char *
+LoadCodepoints	text	replaced by the xt3d helper of the same name
+UnloadCodepoints	text	parameter type int *
+GetCodepoint	text	parameter type int *
+GetCodepointNext	text	parameter type int *
+GetCodepointPrevious	text	parameter type int *
+CodepointToUTF8	text	parameter type int *
+LoadTextLines	text	parameter type int *
+UnloadTextLines	text	parameter type char **
+TextCopy	text	string utility; use LiveCode text handling
+TextIsEqual	text	string utility; use LiveCode text handling
+TextLength	text	string utility; use LiveCode text handling
+TextFormat	text	string utility; use LiveCode text handling
+TextSubtext	text	string utility; use LiveCode text handling
+TextRemoveSpaces	text	string utility; use LiveCode text handling
+GetTextBetween	text	return type char *
+TextReplace	text	string utility; use LiveCode text handling
+TextReplaceAlloc	text	string utility; use LiveCode text handling
+TextReplaceBetween	text	string utility; use LiveCode text handling
+TextReplaceBetweenAlloc	text	string utility; use LiveCode text handling
+TextInsert	text	string utility; use LiveCode text handling
+TextInsertAlloc	text	string utility; use LiveCode text handling
+TextJoin	text	string utility; use LiveCode text handling
+TextSplit	text	string utility; use LiveCode text handling
+TextAppend	text	string utility; use LiveCode text handling
+TextFindIndex	text	string utility; use LiveCode text handling
+TextToUpper	text	string utility; use LiveCode text handling
+TextToLower	text	string utility; use LiveCode text handling
+TextToPascal	text	string utility; use LiveCode text handling
+TextToSnake	text	string utility; use LiveCode text handling
+TextToCamel	text	string utility; use LiveCode text handling
+TextToInteger	text	string utility; use LiveCode text handling
+TextToFloat	text	string utility; use LiveCode text handling
+DrawTriangleStrip3D	models	parameter type const Vector3 *
+UpdateMeshBuffer	models	parameter type const void *
+DrawMeshInstanced	models	replaced by the xt3d helper of the same name
+LoadMaterials	models	parameter type int *
+LoadModelAnimations	models	replaced by the xt3d helper of the same name
+UnloadModelAnimations	models	replaced by the xt3d helper of the same name
+LoadWaveFromMemory	audio	parameter type const unsigned char *
+UpdateSound	audio	parameter type const void *
+LoadWaveSamples	audio	return type float *
+UnloadWaveSamples	audio	parameter type float *
+LoadMusicStreamFromMemory	audio	parameter type const unsigned char *
+UpdateAudioStream	audio	replaced by the xt3d helper of the same name
+SetAudioStreamCallback	audio	callback parameter
+AttachAudioStreamProcessor	audio	callback parameter
+DetachAudioStreamProcessor	audio	callback parameter
+AttachAudioMixedProcessor	audio	callback parameter
+DetachAudioMixedProcessor	audio	callback parameter

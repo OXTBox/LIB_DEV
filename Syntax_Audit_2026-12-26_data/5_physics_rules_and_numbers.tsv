@@ -1,0 +1,51 @@
+game	kind	name	value	at line
+Amazing_Couple	number	kBallHop	4.6	53
+Amazing_Couple	number	kBallGrav	0.12	54
+Amazing_Couple	number	kBallRoll	0.9	55
+BankShotBounce	number	kMaxPower	16	40
+BankShotBounce	number	kBumpKick	1.15	45
+BigBallOfVectors	number	kDrag	0.94	26
+Canyon	rule	shot,enemy		90
+Canyon	rule	bullet,ship		91
+Canyon	rule	enemy,ship		92
+Canyon	group	tId,shot,sU * 0.04		351
+Canyon	group	tId,enemy		390
+Canyon	group	tId,bullet,sU * 0.03		459
+FloppyFlynn	number	kFlap	-11	22
+Hunter	rule	bullet,player		83
+Hunter	rule	enemy,player		84
+Hunter	group	Player,player,28		85
+Hunter	group	tId,enemy		663
+Hunter	group	tId,bullet,9		772
+LanternLadders	number	kJump	-10.5	34
+LanternLadders	number	kGravity	0.5	35
+NineBall	number	kFriction	0.991	34
+NineBall	number	kMaxPower	16	39
+PhotonBall	number	kGrav	0.16	50
+PhotonBall	number	kBounce	0.62	51
+PhotonBall	number	kFloorDrag	0.86	52
+PhotonBall	number	kRollDrag	0.95	53
+PhotonBall	number	kBackLoss	0.85	54
+PhotonBall	number	kRollV	0.8	55
+PhotonBall	number	kHeroGrav	0.3	60
+PhotonBall	number	kJumpV	4.6	61
+RampRider	number	kGrav	0.45	26
+RockField	number	kThrust	0.35	26
+ShaftDescent	number	kJump	-10.5	27
+ShaftDescent	number	kGravity	0.5	28
+Simple_Test2	group	BoatLine,boat,45		38
+Simple_Test2	rule	rock,boat		39
+Simple_Test2	group	tId,rock,30		85
+SoftLanding	number	kThrust	0.16	22
+SquadBuggy	number	kGrav	0.18	60
+SquadBuggy	number	kJumpV	6.2	61
+VectorToss	number	kGrav	0.16	50
+VectorToss	number	kBounce	0.62	51
+VectorToss	number	kFloorDrag	0.86	52
+VectorToss	number	kRollDrag	0.95	53
+VectorToss	number	kBackLoss	0.85	54
+VectorToss	number	kRollV	0.8	55
+VectorToss	number	kHeroGrav	0.3	60
+VectorToss	number	kJumpV	4.6	61
+VineRun	number	kJump	-15	23
+VineRun	number	kGravity	1.0	24

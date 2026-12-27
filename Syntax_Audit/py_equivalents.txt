@@ -1,0 +1,276 @@
+# py_equivalents.txt - each xTalk word the audit can meet, in plain Python. Written by hand (26 Dec 2026).
+# kind | xTalk word | plain Python | library our xtalk_py uses for it (- = none, Python alone)
+command | put | x = v;  s = s + v;  s = v + s | -
+command | set | obj.name = v | -
+command | add | x += n | -
+command | subtract | x -= n | -
+command | multiply | x *= n | -
+command | divide | x /= n | -
+command | delete | del d[k];  s = s[:a] + s[b:] | -
+command | create | Button(name), os.makedirs for a folder | os
+command | replace | s.replace(a, b) | re
+command | filter | [l for l in lines if fnmatch(l, p)] | re
+command | sort | lines.sort(key=...) | -
+command | split | dict(l.split(':', 1) for l in s.split('\n')) | -
+command | combine | '\n'.join(k + ':' + v for k, v in d.items()) | -
+command | union | {**b, **a} | -
+command | do | exec(text) | -
+command | send | obj.handler(...), later: a timer queue | time
+command | dispatch | getattr(obj, name)(...) if it has one | -
+command | cancel | queue.remove(id) | -
+command | wait | time.sleep(s) | time
+command | answer | a message box | raylib, imgui_bundle
+command | ask | an input box | raylib, imgui_bundle
+command | get | it = v | -
+command | go | show(card) | -
+command | show | obj.visible = True | -
+command | hide | obj.visible = False | -
+command | lock | screen_locked = True | -
+command | unlock | screen_locked = False | -
+command | open | open(path) or show(window) | os
+command | close | f.close() or close(window) | -
+command | read | f.read() | -
+command | write | f.write(s) | -
+command | load | a download that calls back | -
+command | start | start using = import | -
+command | stop | stop using | -
+command | reset | template = Default() | -
+command | focus | focus = field | -
+command | select | field.selection = (a, b) | -
+command | choose | tool = name | -
+command | popup | a popup menu | raylib, imgui_bundle
+command | convert | datetime.strptime / strftime | datetime
+command | quit | sys.exit() | -
+command | launch | subprocess.Popen([...]) | subprocess
+command | copy | clipboard = text | raylib
+command | clone | copy.deepcopy(obj) | copy
+command | group | Group([...]) | -
+command | relayer | parent.children.insert(i, obj) | -
+command | place | card.children.append(group) | -
+command | insert | handlers_first.append(script) | -
+command | remove | handlers_first.remove(script) | -
+command | rename | os.rename(a, b) | os
+command | save | a file write | os
+command | grab | drag = obj | -
+command | type | send keys to the field | -
+command | click | press and release at x, y | -
+command | palette | a floating window | -
+command | post | urllib.request.urlopen(url, data) | -
+command | accept | socket.listen() | -
+command | export | image.save(path) | -
+command | play | play a sound | -
+command | beep | print('\a') | -
+function | max | max(...) | -
+function | min | min(...) | -
+function | round | halves away from zero: math.floor(abs(x) + 0.5) with the sign put back | math
+function | trunc | int(x) | math
+function | abs | abs(x) | -
+function | random | random.randint(1, n) | random
+function | sin | math.sin(x) | math
+function | cos | math.cos(x) | math
+function | tan | math.tan(x) | math
+function | asin | math.asin(x) | math
+function | acos | math.acos(x) | math
+function | atan | math.atan(x) | math
+function | atan2 | math.atan2(y, x) | math
+function | sqrt | math.sqrt(x) | math
+function | exp | math.exp(x) | math
+function | ln | math.log(x) | math
+function | log10 | math.log10(x) | math
+function | floor | math.floor(x) | math
+function | ceil | math.ceil(x) | math
+function | ceiling | math.ceil(x) | math
+function | sum | sum(...) | -
+function | average | sum(a) / len(a) | -
+function | length | len(s) | -
+function | elements | len(d) | -
+function | keys | '\n'.join(d) | -
+function | offset | s.find(x) + 1 | -
+function | itemoffset | s.split(',').index(x) + 1 | -
+function | lineoffset | s.split('\n').index(x) + 1 | -
+function | wordoffset | s.split().index(x) + 1 | -
+function | toupper | s.upper() | -
+function | tolower | s.lower() | -
+function | format | '%05.2f' % x | re
+function | replacetext | re.sub(p, r, s) | re
+function | matchtext | re.search(p, s) | re
+function | numtochar | chr(n) | -
+function | chartonum | ord(c) | -
+function | numtocodepoint | chr(n) | -
+function | codepointtonum | ord(c) | -
+function | numtobyte | bytes([n]) | -
+function | bytetonum | b[0] | -
+function | baseconvert | int(s, base) and format(n, 'x') | -
+function | textencode | s.encode('utf-8') | -
+function | textdecode | b.decode('utf-8') | -
+function | base64encode | base64.b64encode(b) | base64
+function | base64decode | base64.b64decode(s) | base64
+function | urlencode | urllib.parse.quote_plus(s) | -
+function | urldecode | urllib.parse.unquote_plus(s) | re
+function | binarydecode | struct.unpack(f, b) | -
+function | binaryencode | struct.pack(f, ...) | -
+function | md5digest | hashlib.md5(b).digest() | hashlib
+function | sha1digest | hashlib.sha1(b).digest() | hashlib
+function | arraytojson | json.dumps(d) | -
+function | jsontoarray | json.loads(s) | -
+function | value | eval(text) | -
+function | param | args[n - 1] | -
+function | paramcount | len(args) | -
+function | result | the value the last call gave back | -
+function | target | event.target | -
+function | exists | os.path.exists(path) | os
+function | files | os.listdir(folder), files only | os
+function | folders | os.listdir(folder), folders only | os
+function | shell | subprocess.run(cmd, shell=True) | subprocess
+function | specialfolderpath | os.path.expanduser('~/...') | os
+function | environment | a constant | -
+function | platform | sys.platform | -
+function | version | a constant | -
+function | milliseconds | time.time() * 1000 | time
+function | seconds | int(time.time()) | time
+function | ticks | int(time.time() * 60) | time
+function | time | time.strftime('%H:%M') | datetime
+function | date | time.strftime('%d.%m.%Y') | datetime
+function | pendingmessages | the timer queue as text | -
+function | keysdown | keys held now | raylib
+function | shiftkey | is a shift key down | raylib
+function | controlkey | is a control key down | raylib
+function | optionkey | is an alt key down | raylib
+function | capslockkey | is caps lock on | -
+function | mouse | is a mouse button down | raylib
+function | mouseh | mouse x | raylib
+function | mousev | mouse y | raylib
+function | mouseloc | mouse x, y | raylib
+function | mousecontrol | the control under the mouse | -
+function | mousestack | the window under the mouse | -
+function | clickloc | the last click's place | -
+function | clickh | the last click's x | -
+function | clickv | the last click's y | -
+function | screenrect | the screen's size | raylib
+function | screenloc | the screen's middle | -
+function | globalloc | x + window.x, y + window.y | -
+function | localloc | x - window.x, y - window.y | -
+function | measuretext | the text's size | raylib
+function | fontnames | the list of fonts | -
+function | selectedtext | field.text[a:b] | -
+function | focusedobject | focus | -
+function | topstack | windows[-1] | -
+function | openstacks | windows | -
+function | within | rect contains point | -
+control | if | if / elif / else | -
+control | return | return | -
+control | exit | break or return | -
+control | next | continue | -
+control | break | break | -
+control | switch | match / case, or if / elif | -
+control | try | try / except / finally | -
+control | throw | raise | -
+control | pass | super().handler() | -
+control | repeat with | for i in range(a, b + 1): | -
+control | repeat each | for x in s.split(','): | -
+control | repeat times | for _ in range(n): | -
+control | repeat while | while c: | -
+control | repeat until | while not c: | -
+control | repeat forever | while True: | -
+operator | & | a + b | -
+operator | && | a + ' ' + b | -
+operator | + | a + b | -
+operator | - | a - b | -
+operator | * | a * b | -
+operator | / | a / b | -
+operator | ^ | a ** b | -
+operator | div | int(a / b) | math
+operator | mod | math.fmod(a, b) | math
+operator | = | a.lower() == b.lower() (case does not count) | -
+operator | <> | a != b | -
+operator | < | a < b | -
+operator | > | a > b | -
+operator | <= | a <= b | -
+operator | >= | a >= b | -
+operator | minus sign | -a | -
+operator | and | a and b | -
+operator | or | a or b | -
+operator | not | not a | -
+operator | bitand | a & b | -
+operator | bitor | a | b | -
+operator | bitxor | a ^ b | -
+operator | contains | b in a | -
+operator | in | a in b | -
+operator | begins | s.startswith(x) | -
+operator | ends | s.endswith(x) | -
+operator | among | a in s.split(',') | -
+operator | among_lines | a in s.split('\n') | -
+operator | among_words | a in s.split() | -
+operator | among_chars | a in list(s) | -
+operator | within | rect contains point | -
+operator | there is a | os.path.exists(path), or name in card | os
+operator | is a number | a try around float(x) | re
+operator | is an integer | float(x).is_integer() | re
+operator | is an array | isinstance(x, dict) | -
+operator | is a color | a try around parsing the colour | -
+operator | is a point | two whole numbers with a comma | -
+operator | is a boolean | x in ('true', 'false') | -
+chunk | item | s.split(',')[n - 1] | -
+chunk | char | s[n - 1] | -
+chunk | word | s.split()[n - 1] | -
+chunk | line | s.split('\n')[n - 1] | -
+chunk | the number of lines | len(s.split('\n')) | -
+chunk | the number of chars | len(s) | -
+chunk | the number of items | len(s.split(',')) | -
+chunk | the number of words | len(s.split()) | -
+constant | empty | '' | -
+constant | return | '\n' | -
+constant | linefeed | '\n' | -
+constant | crlf | '\r\n' | -
+constant | true | True | -
+constant | false | False | -
+constant | comma | ',' | -
+constant | tab | '\t' | -
+constant | quote | '"' | -
+constant | space | ' ' | -
+constant | pi | math.pi | math
+constant | null | '\0' | -
+keyword | me | self | -
+keyword | it | the last answer, a variable | -
+keyword | url | open(path).read(), or urllib.request.urlopen(url) | os
+keyword | $env | os.environ[name] | os
+declaration | command | def name(...): | -
+declaration | function | def name(...): | -
+declaration | on | def name(...): | -
+declaration | local | x = '' | -
+declaration | global | global x | -
+declaration | constant | X = 5 | -
+property | itemdelimiter | the text given to split() | -
+property | linedelimiter | the text given to split() | -
+property | randomseed | random.seed(n) | random
+property | casesensitive | compare with or without .lower() | -
+property | defaultfolder | os.getcwd() | os
+property | folder | os.chdir(path) | os
+property | clipboarddata | the clipboard's text | raylib
+property | screenmouseloc | the mouse on the whole screen | raylib
+property | lockcursor | hide or free the mouse arrow | raylib
+property | cursor | the mouse arrow's shape | raylib
+property | script | the source text, compiled again when set | -
+property | stacksinuse | the modules imported | -
+property | wholematches | match the whole item, not a part | -
+object | file | open(path) | os
+object | folder | os.path.isdir(path) | os
+# ---- editor and network words
+command | edit | open the script window | -
+command | tsnetcloseconn | connection.close() | -
+command | tsnetsettimeouts | urlopen(url, timeout=s) | -
+function | tsnetpost | urllib.request.urlopen(url, data) | -
+function | tsnetretrievedata | response.read() | -
+function | tsnetretrieveerror | the exception's text | -
+function | loadedextensions | list(sys.modules) | -
+function | frontscripts | handlers_first | -
+function | selectedline | the line the caret is in | -
+function | selectedfield | the field with the selection | -
+function | selectedchunk | the selection's place, a:b | -
+function | hilitedtext | list.selected_text | -
+function | clickline | the line that was clicked | -
+function | clickcharchunk | the letter that was clicked | -
+constant | busy | a mouse arrow shape | -
+constant | arrow | a mouse arrow shape | -
+constant | cross | a mouse arrow shape | -
+constant | watch | a mouse arrow shape | -

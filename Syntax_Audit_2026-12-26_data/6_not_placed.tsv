@@ -1,0 +1,163 @@
+kind	name	uses	where
+function	getobjectpositions	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+function	getobjectrotations	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+function	entity.spawnrock	1	LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_Simple_Test2.livecodescript
+function	path	1	LIB_PUBLIC/itch/launcher_examples.livecodescript
+function	tsnetretrievedata	1	LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript
+function	tsnetretrieveerror	1	LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript
+function	jsonimport	1	LIB_XTJSON/livecode/LIB_XTJSON.livecodescript
+command	brick.config	1	LIB_COMFY/parts/cbrick/core.part.livecodescript
+command	coil.config	1	LIB_COMFY/parts/ccoil/core.part.livecodescript
+command	dodge.config	1	LIB_COMFY/parts/cdodge/core.part.livecodescript
+command	lander.config	1	LIB_COMFY/parts/cland/core.part.livecodescript
+command	rocks.config	1	LIB_COMFY/parts/crock/core.part.livecodescript
+command	wave.config	1	LIB_COMFY/parts/cwave/core.part.livecodescript
+command	sji	1	LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript
+command	harveststack	1	LIB_XTJSON/livecode/XTJSON_Batch.livecodescript
+command	exitcapturestacktext	1	LIB_XTJSON/reference/revErrorDisplay_capture_card_script.livecodescript
+custom property	revlibrarymapping	232	LIB_PUBLIC/itch/launcher_examples.livecodescript, LIB_SFX/livecode/lib_sfx.livecodescript, LIB_SHADERS/examples/neon_reveal_example.livecodescript
+custom property	ugame	41	LIB_COMFY/Player/comfy_games.livecodescript, LIB_DEV/livecode/game_launch.livecodescript, LIB_DEV/livecode/game_player.livecodescript
+custom property	uscriptfile	25	LIB_AUDIO/livecode/lib_audio.livecodescript, LIB_COMFY/Player/comfy_games.livecodescript, LIB_DEV/livecode/game_launch.livecodescript
+custom property	uguikind	24	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uthemeskip	22	LIB_BIT/editor/livecode/build_editor.livecodescript, LIB_GUI/livecode/lib_gui.livecodescript, LIB_THEME/livecode/lib_theme.livecodescript
+custom property	umakerparts	18	LIB_SCREENS/menu_maker/maker_script.livecodescript
+custom property	uprefix	14	LIB_COMFY/Player/comfy_games.livecodescript, LIB_DEV/livecode/game_launch.livecodescript, LIB_DEV/livecode/game_player.livecodescript
+custom property	uguiname	11	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	ulevels	10	LIB_COMFY/Player/comfy_games.livecodescript, LIB_DEV/livecode/game_launch.livecodescript, LIB_DEV/livecode/game_player.livecodescript
+custom property	uguivalue	9	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguihinton	9	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uscreensline	9	LIB_SCREENS/default/lib_screens.livecodescript
+custom property	hud	8	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	ubase	7	LIB_DEV/livecode/game_launch.livecodescript, LIB_DEV/livecode/game_player.livecodescript
+custom property	uguipart	7	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguiitems	7	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	upopupmenu	6	LIB_DEV/livecode/game_player.livecodescript, xt3D_Raylib_Livecode_Bridge/testbench/xt3d_testBench_lib_mcp.livecodescript
+custom property	cfiles	6	LIB_DEV/livecode/board_canvas.livecodescript
+custom property	uguirect	6	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguifacetext	6	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguilisttext	6	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	cconhint	5	LIB_DEV/livecode/game_player.livecodescript, LIB_SCREENS/menu_maker/maker_script.livecodescript, LIB_ig3d/livecode/lib_console.livecodescript
+custom property	cconout	5	LIB_ig3d/livecode/lib_console.livecodescript, xt3D_Raylib_Livecode_Bridge/testbench/xt3d_testBench_lib_mcp.livecodescript
+custom property	utabname	5	LIB_BIT/editor/livecode/editor_stack.livecodescript, LIB_GUI/livecode/lib_gui.livecodescript, LIB_THEME/livecode/lib_theme.livecodescript
+custom property	cwidth	5	LIB_DEV/livecode/board_canvas.livecodescript
+custom property	cmenu	5	LIB_EDITOR/iGame3D_XT/Vibecode3D_Play_Ig3dEditor.livecodescript, LIB_MENU/livecode/lib_menu.livecodescript
+custom property	selectedmapobjectname	5	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__group_10381_EqualizerGroup.livecodescript, LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	uscreensfile	5	LIB_SCREENS/default/lib_screens.livecodescript
+custom property	meshedges	4	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	uonback	4	LIB_BIT/editor/livecode/editor_stack.livecodescript, LIB_GUI/livecode/lib_gui.livecodescript, LIB_THEME/livecode/lib_theme.livecodescript
+custom property	uontext	4	LIB_BIT/editor/livecode/editor_stack.livecodescript, LIB_GUI/livecode/lib_gui.livecodescript, LIB_THEME/livecode/lib_theme.livecodescript
+custom property	uoffback	4	LIB_BIT/editor/livecode/editor_stack.livecodescript, LIB_GUI/livecode/lib_gui.livecodescript, LIB_THEME/livecode/lib_theme.livecodescript
+custom property	uofftext	4	LIB_BIT/editor/livecode/editor_stack.livecodescript, LIB_GUI/livecode/lib_gui.livecodescript, LIB_THEME/livecode/lib_theme.livecodescript
+custom property	uquitonclose	4	LIB_COMFY/Player/comfy_games.livecodescript, LIB_DEV/livecode/game_launch.livecodescript, LIB_DEV/livecode/game_player.livecodescript
+custom property	uopen	4	LIB_DEV/livecode/game_player.livecodescript, LIB_EDITOR/entity_editor/entity_editor.livecodescript
+custom property	cmenutext	4	LIB_EDITOR/iGame3D_XT/Vibecode3D_Play_Ig3dEditor.livecodescript, LIB_MENU/livecode/lib_menu.livecodescript
+custom property	uorigbackgroundcolor	4	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__group_9409_showGridWidget.livecodescript
+custom property	uguistick	4	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguioptions	4	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguion	4	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguianchor	4	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguilabel	4	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguiwhole	4	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	clayout	4	LIB_HOWTO/livecode/howto_stack.livecodescript, LIB_UNICODE/livecode/unicode_picker.livecodescript
+custom property	cmenuminisf	4	LIB_MENU/livecode/lib_menu.livecodescript
+custom property	ushoots	4	LIB_SCREENS/menu_maker/game_under.livecodescript, LIB_SCREENS/menu_maker/maker_script.livecodescript
+custom property	cchar	4	LIB_UNICODE/livecode/unicode_picker.livecodescript
+custom property	meshvertices	3	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	tfacelabel	3	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	entity	3	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	tarrayname	3	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	viewcurrentpreset	3	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	optionsnewcullmode	3	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	cviewonly	3	LIB_HOWTO/livecode/howto_stack.livecodescript, xt3D_Raylib_Livecode_Bridge/testbench/xt3d_testBench_lib_mcp.livecodescript
+custom property	ctext	3	LIB_DEV/livecode/board_canvas.livecodescript
+custom property	ucolor	3	LIB_EDITOR/entity_editor/entity_editor.livecodescript
+custom property	cmenuname	3	LIB_EDITOR/iGame3D_XT/Vibecode3D_Play_Ig3dEditor.livecodescript, LIB_MENU/livecode/lib_menu.livecodescript
+custom property	cmenutarget	3	LIB_EDITOR/iGame3D_XT/Vibecode3D_Play_Ig3dEditor.livecodescript, LIB_MENU/livecode/lib_menu.livecodescript
+custom property	cmenufile	3	LIB_EDITOR/iGame3D_XT/Vibecode3D_Play_Ig3dEditor.livecodescript, LIB_MENU/livecode/lib_menu.livecodescript
+custom property	maptool	3	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__button_10398_SendToButton.livecodescript, LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__group_9357_SectorViewButtonGroup.livecodescript
+custom property	activity	3	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__field_9365_TopField.livecodescript, LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	cactive	3	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__group_4801_LockGroup1.livecodescript
+custom property	lastthumbposition	3	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	uguiend	3	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguimin	3	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguimax	3	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguisent	3	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguitab	3	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguihintcolor	3	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguihint	3	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	utabstrip	3	LIB_GUI/livecode/lib_gui.livecodescript, LIB_THEME/livecode/lib_theme.livecodescript
+custom property	scriptparsingerrors	3	LIB_MCP/livecode/lib_mcp.livecodescript, LIB_SCREENS/default/lib_screens.livecodescript
+custom property	cmenuminitl	3	LIB_MENU/livecode/lib_menu.livecodescript
+custom property	cmenuminicover	3	LIB_MENU/livecode/lib_menu.livecodescript
+custom property	uscreenslayer	3	LIB_SCREENS/default/lib_screens.livecodescript
+custom property	cready	3	LIB_UNICODE/livecode/unicode_picker.livecodescript
+custom property	tedgelabel	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	currentgame	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	hudowners	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	glowinc	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	cone_base	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	conefaces	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	cubefaces	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	cylinderfaces	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	controltype	2	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	umid	2	LIB_AUDIO/livecode/lib_sound_edit.livecodescript
+custom property	uerrorfile	2	LIB_COMFY/Player/comfy_games.livecodescript, LIB_PUBLIC/launcher/vibe_launcher.livecodescript
+custom property	cink	2	LIB_DEV/livecode/board_canvas.livecodescript
+custom property	cfill	2	LIB_DEV/livecode/board_canvas.livecodescript
+custom property	te	2	LIB_DEV/livecode/game_player.livecodescript
+custom property	tp	2	LIB_DEV/livecode/game_player.livecodescript
+custom property	tprop	2	LIB_DEV/tools/xtalk/dev_version.livecodescript
+custom property	ukey	2	LIB_EDITOR/entity_editor/entity_editor.livecodescript
+custom property	cgridsize	2	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__group_9409_showGridWidget.livecodescript, LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	uguisize	2	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	uguido	2	LIB_GUI/livecode/lib_gui.livecodescript
+custom property	ctopic	2	LIB_HOWTO/livecode/howto_stack.livecodescript
+custom property	cstep	2	LIB_HOWTO/livecode/howto_stack.livecodescript
+custom property	ugrabs	2	LIB_SCREENS/menu_maker/game_under.livecodescript, LIB_SCREENS/menu_maker/maker_script.livecodescript
+custom property	xtjson_script	2	LIB_XTJSON/livecode/xtReemder_Rebuild_stack.livecodescript
+custom property	xtharvest_script	2	LIB_XTJSON/livecode/xtReemder_Rebuild_stack.livecodescript
+custom property	cconhost	2	LIB_ig3d/livecode/lib_console.livecodescript
+custom property	clines	2	LIB_ig3d/livecode/suggest_window.livecodescript
+custom property	tarraylabel	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	objecttype	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	tlabel	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	optionsnewvolume	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	optionsnewfxvolume	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	optionsnewfullscreen	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	newresolution	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	useantialiasbool	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	useeffectsbool	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	usebackmountains	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	usebackmountainsfx	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	uoptionstab	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	uoptionstabbutton	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	coneedges	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	cylinderedges	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	menucopy	1	Vibecode3D/livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript
+custom property	ulasterror	1	LIB_DEV/livecode/game_player.livecodescript
+custom property	uorigbackgroundpattern	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__group_9409_showGridWidget.livecodescript
+custom property	originalloc	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	turfsent	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentcommunity	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentpersonnel	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentadvantage	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	cgoalcommunity	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	cgoalpersonnel	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	cgoaladvantage	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentpopulation	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentdeveloptype	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentsentrycomplete	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentpatrolcomplete	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentleadercomplete	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentenforcercomplete	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentboonlevel	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	ccurrentowner	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript
+custom property	hiliteditem	1	LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__widget_4545_Navigation_Bar.livecodescript
+custom property	uscreensitem	1	LIB_SCREENS/default/lib_screens.livecodescript
+custom property	screenrects	1	LIB_SCREENS/default/lib_screens.livecodescript
+custom property	uscreensglow	1	LIB_SCREENS/default/lib_screens.livecodescript
+custom property	cpartytext	1	LIB_TTRPG/client/livecode/client_main.livecodescript
+custom property	cplayer	1	LIB_TTRPG/client/livecode/client_main.livecodescript
+custom property	savedstack	1	LIB_XTJSON/reference/revErrorDisplay_capture_card_script.livecodescript
+custom property	cconin	1	LIB_ig3d/livecode/lib_console.livecodescript
+custom property	cpicked	1	LIB_ig3d/livecode/suggest_window.livecodescript

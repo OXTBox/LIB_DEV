@@ -1,0 +1,11 @@
+message to the game	games that answer it
+Game.OnStart	61
+Game.OnUpdate	61
+Game.OnStop	60
+Game.OnPause	12
+Game.OnResume	12
+Game.OnClick	20
+Game.OnMenuAim	4
+Game.OnMenuShot	4
+Game.OnKill	12
+Collision.Hit	12

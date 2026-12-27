@@ -1,0 +1,709 @@
+{
+ "copies": 8,
+ "date": "2026-12-26",
+ "engine": {
+  "aliases": 21,
+  "commands": 250,
+  "functions": 186,
+  "layers": {
+   "alias": 22,
+   "contract call": 63,
+   "core": 368,
+   "core + contract call": 5
+  },
+  "names": 458,
+  "native_in_python": 9,
+  "never_called": 86,
+  "used_by_games": 87,
+  "uses_in_games": 4498,
+  "written": 436
+ },
+ "handlers_not_read": [
+  "LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__field_9418_gridSpacing.livecodescript, line 27: expected \"to\" (at 'of')",
+  "LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__group_9409_showGridWidget.livecodescript, line 47: unexpected word (at ';')",
+  "LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 2: expected \")\" (at 'of')",
+  "LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 69: expected \"of\" (at 'tNam')",
+  "LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 392: expected \")\" (at 'of')",
+  "LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 600: expected \"of\" (at 'tNam')",
+  "LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 656: expected \"of\" (at 'tNam')",
+  "LIB_PUBLIC/itch/ask_dialog.livecodescript, line 37: unexpected word (at 'screenRect')",
+  "LIB_PUBLIC/itch/launcher.livecodescript, line 31: expected a value (at '@')",
+  "LIB_PUBLIC/itch/launcher_energy.livecodescript, line 48: unexpected word (at 'screenRect')",
+  "LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript, line 490: unexpected word (at 'of')",
+  "LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript, line 523: unexpected word (at 'sJI')",
+  "LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript, line 610: unexpected word (at 'sJI')",
+  "LIB_XTJSON/livecode/XTJSON_Batch.livecodescript, line 343: unexpected word (at 'date')"
+ ],
+ "left": {
+  "custom_properties": 146,
+  "lib_uses": 2609,
+  "own_uses": 24778,
+  "unknown_names": 16,
+  "unknown_uses": 16
+ },
+ "missing_in_python": [
+  [
+   "command",
+   "place",
+   7
+  ],
+  [
+   "command",
+   "relayer",
+   3
+  ],
+  [
+   "command",
+   "tsnetcloseconn",
+   3
+  ],
+  [
+   "command",
+   "clone",
+   1
+  ],
+  [
+   "command",
+   "tsnetsettimeouts",
+   1
+  ],
+  [
+   "property",
+   "antialiased",
+   21
+  ],
+  [
+   "property",
+   "hideconsolewindows",
+   15
+  ],
+  [
+   "property",
+   "playloudness",
+   10
+  ],
+  [
+   "property",
+   "topmargin",
+   8
+  ],
+  [
+   "property",
+   "currenttime",
+   7
+  ],
+  [
+   "property",
+   "joinstyle",
+   7
+  ],
+  [
+   "property",
+   "autotab",
+   6
+  ],
+  [
+   "property",
+   "scriptexecutionerrors",
+   5
+  ],
+  [
+   "property",
+   "windowshape",
+   4
+  ],
+  [
+   "property",
+   "sockettimeoutinterval",
+   4
+  ],
+  [
+   "property",
+   "paused",
+   3
+  ],
+  [
+   "property",
+   "sharedtext",
+   3
+  ],
+  [
+   "property",
+   "linkvisitedcolor",
+   3
+  ],
+  [
+   "property",
+   "dialogdata",
+   3
+  ],
+  [
+   "property",
+   "looping",
+   2
+  ],
+  [
+   "property",
+   "brushcolor",
+   2
+  ],
+  [
+   "property",
+   "brush",
+   2
+  ],
+  [
+   "property",
+   "backgroundpattern",
+   2
+  ],
+  [
+   "property",
+   "grid",
+   2
+  ],
+  [
+   "property",
+   "gridsize",
+   2
+  ],
+  [
+   "property",
+   "systemappearance",
+   2
+  ],
+  [
+   "property",
+   "httpheaders",
+   2
+  ],
+  [
+   "property",
+   "properties",
+   1
+  ],
+  [
+   "property",
+   "duration",
+   1
+  ],
+  [
+   "property",
+   "eraser",
+   1
+  ],
+  [
+   "property",
+   "boundingrect",
+   1
+  ],
+  [
+   "property",
+   "menubar",
+   1
+  ],
+  [
+   "property",
+   "linkhilitecolor",
+   1
+  ],
+  [
+   "property",
+   "executioncontexts",
+   1
+  ],
+  [
+   "property",
+   "fullscreenmode",
+   1
+  ],
+  [
+   "property",
+   "resizequality",
+   1
+  ],
+  [
+   "object",
+   "process",
+   2
+  ],
+  [
+   "function",
+   "arraytojson",
+   1
+  ],
+  [
+   "function",
+   "binaryencode",
+   1
+  ],
+  [
+   "function",
+   "tsnetpost",
+   1
+  ],
+  [
+   "function",
+   "clickcharchunk",
+   1
+  ],
+  [
+   "function",
+   "jsontoarray",
+   1
+  ],
+  [
+   "message",
+   "rawkeyup",
+   4
+  ],
+  [
+   "message",
+   "relaunch",
+   2
+  ],
+  [
+   "message",
+   "socketerror",
+   2
+  ],
+  [
+   "message",
+   "suspend",
+   2
+  ],
+  [
+   "message",
+   "resume",
+   2
+  ],
+  [
+   "message",
+   "resumestack",
+   1
+  ],
+  [
+   "message",
+   "socketclosed",
+   1
+  ],
+  [
+   "message",
+   "preopencontrol",
+   1
+  ],
+  [
+   "message",
+   "opencontrol",
+   1
+  ],
+  [
+   "message",
+   "deletegroup",
+   1
+  ],
+  [
+   "message",
+   "errordialog",
+   1
+  ],
+  [
+   "message",
+   "controlkeydown",
+   1
+  ]
+ ],
+ "physics": {
+  "games_big": [
+   "BankShotBounce",
+   "Hunter",
+   "NineBall",
+   "PhotonBall",
+   "VectorToss",
+   "uDead"
+  ],
+  "games_kept": 14,
+  "games_not_judged": [],
+  "games_touched": 47,
+  "handlers": 170,
+  "lines_part": 6145,
+  "lines_whole": 806,
+  "rows": {
+   "function": 53,
+   "instance": 8,
+   "interaction": 27,
+   "rule": 8
+  },
+  "rules_found": 50,
+  "stale": []
+ },
+ "physics_keep": [
+  "StackDown",
+  "MatrixLock",
+  "LongWorm",
+  "LightTrailArena",
+  "CrossTraffic",
+  "DotMaze",
+  "DotMazeLean",
+  "PromptAndGlazeMaze",
+  "Antack",
+  "AntackFresh",
+  "CityShield",
+  "Thrmnlra",
+  "Face",
+  "Simple_Test1"
+ ],
+ "places": {
+  "LIB_GAMES": {
+   "different": 219,
+   "handlers": 2442,
+   "lines": 44925,
+   "scripts": 78,
+   "uses": 62634
+  },
+  "THE REST": {
+   "different": 460,
+   "handlers": 5405,
+   "lines": 96714,
+   "scripts": 262,
+   "uses": 154316
+  },
+  "Vibecode3D": {
+   "different": 232,
+   "handlers": 403,
+   "lines": 10210,
+   "scripts": 4,
+   "uses": 14479
+  },
+  "xt3D_Raylib_Livecode_Bridge": {
+   "different": 252,
+   "handlers": 4437,
+   "lines": 68418,
+   "scripts": 239,
+   "uses": 82198
+  }
+ },
+ "problems": [],
+ "python": {
+  "builtins": 48,
+  "keywords": 23,
+  "libraries": {
+   "ast": [
+    1,
+    2
+   ],
+   "base64": [
+    2,
+    2
+   ],
+   "cffi": [
+    1,
+    1
+   ],
+   "cmath": [
+    2,
+    2
+   ],
+   "copy": [
+    1,
+    8
+   ],
+   "ctypes": [
+    10,
+    23
+   ],
+   "datetime": [
+    1,
+    3
+   ],
+   "fnmatch": [
+    1,
+    1
+   ],
+   "glob": [
+    1,
+    1
+   ],
+   "hashlib": [
+    2,
+    3
+   ],
+   "heapq": [
+    3,
+    4
+   ],
+   "html": [
+    1,
+    1
+   ],
+   "imgui_bundle": [
+    47,
+    107
+   ],
+   "importlib": [
+    1,
+    1
+   ],
+   "json": [
+    2,
+    8
+   ],
+   "linecache": [
+    1,
+    2
+   ],
+   "math": [
+    21,
+    82
+   ],
+   "numpy": [
+    2,
+    3
+   ],
+   "os": [
+    10,
+    196
+   ],
+   "platform": [
+    1,
+    2
+   ],
+   "random": [
+    2,
+    3
+   ],
+   "raylib": [
+    173,
+    552
+   ],
+   "re": [
+    13,
+    69
+   ],
+   "shutil": [
+    2,
+    4
+   ],
+   "struct": [
+    3,
+    33
+   ],
+   "subprocess": [
+    6,
+    13
+   ],
+   "sys": [
+    2,
+    3
+   ],
+   "time": [
+    6,
+    23
+   ],
+   "traceback": [
+    1,
+    1
+   ],
+   "warnings": [
+    2,
+    4
+   ],
+   "zlib": [
+    2,
+    2
+   ]
+  }
+ },
+ "raylib": {
+  "all": 692,
+  "groups": {
+   "audio": [
+    55,
+    36,
+    11
+   ],
+   "core": [
+    168,
+    114,
+    36
+   ],
+   "models": [
+    67,
+    53,
+    15
+   ],
+   "our helpers": [
+    156,
+    135,
+    29
+   ],
+   "rcamera": [
+    2,
+    2,
+    0
+   ],
+   "rgestures": [
+    8,
+    4,
+    0
+   ],
+   "rlgl": [
+    73,
+    73,
+    0
+   ],
+   "shapes": [
+    65,
+    46,
+    5
+   ],
+   "text": [
+    17,
+    12,
+    6
+   ],
+   "textures": [
+    109,
+    60,
+    11
+   ]
+  },
+  "helpers": 156,
+  "helpers_used": 135,
+  "not_in_python": [],
+  "python_libs": {
+   "-": 52,
+   "cffi": 2,
+   "cmath": 1,
+   "ctypes": 19,
+   "math": 1,
+   "numpy": 1,
+   "os": 22,
+   "raylib": 463,
+   "re": 23,
+   "struct": 7
+  },
+  "used": 400,
+  "used_outside_examples": 84,
+  "uses": 9386,
+  "version": "6.2",
+  "wrapped": 564
+ },
+ "seconds": 5.9,
+ "skipped": [
+  "xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/DotMaze/step0_DotMaze_original.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/DotMaze/step1_walls_one_mesh.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/DotMaze/step2_dots_one_mesh.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/SonnetArcade/tests/stubs.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_SonnetGlaze.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_SonnetPassword.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_SonnetRain.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_SonnetRuntime.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_SonnetSquad.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_demo.livecodescript",
+  "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_uDead_CullTest.livecodescript",
+  "LIB_GAMES/tools/engine_stubs.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyBricks1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyBricks369094105.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyBricks727270000.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyDodge1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyDodge1027255621.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyDodge1425542174.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyLander1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyLander802252756.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyLander999014855.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPhoton1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPhoton11.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPhoton12.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPhoton13.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPhoton542874626.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPhoton937801948.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPong1121386700.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPong2102167373.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyPong990442537.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyRocks1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyRocks1986587068.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyRocks836984315.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfySquad1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfySquad1153357979.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfySquad443265200.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfySquad992306219.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyToss1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyToss1895324116.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyToss1940951111.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyToss401421723.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyWaves1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyWaves1516237256.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyWaves2050313440.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyWorm1.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyWorm147572964.livecodescript",
+  "LIB_COMFY/games/Vibecode3D_Play_ComfyWorm540039511.livecodescript",
+  "LIB_EDITOR/iGame3D_XT/Tools/window_shape.livecodescript",
+  "LIB_EDITOR/tests/_engine_stubs.livecodescript",
+  "LIB_SPARK/arcade/out/01_Bat_Duel/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/02_Wall_Breaker/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/03_Long_Worm/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/04_Sky_Raiders/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/05_Vine_Run/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/06_Rock_Field/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/07_Cross_Traffic/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/08_Dot_Maze/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/09_Stack_Down/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/10_Soft_Landing/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/11_City_Shield/3_script.livecodescript",
+  "LIB_SPARK/arcade/out/12_Deep_Dive/3_script.livecodescript",
+  "LIB_SPARK/entities/out/02_IceFishingHut/mesh.livecodescript",
+  "LIB_SPARK/entities/out/round1/03_HoverPoloCraft/mesh.livecodescript",
+  "LIB_SPARK/entities/out/round1/04_SentryDrone/mesh.livecodescript",
+  "LIB_SPARK/entities/out/round1/06_Lighthouse/mesh.livecodescript",
+  "LIB_SPARK/entities/out/round1/10_HotAirBalloon/mesh.livecodescript",
+  "LIB_ig3d/Data/Core/Vibecode3D_core.livecodescript"
+ ],
+ "xtalk": {
+  "chunk": {
+   "different": 13,
+   "uses": 15385
+  },
+  "command": {
+   "different": 59,
+   "uses": 62426
+  },
+  "constant": {
+   "different": 16,
+   "uses": 26901
+  },
+  "control": {
+   "different": 15,
+   "uses": 46562
+  },
+  "declaration": {
+   "different": 5,
+   "uses": 19086
+  },
+  "function": {
+   "different": 98,
+   "uses": 11340
+  },
+  "keyword": {
+   "different": 4,
+   "uses": 5380
+  },
+  "message": {
+   "different": 47,
+   "uses": 1136
+  },
+  "object": {
+   "different": 13,
+   "uses": 8907
+  },
+  "operator": {
+   "different": 37,
+   "uses": 105234
+  },
+  "property": {
+   "different": 173,
+   "uses": 11270
+  }
+ }
+}

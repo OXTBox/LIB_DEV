@@ -1,0 +1,721 @@
+xTalk name	raylib name	group	kind	uses	scripts	scripts outside the examples	in Python	library	what it does
+xt3d_DrawText	DrawText	text	raylib	733	208	8	raylib.DrawText	raylib	Draw text (using default font)
+xt3d_IsKeyPressed	IsKeyPressed	core	raylib	334	127	2	raylib.IsKeyPressed	raylib	Check if key has been pressed once
+xt3d_DrawRectangle	DrawRectangle	shapes	raylib	307	100	3	raylib.DrawRectangle	raylib	Draw a color-filled rectangle
+xt3d_MeasureText	MeasureText	text	raylib	274	38	2	raylib.MeasureText	raylib	Measure string width for default font
+xt3d_ClearBackground	ClearBackground	core	raylib	267	232	7	raylib.ClearBackground	raylib	Clear background (framebuffer) to color
+xt3d_CloseWindow	CloseWindow	core	raylib	236	233	5	raylib.CloseWindow	raylib	Close window and unload OpenGL context
+xt3d_IsWindowReady	IsWindowReady	core	raylib	236	232	5	plain Python	-	Check if window has been initialized successfully
+xt3d_InitWindow	InitWindow	core	raylib	230	230	2	raylib.InitWindow, raylib.IsWindowReady	raylib	Initialize window and OpenGL context
+xt3d_WindowShouldClose	WindowShouldClose	core	raylib	230	230	2	raylib.WindowShouldClose	raylib	Check if application should close (KEY_ESCAPE pressed or windows close icon clicked)
+xt3d_BeginDrawing	BeginDrawing	core	raylib	229	229	2	raylib.BeginDrawing	raylib	Begin canvas (framebuffer) drawing
+xt3d_EndDrawing	EndDrawing	core	raylib	229	229	2	raylib.EndDrawing	raylib	End canvas (framebuffer) drawing and swap buffers (double buffering)
+xt3d_ClearWindowState	ClearWindowState	core	raylib	215	212	1	raylib.ClearWindowState	raylib	Clear window configuration state flags
+xt3d_IsMouseButtonDown	IsMouseButtonDown	core	raylib	175	44	1	raylib.IsMouseButtonDown	raylib	Check if mouse button is being pressed
+xt3d_GetShaderLocation	GetShaderLocation	core	raylib	162	37	2	raylib.GetShaderLocation	raylib	Get shader uniform location
+xt3d_IsMouseButtonReleased	IsMouseButtonReleased	core	raylib	159	34	0	raylib.IsMouseButtonReleased	raylib	Check if mouse button has been released once
+xt3d_IsMouseButtonPressed	IsMouseButtonPressed	core	raylib	139	49	0	raylib.IsMouseButtonPressed	raylib	Check if mouse button has been pressed once
+xt3d_IsKeyDown	IsKeyDown	core	raylib	135	45	2	raylib.IsKeyDown	raylib	Check if key is being pressed
+xt3d_GetMouseY	GetMouseY	core	raylib	120	60	1	raylib.GetMouseY	raylib	Get mouse position Y
+xt3d_GetMouseX	GetMouseX	core	raylib	97	60	1	raylib.GetMouseX	raylib	Get mouse position X
+xt3d_UnloadTexture	UnloadTexture	textures	raylib	95	70	1	raylib.UnloadTexture	raylib	Unload texture from GPU memory (VRAM)
+xt3d_GetRandomValue	GetRandomValue	core	raylib	90	25	0	raylib.GetRandomValue	raylib	Get a random value between min and max (both included)
+xt3d_GetScreenHeight	GetScreenHeight	core	raylib	89	49	0	raylib.GetScreenHeight	raylib	Get current screen height
+xt3d_GetScreenWidth	GetScreenWidth	core	raylib	88	53	1	raylib.GetScreenWidth	raylib	Get current screen width
+xt3d_BeginMode3D	BeginMode3D	core	raylib	76	70	7	raylib.BeginMode3D	raylib	Begin 3D mode with custom camera (3D)
+xt3d_EndMode3D	EndMode3D	core	raylib	76	70	7	raylib.EndMode3D	raylib	End 3D mode and returns to default 2D orthographic mode
+xt3d_DrawCircle	DrawCircle	shapes	raylib	73	18	1	raylib.DrawCircle	raylib	Draw a color-filled circle
+xt3d_DrawFPS	DrawFPS	text	raylib	67	67	1	raylib.DrawFPS	raylib	Draw current FPS
+xt3d_GetMouseWheelMove	GetMouseWheelMove	core	raylib	66	41	0	raylib.GetMouseWheelMove	raylib	Get mouse wheel movement for X or Y, whichever is larger
+xt3d_UnloadModel	UnloadModel	models	raylib	66	41	4	raylib.UnloadModel	raylib	Unload model (including meshes) from memory (RAM and/or VRAM)
+xt3d_DrawCircleV	DrawCircleV	shapes	raylib	64	36	0	raylib.DrawCircleV	raylib	Draw a color-filled circle (Vector version)
+xt3d_UnloadShader	UnloadShader	core	raylib	62	46	2	raylib.UnloadShader	raylib	Unload shader from GPU memory (VRAM)
+xt3d_DrawRectangleLines	DrawRectangleLines	shapes	raylib	61	44	1	raylib.DrawRectangleLines	raylib	Draw rectangle outline
+xt3d_LoadShader	LoadShader	core	raylib	60	48	2	raylib.LoadShader	raylib	Load shader from files and bind default locations
+xt3d_BeginTextureMode	BeginTextureMode	core	raylib	59	35	6	raylib.BeginTextureMode	raylib	Begin drawing to render texture
+xt3d_EndTextureMode	EndTextureMode	core	raylib	59	35	6	raylib.EndTextureMode	raylib	End drawing to render texture
+xt3d_DrawGrid	DrawGrid	models	raylib	56	54	6	raylib.DrawGrid	raylib	Draw a grid (centered at (0, 0, 0))
+xt3d_UnloadRenderTexture	UnloadRenderTexture	textures	raylib	53	35	5	raylib.UnloadRenderTexture	raylib	Unload render texture from GPU memory (VRAM)
+xt3d_UnloadImage	UnloadImage	textures	raylib	52	35	1	raylib.UnloadImage	raylib	Unload image from CPU memory (RAM)
+xt3d_UpdateCamera	UpdateCamera	rcamera	raylib	51	50	0	plain Python	-	Update camera position for selected mode
+xt3d_LoadTexture	LoadTexture	textures	raylib	51	42	1	raylib.LoadTexture	raylib	Load texture from file into GPU memory (VRAM)
+xt3d_CheckCollisionPointRec	CheckCollisionPointRec	shapes	raylib	49	38	0	raylib.CheckCollisionPointRec	raylib	Check if point is inside rectangle
+xt3d_LoadRenderTexture	LoadRenderTexture	textures	raylib	49	32	6	raylib.LoadRenderTexture	raylib	Load texture for rendering (framebuffer)
+xt3d_DrawTexture	DrawTexture	textures	raylib	49	34	0	raylib.DrawTexture	raylib	Draw a Texture2D
+xt3d_DrawModel	DrawModel	models	raylib	47	34	1	raylib.DrawModel	raylib	Draw a model (with texture if set)
+xt3d_LoadModelFromMesh	LoadModelFromMesh	models	raylib	46	23	4	raylib.LoadModelFromMesh	raylib	Load model from generated mesh (default material)
+xt3d_LoadTextureFromImage	LoadTextureFromImage	textures	raylib	44	33	1	raylib.LoadTextureFromImage	raylib	Load texture from image data
+xt3d_BeginShaderMode	BeginShaderMode	core	raylib	43	33	2	raylib.BeginShaderMode	raylib	Begin custom shader drawing
+xt3d_EndShaderMode	EndShaderMode	core	raylib	43	33	2	raylib.EndShaderMode	raylib	End custom shader drawing (use default shader)
+xt3d_DrawRectangleRec	DrawRectangleRec	shapes	raylib	37	24	0	raylib.DrawRectangleRec	raylib	Draw a color-filled rectangle
+xt3d_DrawTexturePro	DrawTexturePro	textures	raylib	37	20	4	raylib.DrawTexturePro	raylib	Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation
+xt3d_GetFrameTime	GetFrameTime	core	raylib	36	28	1	raylib.GetFrameTime	raylib	Get time in seconds for last frame drawn (delta time)
+xt3d_SetConfigFlags	SetConfigFlags	core	raylib	35	35	1	raylib.SetConfigFlags	raylib	Set init configuration flags (view FLAGS)
+xt3d_DrawLineEx	DrawLineEx	shapes	raylib	34	14	1	raylib.DrawLineEx	raylib	Draw a line (using triangles/quads)
+xt3d_SetTextureFilter	SetTextureFilter	textures	raylib	33	18	4	raylib.SetTextureFilter	raylib	Set texture scaling filter mode
+xt3d_DrawCube	DrawCube	models	raylib	32	19	3	raylib.DrawCube	raylib	Draw cube
+xt3d_GetMousePosition	GetMousePosition	core	raylib	31	25	2	raylib.GetMousePosition	raylib	Get mouse position XY
+xt3d_DrawRectangleLinesEx	DrawRectangleLinesEx	shapes	raylib	30	22	1	raylib.DrawRectangleLinesEx	raylib	Draw rectangle outline with line thickness
+xt3d_GetCharPressed	GetCharPressed	core	raylib	28	27	0	raylib.GetCharPressed	raylib	Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty
+xt3d_LoadModel	LoadModel	models	raylib	28	23	3	raylib.LoadModel	raylib	Load model from files (meshes and materials)
+xt3d_DrawTextureRec	DrawTextureRec	textures	raylib	26	20	1	raylib.DrawTextureRec	raylib	Draw a part of a texture defined by a rectangle
+xt3d_DrawCubeWires	DrawCubeWires	models	raylib	26	15	1	raylib.DrawCubeWires	raylib	Draw cube wires
+xt3d_IsKeyPressedRepeat	IsKeyPressedRepeat	core	raylib	25	24	0	raylib.IsKeyPressedRepeat	raylib	Check if key has been pressed again
+xt3d_DrawLine	DrawLine	shapes	raylib	24	19	0	raylib.DrawLine	raylib	Draw a line
+xt3d_GetTime	GetTime	core	raylib	22	15	0	raylib.GetTime	raylib	Get elapsed time in seconds since InitWindow()
+xt3d_UnloadFont	UnloadFont	text	raylib	21	12	1	raylib.UnloadFont	raylib	Unload font from GPU memory (VRAM)
+xt3d_DrawTextEx	DrawTextEx	text	raylib	20	14	1	raylib.DrawTextEx	raylib	Draw text using font and additional parameters
+xt3d_LoadImage	LoadImage	textures	raylib	19	16	0	raylib.LoadImage	raylib	Load image from file into CPU memory (RAM)
+xt3d_DisableCursor	DisableCursor	core	raylib	18	18	0	raylib.DisableCursor	raylib	Disable cursor (lock cursor)
+xt3d_DrawTriangle	DrawTriangle	shapes	raylib	18	11	0	raylib.DrawTriangle	raylib	Draw a color-filled triangle, counter-clockwise vertex order
+xt3d_EnableCursor	EnableCursor	core	raylib	17	15	0	raylib.EnableCursor	raylib	Enable cursor (unlock cursor)
+xt3d_GenMeshCube	GenMeshCube	models	raylib	17	17	2	raylib.GenMeshCube	raylib	Generate cuboid mesh
+xt3d_rlVertex2f	rlVertex2f	rlgl	raylib	17	4	0	raylib.rlVertex2f	raylib	Define one vertex (position) - 2 float
+xt3d_rlColor4ub	rlColor4ub	rlgl	raylib	17	11	0	raylib.rlColor4ub	raylib	Define one vertex (color) - 4 byte
+xt3d_DrawLineV	DrawLineV	shapes	raylib	16	8	0	raylib.DrawLineV	raylib	Draw a line (using gl lines)
+xt3d_MeasureTextEx	MeasureTextEx	text	raylib	16	10	1	raylib.MeasureTextEx	raylib	Measure string size for Font
+xt3d_InitAudioDevice	InitAudioDevice	audio	raylib	15	15	1	raylib.InitAudioDevice	raylib	Initialize audio device and context
+xt3d_rlBegin	rlBegin	rlgl	raylib	15	11	0	raylib.rlBegin	raylib	Initialize drawing mode (how to organize vertex)
+xt3d_DrawRectanglePro	DrawRectanglePro	shapes	raylib	14	7	0	raylib.DrawRectanglePro	raylib	Draw a color-filled rectangle with pro parameters
+xt3d_ColorFromHSV	ColorFromHSV	textures	raylib	14	10	0	raylib.ColorFromHSV	raylib	Get a Color from HSV values, hue [0..360], saturation/value [0..1]
+xt3d_CloseAudioDevice	CloseAudioDevice	audio	raylib	14	14	0	raylib.CloseAudioDevice	raylib	Close the audio device and context
+xt3d_rlEnd	rlEnd	rlgl	raylib	14	11	0	raylib.rlEnd	raylib	Finish vertex providing
+xt3d_rlFramebufferAttach	rlFramebufferAttach	rlgl	raylib	14	6	0	raylib.rlFramebufferAttach	raylib	Attach texture/renderbuffer to a framebuffer
+xt3d_IsFileExtension	IsFileExtension	core	raylib	13	5	0	raylib.IsFileExtension	raylib	Check file extension (recommended include point: .png, .wav)
+xt3d_DrawLine3D	DrawLine3D	models	raylib	13	5	1	raylib.DrawLine3D	raylib	Draw a line in 3D world space
+xt3d_LoadFont	LoadFont	text	raylib	12	7	0	raylib.LoadFont	raylib	Load font from file into GPU memory (VRAM)
+xt3d_DrawSphereWires	DrawSphereWires	models	raylib	12	12	1	raylib.DrawSphereWires	raylib	Draw sphere wires
+xt3d_DrawModelEx	DrawModelEx	models	raylib	12	10	5	raylib.DrawModelEx	raylib	Draw a model with custom transform
+xt3d_UpdateModelAnimation	UpdateModelAnimation	models	raylib	12	11	3	raylib.UpdateModelAnimation	raylib	Update model animation pose (vertex buffers and bone matrices)
+xt3d_rlTexCoord2f	rlTexCoord2f	rlgl	raylib	12	4	0	raylib.rlTexCoord2f	raylib	Define one vertex (texture coordinate) - 2 float
+xt3d_SetTraceLogLevel	SetTraceLogLevel	core	raylib	11	3	3	plain Python	-	Set the current threshold (minimum) log level
+xt3d_GenImageColor	GenImageColor	textures	raylib	11	10	0	raylib.GenImageColor	raylib	Generate image: plain color
+xt3d_GetFontDefault	GetFontDefault	text	raylib	11	9	0	plain Python	-	Get the default Font
+xt3d_GetRenderWidth	GetRenderWidth	core	raylib	10	8	0	raylib.GetRenderWidth	raylib	Get current render width (it considers HiDPI)
+xt3d_BeginMode2D	BeginMode2D	core	raylib	10	9	0	raylib.BeginMode2D	raylib	Begin 2D mode with custom camera (2D)
+xt3d_EndMode2D	EndMode2D	core	raylib	10	9	0	raylib.EndMode2D	raylib	End 2D mode with custom camera
+xt3d_PlaySound	PlaySound	audio	raylib	10	8	1	raylib.PlaySound	raylib	Play a sound
+xt3d_rlEnableShader	rlEnableShader	rlgl	raylib	10	6	0	raylib.rlEnableShader	raylib	Enable shader program
+xt3d_rlSetTexture	rlSetTexture	rlgl	raylib	10	5	0	raylib.rlSetTexture	raylib	Set current texture for render batch and check buffers limits
+xt3d_IsWindowState	IsWindowState	core	raylib	9	1	0	raylib.IsWindowState	raylib	Check if one specific window flag is enabled
+xt3d_DrawCircleLinesV	DrawCircleLinesV	shapes	raylib	9	8	0	raylib.DrawCircleLinesV	raylib	Draw circle outline (Vector version)
+xt3d_DrawModelWiresEx	DrawModelWiresEx	models	raylib	9	4	4	raylib.DrawModelWiresEx	raylib	Draw a model wires with custom transform
+xt3d_UnloadSound	UnloadSound	audio	raylib	9	8	1	raylib.UnloadSound	raylib	Unload sound
+xt3d_GetRenderHeight	GetRenderHeight	core	raylib	8	6	0	raylib.GetRenderHeight	raylib	Get current render height (it considers HiDPI)
+xt3d_GetScreenToWorldRay	GetScreenToWorldRay	core	raylib	8	8	0	raylib.GetScreenToWorldRay	raylib	Get a ray trace from screen position (i.e mouse)
+xt3d_GetGamepadAxisMovement	GetGamepadAxisMovement	core	raylib	8	2	1	raylib.GetGamepadAxisMovement	raylib	Get movement value for a gamepad axis
+xt3d_DrawRectangleRounded	DrawRectangleRounded	shapes	raylib	8	4	0	raylib.DrawRectangleRounded	raylib	Draw rectangle with rounded edges
+xt3d_DrawRing	DrawRing	shapes	raylib	8	6	0	raylib.DrawRing	raylib	Draw ring
+xt3d_CheckCollisionPointCircle	CheckCollisionPointCircle	shapes	raylib	8	5	0	raylib.CheckCollisionPointCircle	raylib	Check if point is inside circle
+xt3d_DrawTextureEx	DrawTextureEx	textures	raylib	8	7	0	raylib.DrawTextureEx	raylib	Draw a Texture2D with rotation and scale
+xt3d_DrawCubeV	DrawCubeV	models	raylib	8	5	0	raylib.DrawCubeV	raylib	Draw cube (Vector version)
+xt3d_DrawSphere	DrawSphere	models	raylib	8	8	0	raylib.DrawSphere	raylib	Draw sphere
+xt3d_GetRayCollisionBox	GetRayCollisionBox	models	raylib	8	8	0	raylib.GetRayCollisionBox	raylib	Get collision info between ray and box
+xt3d_LoadSound	LoadSound	audio	raylib	8	7	1	raylib.LoadSound	raylib	Load sound from file
+xt3d_rlPushMatrix	rlPushMatrix	rlgl	raylib	8	5	0	raylib.rlPushMatrix	raylib	Push the current matrix to stack
+xt3d_rlPopMatrix	rlPopMatrix	rlgl	raylib	8	5	0	raylib.rlPopMatrix	raylib	Pop latest inserted matrix from stack
+xt3d_rlRotatef	rlRotatef	rlgl	raylib	8	3	0	raylib.rlRotatef	raylib	Multiply the current matrix by a rotation matrix
+xt3d_rlDisableShader	rlDisableShader	rlgl	raylib	8	4	0	raylib.rlDisableShader	raylib	Disable shader program
+xt3d_rlDrawRenderBatchActive	rlDrawRenderBatchActive	rlgl	raylib	8	4	0	raylib.rlDrawRenderBatchActive	raylib	Update and draw internal render batch
+xt3d_BeginBlendMode	BeginBlendMode	core	raylib	7	5	1	raylib.BeginBlendMode	raylib	Begin blending mode (alpha, additive, multiplied, subtract, custom)
+xt3d_GetMouseDelta	GetMouseDelta	core	raylib	7	6	0	plain Python	-	Get mouse delta between frames
+xt3d_DrawPoly	DrawPoly	shapes	raylib	7	5	0	raylib.DrawPoly	raylib	Draw a polygon of n sides
+xt3d_DrawCircleSectorLines	DrawCircleSectorLines	shapes	raylib	7	4	0	raylib.DrawCircleSectorLines	raylib	Draw circle sector outline
+xt3d_DrawCircleLines	DrawCircleLines	shapes	raylib	7	4	0	raylib.DrawCircleLines	raylib	Draw circle outline
+xt3d_ImageDrawCircle	ImageDrawCircle	textures	raylib	7	3	0	raylib.ImageDrawCircle	raylib	Draw a filled circle within an image
+xt3d_DrawCubeWiresV	DrawCubeWiresV	models	raylib	7	4	0	raylib.DrawCubeWiresV	raylib	Draw cube wires (Vector version)
+xt3d_PlayMusicStream	PlayMusicStream	audio	raylib	7	4	0	raylib.PlayMusicStream	raylib	Start music playing
+xt3d_rlActiveTextureSlot	rlActiveTextureSlot	rlgl	raylib	7	4	0	raylib.rlActiveTextureSlot	raylib	Select and active a texture slot
+xt3d_rlEnableFramebuffer	rlEnableFramebuffer	rlgl	raylib	7	6	0	raylib.rlEnableFramebuffer	raylib	Enable render texture (fbo)
+xt3d_rlDisableFramebuffer	rlDisableFramebuffer	rlgl	raylib	7	6	0	raylib.rlDisableFramebuffer	raylib	Disable render texture (fbo), return to default framebuffer
+xt3d_IsCursorHidden	IsCursorHidden	core	raylib	6	3	0	raylib.IsCursorHidden	raylib	Check if cursor is not visible
+xt3d_SetShaderValueTexture	SetShaderValueTexture	core	raylib	6	5	2	raylib.SetShaderValueTexture	raylib	Set shader uniform value and bind the texture (sampler2d)
+xt3d_IsFileDropped	IsFileDropped	core	raylib	6	6	0	raylib.IsFileDropped	raylib	Check if file has been dropped into window
+xt3d_ImageCrop	ImageCrop	textures	raylib	6	2	0	raylib.ImageCrop	raylib	Crop an image to a defined rectangle
+xt3d_GenTextureMipmaps	GenTextureMipmaps	textures	raylib	6	4	1	raylib.GenTextureMipmaps	raylib	Generate GPU mipmaps for a texture
+xt3d_DrawCylinderWires	DrawCylinderWires	models	raylib	6	2	0	raylib.DrawCylinderWires	raylib	Draw a cylinder/cone wires
+xt3d_GenMeshPlane	GenMeshPlane	models	raylib	6	6	0	raylib.GenMeshPlane	raylib	Generate plane mesh (with subdivisions)
+xt3d_StopMusicStream	StopMusicStream	audio	raylib	6	4	0	raylib.StopMusicStream	raylib	Stop music playing
+xt3d_rlMatrixMode	rlMatrixMode	rlgl	raylib	6	2	0	raylib.rlMatrixMode	raylib	Choose the current matrix to be transformed
+xt3d_rlEnableTexture	rlEnableTexture	rlgl	raylib	6	4	0	raylib.rlEnableTexture	raylib	Enable texture
+xt3d_rlEnableBackfaceCulling	rlEnableBackfaceCulling	rlgl	raylib	6	3	0	raylib.rlEnableBackfaceCulling	raylib	Enable backface culling
+xt3d_rlSetBlendMode	rlSetBlendMode	rlgl	raylib	6	1	0	raylib.rlSetBlendMode	raylib	Set blending mode
+xt3d_rlLoadTextureDepth	rlLoadTextureDepth	rlgl	raylib	6	6	0	raylib.rlLoadTextureDepth	raylib	Load depth texture/renderbuffer (to be attached to fbo)
+xt3d_rlLoadFramebuffer	rlLoadFramebuffer	rlgl	raylib	6	6	0	raylib.rlLoadFramebuffer	raylib	Load an empty framebuffer
+xt3d_rlFramebufferComplete	rlFramebufferComplete	rlgl	raylib	6	6	0	raylib.rlFramebufferComplete	raylib	Verify framebuffer is complete
+xt3d_GetCurrentMonitor	GetCurrentMonitor	core	raylib	5	3	0	raylib.GetCurrentMonitor	raylib	Get current monitor where window is placed
+xt3d_SetClipboardText	SetClipboardText	core	raylib	5	2	0	raylib.SetClipboardText	raylib	Set clipboard text content
+xt3d_EndBlendMode	EndBlendMode	core	raylib	5	4	1	raylib.EndBlendMode	raylib	End blending mode (reset to default: alpha blending)
+xt3d_DrawLineDashed	DrawLineDashed	shapes	raylib	5	2	0	raylib.DrawLineDashed	raylib	Draw a dashed line
+xt3d_DrawTriangleLines	DrawTriangleLines	shapes	raylib	5	4	0	raylib.DrawTriangleLines	raylib	Draw triangle outline, counter-clockwise vertex order
+xt3d_DrawRectangleV	DrawRectangleV	shapes	raylib	5	4	0	raylib.DrawRectangleV	raylib	Draw a color-filled rectangle (Vector version)
+xt3d_DrawPolyLinesEx	DrawPolyLinesEx	shapes	raylib	5	3	0	raylib.DrawPolyLinesEx	raylib	Draw a polygon outline of n sides with line thickness
+xt3d_DrawCircleSector	DrawCircleSector	shapes	raylib	5	4	0	raylib.DrawCircleSector	raylib	Draw a piece of a circle
+xt3d_DrawEllipse	DrawEllipse	shapes	raylib	5	2	0	raylib.DrawEllipse	raylib	Draw ellipse
+xt3d_GenImageChecked	GenImageChecked	textures	raylib	5	5	0	raylib.GenImageChecked	raylib	Generate image: checked
+xt3d_ImageCopy	ImageCopy	textures	raylib	5	2	0	raylib.ImageCopy	raylib	Create an image duplicate (useful for transformations)
+xt3d_ColorLerp	ColorLerp	textures	raylib	5	3	0	raylib.ColorLerp	raylib	Get color lerp interpolation between two colors, factor [0.0f..1.0f]
+xt3d_DrawSphereEx	DrawSphereEx	models	raylib	5	5	0	raylib.DrawSphereEx	raylib	Draw sphere with defined rings and slices
+xt3d_DrawPlane	DrawPlane	models	raylib	5	4	0	raylib.DrawPlane	raylib	Draw a plane XZ
+xt3d_GetMeshBoundingBox	GetMeshBoundingBox	models	raylib	5	5	0	raylib.GetMeshBoundingBox	raylib	Compute mesh bounding box limits
+xt3d_GenMeshTorus	GenMeshTorus	models	raylib	5	5	0	raylib.GenMeshTorus	raylib	Generate torus mesh
+xt3d_rlVertex3f	rlVertex3f	rlgl	raylib	5	2	0	raylib.rlVertex3f	raylib	Define one vertex (position) - 3 float
+xt3d_rlNormal3f	rlNormal3f	rlgl	raylib	5	4	0	raylib.rlNormal3f	raylib	Define one vertex (normal) - 3 float
+xt3d_GetWindowPosition	GetWindowPosition	core	raylib	4	3	0	raylib.GetWindowPosition	raylib	Get window position XY on monitor
+xt3d_GetClipboardText	GetClipboardText	core	raylib	4	1	0	raylib.GetClipboardText	raylib	Get clipboard text content
+xt3d_GetWorldToScreen2D	GetWorldToScreen2D	core	raylib	4	2	0	raylib.GetWorldToScreen2D	raylib	Get screen space position for a 2d camera world space position
+xt3d_GetFPS	GetFPS	core	raylib	4	3	0	raylib.GetFPS	raylib	Get current FPS
+xt3d_SetExitKey	SetExitKey	core	raylib	4	2	0	raylib.SetExitKey	raylib	Set a custom key to exit program (default is ESC)
+xt3d_DrawCircleLinesEx	DrawCircleLinesEx	shapes	raylib	4	4	0	raylib.DrawCircleLinesEx	raylib	Draw circle outline with line thickness
+xt3d_DrawTextureNPatch	DrawTextureNPatch	textures	raylib	4	1	0	raylib.DrawTextureNPatch	raylib	Draw a texture (or part of it) that stretches or shrinks nicely
+xt3d_GetGlyphIndex	GetGlyphIndex	text	raylib	4	4	0	raylib.GetGlyphIndex	raylib	Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found
+xt3d_DrawCylinder	DrawCylinder	models	raylib	4	2	0	raylib.DrawCylinder	raylib	Draw a cylinder/cone
+xt3d_GetModelBoundingBox	GetModelBoundingBox	models	raylib	4	4	3	raylib.GetModelBoundingBox	raylib	Compute model bounding box limits (considers all meshes)
+xt3d_DrawMesh	DrawMesh	models	raylib	4	3	0	raylib.DrawMesh	raylib	Draw a 3d mesh with material and transform
+xt3d_GenMeshSphere	GenMeshSphere	models	raylib	4	4	0	raylib.GenMeshSphere	raylib	Generate sphere mesh (standard sphere)
+xt3d_CheckCollisionSpheres	CheckCollisionSpheres	models	raylib	4	3	3	raylib.CheckCollisionSpheres	raylib	Check collision between two spheres
+xt3d_LoadMusicStream	LoadMusicStream	audio	raylib	4	4	0	raylib.LoadMusicStream	raylib	Load music stream from file
+xt3d_UnloadMusicStream	UnloadMusicStream	audio	raylib	4	4	0	raylib.UnloadMusicStream	raylib	Unload music stream
+xt3d_UpdateMusicStream	UpdateMusicStream	audio	raylib	4	4	0	raylib.UpdateMusicStream	raylib	Update buffers for music streaming
+xt3d_LoadAudioStream	LoadAudioStream	audio	raylib	4	4	0	raylib.LoadAudioStream	raylib	Load audio stream (to stream raw audio pcm data)
+xt3d_UnloadAudioStream	UnloadAudioStream	audio	raylib	4	4	0	raylib.UnloadAudioStream	raylib	Unload audio stream and free memory
+xt3d_PlayAudioStream	PlayAudioStream	audio	raylib	4	4	0	raylib.PlayAudioStream	raylib	Play audio stream
+xt3d_SetAudioStreamBufferSizeDefault	SetAudioStreamBufferSizeDefault	audio	raylib	4	4	0	raylib.SetAudioStreamBufferSizeDefault	raylib	Default size for new audio streams
+xt3d_rlLoadIdentity	rlLoadIdentity	rlgl	raylib	4	2	0	raylib.rlLoadIdentity	raylib	Reset current matrix to identity matrix
+xt3d_rlTranslatef	rlTranslatef	rlgl	raylib	4	3	0	raylib.rlTranslatef	raylib	Multiply the current matrix by a translation matrix
+xt3d_rlEnableDepthTest	rlEnableDepthTest	rlgl	raylib	4	4	0	raylib.rlEnableDepthTest	raylib	Enable depth test
+xt3d_rlDisableBackfaceCulling	rlDisableBackfaceCulling	rlgl	raylib	4	3	0	raylib.rlDisableBackfaceCulling	raylib	Disable backface culling
+xt3d_rlClearScreenBuffers	rlClearScreenBuffers	rlgl	raylib	4	3	0	raylib.rlClearScreenBuffers	raylib	Clear used screen buffers (color and depth)
+xt3d_SetWindowState	SetWindowState	core	raylib	3	1	0	raylib.SetWindowState	raylib	Set window configuration state using flags
+xt3d_GetMonitorCount	GetMonitorCount	core	raylib	3	3	0	raylib.GetMonitorCount	raylib	Get number of connected monitors
+xt3d_ShowCursor	ShowCursor	core	raylib	3	2	0	raylib.ShowCursor	raylib	Show cursor
+xt3d_GetScreenToWorld2D	GetScreenToWorld2D	core	raylib	3	2	0	raylib.GetScreenToWorld2D	raylib	Get world space position for a 2d camera screen space position
+xt3d_SetTargetFPS	SetTargetFPS	core	raylib	3	3	1	raylib.SetTargetFPS	raylib	Set target FPS (maximum)
+xt3d_IsKeyReleased	IsKeyReleased	core	raylib	3	3	0	raylib.IsKeyReleased	raylib	Check if key has been released once
+xt3d_IsGamepadAvailable	IsGamepadAvailable	core	raylib	3	2	1	raylib.IsGamepadAvailable	raylib	Check if gamepad is available
+xt3d_IsGamepadButtonDown	IsGamepadButtonDown	core	raylib	3	3	1	raylib.IsGamepadButtonDown	raylib	Check if gamepad button is being pressed
+xt3d_GetGamepadAxisCount	GetGamepadAxisCount	core	raylib	3	1	0	raylib.GetGamepadAxisCount	raylib	Get axis count for a gamepad
+xt3d_SetMouseCursor	SetMouseCursor	core	raylib	3	1	0	raylib.SetMouseCursor	raylib	Set mouse cursor
+xt3d_GetTouchPosition	GetTouchPosition	core	raylib	3	3	0	raylib.GetTouchPosition	raylib	Get touch position XY for a touch point index (relative to screen size)
+xt3d_GetTouchPointCount	GetTouchPointCount	core	raylib	3	3	0	raylib.GetTouchPointCount	raylib	Get number of touch points
+xt3d_DrawRectangleRoundedLinesEx	DrawRectangleRoundedLinesEx	shapes	raylib	3	3	0	raylib.DrawRectangleRoundedLinesEx	raylib	Draw rectangle lines with rounded edges outline and line thickness
+xt3d_DrawCircleGradient	DrawCircleGradient	shapes	raylib	3	3	0	raylib.DrawCircleGradient	raylib	Draw a gradient-filled circle
+xt3d_DrawEllipseLines	DrawEllipseLines	shapes	raylib	3	2	0	raylib.DrawEllipseLines	raylib	Draw ellipse outline
+xt3d_CheckCollisionRecs	CheckCollisionRecs	shapes	raylib	3	2	0	raylib.CheckCollisionRecs	raylib	Check collision between two rectangles
+xt3d_GenImageGradientLinear	GenImageGradientLinear	textures	raylib	3	1	0	raylib.GenImageGradientLinear	raylib	Generate image: linear gradient, direction in degrees [0..360], 0=Vertical gradient
+xt3d_GetImageColor	GetImageColor	textures	raylib	3	2	0	raylib.GetImageColor	raylib	Get image pixel color at (x, y) position
+xt3d_ImageDrawPixel	ImageDrawPixel	textures	raylib	3	2	0	raylib.ImageDrawPixel	raylib	Draw pixel within an image
+xt3d_SetTextureWrap	SetTextureWrap	textures	raylib	3	3	0	raylib.SetTextureWrap	raylib	Set texture wrapping mode
+xt3d_ColorToInt	ColorToInt	textures	raylib	3	3	3	raylib.ColorToInt	raylib	Get hexadecimal value for a Color (0xRRGGBBAA)
+xt3d_DrawTextCodepoint	DrawTextCodepoint	text	raylib	3	3	0	raylib.DrawTextCodepoint	raylib	Draw one character (codepoint)
+xt3d_LoadMaterialDefault	LoadMaterialDefault	models	raylib	3	2	0	raylib.LoadMaterialDefault	raylib	Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)
+xt3d_SetSoundVolume	SetSoundVolume	audio	raylib	3	2	1	raylib.SetSoundVolume	raylib	Set volume for a sound (1.0 is max level)
+xt3d_PauseMusicStream	PauseMusicStream	audio	raylib	3	3	0	raylib.PauseMusicStream	raylib	Pause music playing
+xt3d_ResumeMusicStream	ResumeMusicStream	audio	raylib	3	3	0	raylib.ResumeMusicStream	raylib	Resume playing paused music
+xt3d_SetMusicVolume	SetMusicVolume	audio	raylib	3	1	0	raylib.SetMusicVolume	raylib	Set volume for music (1.0 is max level)
+xt3d_SetMusicPan	SetMusicPan	audio	raylib	3	1	0	raylib.SetMusicPan	raylib	Set pan for music (-1.0 left, 0.0 center, 1.0 right)
+xt3d_GetMusicTimeLength	GetMusicTimeLength	audio	raylib	3	3	0	raylib.GetMusicTimeLength	raylib	Get music time length (in seconds)
+xt3d_GetMusicTimePlayed	GetMusicTimePlayed	audio	raylib	3	3	0	raylib.GetMusicTimePlayed	raylib	Get current music time played (in seconds)
+xt3d_IsAudioStreamProcessed	IsAudioStreamProcessed	audio	raylib	3	3	0	raylib.IsAudioStreamProcessed	raylib	Check if any audio stream buffers requires refill
+xt3d_SetAudioStreamPan	SetAudioStreamPan	audio	raylib	3	1	0	raylib.SetAudioStreamPan	raylib	Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right)
+xt3d_rlScalef	rlScalef	rlgl	raylib	3	1	0	raylib.rlScalef	raylib	Multiply the current matrix by a scaling matrix
+xt3d_rlViewport	rlViewport	rlgl	raylib	3	2	0	raylib.rlViewport	raylib	Set the viewport area
+xt3d_rlEnableVertexArray	rlEnableVertexArray	rlgl	raylib	3	2	0	raylib.rlEnableVertexArray	raylib	Enable vertex array (VAO, if supported)
+xt3d_rlDisableVertexArray	rlDisableVertexArray	rlgl	raylib	3	2	0	raylib.rlDisableVertexArray	raylib	Disable vertex array (VAO, if supported)
+xt3d_rlSetBlendFactors	rlSetBlendFactors	rlgl	raylib	3	1	0	raylib.rlSetBlendFactors	raylib	Set blending mode factor and equation (using OpenGL factors)
+xt3d_rlCheckRenderBatchLimit	rlCheckRenderBatchLimit	rlgl	raylib	3	2	0	raylib.rlCheckRenderBatchLimit	raylib	Check internal buffer overflow for a given number of vertex
+xt3d_rlUnloadTexture	rlUnloadTexture	rlgl	raylib	3	1	0	raylib.rlUnloadTexture	raylib	Unload texture from GPU memory
+xt3d_rlGetLocationUniform	rlGetLocationUniform	rlgl	raylib	3	1	0	raylib.rlGetLocationUniform	raylib	Get shader location uniform, requires shader program id
+xt3d_rlSetUniformMatrix	rlSetUniformMatrix	rlgl	raylib	3	2	0	raylib.rlSetUniformMatrix	raylib	Set shader value matrix
+xt3d_IsWindowResized	IsWindowResized	core	raylib	2	2	0	raylib.IsWindowResized	raylib	Check if window has been resized last frame
+xt3d_ToggleFullscreen	ToggleFullscreen	core	raylib	2	2	0	raylib.ToggleFullscreen	raylib	Toggle window state: fullscreen/windowed, resizes monitor to match window resolution
+xt3d_ToggleBorderlessWindowed	ToggleBorderlessWindowed	core	raylib	2	2	0	raylib.ToggleBorderlessWindowed	raylib	Toggle window state: borderless windowed, resizes window to match monitor resolution
+xt3d_RestoreWindow	RestoreWindow	core	raylib	2	1	0	raylib.RestoreWindow	raylib	Restore window from being minimized/maximized
+xt3d_SetWindowMonitor	SetWindowMonitor	core	raylib	2	2	0	raylib.SetWindowMonitor	raylib	Set monitor for the current window
+xt3d_SetWindowMinSize	SetWindowMinSize	core	raylib	2	2	0	raylib.SetWindowMinSize	raylib	Set window minimum dimensions (for FLAG_WINDOW_RESIZABLE)
+xt3d_GetMonitorWidth	GetMonitorWidth	core	raylib	2	2	0	raylib.GetMonitorWidth	raylib	Get specified monitor width (current video mode used by monitor)
+xt3d_GetMonitorHeight	GetMonitorHeight	core	raylib	2	2	0	raylib.GetMonitorHeight	raylib	Get specified monitor height (current video mode used by monitor)
+xt3d_GetWindowScaleDPI	GetWindowScaleDPI	core	raylib	2	2	0	raylib.GetWindowScaleDPI	raylib	Get window scale DPI factor
+xt3d_HideCursor	HideCursor	core	raylib	2	2	0	raylib.HideCursor	raylib	Hide cursor
+xt3d_BeginScissorMode	BeginScissorMode	core	raylib	2	2	0	raylib.BeginScissorMode	raylib	Begin scissor mode (define screen area for following drawing)
+xt3d_EndScissorMode	EndScissorMode	core	raylib	2	2	0	raylib.EndScissorMode	raylib	End scissor mode
+xt3d_GetFileName	GetFileName	core	raylib	2	1	0	raylib.GetFileName	raylib	Get pointer to filename for a path string
+xt3d_GetGamepadName	GetGamepadName	core	raylib	2	2	1	raylib.GetGamepadName	raylib	Get gamepad internal name id
+xt3d_IsGestureDetected	IsGestureDetected	rgestures	raylib	2	2	0	raylib.IsGestureDetected	raylib	Check if gesture has been detected
+xt3d_GetGestureDetected	GetGestureDetected	rgestures	raylib	2	2	0	raylib.GetGestureDetected	raylib	Get latest detected gesture
+xt3d_UpdateCameraPro	UpdateCameraPro	rcamera	raylib	2	2	0	raylib.UpdateCameraPro	raylib	Update camera movement/rotation
+xt3d_DrawLineBezier	DrawLineBezier	shapes	raylib	2	2	0	raylib.DrawLineBezier	raylib	Draw line segment cubic-bezier in-out interpolation
+xt3d_DrawTriangleLinesEx	DrawTriangleLinesEx	shapes	raylib	2	2	0	raylib.DrawTriangleLinesEx	raylib	Draw triangle outline with line thickness, counter-clockwise vertex order
+xt3d_DrawRectangleGradientH	DrawRectangleGradientH	shapes	raylib	2	2	0	raylib.DrawRectangleGradientH	raylib	Draw a horizontal-gradient-filled rectangle
+xt3d_DrawPolyLines	DrawPolyLines	shapes	raylib	2	2	0	raylib.DrawPolyLines	raylib	Draw a polygon outline of n sides
+xt3d_DrawRingLines	DrawRingLines	shapes	raylib	2	2	0	raylib.DrawRingLines	raylib	Draw ring outline
+xt3d_CheckCollisionPointTriangle	CheckCollisionPointTriangle	shapes	raylib	2	1	0	raylib.CheckCollisionPointTriangle	raylib	Check if point is inside a triangle
+xt3d_GetCollisionRec	GetCollisionRec	shapes	raylib	2	2	0	raylib.GetCollisionRec	raylib	Get collision rectangle for two rectangles collision
+xt3d_LoadImageFromTexture	LoadImageFromTexture	textures	raylib	2	2	0	raylib.LoadImageFromTexture	raylib	Load image from GPU texture data
+xt3d_GenImagePerlinNoise	GenImagePerlinNoise	textures	raylib	2	2	0	raylib.GenImagePerlinNoise	raylib	Generate image: perlin noise
+xt3d_ImageFromChannel	ImageFromChannel	textures	raylib	2	1	0	raylib.ImageFromChannel	raylib	Create an image from a selected channel of another image (GRAYSCALE)
+xt3d_ImageAlphaMask	ImageAlphaMask	textures	raylib	2	1	0	raylib.ImageAlphaMask	raylib	Apply alpha mask to image
+xt3d_ImageFlipHorizontal	ImageFlipHorizontal	textures	raylib	2	2	0	raylib.ImageFlipHorizontal	raylib	Flip image horizontally
+xt3d_ImageClearBackground	ImageClearBackground	textures	raylib	2	1	0	raylib.ImageClearBackground	raylib	Clear image background with provided color
+xt3d_ImageDrawTextEx	ImageDrawTextEx	textures	raylib	2	2	0	raylib.ImageDrawTextEx	raylib	Draw text (custom sprite font) within an image (destination)
+xt3d_DrawTextureV	DrawTextureV	textures	raylib	2	2	0	raylib.DrawTextureV	raylib	Draw a Texture2D with position defined as Vector2
+xt3d_Fade	Fade	textures	raylib	2	2	0	raylib.Fade	raylib	Get color with alpha applied, alpha goes from 0.0f to 1.0f
+xt3d_SetTextLineSpacing	SetTextLineSpacing	text	raylib	2	2	0	raylib.SetTextLineSpacing	raylib	Set vertical line spacing when drawing with line-breaks
+xt3d_DrawRay	DrawRay	models	raylib	2	2	0	raylib.DrawRay	raylib	Draw a ray line
+xt3d_DrawBoundingBox	DrawBoundingBox	models	raylib	2	2	0	raylib.DrawBoundingBox	raylib	Draw bounding box (wires)
+xt3d_DrawBillboardPro	DrawBillboardPro	models	raylib	2	2	0	raylib.DrawBillboardPro	raylib	Draw a billboard texture defined by source rectangle with scaling and rotation
+xt3d_UnloadMesh	UnloadMesh	models	raylib	2	2	0	raylib.UnloadMesh	raylib	Unload mesh data from CPU and GPU
+xt3d_GenMeshCylinder	GenMeshCylinder	models	raylib	2	2	0	raylib.GenMeshCylinder	raylib	Generate cylinder mesh
+xt3d_GenMeshCubicmap	GenMeshCubicmap	models	raylib	2	2	0	raylib.GenMeshCubicmap	raylib	Generate cubes-based map mesh from image data
+xt3d_UnloadMaterial	UnloadMaterial	models	raylib	2	1	0	raylib.UnloadMaterial	raylib	Unload material from GPU memory (VRAM)
+xt3d_SetMaterialTexture	SetMaterialTexture	models	raylib	2	1	0	raylib.SetMaterialTexture	raylib	Set texture for a material map type (MATERIAL_MAP_DIFFUSE, MATERIAL_MAP_SPECULAR...)
+xt3d_UpdateModelAnimationEx	UpdateModelAnimationEx	models	raylib	2	1	0	raylib.UpdateModelAnimationEx	raylib	Update model animation pose, blending two animations
+xt3d_LoadSoundAlias	LoadSoundAlias	audio	raylib	2	2	1	raylib.LoadSoundAlias	raylib	Load sound alias, new sound that shares the same sample data as the source sound, does not own the sound data
+xt3d_UnloadWave	UnloadWave	audio	raylib	2	2	0	raylib.UnloadWave	raylib	Unload wave data
+xt3d_UnloadSoundAlias	UnloadSoundAlias	audio	raylib	2	2	1	raylib.UnloadSoundAlias	raylib	Unload sound alias (does not deallocate sample data)
+xt3d_StopSound	StopSound	audio	raylib	2	1	1	raylib.StopSound	raylib	Stop playing a sound
+xt3d_SetSoundPan	SetSoundPan	audio	raylib	2	2	1	raylib.SetSoundPan	raylib	Set pan for a sound (-1.0 left, 0.0 center, 1.0 right)
+xt3d_rlColor3f	rlColor3f	rlgl	raylib	2	1	0	raylib.rlColor3f	raylib	Define one vertex (color) - 3 float
+xt3d_rlEnableVertexAttribute	rlEnableVertexAttribute	rlgl	raylib	2	2	0	raylib.rlEnableVertexAttribute	raylib	Enable vertex attribute index
+xt3d_rlDisableTexture	rlDisableTexture	rlgl	raylib	2	2	0	raylib.rlDisableTexture	raylib	Disable texture
+xt3d_rlBindFramebuffer	rlBindFramebuffer	rlgl	raylib	2	1	0	raylib.rlBindFramebuffer	raylib	Bind framebuffer (FBO)
+xt3d_rlEnableColorBlend	rlEnableColorBlend	rlgl	raylib	2	1	0	raylib.rlEnableColorBlend	raylib	Enable color blending
+xt3d_rlDisableColorBlend	rlDisableColorBlend	rlgl	raylib	2	1	0	raylib.rlDisableColorBlend	raylib	Disable color blending
+xt3d_rlClearColor	rlClearColor	rlgl	raylib	2	2	0	raylib.rlClearColor	raylib	Clear color buffer with color
+xt3d_rlSetVertexAttribute	rlSetVertexAttribute	rlgl	raylib	2	2	0	raylib.rlSetVertexAttribute	raylib	Set vertex attribute data configuration
+xt3d_rlUnloadFramebuffer	rlUnloadFramebuffer	rlgl	raylib	2	2	0	raylib.rlUnloadFramebuffer	raylib	Delete framebuffer from GPU
+xt3d_rlGetMatrixModelview	rlGetMatrixModelview	rlgl	raylib	2	2	0	raylib.rlGetMatrixModelview	raylib	Get internal modelview matrix
+xt3d_rlGetMatrixProjection	rlGetMatrixProjection	rlgl	raylib	2	2	0	raylib.rlGetMatrixProjection	raylib	Get internal projection matrix
+xt3d_rlSetMatrixProjection	rlSetMatrixProjection	rlgl	raylib	2	2	0	raylib.rlSetMatrixProjection	raylib	Set a custom projection matrix (replaces internal projection matrix)
+xt3d_MaximizeWindow	MaximizeWindow	core	raylib	1	1	0	raylib.MaximizeWindow	raylib	Set window state: maximized, if resizable
+xt3d_MinimizeWindow	MinimizeWindow	core	raylib	1	1	0	raylib.MinimizeWindow	raylib	Set window state: minimized, if resizable
+xt3d_GetMonitorPosition	GetMonitorPosition	core	raylib	1	1	0	raylib.GetMonitorPosition	raylib	Get specified monitor position
+xt3d_GetMonitorPhysicalWidth	GetMonitorPhysicalWidth	core	raylib	1	1	0	raylib.GetMonitorPhysicalWidth	raylib	Get specified monitor physical width in millimetres
+xt3d_GetMonitorPhysicalHeight	GetMonitorPhysicalHeight	core	raylib	1	1	0	raylib.GetMonitorPhysicalHeight	raylib	Get specified monitor physical height in millimetres
+xt3d_GetMonitorRefreshRate	GetMonitorRefreshRate	core	raylib	1	1	0	raylib.GetMonitorRefreshRate	raylib	Get specified monitor refresh rate
+xt3d_GetMonitorName	GetMonitorName	core	raylib	1	1	0	raylib.GetMonitorName	raylib	Get the human-readable, UTF-8 encoded name of the specified monitor
+xt3d_GetClipboardImage	GetClipboardImage	core	raylib	1	1	0	raylib.GetClipboardImage	raylib	Get clipboard image content
+xt3d_EndVrStereoMode	EndVrStereoMode	core	raylib	1	1	0	raylib.EndVrStereoMode	raylib	End stereo rendering (requires VR simulator)
+xt3d_IsShaderValid	IsShaderValid	core	raylib	1	1	0	raylib.IsShaderValid	raylib	Check if shader is valid (loaded on GPU)
+xt3d_GetShaderLocationAttrib	GetShaderLocationAttrib	core	raylib	1	1	0	raylib.GetShaderLocationAttrib	raylib	Get shader attribute location
+xt3d_SetShaderValueMatrix	SetShaderValueMatrix	core	raylib	1	1	0	raylib.SetShaderValueMatrix	raylib	Set shader uniform value (matrix 4x4)
+xt3d_GetWorldToScreen	GetWorldToScreen	core	raylib	1	1	0	raylib.GetWorldToScreen	raylib	Get screen space position for a 3d world space position
+xt3d_GetWorldToScreenEx	GetWorldToScreenEx	core	raylib	1	1	1	raylib.GetWorldToScreenEx	raylib	Get sized screen space position for a 3d world space position
+xt3d_SwapScreenBuffer	SwapScreenBuffer	core	raylib	1	1	0	raylib.SwapScreenBuffer	raylib	Swap back buffer with front buffer (screen drawing)
+xt3d_PollInputEvents	PollInputEvents	core	raylib	1	1	0	raylib.PollInputEvents	raylib	Register all input events
+xt3d_TakeScreenshot	TakeScreenshot	core	raylib	1	1	0	raylib.TakeScreenshot	raylib	Takes a screenshot of current screen (filename extension defines format)
+xt3d_DirectoryExists	DirectoryExists	core	raylib	1	1	0	raylib.DirectoryExists	raylib	Check if directory path exists
+xt3d_GetPrevDirectoryPath	GetPrevDirectoryPath	core	raylib	1	1	0	raylib.GetPrevDirectoryPath	raylib	Get previous directory path for a provided path (uses static string)
+xt3d_GetWorkingDirectory	GetWorkingDirectory	core	raylib	1	1	0	raylib.GetWorkingDirectory	raylib	Get current working directory (uses static string)
+xt3d_SetAutomationEventBaseFrame	SetAutomationEventBaseFrame	core	raylib	1	1	0	raylib.SetAutomationEventBaseFrame	raylib	Set automation event internal base frame to start recording
+xt3d_GetKeyPressed	GetKeyPressed	core	raylib	1	1	0	raylib.GetKeyPressed	raylib	Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty
+xt3d_IsGamepadButtonPressed	IsGamepadButtonPressed	core	raylib	1	1	0	raylib.IsGamepadButtonPressed	raylib	Check if gamepad button has been pressed once
+xt3d_IsGamepadButtonReleased	IsGamepadButtonReleased	core	raylib	1	1	0	raylib.IsGamepadButtonReleased	raylib	Check if gamepad button has been released once
+xt3d_GetGamepadButtonPressed	GetGamepadButtonPressed	core	raylib	1	1	0	raylib.GetGamepadButtonPressed	raylib	Get the last gamepad button pressed
+xt3d_SetGamepadVibration	SetGamepadVibration	core	raylib	1	1	0	raylib.SetGamepadVibration	raylib	Set gamepad vibration for both motors (duration in seconds)
+xt3d_SetMousePosition	SetMousePosition	core	raylib	1	1	0	raylib.SetMousePosition	raylib	Set mouse position XY
+xt3d_GetMouseWheelMoveV	GetMouseWheelMoveV	core	raylib	1	1	0	raylib.GetMouseWheelMoveV	raylib	Get mouse wheel movement for both X and Y
+xt3d_GetTouchX	GetTouchX	core	raylib	1	1	0	raylib.GetTouchX	raylib	Get touch position X for touch point 0 (relative to screen size)
+xt3d_GetTouchY	GetTouchY	core	raylib	1	1	0	raylib.GetTouchY	raylib	Get touch position Y for touch point 0 (relative to screen size)
+xt3d_GetGestureDragAngle	GetGestureDragAngle	rgestures	raylib	1	1	0	raylib.GetGestureDragAngle	raylib	Get gesture drag angle
+xt3d_GetGesturePinchAngle	GetGesturePinchAngle	rgestures	raylib	1	1	0	raylib.GetGesturePinchAngle	raylib	Get gesture pinch angle
+xt3d_DrawRectangleGradientEx	DrawRectangleGradientEx	shapes	raylib	1	1	0	raylib.DrawRectangleGradientEx	raylib	Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order
+xt3d_DrawRectangleRoundedLines	DrawRectangleRoundedLines	shapes	raylib	1	1	0	raylib.DrawRectangleRoundedLines	raylib	Draw rectangle lines with rounded edges
+xt3d_DrawCircleSectorLinesEx	DrawCircleSectorLinesEx	shapes	raylib	1	1	0	raylib.DrawCircleSectorLinesEx	raylib	Draw circle sector outline with thickness
+xt3d_DrawEllipseV	DrawEllipseV	shapes	raylib	1	1	0	raylib.DrawEllipseV	raylib	Draw ellipse (Vector version)
+xt3d_DrawEllipseLinesV	DrawEllipseLinesV	shapes	raylib	1	1	0	raylib.DrawEllipseLinesV	raylib	Draw ellipse outline (Vector version)
+xt3d_DrawEllipseLinesEx	DrawEllipseLinesEx	shapes	raylib	1	1	0	raylib.DrawEllipseLinesEx	raylib	Draw ellipse outline with line thickness
+xt3d_DrawRingLinesEx	DrawRingLinesEx	shapes	raylib	1	1	0	raylib.DrawRingLinesEx	raylib	Draw ring outline with line thickness
+xt3d_DrawSplineSegmentBezierCubic	DrawSplineSegmentBezierCubic	shapes	raylib	1	1	0	raylib.DrawSplineSegmentBezierCubic	raylib	Draw spline segment: Cubic Bezier, 2 points, 2 control points
+xt3d_CheckCollisionCircleRec	CheckCollisionCircleRec	shapes	raylib	1	1	0	raylib.CheckCollisionCircleRec	raylib	Check collision between circle and rectangle
+xt3d_LoadImageRaw	LoadImageRaw	textures	raylib	1	1	0	raylib.LoadImageRaw	raylib	Load image from RAW file data
+xt3d_IsImageValid	IsImageValid	textures	raylib	1	1	0	raylib.IsImageValid	raylib	Check if an image is valid (data and parameters)
+xt3d_GenImageGradientRadial	GenImageGradientRadial	textures	raylib	1	1	0	raylib.GenImageGradientRadial	raylib	Generate image: radial gradient
+xt3d_GenImageGradientSquare	GenImageGradientSquare	textures	raylib	1	1	0	raylib.GenImageGradientSquare	raylib	Generate image: square gradient
+xt3d_GenImageWhiteNoise	GenImageWhiteNoise	textures	raylib	1	1	0	raylib.GenImageWhiteNoise	raylib	Generate image: white noise
+xt3d_GenImageCellular	GenImageCellular	textures	raylib	1	1	0	raylib.GenImageCellular	raylib	Generate image: cellular algorithm, bigger tileSize means bigger cells
+xt3d_ImageFromImage	ImageFromImage	textures	raylib	1	1	0	raylib.ImageFromImage	raylib	Create an image from another image piece
+xt3d_ImageFormat	ImageFormat	textures	raylib	1	1	0	raylib.ImageFormat	raylib	Convert image data to desired format
+xt3d_ImageBlurGaussian	ImageBlurGaussian	textures	raylib	1	1	0	raylib.ImageBlurGaussian	raylib	Apply Gaussian blur using a box blur approximation
+xt3d_ImageResize	ImageResize	textures	raylib	1	1	0	raylib.ImageResize	raylib	Resize image (Bicubic scaling algorithm)
+xt3d_ImageResizeNN	ImageResizeNN	textures	raylib	1	1	0	raylib.ImageResizeNN	raylib	Resize image (Nearest-Neighbor scaling algorithm)
+xt3d_ImageFlipVertical	ImageFlipVertical	textures	raylib	1	1	0	raylib.ImageFlipVertical	raylib	Flip image vertically
+xt3d_ImageRotate	ImageRotate	textures	raylib	1	1	0	raylib.ImageRotate	raylib	Rotate image by input angle in degrees (-359 to 359)
+xt3d_ImageColorTint	ImageColorTint	textures	raylib	1	1	0	raylib.ImageColorTint	raylib	Modify image color: tint
+xt3d_ImageColorInvert	ImageColorInvert	textures	raylib	1	1	0	raylib.ImageColorInvert	raylib	Modify image color: invert
+xt3d_ImageColorGrayscale	ImageColorGrayscale	textures	raylib	1	1	0	raylib.ImageColorGrayscale	raylib	Modify image color: grayscale
+xt3d_ImageColorContrast	ImageColorContrast	textures	raylib	1	1	0	raylib.ImageColorContrast	raylib	Modify image color: contrast (-100 to 100)
+xt3d_ImageColorBrightness	ImageColorBrightness	textures	raylib	1	1	0	raylib.ImageColorBrightness	raylib	Modify image color: brightness (-255 to 255)
+xt3d_ImageDrawRectangle	ImageDrawRectangle	textures	raylib	1	1	0	raylib.ImageDrawRectangle	raylib	Draw rectangle within an image
+xt3d_ImageDrawCircleLines	ImageDrawCircleLines	textures	raylib	1	1	0	raylib.ImageDrawCircleLines	raylib	Draw circle outline within an image
+xt3d_ImageDrawImagePro	ImageDrawImagePro	textures	raylib	1	1	0	raylib.ImageDrawImagePro	raylib	Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image
+xt3d_LoadTextureCubemap	LoadTextureCubemap	textures	raylib	1	1	0	raylib.LoadTextureCubemap	raylib	Load cubemap from image, multiple image cubemap layouts supported
+xt3d_IsTextureValid	IsTextureValid	textures	raylib	1	1	0	raylib.IsTextureValid	raylib	Check if texture is valid (loaded in GPU)
+xt3d_ColorNormalize	ColorNormalize	textures	raylib	1	1	0	raylib.ColorNormalize	raylib	Get Color normalized as float [0..1]
+xt3d_ColorAlpha	ColorAlpha	textures	raylib	1	1	0	raylib.ColorAlpha	raylib	Get color with alpha applied, alpha goes from 0.0f to 1.0f
+xt3d_GetCodepointCount	GetCodepointCount	text	raylib	1	1	0	raylib.GetCodepointCount	raylib	Get total number of codepoints in a UTF-8 encoded string
+xt3d_DrawPoint3D	DrawPoint3D	models	raylib	1	1	0	raylib.DrawPoint3D	raylib	Draw a point in 3D space, actually a small line
+xt3d_DrawCircle3D	DrawCircle3D	models	raylib	1	1	0	raylib.DrawCircle3D	raylib	Draw a circle in 3D world space
+xt3d_DrawCapsule	DrawCapsule	models	raylib	1	1	0	raylib.DrawCapsule	raylib	Draw a capsule with the center of its sphere caps at startPos and endPos
+xt3d_DrawCapsuleWires	DrawCapsuleWires	models	raylib	1	1	0	raylib.DrawCapsuleWires	raylib	Draw capsule wireframe with the center of its sphere caps at startPos and endPos
+xt3d_DrawBillboard	DrawBillboard	models	raylib	1	1	0	raylib.DrawBillboard	raylib	Draw a billboard texture
+xt3d_GenMeshPoly	GenMeshPoly	models	raylib	1	1	0	raylib.GenMeshPoly	raylib	Generate polygonal mesh
+xt3d_GenMeshHemiSphere	GenMeshHemiSphere	models	raylib	1	1	0	raylib.GenMeshHemiSphere	raylib	Generate half-sphere mesh (no bottom cap)
+xt3d_GenMeshKnot	GenMeshKnot	models	raylib	1	1	0	raylib.GenMeshKnot	raylib	Generate trefoil knot mesh
+xt3d_GenMeshHeightmap	GenMeshHeightmap	models	raylib	1	1	0	raylib.GenMeshHeightmap	raylib	Generate heightmap mesh from image data
+xt3d_CheckCollisionBoxes	CheckCollisionBoxes	models	raylib	1	1	0	raylib.CheckCollisionBoxes	raylib	Check collision between two bounding boxes
+xt3d_CheckCollisionBoxSphere	CheckCollisionBoxSphere	models	raylib	1	1	0	raylib.CheckCollisionBoxSphere	raylib	Check collision between box and sphere
+xt3d_GetRayCollisionSphere	GetRayCollisionSphere	models	raylib	1	1	0	raylib.GetRayCollisionSphere	raylib	Get collision info between ray and sphere
+xt3d_GetRayCollisionMesh	GetRayCollisionMesh	models	raylib	1	1	0	raylib.GetRayCollisionMesh	raylib	Get collision info between ray and mesh
+xt3d_GetRayCollisionTriangle	GetRayCollisionTriangle	models	raylib	1	1	0	raylib.GetRayCollisionTriangle	raylib	Get collision info between ray and triangle
+xt3d_GetRayCollisionQuad	GetRayCollisionQuad	models	raylib	1	1	0	raylib.GetRayCollisionQuad	raylib	Get collision info between ray and quad
+xt3d_IsAudioDeviceReady	IsAudioDeviceReady	audio	raylib	1	1	1	raylib.IsAudioDeviceReady	raylib	Check if audio device has been initialized successfully
+xt3d_LoadWave	LoadWave	audio	raylib	1	1	0	raylib.LoadWave	raylib	Load wave data from file
+xt3d_LoadSoundFromWave	LoadSoundFromWave	audio	raylib	1	1	0	raylib.LoadSoundFromWave	raylib	Load sound from wave data
+xt3d_IsSoundPlaying	IsSoundPlaying	audio	raylib	1	1	0	raylib.IsSoundPlaying	raylib	Check if sound is currently playing
+xt3d_SetSoundPitch	SetSoundPitch	audio	raylib	1	1	1	raylib.SetSoundPitch	raylib	Set pitch for a sound (1.0 is base level)
+xt3d_WaveFormat	WaveFormat	audio	raylib	1	1	0	raylib.WaveFormat	raylib	Convert wave data to desired format
+xt3d_SetMusicPitch	SetMusicPitch	audio	raylib	1	1	0	raylib.SetMusicPitch	raylib	Set pitch for music (1.0 is base level)
+xt3d_IsAudioStreamPlaying	IsAudioStreamPlaying	audio	raylib	1	1	0	raylib.IsAudioStreamPlaying	raylib	Check if audio stream is playing
+xt3d_rlOrtho	rlOrtho	rlgl	raylib	1	1	0	raylib.rlOrtho	raylib	
+xt3d_rlGetCullDistanceNear	rlGetCullDistanceNear	rlgl	raylib	1	1	0	raylib.rlGetCullDistanceNear	raylib	Get cull plane distance near
+xt3d_rlGetCullDistanceFar	rlGetCullDistanceFar	rlgl	raylib	1	1	0	raylib.rlGetCullDistanceFar	raylib	Get cull plane distance far
+xt3d_rlColor4f	rlColor4f	rlgl	raylib	1	1	0	raylib.rlColor4f	raylib	Define one vertex (color) - 4 float
+xt3d_rlActiveDrawBuffers	rlActiveDrawBuffers	rlgl	raylib	1	1	0	raylib.rlActiveDrawBuffers	raylib	Activate multiple draw color buffers
+xt3d_rlBlitFramebuffer	rlBlitFramebuffer	rlgl	raylib	1	1	0	raylib.rlBlitFramebuffer	raylib	Blit active framebuffer to main framebuffer
+xt3d_rlDisableDepthTest	rlDisableDepthTest	rlgl	raylib	1	1	0	raylib.rlDisableDepthTest	raylib	Disable depth test
+xt3d_rlEnableDepthMask	rlEnableDepthMask	rlgl	raylib	1	1	0	raylib.rlEnableDepthMask	raylib	Enable depth write
+xt3d_rlDisableDepthMask	rlDisableDepthMask	rlgl	raylib	1	1	0	raylib.rlDisableDepthMask	raylib	Disable depth write
+xt3d_rlEnablePointMode	rlEnablePointMode	rlgl	raylib	1	1	0	raylib.rlEnablePointMode	raylib	Enable point mode
+xt3d_rlDisablePointMode	rlDisablePointMode	rlgl	raylib	1	1	0	raylib.rlDisablePointMode	raylib	Disable point mode
+xt3d_rlSetBlendFactorsSeparate	rlSetBlendFactorsSeparate	rlgl	raylib	1	1	0	raylib.rlSetBlendFactorsSeparate	raylib	Set blending mode factors and equations separately (using OpenGL factors)
+xt3d_rlGetFramebufferWidth	rlGetFramebufferWidth	rlgl	raylib	1	1	0	raylib.rlGetFramebufferWidth	raylib	Get default framebuffer width
+xt3d_rlGetFramebufferHeight	rlGetFramebufferHeight	rlgl	raylib	1	1	0	raylib.rlGetFramebufferHeight	raylib	Get default framebuffer height
+xt3d_rlGetShaderIdDefault	rlGetShaderIdDefault	rlgl	raylib	1	1	0	raylib.rlGetShaderIdDefault	raylib	Get default shader id
+xt3d_rlLoadVertexArray	rlLoadVertexArray	rlgl	raylib	1	1	0	raylib.rlLoadVertexArray	raylib	Load vertex array (vao) if supported
+xt3d_rlUnloadVertexArray	rlUnloadVertexArray	rlgl	raylib	1	1	0	raylib.rlUnloadVertexArray	raylib	Unload vertex array (vao)
+xt3d_rlUnloadVertexBuffer	rlUnloadVertexBuffer	rlgl	raylib	1	1	0	raylib.rlUnloadVertexBuffer	raylib	Unload vertex buffer object
+xt3d_rlSetUniformSampler	rlSetUniformSampler	rlgl	raylib	1	1	0	raylib.rlSetUniformSampler	raylib	Set shader value sampler
+xt3d_rlSetMatrixModelview	rlSetMatrixModelview	rlgl	raylib	1	1	0	raylib.rlSetMatrixModelview	raylib	Set a custom modelview matrix (replaces internal modelview matrix)
+xt3d_rlLoadDrawCube	rlLoadDrawCube	rlgl	raylib	1	1	0	raylib.rlLoadDrawCube	raylib	Load and draw a cube
+xt3d_rlLoadDrawQuad	rlLoadDrawQuad	rlgl	raylib	1	1	0	raylib.rlLoadDrawQuad	raylib	Load and draw a quad
+xt3d_IsWindowFullscreen	IsWindowFullscreen	core	raylib	0	0	0	raylib.IsWindowFullscreen	raylib	Check if window is currently fullscreen
+xt3d_IsWindowHidden	IsWindowHidden	core	raylib	0	0	0	raylib.IsWindowHidden	raylib	Check if window is currently hidden
+xt3d_IsWindowMinimized	IsWindowMinimized	core	raylib	0	0	0	raylib.IsWindowMinimized	raylib	Check if window is currently minimized
+xt3d_IsWindowMaximized	IsWindowMaximized	core	raylib	0	0	0	raylib.IsWindowMaximized	raylib	Check if window is currently maximized
+xt3d_IsWindowFocused	IsWindowFocused	core	raylib	0	0	0	raylib.IsWindowFocused	raylib	Check if window is currently focused
+xt3d_SetWindowIcon	SetWindowIcon	core	raylib	0	0	0	raylib.SetWindowIcon	raylib	Set icon for window (single image, RGBA 32bit)
+xt3d_SetWindowTitle	SetWindowTitle	core	raylib	0	0	0	raylib.SetWindowTitle	raylib	Set title for window
+xt3d_SetWindowPosition	SetWindowPosition	core	raylib	0	0	0	raylib.SetWindowPosition	raylib	Set window position on screen
+xt3d_SetWindowMaxSize	SetWindowMaxSize	core	raylib	0	0	0	raylib.SetWindowMaxSize	raylib	Set window maximum dimensions (for FLAG_WINDOW_RESIZABLE)
+xt3d_SetWindowSize	SetWindowSize	core	raylib	0	0	0	raylib.SetWindowSize	raylib	Set window dimensions
+xt3d_SetWindowOpacity	SetWindowOpacity	core	raylib	0	0	0	raylib.SetWindowOpacity	raylib	Set window opacity [0.0f..1.0f]
+xt3d_SetWindowFocused	SetWindowFocused	core	raylib	0	0	0	raylib.SetWindowFocused	raylib	Set window focused
+xt3d_GetWindowHandle	GetWindowHandle	core	raylib	0	0	0	raylib.GetWindowHandle	raylib	Get native window handle
+xt3d_EnableEventWaiting	EnableEventWaiting	core	raylib	0	0	0	raylib.EnableEventWaiting	raylib	Enable waiting for events on EndDrawing(), no automatic event polling
+xt3d_DisableEventWaiting	DisableEventWaiting	core	raylib	0	0	0	raylib.DisableEventWaiting	raylib	Disable waiting for events on EndDrawing(), automatic events polling
+xt3d_IsCursorOnScreen	IsCursorOnScreen	core	raylib	0	0	0	raylib.IsCursorOnScreen	raylib	Check if cursor is on the screen
+xt3d_LoadShaderFromMemory	LoadShaderFromMemory	core	raylib	0	0	0	raylib.LoadShaderFromMemory	raylib	Load shader from code strings and bind default locations
+xt3d_GetScreenToWorldRayEx	GetScreenToWorldRayEx	core	raylib	0	0	0	raylib.GetScreenToWorldRayEx	raylib	Get a ray trace from screen position (i.e mouse) in a viewport
+xt3d_GetCameraMatrix	GetCameraMatrix	core	raylib	0	0	0	raylib.GetCameraMatrix	raylib	Get camera transform matrix (view matrix)
+xt3d_GetCameraMatrix2D	GetCameraMatrix2D	core	raylib	0	0	0	raylib.GetCameraMatrix2D	raylib	Get camera 2d transform matrix
+xt3d_WaitTime	WaitTime	core	raylib	0	0	0	raylib.WaitTime	raylib	Wait for some time (halt program execution)
+xt3d_SetRandomSeed	SetRandomSeed	core	raylib	0	0	0	raylib.SetRandomSeed	raylib	Set the seed for the random number generator
+xt3d_OpenURL	OpenURL	core	raylib	0	0	0	raylib.OpenURL	raylib	Open URL with default system browser (if available)
+xt3d_SaveFileText	SaveFileText	core	raylib	0	0	0	raylib.SaveFileText	raylib	Save text data to file (write), string must be '\0' terminated, returns true on success
+xt3d_FileRename	FileRename	core	raylib	0	0	0	raylib.FileRename	raylib	Rename file (if exists), returns 0 on success
+xt3d_FileRemove	FileRemove	core	raylib	0	0	0	raylib.FileRemove	raylib	Remove file (if exists), returns 0 on success
+xt3d_FileCopy	FileCopy	core	raylib	0	0	0	raylib.FileCopy	raylib	Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success
+xt3d_FileMove	FileMove	core	raylib	0	0	0	raylib.FileMove	raylib	Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success
+xt3d_FileTextReplace	FileTextReplace	core	raylib	0	0	0	raylib.FileTextReplace	raylib	Replace text in an existing file, returns 0 on success
+xt3d_FileTextFindIndex	FileTextFindIndex	core	raylib	0	0	0	raylib.FileTextFindIndex	raylib	Find text in existing file, returns -1 if index not found or index otherwise
+xt3d_FileExists	FileExists	core	raylib	0	0	0	raylib.FileExists	raylib	Check if file exists
+xt3d_IsFileHidden	IsFileHidden	core	raylib	0	0	0	raylib.IsFileHidden	raylib	Check if file path (file or directory) is hidden by OS
+xt3d_GetFileLength	GetFileLength	core	raylib	0	0	0	raylib.GetFileLength	raylib	Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h)
+xt3d_GetFileModTime	GetFileModTime	core	raylib	0	0	0	raylib.GetFileModTime	raylib	Get file modification time (last write time)
+xt3d_GetFileExtension	GetFileExtension	core	raylib	0	0	0	raylib.GetFileExtension	raylib	Get pointer to extension for a filename string (includes dot: '.png')
+xt3d_GetFileNameWithoutExt	GetFileNameWithoutExt	core	raylib	0	0	0	raylib.GetFileNameWithoutExt	raylib	Get filename string without extension (uses static string)
+xt3d_GetDirectoryPath	GetDirectoryPath	core	raylib	0	0	0	raylib.GetDirectoryPath	raylib	Get full path for a provided fileName with path (uses static string)
+xt3d_GetApplicationDirectory	GetApplicationDirectory	core	raylib	0	0	0	raylib.GetApplicationDirectory	raylib	Get the directory of the running application (uses static string)
+xt3d_MakeDirectory	MakeDirectory	core	raylib	0	0	0	raylib.MakeDirectory	raylib	Create directories (including full path requested), returns 0 on success
+xt3d_ChangeDirectory	ChangeDirectory	core	raylib	0	0	0	raylib.ChangeDirectory	raylib	Change working directory, returns 0 on success
+xt3d_IsPathFile	IsPathFile	core	raylib	0	0	0	raylib.IsPathFile	raylib	Check if provided path points to a file
+xt3d_IsPathDirectory	IsPathDirectory	core	raylib	0	0	0	raylib.IsPathDirectory	raylib	Check if provided path points to a directory
+xt3d_IsPathAbsolute	IsPathAbsolute	core	raylib	0	0	0	raylib.IsPathAbsolute	raylib	Check if provided path is an absolute path
+xt3d_IsFileNameValid	IsFileNameValid	core	raylib	0	0	0	raylib.IsFileNameValid	raylib	Check if fileName is valid for the platform/OS
+xt3d_GetDirectoryFileCount	GetDirectoryFileCount	core	raylib	0	0	0	raylib.GetDirectoryFileCount	raylib	Get the file count in a directory
+xt3d_GetDirectoryFileCountEx	GetDirectoryFileCountEx	core	raylib	0	0	0	raylib.GetDirectoryFileCountEx	raylib	Get the file count in a directory with extension filtering and recursive directory scan. Use 'DIR' in the filter string to include directories in the result
+xt3d_IsKeyUp	IsKeyUp	core	raylib	0	0	0	raylib.IsKeyUp	raylib	Check if key is NOT being pressed
+xt3d_GetKeyName	GetKeyName	core	raylib	0	0	0	raylib.GetKeyName	raylib	Get name of a QWERTY key on the current keyboard layout (eg returns string 'q' for KEY_A on an AZERTY keyboard)
+xt3d_IsGamepadButtonUp	IsGamepadButtonUp	core	raylib	0	0	0	raylib.IsGamepadButtonUp	raylib	Check if gamepad button is NOT being pressed
+xt3d_SetGamepadMappings	SetGamepadMappings	core	raylib	0	0	0	raylib.SetGamepadMappings	raylib	Set internal gamepad mappings (SDL_GameControllerDB)
+xt3d_IsMouseButtonUp	IsMouseButtonUp	core	raylib	0	0	0	raylib.IsMouseButtonUp	raylib	Check if mouse button is NOT being pressed
+xt3d_SetMouseOffset	SetMouseOffset	core	raylib	0	0	0	raylib.SetMouseOffset	raylib	Set mouse offset
+xt3d_SetMouseScale	SetMouseScale	core	raylib	0	0	0	raylib.SetMouseScale	raylib	Set mouse scaling
+xt3d_GetTouchPointId	GetTouchPointId	core	raylib	0	0	0	raylib.GetTouchPointId	raylib	Get touch point identifier for provided index
+xt3d_SetGesturesEnabled	SetGesturesEnabled	rgestures	raylib	0	0	0	raylib.SetGesturesEnabled	raylib	Enable a set of gestures using flags
+xt3d_GetGestureHoldDuration	GetGestureHoldDuration	rgestures	raylib	0	0	0	raylib.GetGestureHoldDuration	raylib	Get gesture hold time in seconds
+xt3d_GetGestureDragVector	GetGestureDragVector	rgestures	raylib	0	0	0	raylib.GetGestureDragVector	raylib	Get gesture drag vector
+xt3d_GetGesturePinchVector	GetGesturePinchVector	rgestures	raylib	0	0	0	raylib.GetGesturePinchVector	raylib	Get gesture pinch delta
+xt3d_SetShapesTexture	SetShapesTexture	shapes	raylib	0	0	0	raylib.SetShapesTexture	raylib	Set texture and rectangle to be used on shapes drawing
+xt3d_GetShapesTexture	GetShapesTexture	shapes	raylib	0	0	0	raylib.GetShapesTexture	raylib	Get texture that is used for shapes drawing
+xt3d_GetShapesTextureRectangle	GetShapesTextureRectangle	shapes	raylib	0	0	0	raylib.GetShapesTextureRectangle	raylib	Get texture source rectangle that is used for shapes drawing
+xt3d_DrawPixel	DrawPixel	shapes	raylib	0	0	0	raylib.DrawPixel	raylib	Draw a pixel using geometry [Can be slow, use with care]
+xt3d_DrawPixelV	DrawPixelV	shapes	raylib	0	0	0	raylib.DrawPixelV	raylib	Draw a pixel using geometry (Vector version) [Can be slow, use with care]
+xt3d_DrawTriangleGradient	DrawTriangleGradient	shapes	raylib	0	0	0	raylib.DrawTriangleGradient	raylib	Draw triangle with interpolated colors, counter-clockwise vertex/color order
+xt3d_DrawRectangleGradientV	DrawRectangleGradientV	shapes	raylib	0	0	0	raylib.DrawRectangleGradientV	raylib	Draw a vertical-gradient-filled rectangle
+xt3d_DrawSplineSegmentLinear	DrawSplineSegmentLinear	shapes	raylib	0	0	0	raylib.DrawSplineSegmentLinear	raylib	Draw spline segment: Linear, 2 points
+xt3d_DrawSplineSegmentBasis	DrawSplineSegmentBasis	shapes	raylib	0	0	0	raylib.DrawSplineSegmentBasis	raylib	Draw spline segment: B-Spline, 4 points
+xt3d_DrawSplineSegmentCatmullRom	DrawSplineSegmentCatmullRom	shapes	raylib	0	0	0	raylib.DrawSplineSegmentCatmullRom	raylib	Draw spline segment: Catmull-Rom, 4 points
+xt3d_DrawSplineSegmentBezierQuadratic	DrawSplineSegmentBezierQuadratic	shapes	raylib	0	0	0	raylib.DrawSplineSegmentBezierQuadratic	raylib	Draw spline segment: Quadratic Bezier, 2 points, 1 control point
+xt3d_GetSplinePointLinear	GetSplinePointLinear	shapes	raylib	0	0	0	raylib.GetSplinePointLinear	raylib	Get (evaluate) spline point: Linear
+xt3d_GetSplinePointBasis	GetSplinePointBasis	shapes	raylib	0	0	0	raylib.GetSplinePointBasis	raylib	Get (evaluate) spline point: B-Spline
+xt3d_GetSplinePointCatmullRom	GetSplinePointCatmullRom	shapes	raylib	0	0	0	raylib.GetSplinePointCatmullRom	raylib	Get (evaluate) spline point: Catmull-Rom
+xt3d_GetSplinePointBezierQuadratic	GetSplinePointBezierQuadratic	shapes	raylib	0	0	0	raylib.GetSplinePointBezierQuadratic	raylib	Get (evaluate) spline point: Quadratic Bezier
+xt3d_GetSplinePointBezierCubic	GetSplinePointBezierCubic	shapes	raylib	0	0	0	raylib.GetSplinePointBezierCubic	raylib	Get (evaluate) spline point: Cubic Bezier
+xt3d_CheckCollisionCircles	CheckCollisionCircles	shapes	raylib	0	0	0	raylib.CheckCollisionCircles	raylib	Check collision between two circles
+xt3d_CheckCollisionCircleLine	CheckCollisionCircleLine	shapes	raylib	0	0	0	raylib.CheckCollisionCircleLine	raylib	Check if circle collides with a line created between two points [p1] and [p2]
+xt3d_CheckCollisionPointLine	CheckCollisionPointLine	shapes	raylib	0	0	0	raylib.CheckCollisionPointLine	raylib	Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold]
+xt3d_LoadImageFromScreen	LoadImageFromScreen	textures	raylib	0	0	0	raylib.LoadImageFromScreen	raylib	Load image from screen buffer (screenshot)
+xt3d_ExportImage	ExportImage	textures	raylib	0	0	0	raylib.ExportImage	raylib	Export image data to file, returns true on success
+xt3d_ExportImageAsCode	ExportImageAsCode	textures	raylib	0	0	0	raylib.ExportImageAsCode	raylib	Export image as code file defining an array of bytes, returns true on success
+xt3d_GenImageText	GenImageText	textures	raylib	0	0	0	raylib.GenImageText	raylib	Generate image: grayscale image from text data
+xt3d_ImageText	ImageText	textures	raylib	0	0	0	raylib.GetFontDefault, raylib.ImageText	raylib	Create an image from text (default font)
+xt3d_ImageTextEx	ImageTextEx	textures	raylib	0	0	0	raylib.ImageTextEx	raylib	Create an image from text (custom sprite font)
+xt3d_ImageToPOT	ImageToPOT	textures	raylib	0	0	0	raylib.ImageToPOT	raylib	Convert image to POT (power-of-two)
+xt3d_ImageAlphaCrop	ImageAlphaCrop	textures	raylib	0	0	0	raylib.ImageAlphaCrop	raylib	Crop image depending on alpha value
+xt3d_ImageAlphaClear	ImageAlphaClear	textures	raylib	0	0	0	raylib.ImageAlphaClear	raylib	Clear alpha channel to desired color
+xt3d_ImageAlphaPremultiply	ImageAlphaPremultiply	textures	raylib	0	0	0	raylib.ImageAlphaPremultiply	raylib	Premultiply alpha channel
+xt3d_ImageResizeCanvas	ImageResizeCanvas	textures	raylib	0	0	0	raylib.ImageResizeCanvas	raylib	Resize canvas and fill with color
+xt3d_ImageMipmaps	ImageMipmaps	textures	raylib	0	0	0	raylib.ImageMipmaps	raylib	Compute all mipmap levels for a provided image
+xt3d_ImageDither	ImageDither	textures	raylib	0	0	0	raylib.ImageDither	raylib	Dither image data to 16bpp or lower (Floyd-Steinberg dithering)
+xt3d_ImageRotateCW	ImageRotateCW	textures	raylib	0	0	0	raylib.ImageRotateCW	raylib	Rotate image clockwise 90deg
+xt3d_ImageRotateCCW	ImageRotateCCW	textures	raylib	0	0	0	raylib.ImageRotateCCW	raylib	Rotate image counter-clockwise 90deg
+xt3d_ImageColorReplace	ImageColorReplace	textures	raylib	0	0	0	raylib.ImageColorReplace	raylib	Modify image color: replace color
+xt3d_GetImageAlphaBorder	GetImageAlphaBorder	textures	raylib	0	0	0	raylib.GetImageAlphaBorder	raylib	Get image alpha border rectangle
+xt3d_ImageDrawPixelV	ImageDrawPixelV	textures	raylib	0	0	0	raylib.ImageDrawPixelV	raylib	Draw pixel within an image (Vector version)
+xt3d_ImageDrawLine	ImageDrawLine	textures	raylib	0	0	0	raylib.ImageDrawLine	raylib	Draw line within an image
+xt3d_ImageDrawLineV	ImageDrawLineV	textures	raylib	0	0	0	raylib.ImageDrawLineV	raylib	Draw line within an image (Vector version)
+xt3d_ImageDrawLineEx	ImageDrawLineEx	textures	raylib	0	0	0	raylib.ImageDrawLineEx	raylib	Draw a line defining thickness within an image
+xt3d_ImageDrawTriangle	ImageDrawTriangle	textures	raylib	0	0	0	raylib.ImageDrawTriangle	raylib	Draw triangle within an image
+xt3d_ImageDrawTriangleGradient	ImageDrawTriangleGradient	textures	raylib	0	0	0	raylib.ImageDrawTriangleGradient	raylib	Draw triangle with interpolated colors within an image
+xt3d_ImageDrawTriangleLines	ImageDrawTriangleLines	textures	raylib	0	0	0	raylib.ImageDrawTriangleLines	raylib	Draw triangle outline within an image
+xt3d_ImageDrawRectangleV	ImageDrawRectangleV	textures	raylib	0	0	0	raylib.ImageDrawRectangleV	raylib	Draw rectangle within an image (Vector version)
+xt3d_ImageDrawRectangleRec	ImageDrawRectangleRec	textures	raylib	0	0	0	raylib.ImageDrawRectangleRec	raylib	Draw rectangle within an image
+xt3d_ImageDrawRectanglePro	ImageDrawRectanglePro	textures	raylib	0	0	0	raylib.ImageDrawRectanglePro	raylib	Draw a color-filled rectangle with pro parameters within and image
+xt3d_ImageDrawRectangleLines	ImageDrawRectangleLines	textures	raylib	0	0	0	raylib.ImageDrawRectangleLines	raylib	Draw rectangle lines within an image
+xt3d_ImageDrawRectangleLinesEx	ImageDrawRectangleLinesEx	textures	raylib	0	0	0	raylib.ImageDrawRectangleLinesEx	raylib	Draw rectangle lines within an image with line thickness
+xt3d_ImageDrawRectangleGradientEx	ImageDrawRectangleGradientEx	textures	raylib	0	0	0	raylib.ImageDrawRectangleGradientEx	raylib	Draw rectangle with gradient colors within an image, counter-clockwise color order
+xt3d_ImageDrawCircleV	ImageDrawCircleV	textures	raylib	0	0	0	raylib.ImageDrawCircleV	raylib	Draw a filled circle within an image (Vector version)
+xt3d_ImageDrawCircleLinesV	ImageDrawCircleLinesV	textures	raylib	0	0	0	raylib.ImageDrawCircleLinesV	raylib	Draw circle outline within an image (Vector version)
+xt3d_ImageDrawCircleGradient	ImageDrawCircleGradient	textures	raylib	0	0	0	raylib.ImageDrawCircleGradient	raylib	Draw a gradient-filled circle within an image
+xt3d_ImageDrawImage	ImageDrawImage	textures	raylib	0	0	0	raylib.ImageDrawImage	raylib	Draw an image within an image
+xt3d_ImageDrawImageEx	ImageDrawImageEx	textures	raylib	0	0	0	raylib.ImageDrawImageEx	raylib	Draw an image with scaling and rotation within an image
+xt3d_ImageDrawImageRec	ImageDrawImageRec	textures	raylib	0	0	0	raylib.ImageDrawImageRec	raylib	Draw a part of an image defined by a rectangle within an image
+xt3d_ImageDrawText	ImageDrawText	textures	raylib	0	0	0	raylib.GetFontDefault, raylib.ImageDrawText	raylib	Draw text (using default font) within an image (destination)
+xt3d_ImageDrawTextPro	ImageDrawTextPro	textures	raylib	0	0	0	raylib.ImageDrawTextPro	raylib	Draw text using Font and pro parameters (rotation)
+xt3d_LoadRenderTextureEx	LoadRenderTextureEx	textures	raylib	0	0	0	raylib.LoadRenderTextureEx	raylib	Load texture for rendering (framebuffer), with specific format
+xt3d_IsRenderTextureValid	IsRenderTextureValid	textures	raylib	0	0	0	raylib.IsRenderTextureValid	raylib	Check if render texture is valid (loaded in GPU)
+xt3d_ColorIsEqual	ColorIsEqual	textures	raylib	0	0	0	raylib.ColorIsEqual	raylib	Check if two colors are equal
+xt3d_ColorFromNormalized	ColorFromNormalized	textures	raylib	0	0	0	raylib.ColorFromNormalized	raylib	Get Color from normalized values [0..1]
+xt3d_ColorToHSV	ColorToHSV	textures	raylib	0	0	0	raylib.ColorToHSV	raylib	Get HSV values for a Color, hue [0..360], saturation/value [0..1]
+xt3d_ColorTint	ColorTint	textures	raylib	0	0	0	raylib.ColorTint	raylib	Get color multiplied with another color
+xt3d_ColorBrightness	ColorBrightness	textures	raylib	0	0	0	raylib.ColorBrightness	raylib	Get color with brightness correction, brightness factor goes from -1.0f to 1.0f
+xt3d_ColorContrast	ColorContrast	textures	raylib	0	0	0	raylib.ColorContrast	raylib	Get color with contrast correction, contrast values between -1.0f and 1.0f
+xt3d_ColorAlphaBlend	ColorAlphaBlend	textures	raylib	0	0	0	raylib.ColorAlphaBlend	raylib	Get src alpha-blended into dst color with tint
+xt3d_GetColor	GetColor	textures	raylib	0	0	0	raylib.GetColor	raylib	Get Color structure from hexadecimal value
+xt3d_GetPixelDataSize	GetPixelDataSize	textures	raylib	0	0	0	raylib.GetPixelDataSize	raylib	Get pixel data size in bytes for certain format
+xt3d_LoadFontFromImage	LoadFontFromImage	text	raylib	0	0	0	raylib.LoadFontFromImage	raylib	Load font from Image (XNA style)
+xt3d_IsFontValid	IsFontValid	text	raylib	0	0	0	raylib.IsFontValid	raylib	Check if font is valid (font data loaded, WARNING: GPU texture not checked)
+xt3d_ExportFontAsCode	ExportFontAsCode	text	raylib	0	0	0	raylib.ExportFontAsCode	raylib	Export font as code file, returns true on success
+xt3d_DrawTextPro	DrawTextPro	text	raylib	0	0	0	raylib.DrawTextPro	raylib	Draw text using Font and pro parameters (rotation)
+xt3d_GetGlyphAtlasRec	GetGlyphAtlasRec	text	raylib	0	0	0	raylib.GetGlyphAtlasRec	raylib	Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found
+xt3d_DrawTriangle3D	DrawTriangle3D	models	raylib	0	0	0	raylib.DrawTriangle3D	raylib	Draw a color-filled triangle, counter-clockwise vertex order
+xt3d_DrawCylinderEx	DrawCylinderEx	models	raylib	0	0	0	raylib.DrawCylinderEx	raylib	Draw a cylinder with base at startPos and top at endPos
+xt3d_DrawCylinderWiresEx	DrawCylinderWiresEx	models	raylib	0	0	0	raylib.DrawCylinderWiresEx	raylib	Draw a cylinder wires with base at startPos and top at endPos
+xt3d_IsModelValid	IsModelValid	models	raylib	0	0	0	raylib.IsModelValid	raylib	Check if model is valid (loaded in GPU, VAO/VBOs)
+xt3d_DrawModelWires	DrawModelWires	models	raylib	0	0	0	raylib.DrawModelWires	raylib	Draw a model wires (with texture if set)
+xt3d_DrawBillboardRec	DrawBillboardRec	models	raylib	0	0	0	raylib.DrawBillboardRec	raylib	Draw a billboard texture defined by rectangle
+xt3d_UploadMesh	UploadMesh	models	raylib	0	0	0	raylib.UploadMesh	raylib	Upload mesh vertex data in GPU and provide VAO/VBO ids
+xt3d_GenMeshTangents	GenMeshTangents	models	raylib	0	0	0	raylib.GenMeshTangents	raylib	Compute mesh tangents
+xt3d_ExportMesh	ExportMesh	models	raylib	0	0	0	raylib.ExportMesh	raylib	Export mesh data to file, returns true on success
+xt3d_ExportMeshAsCode	ExportMeshAsCode	models	raylib	0	0	0	raylib.ExportMeshAsCode	raylib	Export mesh as code file (.h) defining multiple arrays of vertex attributes
+xt3d_GenMeshCone	GenMeshCone	models	raylib	0	0	0	raylib.GenMeshCone	raylib	Generate cone/pyramid mesh
+xt3d_IsMaterialValid	IsMaterialValid	models	raylib	0	0	0	raylib.IsMaterialValid	raylib	Check if material is valid (shader assigned, map textures loaded in GPU)
+xt3d_SetModelMeshMaterial	SetModelMeshMaterial	models	raylib	0	0	0	raylib.SetModelMeshMaterial	raylib	Set material for a mesh
+xt3d_IsModelAnimationValid	IsModelAnimationValid	models	raylib	0	0	0	raylib.IsModelAnimationValid	raylib	Check model animation skeleton match
+xt3d_SetMasterVolume	SetMasterVolume	audio	raylib	0	0	0	raylib.SetMasterVolume	raylib	Set master volume (listener)
+xt3d_GetMasterVolume	GetMasterVolume	audio	raylib	0	0	0	raylib.GetMasterVolume	raylib	Get master volume (listener)
+xt3d_IsWaveValid	IsWaveValid	audio	raylib	0	0	0	raylib.IsWaveValid	raylib	Check if wave data is valid (data loaded and parameters)
+xt3d_IsSoundValid	IsSoundValid	audio	raylib	0	0	0	raylib.IsSoundValid	raylib	Check if sound is valid (data loaded and buffers initialized)
+xt3d_ExportWave	ExportWave	audio	raylib	0	0	0	raylib.ExportWave	raylib	Export wave data to file, returns true on success
+xt3d_ExportWaveAsCode	ExportWaveAsCode	audio	raylib	0	0	0	raylib.ExportWaveAsCode	raylib	Export wave sample data to code (.h), returns true on success
+xt3d_PauseSound	PauseSound	audio	raylib	0	0	0	raylib.PauseSound	raylib	Pause a sound
+xt3d_ResumeSound	ResumeSound	audio	raylib	0	0	0	raylib.ResumeSound	raylib	Resume a paused sound
+xt3d_WaveCopy	WaveCopy	audio	raylib	0	0	0	raylib.WaveCopy	raylib	Copy a wave to a new wave
+xt3d_WaveCrop	WaveCrop	audio	raylib	0	0	0	raylib.WaveCrop	raylib	Crop a wave to defined frames range
+xt3d_IsMusicValid	IsMusicValid	audio	raylib	0	0	0	raylib.IsMusicValid	raylib	Check if music stream is valid (context and buffers initialized)
+xt3d_IsMusicStreamPlaying	IsMusicStreamPlaying	audio	raylib	0	0	0	raylib.IsMusicStreamPlaying	raylib	Check if music is playing
+xt3d_SeekMusicStream	SeekMusicStream	audio	raylib	0	0	0	raylib.SeekMusicStream	raylib	Seek music to a position (in seconds)
+xt3d_IsAudioStreamValid	IsAudioStreamValid	audio	raylib	0	0	0	raylib.IsAudioStreamValid	raylib	Check if an audio stream is valid (buffers initialized)
+xt3d_PauseAudioStream	PauseAudioStream	audio	raylib	0	0	0	raylib.PauseAudioStream	raylib	Pause audio stream
+xt3d_ResumeAudioStream	ResumeAudioStream	audio	raylib	0	0	0	raylib.ResumeAudioStream	raylib	Resume audio stream
+xt3d_StopAudioStream	StopAudioStream	audio	raylib	0	0	0	raylib.StopAudioStream	raylib	Stop audio stream
+xt3d_SetAudioStreamVolume	SetAudioStreamVolume	audio	raylib	0	0	0	raylib.SetAudioStreamVolume	raylib	Set volume for audio stream (1.0 is max level)
+xt3d_SetAudioStreamPitch	SetAudioStreamPitch	audio	raylib	0	0	0	raylib.SetAudioStreamPitch	raylib	Set pitch for audio stream (1.0 is base level)
+xt3d_Version	(our helper)	our helpers	helper	240	233	6	raylib.RAYLIB_VERSION	raylib	Bridge and raylib version string
+xt3d_SetShaderValueFloats	(our helper)	our helpers	helper	145	32	2	raylib.SHADER_UNIFORM_FLOAT, raylib.SetShaderValue	raylib	Set a float, vec2, vec3 or vec4 uniform (count = 1..4)
+xt3d_CameraCreate	(our helper)	our helpers	helper	75	71	7	plain Python	-	Create a 3D camera; returns a camera handle
+xt3d_CameraFree	(our helper)	our helpers	helper	74	70	6	plain Python	-	Release a 3D camera handle
+xt3d_TextureInfo	(our helper)	our helpers	helper	61	37	1	plain Python	-	id,width,height,mipmaps,format of a texture
+xt3d_RenderTextureGetTexture	(our helper)	our helpers	helper	45	32	4	plain Python	-	Borrowed texture handle for a render texture colour buffer; do not unload
+xt3d_SetShaderValueInt	(our helper)	our helpers	helper	41	15	2	raylib.SHADER_UNIFORM_INT, raylib.SetShaderValue	raylib	Set an int or sampler uniform
+xt3d_ModelSetMaterialTexture	(our helper)	our helpers	helper	31	21	0	raylib.SetMaterialTexture	raylib	Set a texture on one of a model's materials
+xt3d_CameraGet	(our helper)	our helpers	helper	28	24	1	plain Python	-	Camera fields as px,py,pz,tx,ty,tz,ux,uy,uz,fovy,projection
+xt3d_ModelAnimationInfo	(our helper)	our helpers	helper	28	12	3	plain Python	-	name,boneCount,keyframeCount of an animation
+xt3d_ModelSetMaterialShader	(our helper)	our helpers	helper	26	16	0	plain Python	-	Set the shader of one of a model's materials
+xt3d_CameraSet	(our helper)	our helpers	helper	21	15	2	plain Python	-	Replace every field of a 3D camera
+xt3d_FontInfo	(our helper)	our helpers	helper	20	12	0	plain Python	-	baseSize,glyphCount,glyphPadding of a font
+xt3d_ShaderSetLocation	(our helper)	our helpers	helper	18	10	0	raylib.rlGetShaderLocsDefault	raylib	Set shader.locs[locIndex] (ShaderLocationIndex) to a location from GetShaderLocation; the default shader is left alone
+xt3d_ModelSetTransform	(our helper)	our helpers	helper	15	11	3	plain Python	-	Set the local transform matrix of a model
+xt3d_Camera2DSet	(our helper)	our helpers	helper	14	9	0	plain Python	-	Replace every field of a 2D camera
+xt3d_LoadModelAnimations	(our helper)	our helpers	helper	12	12	3	raylib.LoadModelAnimations, raylib.UnloadModelAnimations	raylib	Load every animation in a file; returns firstHandle,count (handles are consecutive)
+xt3d_UnloadModelAnimations	(our helper)	our helpers	helper	12	12	3	raylib.UnloadModelAnimations	raylib	Unload an animation set returned by LoadModelAnimations
+xt3d_SetBackfaceCulling	(our helper)	our helpers	helper	12	4	4	raylib.rlDisableBackfaceCulling, raylib.rlEnableBackfaceCulling	ctypes, os, raylib	Turn back-face culling on or off for what is drawn next
+xt3d_Camera2DCreate	(our helper)	our helpers	helper	11	9	0	plain Python	-	Create a 2D camera; returns a handle
+xt3d_Camera2DFree	(our helper)	our helpers	helper	11	9	0	plain Python	-	Release a 2D camera handle
+xt3d_ImageInfo	(our helper)	our helpers	helper	11	7	0	plain Python	-	width,height,mipmaps,format of an image
+xt3d_ModelInfo	(our helper)	our helpers	helper	10	8	3	plain Python	-	meshCount,materialCount,boneCount of a model
+xt3d_FontGetTexture	(our helper)	our helpers	helper	10	7	1	plain Python	-	Borrowed texture handle for a font atlas; do not unload
+xt3d_ModelGetMesh	(our helper)	our helpers	helper	9	6	0	plain Python	-	Borrowed mesh handle from a model (0-based); do not unload
+xt3d_ModelSetMaterialColor	(our helper)	our helpers	helper	9	4	0	plain Python	-	Set a map colour on one of a model's materials
+xt3d_LoadFontEx	(our helper)	our helpers	helper	9	7	1	raylib.LoadFontEx	raylib, re	Load a font with the codepoints of a number list ("" = the default 95 characters)
+xt3d_SetCullFace	(our helper)	our helpers	helper	8	3	2	raylib.rlSetCullFace	ctypes, os, raylib	Which faces to cull: 0 = front (for inside-out models), 1 = back (normal)
+xt3d_ShaderGetId	(our helper)	our helpers	helper	7	5	0	plain Python	-	shader.id, the GL program id (for rlEnableShader, rlGetLocationUniform)
+xt3d_MeshGetArray	(our helper)	our helpers	helper	7	3	0	plain Python	-	One array of a mesh as a number list (text): vertices, texcoords, texcoords2, normals, tangents, colors (0..255) or indices; empty if the mesh has none
+xt3d_RenderTextureImageData	(our helper)	our helpers	helper	7	4	4	plain Python	-	helper written in the extension itself
+xt3d_LoadDroppedFiles	(our helper)	our helpers	helper	6	6	0	raylib.IsFileDropped, raylib.LoadDroppedFiles, raylib.UnloadDroppedFiles	raylib	Paths of the files dropped on the window since the last call, one a line ("" when none); clears the drop so IsFileDropped is false again
+xt3d_rlVertexList	(our helper)	our helpers	helper	6	4	0	raylib.rlVertex2f, raylib.rlVertex3f	raylib, re	rlgl: rlVertex2f (dims 2) or rlVertex3f (dims 3) for every 2 or 3 numbers of a list, between rlBegin and rlEnd
+xt3d_rlLoadTexture	(our helper)	our helpers	helper	6	4	0	raylib.rlLoadTexture	raylib	rlgl: an empty GPU texture (rlLoadTexture with no data); returns its GL id
+xt3d_ModelSetMaterialValue	(our helper)	our helpers	helper	6	1	0	plain Python	-	Set maps[mapType].value of one of a model's materials (metalness, roughness...)
+xt3d_ModelGetTransform	(our helper)	our helpers	helper	5	4	2	plain Python	-	Local transform matrix of a model as 16 numbers m0..m15
+xt3d_UpdateTextureFromImage	(our helper)	our helpers	helper	5	3	1	raylib.GetPixelDataSize	raylib	UpdateTexture from an image of the texture's size (frame: of a LoadImageAnim image, else 0); converts the format if needed
+xt3d_rlBindShaderBuffer	(our helper)	our helpers	helper	5	1	0	plain Python	ctypes, os, re	rlgl: bind a shader storage buffer to binding point index (layout(std430, binding = index))
+xt3d_InitHidden	(our helper)	our helpers	helper	4	4	4	raylib.FLAG_WINDOW_HIDDEN, raylib.InitWindow, raylib.IsWindowReady, raylib.SetConfigFlags	raylib	Open the raylib window hidden, for rendering into a LiveCode image
+xt3d_LoadCodepoints	(our helper)	our helpers	helper	4	4	0	raylib.LoadCodepoints, raylib.UnloadCodepoints	raylib	Every codepoint of a UTF-8 text as a number list (up to about 1100)
+xt3d_FontGlyph	(our helper)	our helpers	helper	4	4	0	plain Python	-	Glyph index of a font: value,offsetX,offsetY,advanceX,recX,recY,recWidth,recHeight ("" outside the font)
+xt3d_RenderTextureExport	(our helper)	our helpers	helper	4	3	2	raylib.ExportImage, raylib.ImageFlipVertical, raylib.UnloadImage	raylib	Save a render texture to an image file, right way up
+xt3d_MeshInfo	(our helper)	our helpers	helper	4	2	0	plain Python	-	vertexCount,triangleCount,indexed(0/1) of a mesh
+xt3d_RenderTextureFromIds	(our helper)	our helpers	helper	4	4	0	plain Python	-	A render texture handle from GL ids (rlLoadFramebuffer, rlLoadTexture, rlLoadTextureDepth); UnloadRenderTexture frees all three
+xt3d_TextureFromId	(our helper)	our helpers	helper	4	2	0	plain Python	-	A texture handle for a GL texture id; UnloadTexture on it deletes that GL texture (leave it alone if something else frees the id)
+xt3d_UpdateTexture	(our helper)	our helpers	helper	4	4	0	raylib.GetPixelDataSize, raylib.UpdateTexture	raylib	Replace a texture's pixels with bytes in its own format (nothing if there are too few)
+xt3d_MeshFromArrays	(our helper)	our helpers	helper	4	4	0	raylib.MemAlloc, raylib.UploadMesh	raylib, re, struct	Build and upload a mesh from number lists as given: x,y,z a vertex; u,v / x,y,z normals / r,g,b,a each "" or one set a vertex; indices "" or 0-based, 3 a triangle
+xt3d_AutomationEventCount	(our helper)	our helpers	helper	4	1	0	plain Python	-	Number of events in an automation event list
+xt3d_UpdateAudioStream	(our helper)	our helpers	helper	4	3	0	raylib.UpdateAudioStream	raylib	Feed frameCount frames to an audio stream as bytes in its own sample size and channels (8-bit unsigned, 16-bit signed, 32-bit float); nothing if there are too few bytes
+xt3d_MusicStreamEffect	(our helper)	our helpers	helper	4	1	0	raylib.AttachAudioStreamProcessor, raylib.DetachAudioStreamProcessor, raylib.IsAudioDeviceReady	raylib	Turn a C effect (a stream processor) on a music stream on or off: "lowpass" (70 Hz) or "delay" (one second); one music each at a time
+xt3d_MaterialSetShader	(our helper)	our helpers	helper	3	2	0	plain Python	-	Set the shader of a standalone material
+xt3d_SetShaderValueV	(our helper)	our helpers	helper	3	2	0	raylib.SetShaderValueV	raylib, re	Set a uniform array from a number list (uniformType = ShaderUniformDataType; count = numbers / components)
+xt3d_MeshFromText	(our helper)	our helpers	helper	3	2	2	raylib.MemAlloc, raylib.UploadMesh	raylib, re, struct	Build and upload a mesh from number lists: x,y,z per vertex; optional u,v per vertex; optional 0-based triangle indices
+xt3d_rlSetUniform	(our helper)	our helpers	helper	3	2	0	raylib.rlSetUniform	raylib, re	rlgl: set a uniform of the enabled shader from a number list (count = numbers / components)
+xt3d_LoadImageColors	(our helper)	our helpers	helper	3	3	0	raylib.LoadImageColors, raylib.UnloadImageColors	raylib	Pixels of an image as bytes: r,g,b,a (4 bytes a pixel), top row first (byteToNum to read)
+xt3d_UpdateTextureRec	(our helper)	our helpers	helper	3	2	0	raylib.GetPixelDataSize, raylib.UpdateTextureRec	raylib	Replace a rectangle of a texture (inside it) with bytes in its format
+xt3d_UpdateTextureRecFromImage	(our helper)	our helpers	helper	3	1	0	raylib.GetPixelDataSize	raylib	Copy a whole image into a texture at x,y (it must fit inside); converts the format if needed
+xt3d_ImageKernelConvolution	(our helper)	our helpers	helper	3	1	0	raylib.ImageKernelConvolution	raylib, re	Apply a square convolution kernel given as a number list (9 numbers = 3x3)
+xt3d_DrawSplineLinear	(our helper)	our helpers	helper	3	2	0	raylib.DrawSplineLinear	raylib	Draw spline: Linear, from a number list x,y,x,y... (at least 2 points)
+xt3d_ModelBones	(our helper)	our helpers	helper	3	3	0	plain Python	-	Every bone of a model, a line each: name,parent (parent -1 for a root); empty with no skeleton
+xt3d_ModelAnimationPoses	(our helper)	our helpers	helper	3	2	0	plain Python	-	Every bone of an animation keyframe pose, a line of 10 numbers each (tx,ty,tz, qx,qy,qz,qw, sx,sy,sz; frame clamped)
+xt3d_SamplesToData	(our helper)	our helpers	helper	3	2	0	plain Python	re, struct	A number list of samples (-1..1) as bytes of a sample size: 8 (unsigned), 16 (signed) or 32 (float)
+xt3d_AudioStreamGenerator	(our helper)	our helpers	helper	3	1	0	raylib.IsAudioDeviceReady, raylib.SetAudioStreamCallback	math, raylib	Feed an audio stream from a sound maker in C (its callback): "sine", "square", "triangle" or "sawtooth" at 20..12500 Hz; "" stops it; one stream at a time
+xt3d_AudioMixedProcessor	(our helper)	our helpers	helper	3	1	0	raylib.AttachAudioMixedProcessor, raylib.DetachAudioMixedProcessor, raylib.IsAudioDeviceReady	raylib	A C processor on everything the audio device mixes: each sample raised to exponent (0.1..10), the average volume kept; turn it off before CloseAudioDevice
+xt3d_GifEnd	(our helper)	our helpers	helper	3	2	1	plain Python	os, struct	Finish the GIF recording and write it to fileName (empty: throw it away); answers the bytes written, -1 on failure
+xt3d_rlLoadShaderBuffer	(our helper)	our helpers	helper	3	1	0	plain Python	ctypes, os, re	rlgl: a shader storage buffer (SSBO) of size bytes filled with zeros (usageHint 0 = RL_DYNAMIC_COPY); its GL id, 0 on failure
+xt3d_rlUnloadShaderBuffer	(our helper)	our helpers	helper	3	1	0	plain Python	ctypes, os, re	rlgl: unload a shader storage buffer
+xt3d_SetTraceLogFile	(our helper)	our helpers	helper	3	3	3	plain Python	cffi, os	Send raylib's log messages to a text file (empty name: back to the console); works before the window opens
+xt3d_MaterialSetColor	(our helper)	our helpers	helper	2	1	0	plain Python	-	Set a map colour on a standalone material
+xt3d_LoadFontAtlas	(our helper)	our helpers	helper	2	1	0	raylib.GenImageFontAtlas, raylib.LoadFileData, raylib.LoadFontData, raylib.LoadTextureFromImage	raylib, re	A font via LoadFontData + GenImageFontAtlas (fontType 0 default, 1 bitmap, 2 SDF; packMethod 0 simple, 1 skyline)
+xt3d_GetRayCollisionModel	(our helper)	our helpers	helper	2	2	0	raylib.GetRayCollisionMesh	raylib	Nearest ray hit over every mesh of a model: hit,distance,px,py,pz,nx,ny,nz
+xt3d_rlTexturedVertexList	(our helper)	our helpers	helper	2	1	0	raylib.rlTexCoord2f, raylib.rlVertex3f	raylib, re	rlgl: rlTexCoord2f + rlVertex3f for every 5 numbers u,v,x,y,z of a list, between rlBegin and rlEnd
+xt3d_rlLoadVertexBuffer	(our helper)	our helpers	helper	2	2	0	raylib.rlLoadVertexBuffer	raylib, re	rlgl: a vertex buffer of floats from a number list; returns its GL id
+xt3d_RenderTextureGetDepth	(our helper)	our helpers	helper	2	2	0	plain Python	-	Borrowed texture handle for a render texture depth buffer; do not unload
+xt3d_ImageFromBytes	(our helper)	our helpers	helper	2	2	0	raylib.GetPixelDataSize, raylib.MemAlloc	raylib	A new image from bytes in a PixelFormat (7 = r,g,b,a, 4 bytes a pixel, top row first); 0 if there are too few
+xt3d_LoadImageAnim	(our helper)	our helpers	helper	2	2	1	raylib.GetPixelDataSize, raylib.LoadImageAnim, raylib.MemAlloc, raylib.UnloadImage	raylib	Load an animated GIF: returns image,frames ("0,0" if it fails); the image is the first frame, every frame stays in the bridge for UpdateTextureFromImage
+xt3d_ModelBindPose	(our helper)	our helpers	helper	2	2	0	plain Python	-	One bone of a model's bind pose (0-based): tx,ty,tz, qx,qy,qz,qw, sx,sy,sz; empty for a bad bone
+xt3d_ModelGetMaterial	(our helper)	our helpers	helper	2	1	0	plain Python	-	Material handle copied from a model (0-based) for DrawMesh; take it once, never unload it
+xt3d_LoadAutomationEventList	(our helper)	our helpers	helper	2	1	0	raylib.LoadAutomationEventList	raylib	An automation event list from a .rae text file, or a new empty one ("" file name); 0 when 16 are loaded
+xt3d_UnloadAutomationEventList	(our helper)	our helpers	helper	2	1	0	raylib.UnloadAutomationEventList	raylib	Free an automation event list (stops recording into it first)
+xt3d_SetAutomationEventList	(our helper)	our helpers	helper	2	1	0	raylib.SetAutomationEventList	raylib	The list raylib records into (0: none, which also stops recording)
+xt3d_TraceLogCapture	(our helper)	our helpers	helper	2	1	0	plain Python	cffi, os	Start or stop collecting raylib's log lines for xt3d_TraceLogLines (works before the window opens; stopping empties them); shares raylib's one log callback with SetTraceLogFile
+xt3d_GifBegin	(our helper)	our helpers	helper	2	2	1	raylib.GetRenderHeight, raylib.GetRenderWidth	raylib	Start recording the window to a GIF at its render size (msf_gif, in C); false with no window or already recording
+xt3d_GifFrame	(our helper)	our helpers	helper	2	2	1	raylib.GetRenderHeight, raylib.GetRenderWidth, raylib.LoadImageFromScreen, raylib.UnloadImage	numpy, raylib	Add the screen as one GIF frame shown for centiseconds; call it at the end of the drawing, before EndDrawing; false (skipped) when not recording or the window size changed since GifBegin
+xt3d_BeginStencilMask	(our helper)	our helpers	helper	2	1	0	raylib.rlColorMask, raylib.rlDrawRenderBatchActive	ctypes, os, raylib	Begin a shape clip: what is drawn next only marks the shape (the window's stencil buffer), nothing shows
+xt3d_BeginStencilClip	(our helper)	our helpers	helper	2	1	0	raylib.rlColorMask, raylib.rlDrawRenderBatchActive	ctypes, os, raylib	After BeginStencilMask and the mask drawing: what is drawn next shows only inside the shape
+xt3d_EndStencilClip	(our helper)	our helpers	helper	2	1	0	raylib.rlColorMask, raylib.rlDrawRenderBatchActive	ctypes, os, raylib	End the shape clip (window only: drawing into a render texture is not clipped)
+xt3d_GLVersion	(our helper)	our helpers	helper	2	1	0	plain Python	ctypes, os	The window's OpenGL version, renderer and shading language version, one a line
+xt3d_rlLoadShader	(our helper)	our helpers	helper	2	1	0	raylib.LOG_WARNING, raylib.TraceLog	ctypes, os, raylib, re	rlgl: compile one shader stage from code (type 35633 vertex, 35632 fragment, 37305 = RL_COMPUTE_SHADER); its id, 0 when it does not compile (reason in raylib's log); needs OpenGL 4.3
+xt3d_rlLoadShaderProgramCompute	(our helper)	our helpers	helper	2	1	0	raylib.LOG_WARNING, raylib.TraceLog	ctypes, os, raylib, re	rlgl: link a compiled compute shader into a program for rlEnableShader; 0 on failure
+xt3d_rlUnloadShader	(our helper)	our helpers	helper	2	1	0	plain Python	ctypes, os, re	rlgl: unload a shader stage made with xt3d_rlLoadShader
+xt3d_rlUnloadShaderProgram	(our helper)	our helpers	helper	2	1	0	plain Python	ctypes, os, re	rlgl: unload a program made with xt3d_rlLoadShaderProgramCompute
+xt3d_rlComputeShaderDispatch	(our helper)	our helpers	helper	2	1	0	plain Python	ctypes, os, re	rlgl: run the enabled compute program on groupX x groupY x groupZ work groups (a memory barrier follows)
+xt3d_rlMultMatrixf	(our helper)	our helpers	helper	1	1	0	raylib.rlMultMatrixf	raylib	rlgl: multiply the current matrix by 16 numbers m0..m15 (raylib field order, as ModelSetTransform)
+xt3d_rlLoadTextureCubemap	(our helper)	our helpers	helper	1	1	0	raylib.rlLoadTextureCubemap	raylib	rlgl: an empty cubemap texture (6 faces of size x size, no data); returns its GL id
+xt3d_MeshGetVaoId	(our helper)	our helpers	helper	1	1	0	plain Python	-	mesh.vaoId, the GL vertex array id (for rlEnableVertexArray)
+xt3d_MeshSetVboId	(our helper)	our helpers	helper	1	1	0	plain Python	-	mesh.vboId[index] = id (0..6; 5 = texcoords2) so UnloadMesh frees that buffer
+xt3d_GetRayCollisionMeshTriangle	(our helper)	our helpers	helper	1	1	0	raylib.GetRayCollisionTriangle	raylib	GetRayCollisionMesh with the hit triangle: hit,distance,px,py,pz,nx,ny,nz,triangle (0-based, -1 for none)
+xt3d_DrawSplineBasis	(our helper)	our helpers	helper	1	1	0	raylib.DrawSplineBasis	raylib	Draw spline: B-Spline, from a number list x,y,x,y... (at least 4 points)
+xt3d_DrawSplineCatmullRom	(our helper)	our helpers	helper	1	1	0	raylib.DrawSplineCatmullRom	raylib	Draw spline: Catmull-Rom, from a number list x,y,x,y... (at least 4 points)
+xt3d_DrawSplineBezierCubic	(our helper)	our helpers	helper	1	1	0	raylib.DrawSplineBezierCubic	raylib	Draw spline: Cubic Bezier [p1, c2, c3, p4, c5, c6...], from a number list x,y,x,y... (at least 4 points)
+xt3d_DrawTriangleStrip	(our helper)	our helpers	helper	1	1	0	raylib.DrawTriangleStrip	raylib	Triangle strip from a number list x,y,x,y... (at least 3 points)
+xt3d_ComputeCRC32	(our helper)	our helpers	helper	1	1	0	raylib.ComputeCRC32	raylib	CRC32 of bytes (a number)
+xt3d_ComputeMD5	(our helper)	our helpers	helper	1	1	0	raylib.ComputeMD5	raylib	MD5 of bytes as hex text: 4 words %08X as raylib prints them (not the usual MD5 byte order)
+xt3d_ComputeSHA1	(our helper)	our helpers	helper	1	1	0	raylib.ComputeSHA1	raylib	SHA1 of bytes as hex text (5 words %08X)
+xt3d_ComputeSHA256	(our helper)	our helpers	helper	1	1	0	raylib.ComputeSHA256	raylib	SHA256 of bytes as hex text (8 words %08X)
+xt3d_EncodeDataBase64	(our helper)	our helpers	helper	1	1	0	raylib.EncodeDataBase64, raylib.MemFree	raylib	Base64 text of bytes ("" past about 6100 bytes)
+xt3d_MusicSetLooping	(our helper)	our helpers	helper	1	1	0	plain Python	-	Set music.looping (music streams loop by default)
+xt3d_LoadTransforms	(our helper)	our helpers	helper	1	1	0	plain Python	re	A transform set for DrawMeshInstanced from a number list, 16 numbers a matrix (m0..m15 as ModelSetTransform); 0 on bad input
+xt3d_UnloadTransforms	(our helper)	our helpers	helper	1	1	0	plain Python	-	Free a transform set
+xt3d_DrawMeshInstanced	(our helper)	our helpers	helper	1	1	0	raylib.DrawMeshInstanced	raylib	Draw a mesh once per matrix of a transform set (instances <= 0: all); its shader reads the matrix from the instanceTransform attribute
+xt3d_ModelAnimationPose	(our helper)	our helpers	helper	1	1	0	plain Python	-	One bone of an animation keyframe pose (frame clamped to the keyframes): tx,ty,tz, qx,qy,qz,qw, sx,sy,sz; empty for a bad bone
+xt3d_ModelSetBoneMatrix	(our helper)	our helpers	helper	1	1	0	plain Python	-	Set model.boneMatrices[bone] to 16 numbers m0..m15 (inverse bind times posed bone matrix); the skinning on the next draw uses it
+xt3d_ExportAutomationEventList	(our helper)	our helpers	helper	1	1	0	raylib.ExportAutomationEventList	raylib	Save an automation event list as a .rae text file
+xt3d_StartAutomationEventRecording	(our helper)	our helpers	helper	1	1	0	raylib.StartAutomationEventRecording	raylib	Start recording input into the list set with SetAutomationEventList (nothing when none is set)
+xt3d_StopAutomationEventRecording	(our helper)	our helpers	helper	1	1	0	raylib.StopAutomationEventRecording	raylib	Stop recording automation events
+xt3d_AutomationEventInfo	(our helper)	our helpers	helper	1	1	0	plain Python	-	One event (0-based): frame,type,p0,p1,p2,p3; empty for a bad index
+xt3d_PlayAutomationEvent	(our helper)	our helpers	helper	1	1	0	raylib.PlayAutomationEvent	raylib	Play one event of a list (0-based) into raylib's input state; skipped while recording or when its numbers are out of range
+xt3d_WaveInfo	(our helper)	our helpers	helper	1	1	0	plain Python	-	frameCount,sampleRate,sampleSize,channels of a wave
+xt3d_WaveData	(our helper)	our helpers	helper	1	1	0	plain Python	-	The samples of a wave as bytes in its own sample size, channels interleaved (WaveFormat first to choose it)
+xt3d_WaveFromData	(our helper)	our helpers	helper	1	1	0	raylib.MemAlloc	raylib	A wave from sample bytes (copied; UnloadWave frees them); 0 for a bad size or too few bytes
+xt3d_DataToSamples	(our helper)	our helpers	helper	1	1	0	plain Python	struct	Sample bytes of a sample size (8, 16 or 32) as a number list (-1..1 for 8 and 16 bits)
+xt3d_FFTMagnitudes	(our helper)	our helpers	helper	1	1	0	plain Python	cmath, re, struct	Spectrum of a number list whose length is a power of two (2..8192): the first half of the bins, each magnitude / length, as a number list
+xt3d_AudioStreamGeneratorSamples	(our helper)	our helpers	helper	1	1	0	plain Python	struct	The last count samples (1..4096) the C sound maker made, oldest first, as a number list (for drawing)
+xt3d_AudioMixedVolume	(our helper)	our helpers	helper	1	1	0	plain Python	-	The last 400 average volumes of the mixed processor, oldest first, as a number list
+xt3d_TraceLogLines	(our helper)	our helpers	helper	1	1	0	plain Python	-	raylib's log lines collected since the last call, oldest first, one per line as level TAB text (levels: 1 trace, 2 debug, 3 info, 4 warning, 5 error, 6 fatal; -1 = lines dropped, more than 200 between calls)
+xt3d_LoadVrStereoConfig	(our helper)	our helpers	helper	1	1	0	raylib.LoadVrStereoConfig	raylib	A VR stereo config from a VR device given as numbers (k0..k3 lens distortion, ca0..ca3 chromatic aberration); answers a config handle (0: 8 loaded already)
+xt3d_VrStereoConfigInfo	(our helper)	our helpers	helper	1	1	0	plain Python	-	leftLensCenter, rightLensCenter, leftScreenCenter, rightScreenCenter, scale, scaleIn of a VR config as 12 numbers (for the distortion shader)
+xt3d_BeginVrStereoMode	(our helper)	our helpers	helper	1	1	0	raylib.BeginVrStereoMode	raylib	Begin stereo rendering with a VR config (EndVrStereoMode ends it)
+xt3d_UnloadVrStereoConfig	(our helper)	our helpers	helper	1	1	0	raylib.UnloadVrStereoConfig	raylib	Unload a VR config
+xt3d_glEnable	(our helper)	our helpers	helper	1	1	0	plain Python	ctypes, os	Plain OpenGL glEnable (e.g. 34370 = GL_PROGRAM_POINT_SIZE); call rlDrawRenderBatchActive first
+xt3d_glDisable	(our helper)	our helpers	helper	1	1	0	plain Python	ctypes, os	Plain OpenGL glDisable
+xt3d_glDrawArrays	(our helper)	our helpers	helper	1	1	0	plain Python	ctypes, os	Plain OpenGL glDrawArrays from the bound vertex array (mode 0 = GL_POINTS, 1 lines, 4 triangles); count must not pass the end of its buffers
+xt3d_ComputeSupported	(our helper)	our helpers	helper	1	1	0	plain Python	ctypes, os, re	True when the window's OpenGL (4.3 or newer) runs compute shaders and shader storage buffers (the rl compute calls; done in the bridge, the raylib 6.2 build is OpenGL 3.3)
+xt3d_rlUpdateShaderBufferUInts	(our helper)	our helpers	helper	1	1	0	plain Python	ctypes, os, re	rlgl: rlUpdateShaderBuffer with a number list of 32-bit unsigned whole numbers (GLSL uint; negatives wrap as in C) from byte offset; answers how many were written
+xt3d_RenderTextureToImageData	(our helper)	our helpers	helper	0	0	0	plain Python	-	Pointer to the frame converted to LiveCode imageData layout (0RGB, top row first)
+xt3d_ImageDataSize	(our helper)	our helpers	helper	0	0	0	plain Python	-	Byte count of the buffer last produced by RenderTextureToImageData
+xt3d_AlphaDataSize	(our helper)	our helpers	helper	0	0	0	plain Python	-	Byte count of the alpha buffer (one byte per pixel)
+xt3d_RenderTextureToAlphaData	(our helper)	our helpers	helper	0	0	0	plain Python	-	Pointer to the frame alpha channel, one byte per pixel, top row first
+xt3d_SetWireMode	(our helper)	our helpers	helper	0	0	0	raylib.rlDisableWireMode, raylib.rlEnableWireMode	ctypes, os, raylib	Draw what follows as wireframe
+xt3d_SetDepthTest	(our helper)	our helpers	helper	0	0	0	raylib.rlDisableDepthTest, raylib.rlEnableDepthTest	ctypes, os, raylib	Turn depth testing on or off for what is drawn next
+xt3d_SetLineWidth	(our helper)	our helpers	helper	0	0	0	raylib.rlSetLineWidth	ctypes, os, raylib	Line width for what is drawn next
+xt3d_BytesLength	(our helper)	our helpers	helper	0	0	0	plain Python	-	Byte count of the most recent bytes result (LoadImageColors)
+xt3d_DrawSplineBezierQuadratic	(our helper)	our helpers	helper	0	0	0	raylib.DrawSplineBezierQuadratic	raylib	Draw spline: Quadratic Bezier [p1, c2, p3, c4...], from a number list x,y,x,y... (at least 3 points)
+xt3d_DrawLineStrip	(our helper)	our helpers	helper	0	0	0	raylib.DrawLineStrip	raylib	Lines sequence from a number list x,y,x,y... (at least 2 points)
+xt3d_DrawTriangleFan	(our helper)	our helpers	helper	0	0	0	raylib.DrawTriangleFan	raylib	Triangle fan (first point is the centre) from a number list x,y,x,y... (at least 3 points)
+xt3d_DecodeDataBase64	(our helper)	our helpers	helper	0	0	0	raylib.DecodeDataBase64, raylib.MemFree	raylib	The bytes of a Base64 text
+xt3d_MusicIsLooping	(our helper)	our helpers	helper	0	0	0	plain Python	-	music.looping
+xt3d_MaterialSetValue	(our helper)	our helpers	helper	0	0	0	plain Python	-	Set maps[mapType].value of a standalone material
+xt3d_TransformsCount	(our helper)	our helpers	helper	0	0	0	plain Python	-	Matrices in a transform set
+xt3d_AudioStreamInfo	(our helper)	our helpers	helper	0	0	0	plain Python	-	sampleRate,sampleSize,channels of an audio stream
+xt3d_rlReadShaderBufferUInts	(our helper)	our helpers	helper	0	0	0	plain Python	ctypes, os, re	rlgl: rlReadShaderBuffer as a number list: count 32-bit unsigned whole numbers from byte offset
+xt3d_ResultLength	(our helper)	our helpers	helper	0	0	0	plain Python	-	Length in bytes of the most recent text result (diagnostic)
+xt3d_ResultByte	(our helper)	our helpers	helper	0	0	0	plain Python	-	One byte of the most recent text result, 0-based (diagnostic)
+xt3d_HandleCount	(our helper)	our helpers	helper	0	0	0	plain Python	-	Number of live handles of a type such as "Model" or "Texture"
+xt3d_RenderTextureAlphaData	(our helper)	our helpers	helper	0	0	0	plain Python	-	helper written in the extension itself
