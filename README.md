@@ -131,3 +131,9 @@ The engine library is `xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.li
 GPL-3.0 (see `LICENSE`), because the xTalk work here is built on the GPL-licensed LiveCode Community 9 engine. Copyright (c) 2026 xAction.
 
 The Python files (`.py`) and other material that is not xTalk are also offered under the MIT licence, Copyright (c) 2026 xAction: you may use them under either licence.
+
+## Syntax Audit
+
+What the LIB_ARRAY is written with, counted: xTalk words, Vibecode3D and raylib calls, the same in plain Python, and
+what a physics engine would replace in the games. Open `Syntax_Audit/SyntaxAudit_Launcher.livecode`, or read
+[Syntax_Audit/README.md](Syntax_Audit/README.md). Results: `Syntax_Audit_<date>.txt` and its `_data` folder.
