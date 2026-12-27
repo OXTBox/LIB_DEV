@@ -83,6 +83,8 @@ command SA.Build
    reset the templateButton
    set the style of the templateButton to "menu"
    set the menuMode of the templateButton to "popup"
+   set the backgroundColor of the templateButton to "52,62,88"
+   set the foregroundColor of the templateButton to "245,247,252"
    set the visible of the templateButton to false
    create button "KindMenu"
    put replaceText(kKinds, comma, return) into button "KindMenu"

@@ -23,7 +23,7 @@ XTPY = P + '/xtalk_py/xtalk'
 # not counted: generated copies, stand-ins for tests, near-copies of a game kept for a comparison
 #   (LIB_COMFY/games are generated from LIB_COMFY/parts; the five small Sonnet games from SonnetArcade's parts;
 #   Data/Core is an older engine; LIB_SPARK .../out are a small model's raw drafts, some do not compile)
-SKIP = re.compile(r'vibe_engine_xt3d|engine_stubs|/stubs\.|uDead_CullTest|DotMaze/step\d|LIB_ig3d/Data/Core/|LIB_SPARK/.*\bout/|LIB_COMFY/games/|'
+SKIP = re.compile(r'/tests/|vibe_engine_xt3d|engine_stubs|/stubs\.|uDead_CullTest|DotMaze/step\d|LIB_ig3d/Data/Core/|LIB_SPARK/.*\bout/|LIB_COMFY/games/|'
                   r'Play_Sonnet(Glaze|Password|Rain|Runtime|Squad)\.|Play_demo\.|iGame3D_XT/Tools/window_shape\.', re.I)
 SKIP_REPOS = {'LIB_LLMIN', 'LIB_LLMOUT', 'xtalk_py'}      # passing through; xtalk_py's scripts are copies of the others
 CALLBACKS = ('Game.OnStart Game.OnUpdate Game.OnStop Game.OnPause Game.OnResume Game.OnClick Game.OnMenuAim Game.OnMenuShot '
@@ -55,7 +55,7 @@ def table(folder, name, head, body):
 class PythonSide:
     """what xtalk_py's own source says: which libraries a function uses, by reading the source"""
     def __init__(self):
-        self.files, self.funcs, self.words = {}, {}, set()
+        self.files, self.words, self.listed = {}, set(), set()    # words: acted on; listed: only known by name
         for root, _, names in os.walk(XTPY):
             for n in names:
                 if n.endswith('.py') and n != 'reserved_names.py':
@@ -63,11 +63,12 @@ class PythonSide:
                     self.files[os.path.relpath(f, XTPY)] = ast.parse(open(f, encoding='utf-8').read())
         self.modules = {f: self.imports(t) for f, t in self.files.items()}
         self.libs_all = collections.Counter(m for d in self.modules.values() for m in set(d.values()))
-        for t in self.files.values():
+        for file, t in self.files.items():
             notes = {id(x.value) for x in ast.walk(t) if isinstance(x, ast.Expr)}                   # the texts that only explain
             for x in ast.walk(t):
                 if isinstance(x, ast.Constant) and isinstance(x.value, str) and id(x) not in notes:
-                    self.words.update(re.findall(r'[a-z_$][\w.$]*', x.value.lower()))
+                    w = re.findall(r'[a-z_$][\w.$]*', x.value.lower())
+                    (self.words if len(w) < 4 and file != 'parser.py' else self.listed).update(w)      # a long text of words is a list of names
                 elif isinstance(x, ast.FunctionDef) and re.match(r'(c|x|st)_', x.name):             # c_split runs split
                     self.words.add(x.name.split('_', 1)[1])
         self.builtins = {}
@@ -292,9 +293,11 @@ def run(listfile, date, outdir):
                 derived = a.py.of_builtin(n) if kind == 'function' else None
                 if derived is not None:
                     lib, how = ', '.join(sorted(derived)) or '-', 'read from the source'
-                run_ = 'yes' if n in a.py.words or n.split()[-1].rstrip('s') in a.py.words or kind in ('operator', 'control', 'declaration', 'chunk') else 'no'
-                if run_ == 'no':
-                    missing.append((kind, n, c))
+                end = n.split()[-1]
+                run_ = ('yes' if {n, end, end.rstrip('s')} & a.py.words or kind in ('operator', 'control', 'declaration', 'chunk')
+                        else 'by name only' if {n, end, end.rstrip('s')} & a.py.listed else 'no')
+                if run_ != 'yes' and kind != 'message':
+                    missing.append((kind, n, c, run_))
                 if not py:
                     a.problems.append('no Python equivalent written for the %s "%s"' % (kind, n))
                 body.append([kind, a.dic.shown.get(n, n) if ' ' not in n else n, c, len(a.files_of('xtalk', kind, n))] +
@@ -422,7 +425,7 @@ def run(listfile, date, outdir):
         for (m, k), c in lib.items():
             per[m][0] += 1
             per[m][1] += c
-        extra = {'raylib', 'imgui_bundle', 'numpy'}
+        extra = {'raylib', 'imgui_bundle', 'numpy', 'cffi'}               # cffi arrives with raylib
         s['python'] = {'keywords': len(kw), 'builtins': len(fn), 'libraries': {m: v for m, v in per.items()}}
         tell('4. THE SAME IN PLAIN PYTHON (xtalk_py)')
         tell('')
@@ -439,24 +442,30 @@ def run(listfile, date, outdir):
             if m in per:
                 tell('     %-13s %s' % (m, what))
         if a.want('engine'):
-            tell('   The engine: %d of its handlers are written by hand in Python for speed, with %s, all part of Python.' % (s['engine']['native_in_python'], ', '.join(sorted({l for v in native.values() for l in v} - {'xtalk'})) or 'no library'))
+            tell('   The engine: %d handlers are written by hand in Python for speed (one, Vibe.Color, is of the raylib edition), with %s, all part of Python.' % (len(native), ', '.join(sorted({l for v in native.values() for l in v} - {'xtalk'})) or 'no library'))
             tell('     The others are translated from the xTalk each time, so there is no second copy to keep.')
         if a.want('raylib'):
             bad = s['raylib']['not_in_python']
             tell('   raylib: every xt3d_ name has its twin in Python%s.' % ('' if not bad else ', but for ' + ', '.join(bad)))
         if wheres:
-            m = [z for z in s['missing_in_python'] if z[0] not in ('message',)]
-            tell('   xTalk words used but not found in xtalk_py (%d): ' % len(m) + (', '.join('%s (%d)' % (z[1], z[2]) for z in m[:40]) or 'none') + '.')
+            for state, words_ in (('by name only', 'known by name, but no code that acts on them was found'), ('no', 'not known at all')):
+                for ks, label in ((('command', 'function'), 'commands and functions'), (('property', 'constant', 'object', 'keyword'), 'properties and the like')):
+                    m = sorted((z for z in s['missing_in_python'] if z[3] == state and z[0] in ks), key=lambda z: -z[2])
+                    if m:
+                        tell('   xTalk %s %s in xtalk_py (%d): ' % (label, words_, len(m)) + ', '.join('%s %d' % (a.dic.shown.get(z[1], z[1]), z[2]) for z in m[:25]) + (' ...' if len(m) > 25 else ''))
         tell('   Word by word: 1_xtalk_words.tsv, column "plain Python".')
         tell('')
 
     # ---- 5 physics
     if a.want('physics'):
-        cache, body, stale = {}, [], []
+        cache, body, stale, big = {}, [], [], []
         lines_of = collections.Counter()
         for r in rows(HERE + '/physics_table.txt', 2):
             if r[0] == 'keep':
                 s['physics_keep'] = r[1].split()
+                continue
+            if r[0] == 'most':
+                big = r[1].split()
                 continue
             kind, where, handlers, share, plane, now, then = (r + [''] * 7)[:7]
             f = ENGINE if where == 'ENGINE' else 'LIB_RAYCAST/livecode/lib_raycast.livecodescript' if where == 'LIB_RAYCAST' else 'LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_%s.livecodescript' % where
@@ -492,7 +501,6 @@ def run(listfile, date, outdir):
         gms = sorted({r[1] for r in body if r[1] not in ('ENGINE', 'LIB_RAYCAST')})
         covered = set(gms) | set(s.get('physics_keep', []))
         newer = sorted({p.split('Play_')[1][:-15] for p, _ in a.scripts.get('LIB_GAMES', []) if 'Play_' in p} - covered)
-        big = sorted({r[1] for r in body if r[3] == 'whole'} & set(gms))
         s['physics'] = {'rows': dict(kinds), 'games_big': big, 'games_touched': len(gms), 'games_kept': len(s.get('physics_keep', [])), 'handlers': len({(r[1], h) for r in body for h in r[2].split()}),
                         'lines_whole': lines_of['whole'] + lines_of['helper'], 'lines_part': lines_of['part'], 'rules_found': len(rules), 'games_not_judged': newer, 'stale': stale}
         z = s['physics']
@@ -502,7 +510,7 @@ def run(listfile, date, outdir):
         tell('   This part is judgement, not counting: read by Claude, the handler names checked by the program.')
         tell('   Most handlers were judged from their motion and touch-test lines; only the biggest were read from start to end.')
         tell('   %d games have something for it; %d have nothing (boards, grids, timed games).' % (z['games_touched'], z['games_kept']))
-        tell('   A lot to gain: %s. The others would only swap small pieces, mostly touch tests.' % ', '.join(z['games_big']))
+        tell('   A lot to gain: %s. (Judged.) The others would swap smaller pieces.' % ', '.join(z['games_big']))
         tell('   %d entries: %s.' % (len(body), ', '.join('%d %s' % (c, k + ('s' if c > 1 else '')) for k, c in kinds.most_common())))
         tell('   2D is enough for %d of the game entries, %d want 3D, %d could be either.' % (plane['2D'], plane['3D'], plane['2D+h']))
         tell('   %d handlers named. About %s lines could go whole; another %s lines are in handlers where only a part would go.' % (z['handlers'], format(z['lines_whole'], ','), format(z['lines_part'], ',')))
@@ -560,7 +568,7 @@ def run(listfile, date, outdir):
         tell('   xtalk_py\'s own scripts are copies of the others: they are not counted. Stacks saved as .livecode files are not read.')
         tell('   Linking words (to, into, of, the) are not counted. Code built as text and run with "do" or "value" is not seen.')
         tell('   Not placed: %d names used %d times, neither xTalk nor ours as far as the program can tell (6_not_placed.tsv), and %d custom properties.' % (s['left']['unknown_names'], un, len(cus)))
-        tell('   The Python equivalents are written by hand; the library is read from the source for functions, raylib and the engine. "in xtalk_py: yes" means the word is there, not that it was tested.')
+        tell('   The Python equivalents are written by hand; the library is read from the source for functions, raylib and the engine. "in xtalk_py: yes" means code there names the word, not that it was tested.')
     for z in a.problems + (s.get('physics') or {}).get('stale', []):
         tell('   TO LOOK AT: ' + z)
     for g in (s.get('physics') or {}).get('games_not_judged', []):
@@ -576,7 +584,7 @@ def run(listfile, date, outdir):
     if 'engine' in s:
         top.append('   Vibecode3D functions+commands: %5d written, %d names used by the games' % (s['engine']['written'], s['engine']['used_by_games']))
     if 'raylib' in s:
-        top.append('   raylib functions:              %5d used, of %d xTalk can call (plus %d of our %d helpers)' % (s['raylib']['used'], s['raylib']['wrapped'], s['raylib']['helpers_used'], s['raylib']['helpers']))
+        top.append('   raylib functions:              %5d used, of %d xTalk can call; %d without the raylib examples (plus %d of our %d helpers)' % (s['raylib']['used'], s['raylib']['wrapped'], s['raylib']['used_outside_examples'], s['raylib']['helpers_used'], s['raylib']['helpers']))
     if 'python' in s:
         top.append('   Python libraries to install:   %5d (raylib, imgui-bundle, numpy); the rest comes with Python' % 3)
     if 'physics' in s:

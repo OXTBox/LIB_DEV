@@ -37,290 +37,411 @@
  "left": {
   "custom_properties": 146,
   "lib_uses": 2609,
-  "own_uses": 24778,
+  "own_uses": 24886,
   "unknown_names": 16,
   "unknown_uses": 16
  },
  "missing_in_python": [
   [
    "command",
+   "load",
+   233,
+   "by name only"
+  ],
+  [
+   "command",
    "place",
-   7
+   7,
+   "no"
+  ],
+  [
+   "command",
+   "export",
+   6,
+   "by name only"
   ],
   [
    "command",
    "relayer",
-   3
+   3,
+   "no"
+  ],
+  [
+   "command",
+   "rename",
+   3,
+   "by name only"
   ],
   [
    "command",
    "tsnetcloseconn",
-   3
+   3,
+   "no"
   ],
   [
    "command",
    "clone",
-   1
+   1,
+   "no"
+  ],
+  [
+   "command",
+   "edit",
+   1,
+   "by name only"
+  ],
+  [
+   "command",
+   "union",
+   1,
+   "by name only"
   ],
   [
    "command",
    "tsnetsettimeouts",
-   1
+   1,
+   "no"
+  ],
+  [
+   "command",
+   "post",
+   1,
+   "by name only"
+  ],
+  [
+   "property",
+   "tooltip",
+   106,
+   "by name only"
   ],
   [
    "property",
    "antialiased",
-   21
+   21,
+   "no"
+  ],
+  [
+   "property",
+   "customproperties",
+   17,
+   "by name only"
   ],
   [
    "property",
    "hideconsolewindows",
-   15
+   16,
+   "no"
+  ],
+  [
+   "property",
+   "showfocusborder",
+   14,
+   "by name only"
+  ],
+  [
+   "property",
+   "fillgradient",
+   12,
+   "by name only"
   ],
   [
    "property",
    "playloudness",
-   10
+   10,
+   "no"
   ],
   [
    "property",
    "topmargin",
-   8
+   8,
+   "no"
+  ],
+  [
+   "property",
+   "capstyle",
+   8,
+   "by name only"
   ],
   [
    "property",
    "currenttime",
-   7
+   7,
+   "no"
   ],
   [
    "property",
    "joinstyle",
-   7
+   7,
+   "no"
+  ],
+  [
+   "property",
+   "hscrollbar",
+   6,
+   "by name only"
   ],
   [
    "property",
    "autotab",
-   6
+   6,
+   "no"
   ],
   [
    "property",
    "scriptexecutionerrors",
-   5
+   5,
+   "no"
+  ],
+  [
+   "property",
+   "cantdelete",
+   4,
+   "by name only"
   ],
   [
    "property",
    "windowshape",
-   4
+   4,
+   "no"
+  ],
+  [
+   "property",
+   "arcangle",
+   4,
+   "by name only"
   ],
   [
    "property",
    "sockettimeoutinterval",
-   4
+   4,
+   "no"
   ],
   [
    "property",
    "paused",
-   3
+   3,
+   "no"
   ],
   [
    "property",
    "sharedtext",
-   3
+   3,
+   "no"
+  ],
+  [
+   "property",
+   "startangle",
+   3,
+   "by name only"
   ],
   [
    "property",
    "linkvisitedcolor",
-   3
+   3,
+   "no"
   ],
   [
    "property",
    "dialogdata",
-   3
+   3,
+   "no"
+  ],
+  [
+   "property",
+   "ink",
+   3,
+   "by name only"
   ],
   [
    "property",
    "looping",
-   2
+   2,
+   "no"
   ],
   [
    "property",
    "brushcolor",
-   2
+   2,
+   "no"
   ],
   [
    "property",
    "brush",
-   2
+   2,
+   "no"
+  ],
+  [
+   "property",
+   "decorations",
+   2,
+   "by name only"
   ],
   [
    "property",
    "backgroundpattern",
-   2
+   2,
+   "no"
   ],
   [
    "property",
    "grid",
-   2
+   2,
+   "no"
   ],
   [
    "property",
    "gridsize",
-   2
+   2,
+   "no"
+  ],
+  [
+   "property",
+   "backpattern",
+   2,
+   "by name only"
   ],
   [
    "property",
    "systemappearance",
-   2
+   2,
+   "no"
   ],
   [
    "property",
    "httpheaders",
-   2
+   2,
+   "no"
   ],
   [
    "property",
    "properties",
-   1
+   1,
+   "no"
   ],
   [
    "property",
    "duration",
-   1
+   1,
+   "no"
+  ],
+  [
+   "property",
+   "destroywindow",
+   1,
+   "by name only"
   ],
   [
    "property",
    "eraser",
-   1
+   1,
+   "no"
+  ],
+  [
+   "property",
+   "vgrid",
+   1,
+   "by name only"
   ],
   [
    "property",
    "boundingrect",
-   1
+   1,
+   "no"
   ],
   [
    "property",
    "menubar",
-   1
+   1,
+   "no"
   ],
   [
    "property",
    "linkhilitecolor",
-   1
+   1,
+   "no"
+  ],
+  [
+   "property",
+   "menuname",
+   1,
+   "by name only"
   ],
   [
    "property",
    "executioncontexts",
-   1
+   1,
+   "no"
   ],
   [
    "property",
    "fullscreenmode",
-   1
+   1,
+   "no"
   ],
   [
    "property",
    "resizequality",
-   1
+   1,
+   "no"
+  ],
+  [
+   "property",
+   "lineinc",
+   1,
+   "by name only"
+  ],
+  [
+   "property",
+   "pageinc",
+   1,
+   "by name only"
   ],
   [
    "object",
    "process",
-   2
+   2,
+   "no"
   ],
   [
    "function",
    "arraytojson",
-   1
+   1,
+   "no"
   ],
   [
    "function",
    "binaryencode",
-   1
+   1,
+   "no"
   ],
   [
    "function",
    "tsnetpost",
-   1
+   1,
+   "no"
   ],
   [
    "function",
    "clickcharchunk",
-   1
+   1,
+   "no"
   ],
   [
    "function",
    "jsontoarray",
-   1
-  ],
-  [
-   "message",
-   "rawkeyup",
-   4
-  ],
-  [
-   "message",
-   "relaunch",
-   2
-  ],
-  [
-   "message",
-   "socketerror",
-   2
-  ],
-  [
-   "message",
-   "suspend",
-   2
-  ],
-  [
-   "message",
-   "resume",
-   2
-  ],
-  [
-   "message",
-   "resumestack",
-   1
-  ],
-  [
-   "message",
-   "socketclosed",
-   1
-  ],
-  [
-   "message",
-   "preopencontrol",
-   1
-  ],
-  [
-   "message",
-   "opencontrol",
-   1
-  ],
-  [
-   "message",
-   "deletegroup",
-   1
-  ],
-  [
-   "message",
-   "errordialog",
-   1
-  ],
-  [
-   "message",
-   "controlkeydown",
-   1
+   1,
+   "no"
   ]
  ],
  "physics": {
   "games_big": [
-   "BankShotBounce",
-   "Hunter",
    "NineBall",
+   "BankShotBounce",
    "PhotonBall",
    "VectorToss",
-   "uDead"
+   "SquadBuggy",
+   "WreckRing",
+   "Hunter"
   ],
   "games_kept": 14,
   "games_not_judged": [],
@@ -363,10 +484,10 @@
   },
   "THE REST": {
    "different": 460,
-   "handlers": 5405,
-   "lines": 96714,
-   "scripts": 262,
-   "uses": 154316
+   "handlers": 5420,
+   "lines": 97205,
+   "scripts": 259,
+   "uses": 155087
   },
   "Vibecode3D": {
    "different": 232,
@@ -639,8 +760,12 @@
   "LIB_COMFY/games/Vibecode3D_Play_ComfyWorm1.livecodescript",
   "LIB_COMFY/games/Vibecode3D_Play_ComfyWorm147572964.livecodescript",
   "LIB_COMFY/games/Vibecode3D_Play_ComfyWorm540039511.livecodescript",
+  "LIB_DEV/tests/script_launcher_try/Hello.livecodescript",
   "LIB_EDITOR/iGame3D_XT/Tools/window_shape.livecodescript",
   "LIB_EDITOR/tests/_engine_stubs.livecodescript",
+  "LIB_GIF/tests/fake_xt3d.livecodescript",
+  "LIB_PUBLIC/itch/tests/evil.livecodescript",
+  "LIB_SCREENS/tests/fixtures/Script_example_script.livecodescript",
   "LIB_SPARK/arcade/out/01_Bat_Duel/3_script.livecodescript",
   "LIB_SPARK/arcade/out/02_Wall_Breaker/3_script.livecodescript",
   "LIB_SPARK/arcade/out/03_Long_Worm/3_script.livecodescript",
@@ -663,31 +788,31 @@
  "xtalk": {
   "chunk": {
    "different": 13,
-   "uses": 15385
+   "uses": 15435
   },
   "command": {
    "different": 59,
-   "uses": 62426
+   "uses": 62598
   },
   "constant": {
    "different": 16,
-   "uses": 26901
+   "uses": 26992
   },
   "control": {
    "different": 15,
-   "uses": 46562
+   "uses": 46635
   },
   "declaration": {
    "different": 5,
-   "uses": 19086
+   "uses": 19119
   },
   "function": {
    "different": 98,
-   "uses": 11340
+   "uses": 11360
   },
   "keyword": {
    "different": 4,
-   "uses": 5380
+   "uses": 5376
   },
   "message": {
    "different": 47,
@@ -695,15 +820,15 @@
   },
   "object": {
    "different": 13,
-   "uses": 8907
+   "uses": 8978
   },
   "operator": {
    "different": 37,
-   "uses": 105234
+   "uses": 105387
   },
   "property": {
    "different": 173,
-   "uses": 11270
+   "uses": 11382
   }
  }
 }

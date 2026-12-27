@@ -109,4 +109,6 @@ interaction | BlockCityHustle | Game.OnUpdate Hust.Solid | part | 2D | car again
 interaction | FareDash | Game.OnUpdate Fare.Solid | part | 2D | taxi against city blocks, fares | static boxes and sensors
 interaction | SonnetArcade | Rain.Step Glaze.Guards | part | 2D | falling letters, guards near the player | sensors: small gain
 # ---- leave alone: nothing here is physics
+# most: the games with real bouncing, driving or falling bodies, where an engine would take over the heart of the motion (judged)
+most | NineBall BankShotBounce PhotonBall VectorToss SquadBuggy WreckRing Hunter
 keep | StackDown MatrixLock LongWorm LightTrailArena CrossTraffic DotMaze DotMazeLean PromptAndGlazeMaze Antack AntackFresh CityShield Thrmnlra Face Simple_Test1 | | | | grid, board, timed or straight-line games | nothing: a physics engine would make them slower and less exact
