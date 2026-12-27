@@ -1,0 +1,114 @@
+# physics_table.txt - what a 2D or 3D physics engine would replace. Written by hand from reading the scripts (26 Dec 2026).
+# syntax_audit.py checks every handler named here against the script and counts its lines.
+# kind | where | handlers | share | plane | what it does now | what the physics engine does instead
+#   kind   function (code we wrote) / interaction (two things meet) / instance (a thing that becomes a body) / rule (what decides a contact)
+#   where  a game of LIB_GAMES, ENGINE (Vibecode3D itself) or LIB_RAYCAST
+#   share  whole = the handler could go; part = only some of its lines, the game's own rules stay; helper = called by the others
+#   plane  2D, 3D, or 2D+h (a flat world with a height: 2D engine plus our own height, or a 3D engine)
+# ---- the engine itself
+function | ENGINE | UpdateObjectTransforms | whole | 3D | moves every object each step: spin, thrust, brake, top speed, position | the body step (velocity, damping, forces)
+function | ENGINE | SetObjectVelocity GetObjectVelocity SetObjectLocalVelocity GetObjectLocalVelocity SetObjectRotationSpeed GetObjectRotationSpeed | whole | 3D | set and read speed and spin | linear and angular velocity of the body
+function | ENGINE | SetObjectLocalAcceleration GetObjectLocalAcceleration SetObjectLocalBrake GetObjectLocalBrake SetObjectMaxWorldSpeed GetObjectMaxWorldSpeed | whole | 3D | thrust, brake and speed limit, stored on the object | force, damping, and a speed clamp of ours
+function | ENGINE | RotateLocalVector | helper | 3D | turns a local push into world axes | the body's own local-to-world call
+interaction | ENGINE | Collision.Update | whole | 3D | sphere against sphere for every pair a rule names, one by one | broad phase + real shapes + contact list
+rule | ENGINE | Collision.SetGroup Collision.AddRule Collision.ClearRules | part | 3D | which groups are tested; radius | collision categories and masks. The calls keep their names (ENGINE_CONTRACT section 11)
+rule | ENGINE | Collision.Hit | part | 3D | message to the game when two touch | same message, sent from the contact-begin event
+rule | ENGINE | Scene.SetBounds Scene.UpdateBehaviors | part | 2D | keeps an object in a box and turns its speed round (also bobbing and time to live, which stay) | static edges with restitution 1
+function | ENGINE | RayCastScene RayCastObject RayPolygonHit RayTriangleIntersect Weapon.FireAt | part | 3D | laser and picking against every face of every mesh | world ray cast against body shapes. Picking a single face for the editor stays ours
+# ---- balls: the biggest win
+function | NineBall | NB.Step | whole | 2D | moves the balls, ball-ball bounce, push apart, cushions, cloth | step + circles + static edges + damping
+function | NineBall | NB.ResetVel NB.LineAngle NB.Dist | helper | 2D | the two speeds after a ball-ball hit | contact solver
+interaction | NineBall | NB.InPocket NB.Sink | part | 2D | ball centre within a pocket radius | sensor circles; what a sunk ball means stays
+instance | NineBall | | | 2D | cue ball and nine numbered balls | 10 circle bodies, 4 cushions, 6 sensors
+function | BankShotBounce | BS.Step | whole | 2D | same table physics as Nine Ball | step + circles + damping
+function | BankShotBounce | BS.ResetVel BS.LineAngle BS.Dist BS.Reflect | helper | 2D | bounce sums, reflection off a normal | contact solver
+interaction | BankShotBounce | BS.Bumpers BS.Blocks | whole | 2D | round bumpers with a kick; blocks | static circles with restitution above 1, static boxes
+interaction | BankShotBounce | BS.InPocket BS.Sink BS.MovePockets | part | 2D | pockets, two of them sliding | sensors; the sliding ones kinematic
+instance | BankShotBounce | | | 2D | balls, bumpers, blocks, cushions, pockets | circle bodies, static shapes, sensors
+function | PhotonBall | PB.Advance PB.Rebound PB.BlockSides | whole | 3D | the ball: gravity, walls, roof, ledges, ramp, floor bounce or roll | sphere body with restitution and rolling friction
+function | PhotonBall | PB.GroundAt PB.Normal PB.Solid PB.Blocked PB.FootGround | part | 3D | what is under a point | ray down or contact normal; broken floor squares = remove their shape
+function | PhotonBall | PB.Move PB.Jump PB.HeroFall | part | 3D | players: run, jump, fall, blocked by ledges | character capsule; climbing and rules stay
+function | PhotonBall | PB.PredictLand PB.GhostLand PB.Plan PB.Catchable | part | 3D | runs the ball ahead to aim and to think | needs a second world to step ahead: check this first, the AI depends on it
+instance | PhotonBall | | | 3D | one ball, players, ledges, ramp, pillar, breakable floor squares | 1 sphere, 1 capsule a player, static shapes
+function | VectorToss | VT.Advance | whole | 3D | the ball: gravity, walls, roof, inner walls, floor | sphere body with restitution
+function | VectorToss | VT.Move VT.Jump VT.HeroFall VT.Solid | part | 3D | players against rising and closing walls | character capsule against kinematic walls
+function | VectorToss | VT.PredictLand VT.GhostLand VT.Plan VT.Catchable | part | 3D | runs the ball ahead to aim and to think | needs a second world to step ahead
+function | Amazing_Couple | Couple.BallUpdate Couple.BallFits | part | 2D+h | maze ball: rolls, hops, turns back at walls | sphere body + static wall boxes; its wearing out stays
+function | Amazing_Couple | Couple.TryMove | part | 2D | walkers stopped by maze walls | capsule against static walls
+function | VectorPong3D | Game.OnUpdate | part | 3D | ball in a box, two bats, blocks | sphere, kinematic bats, static boxes
+function | ComfyPong1 | Cpong.HitPad Cpong.Edges Cpong.MoveBall | part | 2D | ball against pads and edges | circle, kinematic pads. The aim by where it hits the pad stays
+function | BatDuel | Game.OnUpdate | part | 2D | ball, two bats, top and bottom | circle, kinematic bats; aim-by-place stays
+function | WallBreaker | Game.OnUpdate | part | 2D | ball, bat, bricks | circle, kinematic bat, static bricks
+function | JaiAlaiBlock | Game.OnUpdate | part | 2D | ball, catcher, blocks that fall loose | circle, kinematic catcher, blocks become dynamic when loose
+instance | WallBreaker | | | 2D | every brick, the ball, the bat | static boxes, 1 circle, 1 kinematic box
+# ---- thrown and fired things with a path of their own
+function | ConeProbe3D | CP3.MoveSpear CP3.Reflect CP3.NudgeSpear | part | 2D | spear flies, banks off walls and slanted bumpers | body with continuous collision and restitution
+function | ConeProbe3D | CP3.DrawRay | part | 2D | shows the banked path before the throw | ray casts with reflection, one leg at a time
+interaction | ConeProbe3D | CP3.MoveOrbiters | part | 2D | orbiters turn the spear away | kinematic circles
+function | ProbeVsCone | Probe.MoveSpear Probe.Reflect Probe.NudgeSpear | part | 2D | same spear | same as ConeProbe3D
+function | ProbeVsCone | Probe.DrawRay | part | 2D | same aiming line | same as ConeProbe3D
+interaction | ProbeVsCone | Probe.MoveOrbiters | part | 2D | same orbiters | same as ConeProbe3D
+rule | ConeProbe3D | CP3.MakeBumpers | part | 2D | four slanted lines as numbers | four static edges
+rule | ProbeVsCone | Probe.MakeBumpers | part | 2D | the same four lines | four static edges
+function | SquadBuggy | Squad.Grenades Squad.Bombs | part | 2D | arcs with gravity, hit the hills | small circles under gravity
+function | SquadBuggy | Squad.Lob Squad.Flyers | part | 2D | works out the throw that lands on a target | the sum stays ours; it needs the engine's gravity number
+function | SquadBuggy | Squad.Drive Squad.Ground | part | 2D | buggy on hills: gravity, jump, slope limit | car body with two wheel joints on a chain shape
+interaction | SquadBuggy | Squad.Shots Squad.Blast Squad.NadeBlast | part | 2D | shots and blasts by distance | ray cast or overlap query; damage stays
+instance | SquadBuggy | | | 2D | buggy, grenades, bombs, flyers, hills with craters | 1 car, circles, 1 terrain chain rebuilt after a crater
+function | CraterCrawler | Game.OnUpdate Crater.SaucerFall | part | 2D | rover jump, falling saucer | body under gravity
+interaction | CraterCrawler | Crater.Shots Crater.Bombs Crater.SaucerCrash | part | 2D | box tests: shots, bombs, saucers | contacts or overlap queries
+function | Hunter | Hunter.UpdateGems Hunter.PopGem | whole | 3D | gems thrown up, land on the hills | small sphere bodies on a height field
+function | Hunter | Hunter.Move | part | 3D | walk, jump, pushed out of rocks, height of the land | character capsule on a height field
+instance | Hunter | | | 3D | player, rocks, gems, bullets, enemies, terrain | capsule, static spheres, small spheres, height field
+rule | Hunter | Game.OnStart | part | 3D | bullet-player and enemy-player | masks
+function | EagleDive | ED.Fly ED.SwimFish | part | 3D | flight with its own gravity, dive and speed rules; swimming inside the water | leave the flight: it is tuned by feel and an engine gives no lift; swimming needs only the ground height
+interaction | EagleDive | ED.Talons | part | 3D | fish within reach of the talons | sphere overlap query
+rule | Canyon | Game.OnStart | part | 3D | shot-enemy, bullet-ship, enemy-ship | masks
+interaction | TrenchRun | Trench.MoveShots | part | 3D | shots against foes and the ship | sensors
+# ---- cars and carts
+function | WreckRing | Wreck.Drive | part | 2D | car slides, thrown back by the ring, ramps | body with sideways friction, chain ring
+interaction | WreckRing | Wreck.Bumps | part | 2D | car against car: push apart and knock | contact solver; damage reads the contact impulse
+instance | WreckRing | | | 2D | cars, ring, ramps, power-ups | circle or box bodies, 1 chain, sensors
+function | RampRider | Game.OnUpdate Ramp.Land Ramp.Riders | part | 2D | bike on hills: gravity, leaving the ramp, landing | bike body with wheel joints on a chain shape
+function | TabletopRacers | Game.OnUpdate | part | 2D | car speed, spin, hits by box | body with sideways friction, sensors
+interaction | BounceRally | Rally.Separate Rally.SpinOut | part | 2D | cars pushed apart and spun | contact solver; the scoring stays
+interaction | InterceptorRun | Int.Things Int.Shots | part | 2D | bumping, oil, shots, all by boxes | contacts and sensors
+interaction | GridSprint | Grid.CheckSigns Grid.Rivals | part | 2D | boxes on a road that is drawn, not driven on | leave: the road is a list of curves, a physics world gains nothing
+# ---- jumping and climbing
+function | LanternLadders | Game.OnUpdate | part | 2D | run, jump, land on ledges, late-jump grace | character capsule on static edges; grace and ladders stay
+function | ShaftDescent | Game.OnUpdate | part | 2D | run, jump, land on lifts | character on kinematic lifts
+function | VineRun | Game.OnUpdate | part | 2D | jump, swing on a vine, logs, pits | character; the vine a rope of joints or one swinging joint
+function | FloppyFlynn | Game.OnUpdate | part | 2D | falls, flaps, hits columns | one body, one push, static boxes
+function | SoftLanding | Game.OnUpdate | part | 2D | lander: gravity, thrust, landing speed | one body with forces; contact speed decides the landing
+function | RockField | Game.OnUpdate | part | 2D | thrust, drift, wrap round the edges, rocks | bodies with damping; wrapping and splitting stay
+function | BigBallOfVectors | Game.OnUpdate Ball.PathGap | part | 2D | big ball rolls over agents, bounces at the edge | circle body, sensors
+# ---- people and monsters in walls
+function | DeadDays | DD.Free DD.MovePlayer DD.Dead | part | 2D | player and dead stopped by wall boxes | capsules against static boxes
+instance | DeadDays | DD.Wall | part | 2D | every wall is four numbers in a list | one static box each
+interaction | DeadDays | DD.Shoot | part | 3D | shot by angle and distance | ray cast
+function | MeadowMarsh | MM.Spread MM.Push | part | 2D | walkers pushed apart, knock-back | circles with contacts; an impulse
+function | MeadowMarsh | MM.MoveTo MM.Free | part | 2D | walks to a place, slowed by water, stopped by things | body moved by velocity; water a sensor that adds damping
+function | uDead | uDead.Spread | whole | 2D | zombies pushed apart | circles with contacts
+function | uDead | uDead.MovePlayer uDead.Free | part | 2D | player against grid cells | capsule against static boxes
+function | uDead | uDead.Grenades uDead.Throw | part | 3D | grenade follows a fixed arc to its target | sphere body, if it should bounce off walls
+interaction | uDead | uDead.Sees uDead.Shoot | part | 2D | line of sight and shots | ray cast
+function | CorridorLab | CL.Orbs CL.Monsters | part | 2D | orbs and monsters against grid walls | circles against static boxes
+function | LIB_RAYCAST | Ray.Move Ray.CircleHits | whole | 2D | circle slides along grid walls | circle against static boxes
+function | LIB_RAYCAST | Ray.Cast Ray.Walk Ray.Sees | part | 2D | one ray through the grid | world ray cast. Keep ours for the picture: it is made for grids
+rule | Simple_Test2 | Game.OnStart | part | 3D | rock-boat rule (the card demo is the same script) | masks
+# ---- the simple touch tests (a box or a distance, no movement to gain)
+interaction | SkyRaiders | Game.OnUpdate Raid.HitShield | part | 2D | shot, bomb and raider boxes | sensors: small gain
+interaction | DeepDive | Game.OnUpdate | part | 2D | fish and pearls by boxes | sensors: small gain
+interaction | DodgeTunnel | Game.OnUpdate | part | 3D | cubes that pass the ship | sensors: small gain
+interaction | CoastRoad | Game.OnUpdate | part | 2D | cars and signs by boxes | sensors: small gain
+interaction | FuelLine | Game.OnUpdate | part | 2D | grabs and crashes by boxes | sensors: small gain
+interaction | NeonDriftWastes | Game.OnUpdate | part | 2D | lanes and boxes | sensors: small gain
+interaction | VectorBlobApocalypse | Game.OnUpdate | part | 2D | shots and blobs | sensors: small gain
+interaction | FireflyJar | Game.OnUpdate | part | 2D | jar and flies | sensors: small gain
+interaction | BlockCityHustle | Game.OnUpdate Hust.Solid | part | 2D | car against city blocks, places to reach | static boxes and sensors
+interaction | FareDash | Game.OnUpdate Fare.Solid | part | 2D | taxi against city blocks, fares | static boxes and sensors
+interaction | SonnetArcade | Rain.Step Glaze.Guards | part | 2D | falling letters, guards near the player | sensors: small gain
+# ---- leave alone: nothing here is physics
+# most: the games with real bouncing, driving or falling bodies, where an engine would take over the heart of the motion (judged)
+most | NineBall BankShotBounce PhotonBall VectorToss SquadBuggy WreckRing Hunter
+keep | StackDown MatrixLock LongWorm LightTrailArena CrossTraffic DotMaze DotMazeLean PromptAndGlazeMaze Antack AntackFresh CityShield Thrmnlra Face Simple_Test1 | | | | grid, board, timed or straight-line games | nothing: a physics engine would make them slower and less exact

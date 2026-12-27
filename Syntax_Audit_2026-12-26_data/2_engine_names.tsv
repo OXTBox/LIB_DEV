@@ -1,0 +1,459 @@
+name	kind	group	written in	passes on to	uses in games	games	uses in the engine	uses elsewhere	in Python	library
+Sound.Play	command	Sound	core		516	58	0	45	translated from the xTalk by xtalk_py	none of its own
+Mesh.Define	command	Mesh	core		460	60	8	249	translated from the xTalk by xtalk_py	none of its own
+Entity.Spawn	function	Entity	core		428	60	9	285	translated from the xTalk by xtalk_py	none of its own
+Mesh.AddVertex	command	Mesh	core		398	38	20	116	translated from the xTalk by xtalk_py	none of its own
+Mesh.AddLine	command	Mesh	core		318	38	2	87	translated from the xTalk by xtalk_py	none of its own
+HUD.Set	command	HUD	core		290	60	6	176	translated from the xTalk by xtalk_py	none of its own
+Entity.SetPosition	command	Entity	alias	SetObjectPosition	281	56	0	28	written by hand in Python	-
+Entity.Kill	command	Entity	core		197	46	4	59	translated from the xTalk by xtalk_py	none of its own
+FX.Sparks	command	FX	core		187	54	3	34	translated from the xTalk by xtalk_py	none of its own
+Mesh.New	function	Mesh	core		157	38	8	74	translated from the xTalk by xtalk_py	none of its own
+Entity.SetRotation	command	Entity	alias	SetObjectRotation	137	44	0	11	translated from the xTalk by xtalk_py	none of its own
+HUD.Clear	command	HUD	core		124	60	2	148	translated from the xTalk by xtalk_py	none of its own
+Scene.ClearAll	command	Scene	core		101	60	2	137	translated from the xTalk by xtalk_py	none of its own
+Mesh.Box	function	Mesh	alias	MeshBox	97	32	0	8	translated from the xTalk by xtalk_py	none of its own
+HUD.Remove	command	HUD	core		87	41	0	35	translated from the xTalk by xtalk_py	none of its own
+Camera.Reset	command	Camera	alias	Engine.ResetCamera	66	60	0	13	translated from the xTalk by xtalk_py	none of its own
+Particles.Clear	command	Particles	core		63	60	3	37	translated from the xTalk by xtalk_py	none of its own
+Collision.ClearRules	command	Collision	core		60	60	3	17	translated from the xTalk by xtalk_py	none of its own
+Mesh.Pyramid	function	Mesh	alias	MeshPyramid	48	25	0	3	translated from the xTalk by xtalk_py	none of its own
+Mesh.Drawn	function	Mesh	contract call		41	11	0	0	translated from the xTalk by xtalk_py	none of its own
+Game.FindFile	function	Game	contract call		35	12	0	23	translated from the xTalk by xtalk_py	none of its own
+Camera.SetPosition	command	Camera	alias		33	25	0	6	translated from the xTalk by xtalk_py	none of its own
+Camera.SetLook	command	Camera	contract call		28	21	0	4	translated from the xTalk by xtalk_py	none of its own
+Mesh.Prism	function	Mesh	alias	MeshPrism	28	14	0	3	translated from the xTalk by xtalk_py	none of its own
+Camera.WorldToScreen	function	Camera	contract call		26	8	0	10	translated from the xTalk by xtalk_py	none of its own
+Mesh.Sphere	function	Mesh	alias	MeshSphere	23	17	0	3	translated from the xTalk by xtalk_py	none of its own
+Mesh.Transform	function	Mesh	core		19	7	0	0	translated from the xTalk by xtalk_py	none of its own
+Entity.SetMesh	command	Entity	contract call		19	11	0	7	translated from the xTalk by xtalk_py	none of its own
+Entity.SetColor	command	Entity	contract call		18	6	0	4	translated from the xTalk by xtalk_py	none of its own
+Entity.Get	function	Entity	contract call		17	8	0	10	translated from the xTalk by xtalk_py	none of its own
+Entity.SetRotationSpeed	command	Entity	alias	SetObjectRotationSpeed	17	10	0	4	translated from the xTalk by xtalk_py	none of its own
+Engine.Info	function	Engine	core + contract call		16	13	4	8	translated from the xTalk by xtalk_py	none of its own
+Mesh.AddFace	command	Mesh	core		15	5	24	2	translated from the xTalk by xtalk_py	none of its own
+Entity.GetPosition	function	Entity	alias	GetObjectPosition	12	2	0	14	translated from the xTalk by xtalk_py	none of its own
+Mesh.Merge	function	Mesh	core		10	5	0	0	translated from the xTalk by xtalk_py	none of its own
+Collision.SetGroup	command	Collision	core		9	3	0	6	translated from the xTalk by xtalk_py	none of its own
+Entity.Set	command	Entity	contract call		8	8	0	0	translated from the xTalk by xtalk_py	none of its own
+Engine.Mouse	function	Engine	contract call		8	8	0	1	translated from the xTalk by xtalk_py	none of its own
+Collision.AddRule	command	Collision	core		6	3	0	2	translated from the xTalk by xtalk_py	none of its own
+FX.Destroy	command	FX	core		6	2	3	3	translated from the xTalk by xtalk_py	none of its own
+Mesh.Grid	function	Mesh	alias	MeshGrid	6	6	0	3	translated from the xTalk by xtalk_py	none of its own
+Entity.GetRotation	function	Entity	alias	GetObjectRotation	5	2	0	1	translated from the xTalk by xtalk_py	none of its own
+Mesh.Lathe	function	Mesh	alias	MeshLathe	5	3	0	0	translated from the xTalk by xtalk_py	none of its own
+Game.Exit	command	Game	core		4	4	3	4	translated from the xTalk by xtalk_py	none of its own
+Scene.AddObject	command	Scene	core		4	2	0	0	translated from the xTalk by xtalk_py	none of its own
+MoveCameraLocal	command	(old name)	core		4	1	0	0	translated from the xTalk by xtalk_py	none of its own
+Entity.SetGraphic	command	Entity	contract call		4	1	0	2	translated from the xTalk by xtalk_py	none of its own
+Entity.SetVelocity	command	Entity	alias	SetObjectVelocity	4	2	0	0	written by hand in Python	-
+ProjectVertex	function	(old name)	core		3	2	3	2	translated from the xTalk by xtalk_py	none of its own
+Mesh.Has	function	Mesh	contract call		3	3	0	2	translated from the xTalk by xtalk_py	none of its own
+Camera.ScreenToFloor	function	Camera	alias		3	3	0	2	translated from the xTalk by xtalk_py	none of its own
+RENDER_VIEW	command	(old name)	core		2	1	3	0	translated from the xTalk by xtalk_py	none of its own
+game.loop.stop	command	game	core		2	2	4	1	translated from the xTalk by xtalk_py	none of its own
+Xform.Object	function	Xform	core		2	2	7	4	written by hand in Python	-
+Mesh.Get	function	Mesh	core		2	1	5	4	translated from the xTalk by xtalk_py	none of its own
+Weapon.FireAt	command	Weapon	core		2	2	0	3	translated from the xTalk by xtalk_py	none of its own
+View.NextPreset	function	View	core		2	2	0	0	translated from the xTalk by xtalk_py	none of its own
+Scene.SetBob	command	Scene	core		2	1	0	5	translated from the xTalk by xtalk_py	none of its own
+GetObjectPosition	function	(old name)	core		2	1	11	35	translated from the xTalk by xtalk_py	none of its own
+RayCastScene	function	(old name)	core		1	1	2	1	translated from the xTalk by xtalk_py	none of its own
+SetAngles	command	(old name)	core		1	1	1	0	translated from the xTalk by xtalk_py	none of its own
+Game.Play	command	Game	core		1	1	4	0	translated from the xTalk by xtalk_py	none of its own
+Selection.Kill	command	Selection	core		1	1	0	0	translated from the xTalk by xtalk_py	none of its own
+Game.TogglePause	command	Game	core		1	1	0	0	translated from the xTalk by xtalk_py	none of its own
+Object.Angle.Keys	command	Object	core		1	1	0	0	translated from the xTalk by xtalk_py	none of its own
+RENDER_SCENE	command	(old name)	core		1	1	8	0	translated from the xTalk by xtalk_py	none of its own
+Mat3.Camera	function	Mat3	core + contract call		1	1	1	3	translated from the xTalk by xtalk_py	none of its own
+Mat3.Apply	function	Mat3	core		1	1	4	3	translated from the xTalk by xtalk_py	none of its own
+MeshBox	function	(old name)	core		1	1	3	92	translated from the xTalk by xtalk_py	none of its own
+MeshPyramid	function	(old name)	core		1	1	2	4	translated from the xTalk by xtalk_py	none of its own
+MeshLathe	function	(old name)	core		1	1	1	1	translated from the xTalk by xtalk_py	none of its own
+MeshLoft	function	(old name)	core		1	1	0	1	translated from the xTalk by xtalk_py	none of its own
+MeshGrid	function	(old name)	core		1	1	1	21	translated from the xTalk by xtalk_py	none of its own
+Scene.Register	command	Scene	core		1	1	6	0	translated from the xTalk by xtalk_py	none of its own
+Entity.Count	function	Entity	core		1	1	0	1	translated from the xTalk by xtalk_py	none of its own
+Scene.ColorGraphic	function	Scene	core		1	1	4	1	translated from the xTalk by xtalk_py	none of its own
+Scene.SetBounds	command	Scene	core		1	1	0	1	translated from the xTalk by xtalk_py	none of its own
+App.ResetScene	command	App	core		1	1	0	0	translated from the xTalk by xtalk_py	none of its own
+Game.Pause	command	Game	core		1	1	2	0	translated from the xTalk by xtalk_py	none of its own
+ResumeGame	command	(old name)	core		1	1	1	0	translated from the xTalk by xtalk_py	none of its own
+SetObjectVelocity	command	(old name)	core		1	1	4	10	written by hand in Python	-
+SetObjectRotation	command	(old name)	core		1	1	7	16	translated from the xTalk by xtalk_py	none of its own
+SetObjectRotationSpeed	command	(old name)	core		1	1	10	23	translated from the xTalk by xtalk_py	none of its own
+Engine.Has	function	Engine	contract call		1	1	0	0	translated from the xTalk by xtalk_py	none of its own
+VectorText.Table	function	VectorText	contract call		1	1	0	0	translated from the xTalk by xtalk_py	none of its own
+Entity.Exists	function	Entity	alias	Scene.Has	1	1	0	1	written by hand in Python	re
+Entity.SetBob	command	Entity	alias	Scene.SetBob	1	1	0	0	translated from the xTalk by xtalk_py	none of its own
+APP.init	command	APP	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+init.graphic.objects.for.geometry	command	init	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+init.UI	command	init	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+init.game.engine	command	init	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+init.globals	command	init	core + contract call		0	0	2	2	translated from the xTalk by xtalk_py	none of its own
+Engine.Init	command	Engine	core		0	0	2	1	translated from the xTalk by xtalk_py	none of its own
+TransformVertex	function	(old name)	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+ClipLineToNearPlane	function	(old name)	core		0	0	3	1	translated from the xTalk by xtalk_py	none of its own
+ClipLineToViewport	function	(old name)	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+RenderEdge	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+RenderMesh	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+BuildMeshFromXYZArray	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+RenderCube	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+RenderCone	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+RenderCylinder	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+TransformRayVertex	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+RayTriangleIntersect	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+RayCastObject	function	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+test.Raycast	command	test	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+UpdateSelectionMarker	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+debug.clear	command	debug	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+CameraToWorldPoint	function	(old name)	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+ReverseTransformVertex	function	(old name)	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+CameraHitToWorld	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+test.camera.hit.to.world	command	test	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+RotateObjectVertex	function	(old name)	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+test.hit.point.roncstruction	command	test	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+test.hit.point.reconstruction2	command	test	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+WorldToObjectPoint	function	(old name)	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+ReverseObjectRotation	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+count.stored.vertices	function	count	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+BuildCubeMesh	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+getXYZArrayJSON	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+ImportOBJFile	function	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+RenderImportedOBJ	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+ChooseOBJFile	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+init.locals	command	init	core		0	0	2	1	translated from the xTalk by xtalk_py	none of its own
+init.object.Transforms	command	init	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+SetCenterXY	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+show.pivot.pixel	command	show	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+UI.Display.Title.Options	command	UI	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+escapekeyDown	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Toggle.Playing	command	Toggle	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Game.Prepare.Card	command	Game	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+Viewport.Clean	command	Viewport	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Viewport.IsEngineGraphic	function	Viewport	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Viewport.IsOldEngineName	function	Viewport	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Game.PlayDemo	command	Game	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Engine.Names	function	Engine	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Engine.Get	function	Engine	core		0	0	0	15	translated from the xTalk by xtalk_py	none of its own
+Engine.Set	command	Engine	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Engine.Add	command	Engine	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Selection.Object	function	Selection	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+setup.cards	command	setup	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Scene.NewLineGraphic	command	Scene	core		0	0	7	0	translated from the xTalk by xtalk_py	none of its own
+OBJ_LOOP	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Scene.Variables.Array	function	Scene	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Scene.Variables.State	function	Scene	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+zero.rotation.per.frame	command	zero	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+ResetCamZ	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+GetObjectFaces	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+setXYZ	command	(old name)	core		0	0	39	0	translated from the xTalk by xtalk_py	none of its own
+getXYZ	function	(old name)	core		0	0	6	0	translated from the xTalk by xtalk_py	none of its own
+Draw_Pixel	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+show.all.graphics	command	show	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+game.loop.start	command	game	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+game.loop.init	command	game	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+game.loop.tick	command	game	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+game.update	command	game	core		0	0	2	1	translated from the xTalk by xtalk_py	none of its own
+game.render	command	game	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+Render.UpdateFPS	command	Render	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+UI.update.status.display	command	UI	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+Mat3.RotZYX	function	Mat3	core		0	0	4	1	translated from the xTalk by xtalk_py	none of its own
+Mat3.Mul	function	Mat3	core		0	0	6	1	written by hand in Python	-
+Render.FrameMatrices	command	Render	core		0	0	4	2	translated from the xTalk by xtalk_py	none of its own
+Render.BeginFrame	command	Render	core		0	0	2	4	translated from the xTalk by xtalk_py	none of its own
+RenderMeshFast	command	(old name)	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+RenderMeshPoints	function	(old name)	core		0	0	2	1	translated from the xTalk by xtalk_py	none of its own
+RenderMeshInto	command	(old name)	core		0	0	2	3	written by hand in Python	re
+Mesh.Invalidate	command	Mesh	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.Build	command	Mesh	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.Finalize	function	Mesh	core		0	0	2	2	translated from the xTalk by xtalk_py	none of its own
+Mesh.PushEdge	command	Mesh	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Scene.SetReveal	command	Scene	core		0	0	1	2	translated from the xTalk by xtalk_py	none of its own
+Scene.Reveal	function	Scene	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Scene.RevealReach	function	Scene	core		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Reveal.PrepareFrame	command	Reveal	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Reveal.Share	function	Reveal	core		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Reveal.Test	function	Reveal	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Reveal.Edge	function	Reveal	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Reveal.Piece	function	Reveal	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Cull.Clean	function	Cull	core		0	0	9	0	translated from the xTalk by xtalk_py	none of its own
+Cull.SetMode	command	Cull	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Cull.SetDefault	command	Cull	core		0	0	1	4	translated from the xTalk by xtalk_py	none of its own
+Cull.Reset	command	Cull	core		0	0	4	1	translated from the xTalk by xtalk_py	none of its own
+Cull.Mode	function	Cull	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Cull.Default	function	Cull	core		0	0	4	2	translated from the xTalk by xtalk_py	none of its own
+Cull.ModeNames	function	Cull	core		0	0	1	2	translated from the xTalk by xtalk_py	none of its own
+Cull.ModeName	function	Cull	core		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Mesh.CullBuild	command	Mesh	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.CullRoot	function	Mesh	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.CullTables	command	Mesh	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.CullLinesOnFaces	command	Mesh	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Cull.PrepareFrame	command	Cull	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Cull.PrepareLines	command	Cull	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.Points	function	Mesh	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.Ring	function	Mesh	core		0	0	9	0	translated from the xTalk by xtalk_py	none of its own
+MeshPrism	function	(old name)	core		0	0	1	7	translated from the xTalk by xtalk_py	none of its own
+MeshSphere	function	(old name)	core		0	0	1	31	translated from the xTalk by xtalk_py	none of its own
+MeshExtrude	function	(old name)	core		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Scene.Has	function	Scene	core		0	0	2	4	written by hand in Python	re
+Scene.Remove	command	Scene	core		0	0	1	0	written by hand in Python	re
+Collision.Update	command	Collision	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Collision.Hit	command	Collision	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Particles.Add	command	Particles	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Particles.RemoveAt	command	Particles	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Particles.Update	command	Particles	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Particles.Render	command	Particles	core		0	0	1	3	translated from the xTalk by xtalk_py	none of its own
+Particles.Count	function	Particles	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+FX.RandomDir	function	FX	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+FX.Explode	command	FX	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Weapon.Update	command	Weapon	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Weapon.Render	command	Weapon	core		0	0	1	3	translated from the xTalk by xtalk_py	none of its own
+View.PresetDefaults	function	View	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+View.Init	command	View	core		0	0	1	1	translated from the xTalk by xtalk_py	none of its own
+View.InstallPresets	command	View	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+View.PresetList	function	View	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+View.PresetKey	function	View	core		0	0	5	0	translated from the xTalk by xtalk_py	none of its own
+View.UsePreset	command	View	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+View.SavePreset	command	View	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+View.Get	function	View	core		0	0	0	4	translated from the xTalk by xtalk_py	none of its own
+Neon.Reveal	command	Neon	core		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Neon.Reset	command	Neon	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Neon.Glow	command	Neon	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Neon.User	command	Neon	core		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Neon.StandIn	function	Neon	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+View.Set	command	View	core		0	0	1	4	translated from the xTalk by xtalk_py	none of its own
+View.Toggle	command	View	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+View.Apply	command	View	core		0	0	6	0	translated from the xTalk by xtalk_py	none of its own
+View.BandGraphic	function	View	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+View.StyleGraphic	command	View	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Color.ToRGB	function	Color	core		0	0	1	5	translated from the xTalk by xtalk_py	none of its own
+IndexEffectsValues	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+VectorText.Init	command	VectorText	core + contract call		0	0	1	3	translated from the xTalk by xtalk_py	none of its own
+VectorText.Points	function	VectorText	core		0	0	1	2	translated from the xTalk by xtalk_py	none of its own
+HUD.Refresh	command	HUD	core		0	0	1	1	translated from the xTalk by xtalk_py	none of its own
+HUD.Render	command	HUD	core		0	0	1	3	translated from the xTalk by xtalk_py	none of its own
+Game.Current	function	Game	core		0	0	11	0	translated from the xTalk by xtalk_py	none of its own
+Game.Select	command	Game	core		0	0	5	0	translated from the xTalk by xtalk_py	none of its own
+Game.GoToPlayCard	function	Game	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+setup.games	command	setup	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Viewport.Ensure	command	Viewport	core		0	0	5	0	translated from the xTalk by xtalk_py	none of its own
+Game.List	function	Game	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+setup.hud	command	setup	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+HUD.MakeDefault	function	HUD	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+HUD.MenuInk	function	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.Menu	command	HUD	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.MenuPick	command	HUD	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.Owners	function	HUD	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.SetOwners	command	HUD	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.ToggleOwner	command	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.Edit	command	HUD	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.ShowGame	command	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.HideGame	command	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.BringIn	command	HUD	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.Save	command	HUD	core		0	0	5	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.NewGame	command	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Layout.Test	command	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.StarterCardScript	function	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.ApplyToCard	command	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.LayoutControls	function	HUD	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+HUD.CaptureControl	function	HUD	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+HUD.TemplateProps	function	HUD	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+HUD.CreateControl	command	HUD	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Store	command	HUD	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Load	function	HUD	core		0	0	6	0	translated from the xTalk by xtalk_py	none of its own
+Engine.ResetCamera	command	Engine	core + contract call		0	0	1	110	translated from the xTalk by xtalk_py	none of its own
+Engine.SetCam	command	Engine	core		0	0	1	25	translated from the xTalk by xtalk_py	none of its own
+FX.Derez	command	FX	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+FX.DerezRender	command	FX	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+FX.ClearDerez	command	FX	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+StackDirectory	function	(old name)	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+SoundDirectory	function	(old name)	core		0	0	0	4	translated from the xTalk by xtalk_py	none of its own
+FilteredMusicFiles	function	(old name)	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Audio.Hosted	function	Audio	core		0	0	7	3	translated from the xTalk by xtalk_py	none of its own
+Audio.Init	command	Audio	core		0	0	1	4	translated from the xTalk by xtalk_py	none of its own
+Audio.EnsureGroup	command	Audio	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Audio.Roots	function	Audio	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Audio.Types	function	Audio	core		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Audio.Songs	function	Audio	core		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Audio.CurrentSong	function	Audio	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Audio.PauseMusic	command	Audio	core		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Audio.ResumeMusic	command	Audio	core		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Audio.MakePlayer	command	Audio	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Sound.Reset	command	Sound	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Audio.StartMusic	command	Audio	core		0	0	4	2	translated from the xTalk by xtalk_py	none of its own
+Audio.StopMusic	command	Audio	core		0	0	3	4	translated from the xTalk by xtalk_py	none of its own
+Audio.UpdateMusic	command	Audio	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Audio.NextSong	command	Audio	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Audio.SetVolumes	command	Audio	core		0	0	1	2	translated from the xTalk by xtalk_py	none of its own
+ThemeSong	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+TitleCardOpened	command	(old name)	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+ResetDefaults	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+TitleCardIdle	command	(old name)	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+TitleGlow	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+PlayButtonPressed	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+LoadingScreen	command	(old name)	core		0	0	5	0	translated from the xTalk by xtalk_py	none of its own
+StackDepth	function	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+CenterScreen	function	(old name)	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+view	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+PauseMenu	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+PauseGame	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+QuitCommand	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+OptionsGroupSetUp	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+OptionsApplied	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Options.ShowTab	command	Options	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Options.TabLook	command	Options	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Options.PickCull	command	Options	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Options.ShowCull	command	Options	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Scene.UpdateBehaviors	command	Scene	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Scene.UpdateBobbing	command	Scene	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+init.scene.objects	command	init	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+RayPolygonHit	function	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+RotateCameraVertex	function	(old name)	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+GetCameraForwardVector	function	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+GetObjectTransforms	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+UpdateObjectTransforms	command	(old name)	core		0	0	3	0	written by hand in Python	copy
+velocity.from.camera	command	velocity	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+missile.launch	command	missile	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+missile.check	command	missile	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+object.distance.from.center.screen	function	object	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+distance.from.camera	function	distance	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+distance	function	(old name)	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+test.local.velocity	command	test	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+GetObjectVelocity	function	(old name)	core		0	0	1	1	translated from the xTalk by xtalk_py	none of its own
+SetObjectLocalVelocity	command	(old name)	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+GetObjectLocalVelocity	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+SetObjectLocalAcceleration	command	(old name)	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+test.object.thrust	command	test	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+GetObjectLocalAcceleration	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+SetObjectLocalBrake	command	(old name)	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+GetObjectLocalBrake	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+test.object.braking	command	test	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+SetObjectMaxWorldSpeed	command	(old name)	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+GetObjectMaxWorldSpeed	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+RotateLocalVector	function	(old name)	core		0	0	4	0	written by hand in Python	-
+SetObjectPosition	command	(old name)	core		0	0	16	60	written by hand in Python	-
+GetObjectRotation	function	(old name)	core		0	0	6	1	translated from the xTalk by xtalk_py	none of its own
+GetObjectRotationSpeed	function	(old name)	core		0	0	1	1	translated from the xTalk by xtalk_py	none of its own
+list.object.positions	function	list	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+record.scene.object.transform.states	command	record	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+record.object.transform.state	command	record	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+recall.object.transform.state	function	recall	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Init.MouseLook	command	Init	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+SetMouseLook	command	(old name)	core		0	0	4	1	translated from the xTalk by xtalk_py	none of its own
+ToggleMouseLook	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+mouselook.stop	command	mouselook	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+mouseLOOK	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+ObjectMotionDiagnostic	function	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+ScreenToCameraRay	function	(old name)	core		0	0	3	3	translated from the xTalk by xtalk_py	none of its own
+ShowObjectMotionDiagnostic	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+testSet	command	(old name)	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+test.recall	command	test	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+sidebar.graphics	command	sidebar	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+emptyPuts	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+DefineCone	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+DefineCube	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+DefineCylinder	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+TestPrimitiveFaces	command	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+menuPick.threedots	command	menuPick	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+stack.retitle	command	stack	core		0	0	4	0	translated from the xTalk by xtalk_py	none of its own
+save.card.script.to.set	command	save	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+load.card.script.from.set	command	load	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Card.ScriptSet	function	Card	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+stack.report.all.controls	command	stack	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+card.report.all.controls	function	card	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+auditShouldReport	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+auditSummary	function	(old name)	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Viewport.Adopt	command	Viewport	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Viewport.AdoptFromEditCard	command	Viewport	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+HUD.Strip	command	HUD	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Report.Compact	function	Report	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Menu.Info	function	Menu	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Menu.Available	function	Menu	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Menu.Open	command	Menu	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Menu.Close	command	Menu	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Menu.CloseAll	command	Menu	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Menu.Purge	command	Menu	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Games.Fix	command	Games	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+UI.Message	command	UI	core		0	0	6	0	translated from the xTalk by xtalk_py	none of its own
+UI.Message.Clear	command	UI	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Game.Rebuild	command	Game	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Games.Rebuild	command	Games	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Entities.CaptureUser	function	Entities	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Entities.IsUserObject	function	Entities	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Entities.Capture	function	Entities	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Entities.RestoreUser	command	Entities	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Entities.Create	command	Entities	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Entities.PutBackChildren	command	Entities	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Entities.ApplyProps	command	Entities	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Entities.SnapshotScene	function	Entities	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Entities.Load	function	Entities	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Entities.Save	command	Entities	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Menu.Threedots.Button	function	Menu	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Menu.Threedots.Build	command	Menu	core		0	0	6	0	translated from the xTalk by xtalk_py	none of its own
+Menu.CardNames	function	Menu	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Menu.Tick	function	Menu	core		0	0	5	0	translated from the xTalk by xtalk_py	none of its own
+Entities.IsAnchor	function	Entities	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Entities.UserGroup	function	Entities	core		0	0	2	0	translated from the xTalk by xtalk_py	none of its own
+Entities.GroupUser	command	Entities	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Lib.Load	command	Lib	core		0	0	3	0	translated from the xTalk by xtalk_py	none of its own
+Lib.LoadAll	command	Lib	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+Lib.Unload	command	Lib	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+MCP.Attach	command	MCP	core		0	0	1	0	translated from the xTalk by xtalk_py	none of its own
+DevServer.Exec	command	DevServer	core		0	0	1	1	translated from the xTalk by xtalk_py	none of its own
+DevServer.Eval	function	DevServer	core		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Scene.Objects	function	Scene	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Scene.ObjectsAt	function	Scene	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Pick.OnLine	function	Pick	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Pick.Inside	function	Pick	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Pick.Depth	function	Pick	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Entity.SetEffect	command	Entity	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Entity.GetEffect	function	Entity	contract call		0	0	0	11	translated from the xTalk by xtalk_py	none of its own
+Entity.ShownEffect	function	Entity	contract call		0	0	0	9	translated from the xTalk by xtalk_py	none of its own
+Entity.ClearEffects	command	Entity	contract call		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Effect.Names	function	Effect	contract call		0	0	0	8	translated from the xTalk by xtalk_py	none of its own
+Effect.Name	function	Effect	contract call		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Effect.Who	function	Effect	contract call		0	0	0	8	translated from the xTalk by xtalk_py	none of its own
+Effect.Standard	function	Effect	contract call		0	0	0	7	translated from the xTalk by xtalk_py	none of its own
+Effect.Array	function	Effect	contract call		0	0	0	9	translated from the xTalk by xtalk_py	none of its own
+Effect.Text	function	Effect	contract call		0	0	0	5	translated from the xTalk by xtalk_py	none of its own
+Effect.Value	function	Effect	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Entity.GetGraphic	function	Entity	contract call		0	0	0	6	translated from the xTalk by xtalk_py	none of its own
+Entity.ShownGraphic	function	Entity	contract call		0	0	0	6	translated from the xTalk by xtalk_py	none of its own
+Entity.ClearGraphic	command	Entity	contract call		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Graphic.Names	function	Graphic	contract call		0	0	0	7	translated from the xTalk by xtalk_py	none of its own
+Graphic.Name	function	Graphic	contract call		0	0	0	4	translated from the xTalk by xtalk_py	none of its own
+Graphic.Standard	function	Graphic	contract call		0	0	0	5	translated from the xTalk by xtalk_py	none of its own
+Graphic.Marker	function	Graphic	contract call		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Graphic.Value	function	Graphic	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Graphic.Set	function	Graphic	contract call		0	0	0	4	translated from the xTalk by xtalk_py	none of its own
+Graphic.Sig	function	Graphic	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Entity.SetShape	command	Entity	contract call		0	0	0	8	translated from the xTalk by xtalk_py	none of its own
+Entity.GetShape	function	Entity	contract call		0	0	0	7	translated from the xTalk by xtalk_py	none of its own
+Entity.ClearShape	command	Entity	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Shape.Begin	command	Shape	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Shape.Drawing	function	Shape	contract call		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Shape.DrawFolder	function	Shape	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Shape.Faults	function	Shape	contract call		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Shape.FolderName	function	Shape	contract call		0	0	0	13	translated from the xTalk by xtalk_py	none of its own
+Shape.Newest	function	Shape	contract call		0	0	0	9	translated from the xTalk by xtalk_py	none of its own
+Shape.ReadScript	function	Shape	contract call		0	0	0	9	translated from the xTalk by xtalk_py	none of its own
+Shape.Swaps	function	Shape	contract call		0	0	0	4	translated from the xTalk by xtalk_py	none of its own
+Shape.Redefine	command	Shape	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Shape.Model	function	Shape	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Shape.Why	function	Shape	contract call		0	0	0	8	translated from the xTalk by xtalk_py	none of its own
+Shape.Count	function	Shape	contract call		0	0	0	4	translated from the xTalk by xtalk_py	none of its own
+Shape.Numbers	function	Shape	contract call		0	0	0	4	translated from the xTalk by xtalk_py	none of its own
+Shape.Groups	function	Shape	contract call		0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Shape.Names	function	Shape	contract call		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Shape.UseMakers	function	Shape	contract call		0	0	0	3	translated from the xTalk by xtalk_py	none of its own
+Shape.FromScript	function	Shape	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Shape.Wrong	function	Shape	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Shape.Dress	function	Shape	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+Shape.Bounds	function	Shape	contract call		0	0	0	2	translated from the xTalk by xtalk_py	none of its own
+VectorText.UseFolders	command	VectorText	contract call		0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Entity.GetRotationSpeed	function	Entity	alias	GetObjectRotationSpeed	0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Entity.GetVelocity	function	Entity	alias	GetObjectVelocity	0	0	0	1	translated from the xTalk by xtalk_py	none of its own
+Entity.SetBounds	command	Entity	alias	Scene.SetBounds	0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.Loft	function	Mesh	alias	MeshLoft	0	0	0	0	translated from the xTalk by xtalk_py	none of its own
+Mesh.Extrude	function	Mesh	alias	MeshExtrude	0	0	0	0	translated from the xTalk by xtalk_py	none of its own

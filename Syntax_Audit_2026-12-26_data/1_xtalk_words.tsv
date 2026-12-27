@@ -1,0 +1,481 @@
+kind	word	uses	scripts	Vibecode3D	raylib-xtalk	LIB_GAMES	the rest	plain Python	library in xtalk_py	library known	in xtalk_py
+command	put	44934	567	2829	11072	11299	19734	x = v;  s = s + v;  s = v + s	-	by hand	yes
+command	set	7904	407	332	1562	336	5674	obj.name = v	-	by hand	yes
+command	add	2684	371	107	507	996	1074	x += n	-	by hand	yes
+command	delete	1105	305	36	209	164	696	del d[k];  s = s[:a] + s[b:]	-	by hand	yes
+command	subtract	790	207	11	206	403	170	x -= n	-	by hand	yes
+command	create	691	191	19	131	21	520	Button(name), os.makedirs for a folder	os	by hand	yes
+command	answer	560	265	15	460	2	83	a message box	raylib, imgui_bundle	by hand	yes
+command	replace	559	103	26	14	36	483	s.replace(a, b)	re	by hand	yes
+command	send	362	282	8	243	7	104	obj.handler(...), later: a timer queue	time	by hand	yes
+command	close	282	263	6	231	0	45	f.close() or close(window)	-	by hand	yes
+command	unlock	278	65	31	5	14	228	screen_locked = False	-	by hand	yes
+command	dispatch	275	52	13	7	82	173	getattr(obj, name)(...) if it has one	-	by hand	yes
+command	lock	266	65	27	5	14	220	screen_locked = True	-	by hand	yes
+command	reset	262	44	9	6	19	228	template = Default()	-	by hand	yes
+command	cancel	262	246	3	235	0	24	queue.remove(id)	-	by hand	yes
+command	load	233	233	0	229	0	4	a download that calls back	-	by hand	by name only
+command	focus	157	119	1	3	58	95	focus = field	-	by hand	yes
+command	start	155	81	7	14	16	118	start using = import	-	by hand	yes
+command	sort	136	56	10	5	7	114	lines.sort(key=...)	-	by hand	yes
+command	go	118	36	27	3	2	86	show(card)	-	by hand	yes
+command	do	90	22	43	4	1	42	exec(text)	-	by hand	yes
+command	filter	72	23	31	6	0	35	[l for l in lines if fnmatch(l, p)]	re	by hand	yes
+command	multiply	51	19	3	10	27	11	x *= n	-	by hand	yes
+command	ask	40	13	3	0	0	37	an input box	raylib, imgui_bundle	by hand	yes
+command	show	33	22	8	3	0	22	obj.visible = True	-	by hand	yes
+command	quit	33	16	1	4	0	28	sys.exit()	-	by hand	yes
+command	hide	28	20	3	2	6	17	obj.visible = False	-	by hand	yes
+command	split	23	19	0	10	5	8	dict(l.split(':', 1) for l in s.split('\n'))	-	by hand	yes
+command	select	22	7	0	0	0	22	field.selection = (a, b)	-	by hand	yes
+command	open	21	15	1	4	0	16	open(path) or show(window)	os	by hand	yes
+command	popup	20	17	1	1	0	18	a popup menu	raylib, imgui_bundle	by hand	yes
+command	stop	20	12	5	3	0	12	stop using	-	by hand	yes
+command	convert	16	14	0	3	2	11	datetime.strptime / strftime	datetime	by hand	yes
+command	choose	15	4	9	0	2	4	tool = name	-	by hand	yes
+command	divide	12	6	3	9	0	0	x /= n	-	by hand	yes
+command	wait	12	9	0	0	0	12	time.sleep(s)	time	by hand	yes
+command	write	8	7	1	3	0	4	f.write(s)	-	by hand	yes
+command	launch	8	6	0	1	0	7	subprocess.Popen([...])	subprocess	by hand	yes
+command	read	7	4	3	0	0	4	f.read()	-	by hand	yes
+command	place	7	2	6	0	0	1	card.children.append(group)	-	by hand	no
+command	insert	7	7	0	1	0	6	handlers_first.append(script)	-	by hand	yes
+command	export	6	5	0	0	0	6	image.save(path)	-	by hand	by name only
+command	save	4	4	0	0	0	4	a file write	os	by hand	yes
+command	relayer	3	1	3	0	0	0	parent.children.insert(i, obj)	-	by hand	no
+command	palette	3	2	0	0	0	3	a floating window	-	by hand	yes
+command	rename	3	3	0	0	0	3	os.rename(a, b)	os	by hand	by name only
+command	play	3	1	0	0	0	3	play a sound	-	by hand	yes
+command	tsNetCloseConn	3	1	0	0	0	3	connection.close()	-	by hand	no
+command	accept	2	2	1	0	0	1	socket.listen()	-	by hand	yes
+command	copy	2	2	1	0	0	1	clipboard = text	raylib	by hand	yes
+command	remove	2	2	0	0	0	2	handlers_first.remove(script)	-	by hand	yes
+command	beep	2	2	0	0	0	2	print('\a')	-	by hand	yes
+command	clone	1	1	1	0	0	0	copy.deepcopy(obj)	copy	by hand	no
+command	group	1	1	1	0	0	0	Group([...])	-	by hand	yes
+command	grab	1	1	0	0	0	1	drag = obj	-	by hand	yes
+command	edit	1	1	0	0	0	1	open the script window	-	by hand	by name only
+command	union	1	1	0	0	0	1	{**b, **a}	-	by hand	by name only
+command	tsNetSetTimeouts	1	1	0	0	0	1	urlopen(url, timeout=s)	-	by hand	no
+command	post	1	1	0	0	0	1	urllib.request.urlopen(url, data)	-	by hand	by name only
+function	max	1348	213	28	435	351	534	max(...)	-	read from the source	yes
+function	round	1064	159	37	75	409	543	halves away from zero: math.floor(abs(x) + 0.5) with the sign put back	math	read from the source	yes
+function	min	971	195	17	298	289	367	min(...)	-	read from the source	yes
+function	trunc	665	131	11	465	59	130	int(x)	math	read from the source	yes
+function	abs	644	114	24	36	421	163	abs(x)	-	read from the source	yes
+function	sin	618	125	76	101	231	210	math.sin(x)	math	read from the source	yes
+function	random	550	94	18	13	384	135	random.randint(1, n)	random	read from the source	yes
+function	cos	537	111	76	87	174	200	math.cos(x)	math	read from the source	yes
+function	result	503	109	15	31	45	412	the value the last call gave back	-	by hand	yes
+function	loadedExtensions	463	232	0	458	0	5	list(sys.modules)	-	by hand	yes
+function	sqrt	267	91	21	48	136	62	math.sqrt(x)	math	read from the source	yes
+function	environment	263	251	2	233	0	28	a constant	-	by hand	yes
+function	pendingMessages	242	238	3	229	0	10	the timer queue as text	-	by hand	yes
+function	keys	210	62	17	2	50	141	'\n'.join(d)	-	read from the source	yes
+function	format	205	92	0	153	8	44	'%05.2f' % x	re	read from the source	yes
+function	toUpper	189	66	2	4	54	129	s.upper()	-	read from the source	yes
+function	target	168	43	0	17	8	143	event.target	-	by hand	yes
+function	milliseconds	167	46	9	25	14	119	time.time() * 1000	time	by hand	yes
+function	atan2	153	67	1	8	91	53	math.atan2(y, x)	math	read from the source	yes
+function	specialFolderPath	147	131	2	107	4	34	os.path.expanduser('~/...')	-	read from the source	yes
+function	platform	145	124	0	108	0	37	sys.platform	-	by hand	yes
+function	numToChar	141	51	0	7	8	126	chr(n)	-	read from the source	yes
+function	textDecode	113	68	1	3	10	99	b.decode('utf-8')	-	read from the source	yes
+function	keysDown	111	107	1	0	58	52	keys held now	raylib	by hand	yes
+function	elements	105	13	0	2	5	98	len(d)	-	by hand	yes
+function	offset	103	44	4	8	20	71	s.find(x) + 1	-	read from the source	yes
+function	textEncode	95	52	2	10	3	80	s.encode('utf-8')	-	read from the source	yes
+function	numToCodepoint	81	53	0	35	6	40	chr(n)	-	read from the source	yes
+function	toLower	76	30	1	6	4	65	s.lower()	-	read from the source	yes
+function	exists	59	11	2	0	1	56	os.path.exists(path)	-	read from the source	yes
+function	mouseLoc	53	19	1	4	6	42	mouse x, y	raylib	by hand	yes
+function	files	51	35	1	7	1	42	os.listdir(folder), files only	-	read from the source	yes
+function	lineOffset	49	24	0	2	12	35	s.split('\n').index(x) + 1	-	read from the source	yes
+function	time	48	24	0	2	3	43	time.strftime('%H:%M')	datetime	by hand	yes
+function	matchText	47	18	0	1	0	46	re.search(p, s)	re	read from the source	yes
+function	numToByte	43	9	0	29	0	14	bytes([n])	-	read from the source	yes
+function	date	42	24	0	0	2	40	time.strftime('%d.%m.%Y')	datetime	by hand	yes
+function	length	41	20	4	5	10	22	len(s)	-	read from the source	yes
+function	replaceText	36	11	0	0	0	36	re.sub(p, r, s)	re	read from the source	yes
+function	mouse	31	23	0	2	7	22	is a mouse button down	raylib	by hand	yes
+function	mouseV	30	12	3	5	2	20	mouse y	raylib	by hand	yes
+function	mouseH	29	13	3	5	2	19	mouse x	raylib	by hand	yes
+function	seconds	29	19	4	3	2	20	int(time.time())	time	by hand	yes
+function	folders	27	23	1	1	0	25	os.listdir(folder), folders only	-	read from the source	yes
+function	shell	25	13	0	1	0	24	subprocess.run(cmd, shell=True)	-	read from the source	yes
+function	version	24	22	2	2	0	20	a constant	-	by hand	yes
+function	baseConvert	24	13	3	3	3	15	int(s, base) and format(n, 'x')	-	read from the source	yes
+function	itemOffset	24	15	1	3	2	18	s.split(',').index(x) + 1	-	read from the source	yes
+function	value	21	15	0	2	2	17	eval(text)	-	read from the source	yes
+function	screenRect	20	9	3	0	0	17	the screen's size	raylib	by hand	yes
+function	charToNum	20	12	0	10	2	8	ord(c)	-	read from the source	yes
+function	focusedObject	18	9	0	5	2	11	focus	-	by hand	yes
+function	floor	17	5	2	8	0	7	math.floor(x)	math	read from the source	yes
+function	selectedText	17	5	0	6	0	11	field.text[a:b]	-	by hand	yes
+function	shiftKey	17	11	0	0	1	16	is a shift key down	raylib	by hand	yes
+function	ln	15	8	0	5	0	10	math.log(x)	math	read from the source	yes
+function	openStacks	11	9	2	0	0	9	windows	-	by hand	yes
+function	topStack	9	8	1	0	2	6	windows[-1]	-	by hand	yes
+function	ceiling	9	7	1	4	2	2	math.ceil(x)	math	read from the source	yes
+function	codepointToNum	9	4	0	0	0	9	ord(c)	-	read from the source	yes
+function	screenLoc	8	8	0	2	0	6	the screen's middle	-	by hand	yes
+function	atan	8	6	0	1	7	0	math.atan(x)	math	read from the source	yes
+function	asin	7	7	0	0	6	1	math.asin(x)	math	read from the source	yes
+function	URLDecode	6	5	1	0	0	5	urllib.parse.unquote_plus(s)	re	read from the source	yes
+function	exp	6	4	0	4	2	0	math.exp(x)	math	read from the source	yes
+function	byteToNum	6	4	0	1	0	5	b[0]	-	read from the source	yes
+function	mouseControl	6	3	0	0	0	6	the control under the mouse	-	by hand	yes
+function	tan	5	5	0	4	0	1	math.tan(x)	math	read from the source	yes
+function	clickLine	5	4	0	0	0	5	the line that was clicked	-	by hand	yes
+function	optionKey	5	3	0	0	0	5	is an alt key down	raylib	by hand	yes
+function	param	5	2	0	0	0	5	args[n - 1]	-	read from the source	yes
+function	selectedLine	5	4	0	0	0	5	the line the caret is in	-	by hand	yes
+function	frontScripts	4	4	0	1	0	3	handlers_first	-	by hand	yes
+function	selectedField	4	3	0	0	0	4	the field with the selection	-	by hand	yes
+function	binaryDecode	4	4	0	0	0	4	struct.unpack(f, b)	re	read from the source	yes
+function	controlKey	4	3	0	0	0	4	is a control key down	raylib	by hand	yes
+function	acos	3	3	0	3	0	0	math.acos(x)	math	read from the source	yes
+function	mouseStack	3	3	0	0	0	3	the window under the mouse	-	by hand	yes
+function	capsLockKey	2	1	2	0	0	0	is caps lock on	-	by hand	yes
+function	globalLoc	2	2	0	0	2	0	x + window.x, y + window.y	-	read from the source	yes
+function	clickH	2	2	0	0	0	2	the last click's x	-	by hand	yes
+function	md5Digest	2	2	0	0	0	2	hashlib.md5(b).digest()	hashlib	read from the source	yes
+function	fontNames	2	2	0	0	0	2	the list of fonts	-	by hand	yes
+function	wordOffset	2	1	0	0	0	2	s.split().index(x) + 1	-	read from the source	yes
+function	selectedChunk	2	1	0	0	0	2	the selection's place, a:b	-	by hand	yes
+function	ArrayToJSON	1	1	1	0	0	0	json.dumps(d)	-	by hand	no
+function	ceil	1	1	0	0	1	0	math.ceil(x)	math	read from the source	yes
+function	paramCount	1	1	0	0	0	1	len(args)	-	read from the source	yes
+function	sha1Digest	1	1	0	0	0	1	hashlib.sha1(b).digest()	hashlib	read from the source	yes
+function	binaryEncode	1	1	0	0	0	1	struct.pack(f, ...)	-	by hand	no
+function	clickV	1	1	0	0	0	1	the last click's y	-	by hand	yes
+function	log10	1	1	0	0	0	1	math.log10(x)	math	read from the source	yes
+function	clickLoc	1	1	0	0	0	1	the last click's place	-	by hand	yes
+function	hilitedtext	1	1	0	0	0	1	list.selected_text	-	by hand	yes
+function	measureText	1	1	0	0	0	1	the text's size	-	read from the source	yes
+function	tsNetPost	1	1	0	0	0	1	urllib.request.urlopen(url, data)	-	by hand	no
+function	clickCharChunk	1	1	0	0	0	1	the letter that was clicked	-	by hand	no
+function	JSONToArray	1	1	0	0	0	1	json.loads(s)	-	by hand	no
+control	if	23564	524	956	6820	4868	10920	if / elif / else	-	by hand	yes
+control	return	8715	477	283	1914	1398	5120	return	-	by hand	yes
+control	exit	4453	447	185	1892	728	1648	break or return	-	by hand	yes
+control	repeat each	2448	435	114	319	564	1451	for x in s.split(','):	-	by hand	yes
+control	repeat with	2128	347	145	589	600	794	for i in range(a, b + 1):	-	by hand	yes
+control	break	1878	146	56	296	245	1281	break	-	by hand	yes
+control	next	1210	163	116	33	324	737	continue	-	by hand	yes
+control	try	920	312	13	514	40	353	try / except / finally	-	by hand	yes
+control	switch	510	159	14	113	84	299	match / case, or if / elif	-	by hand	yes
+control	repeat while	375	106	6	29	45	295	while c:	-	by hand	yes
+control	pass	269	63	7	14	22	226	super().handler()	-	by hand	yes
+control	repeat times	144	96	7	43	32	62	for _ in range(n):	-	by hand	yes
+control	repeat forever	13	10	0	1	1	11	while True:	-	by hand	yes
+control	repeat until	5	4	0	1	0	4	while not c:	-	by hand	yes
+control	throw	3	3	0	0	0	3	raise	-	by hand	yes
+operator	&	25432	472	826	5107	4460	15039	a + b	-	by hand	yes
+operator	+	11407	406	571	3850	3162	3824	a + b	-	by hand	yes
+operator	*	9631	340	738	2905	3226	2762	a * b	-	by hand	yes
+operator	-	9513	403	301	3615	2915	2682	a - b	-	by hand	yes
+operator	=	9449	486	343	1895	1788	5423	a.lower() == b.lower() (case does not count)	-	by hand	yes
+operator	minus sign	5457	491	136	1497	1650	2174	-a	-	by hand	yes
+operator	<>	4772	463	160	1415	843	2354	a != b	-	by hand	yes
+operator	/	3802	304	147	1391	1066	1198	a / b	-	by hand	yes
+operator	and	3760	366	91	948	1083	1638	a and b	-	by hand	yes
+operator	&&	3608	237	261	120	626	2601	a + ' ' + b	-	by hand	yes
+operator	or	2752	429	112	669	620	1351	a or b	-	by hand	yes
+operator	>	2624	380	116	732	766	1010	a > b	-	by hand	yes
+operator	not	2386	409	88	606	397	1295	not a	-	by hand	yes
+operator	<	1842	268	136	291	742	673	a < b	-	by hand	yes
+operator	there is a	1718	240	156	476	57	1029	os.path.exists(path), or name in card	os	by hand	yes
+operator	among	1056	187	12	101	425	518	a in s.split(',')	-	by hand	yes
+operator	<=	1023	180	37	109	410	467	a <= b	-	by hand	yes
+operator	contains	862	280	2	697	2	161	b in a	-	by hand	yes
+operator	>=	795	204	19	139	367	270	a >= b	-	by hand	yes
+operator	is a number	596	117	39	42	163	352	a try around float(x)	re	by hand	yes
+operator	mod	543	175	27	95	231	190	math.fmod(a, b)	math	by hand	yes
+operator	^	468	86	15	112	211	130	a ** b	-	by hand	yes
+operator	div	468	129	6	131	140	191	int(a / b)	math	by hand	yes
+operator	begins	411	174	24	115	14	258	s.startswith(x)	-	by hand	yes
+operator	among_lines	328	117	17	9	78	224	a in s.split('\n')	-	by hand	yes
+operator	is an array	236	51	18	5	32	181	isinstance(x, dict)	-	by hand	yes
+operator	is an integer	177	46	6	3	5	163	float(x).is_integer()	re	by hand	yes
+operator	ends	85	37	1	6	4	74	s.endswith(x)	-	by hand	yes
+operator	in	77	30	6	3	8	60	a in b	-	by hand	yes
+operator	among_words	29	11	0	1	4	24	a in s.split()	-	by hand	yes
+operator	within	21	11	0	3	0	18	rect contains point	-	by hand	yes
+operator	bitAnd	17	4	0	4	0	13	a & b	-	by hand	yes
+operator	among_chars	12	8	0	0	0	12	a in list(s)	-	by hand	yes
+operator	bitXor	10	4	0	1	0	9	a ^ b	-	by hand	yes
+operator	is a color	10	1	0	0	0	10	a try around parsing the colour	-	by hand	yes
+operator	bitOr	5	3	0	0	0	5	a | b	-	by hand	yes
+operator	is a point	5	3	0	0	0	5	two whole numbers with a comma	-	by hand	yes
+chunk	item	10596	448	267	5336	1443	3550	s.split(',')[n - 1]	-	by hand	yes
+chunk	char	1549	200	47	149	210	1143	s[n - 1]	-	by hand	yes
+chunk	word	1189	132	238	63	223	665	s.split()[n - 1]	-	by hand	yes
+chunk	line	933	204	26	196	136	575	s.split('\n')[n - 1]	-	by hand	yes
+chunk	the number of lines	456	147	34	43	100	279	len(s.split('\n'))	-	by hand	yes
+chunk	the number of items	311	199	5	163	28	115	len(s.split(','))	-	by hand	yes
+chunk	the number of chars	269	90	1	54	85	129	len(s)	-	by hand	yes
+chunk	the number of controls	56	27	14	5	3	34	a class of our stack model, or len(list of them)	-	by hand	yes
+chunk	the number of words	37	18	7	3	5	22	len(s.split())	-	by hand	yes
+chunk	the number of cards	22	12	12	0	1	9	a class of our stack model, or len(list of them)	-	by hand	yes
+chunk	the number of graphics	9	3	7	0	1	1	a class of our stack model, or len(list of them)	-	by hand	yes
+chunk	the number of buttons	6	5	1	0	0	5	a class of our stack model, or len(list of them)	-	by hand	yes
+chunk	the number of players	2	2	1	0	0	1	a class of our stack model, or len(list of them)	-	by hand	yes
+property	itemDelimiter	1476	286	30	424	127	895	the text given to split()	-	by hand	yes
+property	rect	764	297	25	255	21	463	an attribute of the object: obj.rect	raylib draws it	by hand	yes
+property	name	657	304	68	261	24	304	an attribute of the object: obj.name	raylib draws it	by hand	yes
+property	foregroundColor	398	59	14	9	19	356	an attribute of the object: obj.foregroundcolor	raylib draws it	by hand	yes
+property	ID	388	51	50	29	18	291	an attribute of the object: obj.id	raylib draws it	by hand	yes
+property	mainStack	360	248	108	229	0	23	an attribute of the object: obj.mainstack	raylib draws it	by hand	yes
+property	templateField	344	33	0	6	29	309	an attribute of the object: obj.templatefield	raylib draws it	by hand	yes
+property	backgroundColor	313	55	6	4	17	286	an attribute of the object: obj.backgroundcolor	raylib draws it	by hand	yes
+property	visible	303	53	16	5	18	264	an attribute of the object: obj.visible	raylib draws it	by hand	yes
+property	text	294	51	6	4	5	279	an attribute of the object: obj.text	raylib draws it	by hand	yes
+property	destroyStack	288	267	1	231	0	56	an attribute of the object: obj.destroystack	raylib draws it	by hand	yes
+property	title	286	276	1	232	0	53	an attribute of the object: obj.title	raylib draws it	by hand	yes
+property	templateGraphic	285	27	7	3	53	222	an attribute of the object: obj.templategraphic	raylib draws it	by hand	yes
+property	templateButton	243	28	1	10	0	232	an attribute of the object: obj.templatebutton	raylib draws it	by hand	yes
+property	opaque	240	54	2	4	17	217	an attribute of the object: obj.opaque	raylib draws it	by hand	yes
+property	filename	233	190	7	122	5	99	an attribute of the object: obj.filename	raylib draws it	by hand	yes
+property	script	227	47	22	6	3	196	the source text, compiled again when set	-	by hand	yes
+property	style	206	54	4	10	11	181	an attribute of the object: obj.style	raylib draws it	by hand	yes
+property	label	203	35	9	6	3	185	an attribute of the object: obj.label	raylib draws it	by hand	yes
+property	defaultStack	197	45	2	9	4	182	an attribute of the object: obj.defaultstack	raylib draws it	by hand	yes
+property	stacksInUse	189	95	1	9	65	114	the modules imported	-	by hand	yes
+property	textSize	186	46	0	14	6	166	an attribute of the object: obj.textsize	raylib draws it	by hand	yes
+property	lockText	145	55	0	6	4	135	an attribute of the object: obj.locktext	raylib draws it	by hand	yes
+property	lockMessages	119	5	0	0	0	119	an attribute of the object: obj.lockmessages	raylib draws it	by hand	yes
+property	width	114	51	16	6	4	88	an attribute of the object: obj.width	raylib draws it	by hand	yes
+property	linesize	114	33	6	1	9	98	an attribute of the object: obj.linesize	raylib draws it	by hand	yes
+property	points	112	30	9	0	3	100	an attribute of the object: obj.points	raylib draws it	by hand	yes
+property	toolTip	106	18	0	0	0	106	an attribute of the object: obj.tooltip	-	by hand	by name only
+property	height	105	51	13	7	4	81	an attribute of the object: obj.height	raylib draws it	by hand	yes
+property	showBorder	103	48	3	1	6	93	an attribute of the object: obj.showborder	raylib draws it	by hand	yes
+property	traversalOn	103	42	0	3	6	94	an attribute of the object: obj.traversalon	raylib draws it	by hand	yes
+property	dontWrap	98	39	0	3	5	90	an attribute of the object: obj.dontwrap	raylib draws it	by hand	yes
+property	hilite	91	15	6	46	0	39	an attribute of the object: obj.hilite	raylib draws it	by hand	yes
+property	customPropertySet	90	4	84	0	0	6	an attribute of the object: obj.custompropertyset	raylib draws it	by hand	yes
+property	layer	86	18	8	3	6	69	an attribute of the object: obj.layer	raylib draws it	by hand	yes
+property	hilitedLine	84	20	0	2	0	82	an attribute of the object: obj.hilitedline	raylib draws it	by hand	yes
+property	vScrollbar	83	34	0	8	0	75	an attribute of the object: obj.vscrollbar	raylib draws it	by hand	yes
+property	owner	69	26	15	4	4	46	an attribute of the object: obj.owner	raylib draws it	by hand	yes
+property	borderColor	59	30	2	1	1	55	an attribute of the object: obj.bordercolor	raylib draws it	by hand	yes
+property	defaultFolder	52	9	1	18	0	33	os.getcwd()	os	by hand	yes
+property	textStyle	50	21	0	3	0	47	an attribute of the object: obj.textstyle	raylib draws it	by hand	yes
+property	thumbPosition	48	14	0	4	3	41	an attribute of the object: obj.thumbposition	raylib draws it	by hand	yes
+property	left	45	17	4	7	0	34	an attribute of the object: obj.left	raylib draws it	by hand	yes
+property	topLeft	45	19	0	1	0	44	an attribute of the object: obj.topleft	raylib draws it	by hand	yes
+property	top	43	19	2	6	0	35	an attribute of the object: obj.top	raylib draws it	by hand	yes
+property	textAlign	43	18	0	0	2	41	an attribute of the object: obj.textalign	raylib draws it	by hand	yes
+property	blendLevel	41	13	4	0	6	31	an attribute of the object: obj.blendlevel	raylib draws it	by hand	yes
+property	textFont	40	24	0	3	3	34	an attribute of the object: obj.textfont	raylib draws it	by hand	yes
+property	loc	39	16	17	2	0	20	an attribute of the object: obj.loc	raylib draws it	by hand	yes
+property	templateScrollbar	39	8	0	0	6	33	an attribute of the object: obj.templatescrollbar	raylib draws it	by hand	yes
+property	cursor	37	8	0	0	2	35	the mouse arrow's shape	raylib	by hand	yes
+property	hiliteColor	36	22	0	1	0	35	an attribute of the object: obj.hilitecolor	raylib draws it	by hand	yes
+property	listBehavior	36	26	0	3	0	33	an attribute of the object: obj.listbehavior	raylib draws it	by hand	yes
+property	menuMode	33	21	1	4	0	28	an attribute of the object: obj.menumode	raylib draws it	by hand	yes
+property	margins	32	16	3	0	1	28	an attribute of the object: obj.margins	raylib draws it	by hand	yes
+property	HTMLText	32	7	3	0	0	29	an attribute of the object: obj.htmltext	raylib draws it	by hand	yes
+property	vScroll	32	13	0	2	0	30	an attribute of the object: obj.vscroll	raylib draws it	by hand	yes
+property	resizable	30	26	0	4	0	26	an attribute of the object: obj.resizable	raylib draws it	by hand	yes
+property	threeD	30	19	0	0	0	30	an attribute of the object: obj.threed	raylib draws it	by hand	yes
+property	showName	28	12	4	1	2	21	an attribute of the object: obj.showname	raylib draws it	by hand	yes
+property	outerGlow	28	4	13	0	0	15	an attribute of the object: obj.outerglow	raylib draws it	by hand	yes
+property	tabStops	27	15	0	0	0	27	an attribute of the object: obj.tabstops	raylib draws it	by hand	yes
+property	lockloc	25	18	3	5	1	16	an attribute of the object: obj.lockloc	raylib draws it	by hand	yes
+property	templateGroup	23	12	2	0	2	19	an attribute of the object: obj.templategroup	raylib draws it	by hand	yes
+property	folder	22	3	7	0	0	15	os.chdir(path)	os	by hand	yes
+property	enabled	22	10	0	3	0	19	an attribute of the object: obj.enabled	raylib draws it	by hand	yes
+property	antialiased	21	13	1	0	0	20	an attribute of the object: obj.antialiased	-	by hand	no
+property	screenMouseLoc	20	6	0	0	2	18	the mouse on the whole screen	raylib	by hand	yes
+property	endValue	19	11	0	4	1	14	an attribute of the object: obj.endvalue	raylib draws it	by hand	yes
+property	randomSeed	18	12	0	0	11	7	random.seed(n)	random	by hand	yes
+property	customProperties	17	5	9	0	0	8	an attribute of the object: obj.customproperties	-	by hand	by name only
+property	scaleFactor	17	8	0	8	0	9	an attribute of the object: obj.scalefactor	raylib draws it	by hand	yes
+property	menuHistory	17	6	0	5	0	12	an attribute of the object: obj.menuhistory	raylib draws it	by hand	yes
+property	bottom	16	11	2	1	0	13	an attribute of the object: obj.bottom	raylib draws it	by hand	yes
+property	hideConsoleWindows	16	12	0	1	0	15	an attribute of the object: obj.hideconsolewindows	-	by hand	no
+property	startValue	16	11	0	2	1	13	an attribute of the object: obj.startvalue	raylib draws it	by hand	yes
+property	clipboardData	15	10	0	0	0	15	the clipboard's text	raylib	by hand	yes
+property	customKeys	14	2	13	0	0	1	an attribute of the object: obj.customkeys	raylib draws it	by hand	yes
+property	borderWidth	14	10	0	0	0	14	an attribute of the object: obj.borderwidth	raylib draws it	by hand	yes
+property	autoHilite	14	6	0	0	0	14	an attribute of the object: obj.autohilite	raylib draws it	by hand	yes
+property	showFocusBorder	14	10	0	0	0	14	an attribute of the object: obj.showfocusborder	-	by hand	by name only
+property	hilitedlines	14	5	0	0	0	14	an attribute of the object: obj.hilitedlines	raylib draws it	by hand	yes
+property	mode	13	8	0	1	0	12	an attribute of the object: obj.mode	raylib draws it	by hand	yes
+property	wholeMatches	12	6	0	0	2	10	match the whole item, not a part	-	by hand	yes
+property	fillGradient	12	2	0	0	12	0	an attribute of the object: obj.fillgradient	-	by hand	by name only
+property	right	11	7	1	0	0	10	an attribute of the object: obj.right	raylib draws it	by hand	yes
+property	imageData	11	7	0	5	0	6	an attribute of the object: obj.imagedata	raylib draws it	by hand	yes
+property	formattedHeight	11	10	0	0	0	11	an attribute of the object: obj.formattedheight	raylib draws it	by hand	yes
+property	caseSensitive	11	4	0	0	0	11	compare with or without .lower()	-	by hand	yes
+property	tool	10	6	4	0	2	4	an attribute of the object: obj.tool	raylib draws it	by hand	yes
+property	playLoudness	10	2	6	0	0	4	an attribute of the object: obj.playloudness	-	by hand	no
+property	lockCursor	10	2	0	0	10	0	hide or free the mouse arrow	raylib	by hand	yes
+property	textHeight	10	7	0	0	0	10	an attribute of the object: obj.textheight	raylib draws it	by hand	yes
+property	templateImage	10	4	0	0	0	10	an attribute of the object: obj.templateimage	raylib draws it	by hand	yes
+property	backgroundBehavior	9	3	6	0	0	3	an attribute of the object: obj.backgroundbehavior	raylib draws it	by hand	yes
+property	templateStack	9	4	4	0	0	5	an attribute of the object: obj.templatestack	raylib draws it	by hand	yes
+property	showValue	9	9	0	2	1	6	an attribute of the object: obj.showvalue	raylib draws it	by hand	yes
+property	relayerGroupedControls	9	1	0	0	0	9	an attribute of the object: obj.relayergroupedcontrols	raylib draws it	by hand	yes
+property	fullscreen	8	3	1	0	0	7	an attribute of the object: obj.fullscreen	raylib draws it	by hand	yes
+property	topMargin	8	2	0	0	0	8	an attribute of the object: obj.topmargin	-	by hand	no
+property	capStyle	8	5	0	0	0	8	an attribute of the object: obj.capstyle	-	by hand	by name only
+property	currentTime	7	2	4	0	0	3	an attribute of the object: obj.currenttime	-	by hand	no
+property	behavior	7	5	2	0	3	2	an attribute of the object: obj.behavior	raylib draws it	by hand	yes
+property	minWidth	7	5	0	0	0	7	an attribute of the object: obj.minwidth	raylib draws it	by hand	yes
+property	minHeight	7	5	0	0	0	7	an attribute of the object: obj.minheight	raylib draws it	by hand	yes
+property	joinStyle	7	5	0	0	0	7	an attribute of the object: obj.joinstyle	-	by hand	no
+property	dashes	6	4	3	0	1	2	an attribute of the object: obj.dashes	raylib draws it	by hand	yes
+property	roundRadius	6	4	0	0	0	6	an attribute of the object: obj.roundradius	raylib draws it	by hand	yes
+property	hScrollbar	6	6	0	0	0	6	an attribute of the object: obj.hscrollbar	-	by hand	by name only
+property	autoTab	6	3	0	0	0	6	an attribute of the object: obj.autotab	-	by hand	no
+property	templatePlayer	5	3	1	0	0	4	an attribute of the object: obj.templateplayer	raylib draws it	by hand	yes
+property	customPropertySets	5	2	4	0	0	1	an attribute of the object: obj.custompropertysets	raylib draws it	by hand	yes
+property	scriptExecutionErrors	5	3	0	0	0	5	an attribute of the object: obj.scriptexecutionerrors	-	by hand	no
+property	formattedWidth	5	1	0	0	0	5	an attribute of the object: obj.formattedwidth	raylib draws it	by hand	yes
+property	number	4	2	2	0	0	2	an attribute of the object: obj.number	raylib draws it	by hand	yes
+property	cantDelete	4	1	4	0	0	0	an attribute of the object: obj.cantdelete	-	by hand	by name only
+property	topRight	4	3	0	0	0	4	an attribute of the object: obj.topright	raylib draws it	by hand	yes
+property	markerPoints	4	4	0	0	0	4	an attribute of the object: obj.markerpoints	raylib draws it	by hand	yes
+property	windowShape	4	1	0	0	0	4	an attribute of the object: obj.windowshape	-	by hand	no
+property	arcAngle	4	2	0	0	0	4	an attribute of the object: obj.arcangle	-	by hand	by name only
+property	bottomRight	4	1	0	0	0	4	an attribute of the object: obj.bottomright	raylib draws it	by hand	yes
+property	bottomLeft	4	2	0	0	0	4	an attribute of the object: obj.bottomleft	raylib draws it	by hand	yes
+property	dropShadow	4	1	0	0	0	4	an attribute of the object: obj.dropshadow	raylib draws it	by hand	yes
+property	socketTimeoutInterval	4	1	0	0	0	4	an attribute of the object: obj.sockettimeoutinterval	-	by hand	no
+property	paused	3	2	1	0	0	2	an attribute of the object: obj.paused	-	by hand	no
+property	screenPixelScale	3	3	0	3	0	0	an attribute of the object: obj.screenpixelscale	raylib draws it	by hand	yes
+property	sharedText	3	2	0	0	0	3	an attribute of the object: obj.sharedtext	-	by hand	no
+property	fixedLineHeight	3	3	0	0	0	3	an attribute of the object: obj.fixedlineheight	raylib draws it	by hand	yes
+property	imageSource	3	1	0	0	0	3	an attribute of the object: obj.imagesource	raylib draws it	by hand	yes
+property	startAngle	3	2	0	0	0	3	an attribute of the object: obj.startangle	-	by hand	by name only
+property	linkVisitedColor	3	2	0	0	0	3	an attribute of the object: obj.linkvisitedcolor	-	by hand	no
+property	dialogData	3	1	0	0	0	3	an attribute of the object: obj.dialogdata	-	by hand	no
+property	backgroundPixel	3	1	0	0	0	3	an attribute of the object: obj.backgroundpixel	raylib draws it	by hand	yes
+property	ink	3	1	0	0	0	3	an attribute of the object: obj.ink	-	by hand	by name only
+property	templateCard	3	2	0	0	0	3	an attribute of the object: obj.templatecard	raylib draws it	by hand	yes
+property	looping	2	1	2	0	0	0	an attribute of the object: obj.looping	-	by hand	no
+property	front	2	1	2	0	0	0	an attribute of the object: obj.front	raylib draws it	by hand	yes
+property	windowBoundingRect	2	2	0	0	0	2	an attribute of the object: obj.windowboundingrect	raylib draws it	by hand	yes
+property	brushColor	2	1	0	0	0	2	an attribute of the object: obj.brushcolor	-	by hand	no
+property	brush	2	1	0	0	0	2	an attribute of the object: obj.brush	-	by hand	no
+property	alphaData	2	1	0	0	0	2	an attribute of the object: obj.alphadata	raylib draws it	by hand	yes
+property	decorations	2	2	0	0	0	2	an attribute of the object: obj.decorations	-	by hand	by name only
+property	markerLineSize	2	2	0	0	0	2	an attribute of the object: obj.markerlinesize	raylib draws it	by hand	yes
+property	markerDrawn	2	2	0	0	0	2	an attribute of the object: obj.markerdrawn	raylib draws it	by hand	yes
+property	markerFilled	2	2	0	0	0	2	an attribute of the object: obj.markerfilled	raylib draws it	by hand	yes
+property	backgroundPattern	2	2	0	0	0	2	an attribute of the object: obj.backgroundpattern	-	by hand	no
+property	grid	2	2	0	0	0	2	an attribute of the object: obj.grid	-	by hand	no
+property	gridSize	2	2	0	0	0	2	an attribute of the object: obj.gridsize	-	by hand	no
+property	backpattern	2	1	0	0	0	2	an attribute of the object: obj.backpattern	-	by hand	by name only
+property	hScroll	2	1	0	0	0	2	an attribute of the object: obj.hscroll	raylib draws it	by hand	yes
+property	disabled	2	1	0	0	0	2	an attribute of the object: obj.disabled	raylib draws it	by hand	yes
+property	repeatCount	2	1	0	0	0	2	an attribute of the object: obj.repeatcount	raylib draws it	by hand	yes
+property	scrollbarWidth	2	2	0	0	0	2	an attribute of the object: obj.scrollbarwidth	raylib draws it	by hand	yes
+property	systemAppearance	2	1	0	0	0	2	an attribute of the object: obj.systemappearance	-	by hand	no
+property	httpHeaders	2	1	0	0	0	2	an attribute of the object: obj.httpheaders	-	by hand	no
+property	properties	1	1	1	0	0	0	an attribute of the object: obj.properties	-	by hand	no
+property	duration	1	1	0	0	0	1	an attribute of the object: obj.duration	-	by hand	no
+property	destroyWindow	1	1	0	0	0	1	an attribute of the object: obj.destroywindow	-	by hand	by name only
+property	eraser	1	1	0	0	0	1	an attribute of the object: obj.eraser	-	by hand	no
+property	vGrid	1	1	0	0	0	1	an attribute of the object: obj.vgrid	-	by hand	by name only
+property	boundingRect	1	1	0	0	0	1	an attribute of the object: obj.boundingrect	-	by hand	no
+property	colorOverlay	1	1	0	0	0	1	an attribute of the object: obj.coloroverlay	raylib draws it	by hand	yes
+property	menubar	1	1	0	0	0	1	an attribute of the object: obj.menubar	-	by hand	no
+property	linkColor	1	1	0	0	0	1	an attribute of the object: obj.linkcolor	raylib draws it	by hand	yes
+property	linkHiliteColor	1	1	0	0	0	1	an attribute of the object: obj.linkhilitecolor	-	by hand	no
+property	menuName	1	1	0	0	0	1	an attribute of the object: obj.menuname	-	by hand	by name only
+property	executionContexts	1	1	0	0	0	1	an attribute of the object: obj.executioncontexts	-	by hand	no
+property	fullscreenmode	1	1	0	0	0	1	an attribute of the object: obj.fullscreenmode	-	by hand	no
+property	resizeQuality	1	1	0	0	0	1	an attribute of the object: obj.resizequality	-	by hand	no
+property	currentFrame	1	1	0	0	0	1	an attribute of the object: obj.currentframe	raylib draws it	by hand	yes
+property	lineinc	1	1	0	0	0	1	an attribute of the object: obj.lineinc	-	by hand	by name only
+property	pageinc	1	1	0	0	0	1	an attribute of the object: obj.pageinc	-	by hand	by name only
+property	selection	1	1	0	0	0	1	an attribute of the object: obj.selection	raylib draws it	by hand	yes
+object	field	2023	68	17	159	67	1780	a class of our stack model, or len(list of them)	-	by hand	yes
+object	stack	1943	350	281	266	38	1358	a class of our stack model, or len(list of them)	-	by hand	yes
+object	card	1118	73	223	34	29	832	a class of our stack model, or len(list of them)	-	by hand	yes
+object	button	894	53	46	95	10	743	a class of our stack model, or len(list of them)	-	by hand	yes
+object	graphic	879	47	142	22	35	680	a class of our stack model, or len(list of them)	-	by hand	yes
+object	group	748	34	99	0	92	557	a class of our stack model, or len(list of them)	-	by hand	yes
+object	file	649	211	4	340	14	291	open(path)	os	by hand	yes
+object	folder	282	158	8	107	13	154	os.path.isdir(path)	os	by hand	yes
+object	image	148	16	0	39	4	105	a class of our stack model, or len(list of them)	-	by hand	yes
+object	control	117	29	32	5	7	73	a class of our stack model, or len(list of them)	-	by hand	yes
+object	scrollbar	99	14	0	8	6	85	a class of our stack model, or len(list of them)	-	by hand	yes
+object	player	76	2	37	0	0	39	a class of our stack model, or len(list of them)	-	by hand	yes
+object	process	2	2	0	0	0	2	a class of our stack model, or len(list of them)	-	by hand	no
+constant	empty	10077	402	501	1630	2124	5822	''	-	by hand	yes
+constant	true	5062	431	146	1952	783	2181	True	-	by hand	yes
+constant	return	4649	412	330	782	627	2910	'\n'	-	by hand	yes
+constant	false	3040	418	128	1019	568	1325	False	-	by hand	yes
+constant	comma	1861	130	90	59	418	1294	','	-	by hand	yes
+constant	tab	959	81	13	15	57	874	'\t'	-	by hand	yes
+constant	quote	835	63	26	11	9	789	'"'	-	by hand	yes
+constant	pi	244	84	7	90	74	73	math.pi	math	by hand	yes
+constant	space	192	49	37	5	17	133	' '	-	by hand	yes
+constant	busy	30	6	0	0	0	30	a mouse arrow shape	-	by hand	yes
+constant	CRLF	29	5	8	0	0	21	'\r\n'	-	by hand	yes
+constant	linefeed	6	3	0	1	3	2	'\n'	-	by hand	yes
+constant	arrow	3	2	0	0	0	3	a mouse arrow shape	-	by hand	yes
+constant	cross	2	1	0	0	2	0	a mouse arrow shape	-	by hand	yes
+constant	watch	2	1	0	0	0	2	a mouse arrow shape	-	by hand	yes
+constant	null	1	1	0	0	0	1	'\0'	-	by hand	yes
+keyword	me	2917	316	12	1576	43	1286	self	-	by hand	yes
+keyword	it	1686	387	23	324	176	1163	the last answer, a variable	-	by hand	yes
+keyword	URL	738	329	3	461	22	252	open(path).read(), or urllib.request.urlopen(url)	os	by hand	yes
+keyword	$env	35	13	0	0	1	34	os.environ[name]	os	by hand	yes
+declaration	command	8548	568	259	3555	1616	3118	def name(...):	-	by hand	yes
+declaration	local	6192	504	36	1929	1179	3048	x = ''	-	by hand	yes
+declaration	function	4154	459	144	882	826	2302	def name(...):	-	by hand	yes
+declaration	global	223	29	117	17	3	86	global x	-	by hand	yes
+declaration	constant	2	1	0	0	2	0	X = 5	-	by hand	yes
+message	openStack	261	261	0	233	0	28	a method the window calls: def openstack(self)	-	by hand	yes
+message	closeStackRequest	257	257	0	228	0	29	a method the window calls: def closestackrequest(self)	-	by hand	yes
+message	closeStack	245	245	0	231	0	14	a method the window calls: def closestack(self)	-	by hand	yes
+message	arrowKey	102	102	0	0	55	47	a method the window calls: def arrowkey(self)	-	by hand	yes
+message	mouseUp	44	44	1	3	1	39	a method the window calls: def mouseup(self)	-	by hand	yes
+message	preOpenStack	25	25	1	2	0	22	a method the window calls: def preopenstack(self)	-	by hand	yes
+message	rawKeyDown	21	21	1	2	4	14	a method the window calls: def rawkeydown(self)	-	by hand	yes
+message	mouseDown	14	14	0	2	0	12	a method the window calls: def mousedown(self)	-	by hand	yes
+message	menuPick	13	13	0	3	0	10	a method the window calls: def menupick(self)	-	by hand	yes
+message	keyDown	13	13	0	0	2	11	a method the window calls: def keydown(self)	-	by hand	yes
+message	mouseMove	12	12	1	2	0	9	a method the window calls: def mousemove(self)	-	by hand	yes
+message	escapeKey	10	10	0	1	0	9	a method the window calls: def escapekey(self)	-	by hand	yes
+message	returnInField	10	10	0	0	2	8	a method the window calls: def returninfield(self)	-	by hand	yes
+message	returnKey	9	9	0	0	1	8	a method the window calls: def returnkey(self)	-	by hand	yes
+message	enterInField	8	8	0	0	2	6	a method the window calls: def enterinfield(self)	-	by hand	yes
+message	openCard	7	7	1	0	3	3	a method the window calls: def opencard(self)	-	by hand	yes
+message	mouseRelease	7	7	0	2	0	5	a method the window calls: def mouserelease(self)	-	by hand	yes
+message	scrollbarDrag	7	7	0	2	1	4	a method the window calls: def scrollbardrag(self)	-	by hand	yes
+message	tabKey	7	7	0	1	0	6	a method the window calls: def tabkey(self)	-	by hand	yes
+message	mouseDoubleUp	5	5	0	1	0	4	a method the window calls: def mousedoubleup(self)	-	by hand	yes
+message	enterKey	5	5	0	0	1	4	a method the window calls: def enterkey(self)	-	by hand	yes
+message	resizeStack	5	5	0	0	0	5	a method the window calls: def resizestack(self)	-	by hand	yes
+message	rawKeyUp	4	4	1	0	1	2	a method the window calls: def rawkeyup(self)	-	by hand	no
+message	commandKeyDown	4	4	0	0	0	4	a method the window calls: def commandkeydown(self)	-	by hand	yes
+message	closeField	4	4	0	0	0	4	a method the window calls: def closefield(self)	-	by hand	yes
+message	closeCard	3	3	1	0	0	2	a method the window calls: def closecard(self)	-	by hand	yes
+message	backspaceKey	3	3	0	0	1	2	a method the window calls: def backspacekey(self)	-	by hand	yes
+message	textChanged	3	3	0	0	0	3	a method the window calls: def textchanged(self)	-	by hand	yes
+message	selectionChanged	2	2	0	1	0	1	a method the window calls: def selectionchanged(self)	-	by hand	yes
+message	relaunch	2	2	0	0	0	2	a method the window calls: def relaunch(self)	-	by hand	no
+message	deleteKey	2	2	0	0	0	2	a method the window calls: def deletekey(self)	-	by hand	yes
+message	linkClicked	2	2	0	0	0	2	a method the window calls: def linkclicked(self)	-	by hand	yes
+message	socketError	2	2	0	0	0	2	a method the window calls: def socketerror(self)	-	by hand	no
+message	suspend	2	2	0	0	0	2	a method the window calls: def suspend(self)	-	by hand	no
+message	resume	2	2	0	0	0	2	a method the window calls: def resume(self)	-	by hand	no
+message	functionKey	2	2	0	0	0	2	a method the window calls: def functionkey(self)	-	by hand	yes
+message	mouseEnter	2	2	0	0	0	2	a method the window calls: def mouseenter(self)	-	by hand	yes
+message	resumeStack	1	1	0	0	0	1	a method the window calls: def resumestack(self)	-	by hand	no
+message	socketClosed	1	1	0	0	0	1	a method the window calls: def socketclosed(self)	-	by hand	no
+message	preOpenCard	1	1	0	0	0	1	a method the window calls: def preopencard(self)	-	by hand	yes
+message	preOpenControl	1	1	0	0	0	1	a method the window calls: def preopencontrol(self)	-	by hand	no
+message	openControl	1	1	0	0	0	1	a method the window calls: def opencontrol(self)	-	by hand	no
+message	deleteGroup	1	1	0	0	0	1	a method the window calls: def deletegroup(self)	-	by hand	no
+message	errorDialog	1	1	0	0	0	1	a method the window calls: def errordialog(self)	-	by hand	no
+message	mouseDoubleDown	1	1	0	0	0	1	a method the window calls: def mousedoubledown(self)	-	by hand	yes
+message	exitField	1	1	0	0	0	1	a method the window calls: def exitfield(self)	-	by hand	yes
+message	controlKeyDown	1	1	0	0	0	1	a method the window calls: def controlkeydown(self)	-	by hand	no

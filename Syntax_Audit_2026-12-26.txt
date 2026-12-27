@@ -1,0 +1,162 @@
+DIRECTIVE: SYNTAX AUDIT, 2026-12-26
+For: Claude (or another AI working on the LIB_ARRAY)
+
+Audit these:
+  - language: Vibecode3D (the engine and its editor)
+  - language: xt3D_Raylib_Livecode_Bridge (raylib-xtalk: test bench, demos and the raylib examples)
+  - language: LIB_GAMES (every game)
+  - language: THE REST (every other project of the LIB_ARRAY)
+  - engine: Vibecode3D (engine functions and commands, defined and used)
+  - raylib: xt3D_Raylib_Livecode_Bridge (raylib functions, used and never used)
+  - python: xtalk_py (the Python equivalent of everything counted)
+  - physics: LIB_GAMES (what a physics engine would replace)
+Do:
+  1. Run  python3 -I LIB_DEV/Syntax_Audit/syntax_audit.py  (the button has already run it if there are results below).
+  2. Look at every line that says TO LOOK AT and put it right: a new game goes into physics_table.txt after reading its script,
+     a new xTalk word into py_equivalents.txt. Then run it again.
+  3. A line of the kind "ask" is a question in words: answer it under the results, in this file.
+  4. Tell the owner the status in plain words.
+==== END OF THE DIRECTIVE ====
+
+SYNTAX AUDIT of the LIB_ARRAY, 2026-12-26
+Tables: Syntax_Audit_2026-12-26_data (open the .tsv files in any spreadsheet)
+
+IN SHORT
+   xTalk words we use:              480 different (59 commands, 98 functions, 173 properties, 150 other)
+   Vibecode3D functions+commands:   436 written, 87 names used by the games
+   raylib functions:                400 used, of 564 xTalk can call; 84 without the raylib examples (plus 135 of our 156 helpers)
+   Python libraries to install:       3 (raylib, imgui-bundle, numpy); the rest comes with Python
+   Physics engine:                    7 games would gain a lot, 40 a little, 14 nothing
+   Status: done. Nothing needs a look.
+
+1. THE xTALK LANGUAGE ITSELF (our own functions and handlers not counted)
+
+                                  Vibecode3D   raylib-xtalk      LIB_GAMES       the rest            ALL
+   scripts read                            4            239             78            259            580
+   lines                              10,210         68,418         44,925         97,205        220,758
+   handlers we wrote                     403          4,437          2,442          5,420         12,702
+   different xTalk words                 232            252            219            460            480
+     commands                             39             35             23             55             59
+     functions                            41             58             49             91             98
+     if, repeat, switch ...               12             14             13             15             15
+     operators                            29             33             30             37             37
+     chunks (word, item ...)              13              9             11             13             13
+     properties                           64             61             50            166            173
+     object kinds                         10             10             11             13             13
+     constants                            10             10             11             15             16
+     me, it, url                           3              3              4              4              4
+     on, local, global ...                 4              4              5              4              5
+     system messages                       7             15             12             47             47
+   times used, together               14,479         82,198         62,634        155,087        314,398
+
+   Commands used most: put 44,934, set 7,904, add 2,684, delete 1,105, subtract 790, create 691, answer 560, replace 559, send 362, close 282, unlock 278, dispatch 275
+   Functions used most: max 1,348, round 1,064, min 971, trunc 665, abs 644, sin 618, random 550, cos 537, result 503, loadedExtensions 463, sqrt 267, environment 263
+   Properties used most: itemDelimiter 1,476, rect 764, name 657, foregroundColor 398, ID 388, mainStack 360, templateField 344, backgroundColor 313, visible 303, text 294, destroyStack 288, title 286
+
+2. VIBECODE3D, OUR GAME ENGINE
+
+   436 functions and commands are written in it: 186 functions, 250 commands.
+   21 more are new names that pass on to an old one (Rename Day: Entity.SetPosition is SetObjectPosition).
+   The games use 87 different ones, 4,498 times. The rest is the engine at work inside, and the editor.
+   Used most by the games: Sound.Play 516, Mesh.Define 460, Entity.Spawn 428, Mesh.AddVertex 398, Mesh.AddLine 318, HUD.Set 290, Entity.SetPosition 281, Entity.Kill 197, FX.Sparks 187, Mesh.New 157, Entity.SetRotation 137, HUD.Clear 124
+   Messages the engine sends to a game: 10, answered most: Game.OnUpdate (61 scripts), Game.OnStart (61 scripts), Game.OnStop (60 scripts), Game.OnClick (20 scripts)
+   86 are not called by name in any script read: old tests, mouse and menu handlers, or called in a way a count cannot see. A list to look at, not to delete.
+
+3. RAYLIB 6.2
+
+   raylib has 619 functions. xTalk can call 491 of them, and 73 more of its low-level layer (rlgl).
+   Of those 564 we use 400. Take away the raylib examples and our own programs use 84.
+   Our bridge adds 156 helpers of its own; we use 135.
+   Called 9,386 times altogether. Used most: xt3d_DrawText 733, xt3d_IsKeyPressed 334, xt3d_DrawRectangle 307, xt3d_MeasureText 274, xt3d_ClearBackground 267, xt3d_Version 240, xt3d_CloseWindow 236, xt3d_IsWindowReady 236, xt3d_InitWindow 230, xt3d_WindowShouldClose 230
+   By group, used of callable: audio 36 of 55, core 114 of 168, models 53 of 67, our helpers 135 of 156, rcamera 2 of 2, rgestures 4 of 8, rlgl 73 of 73, shapes 46 of 65, text 12 of 17, textures 60 of 109
+
+4. THE SAME IN PLAIN PYTHON (xtalk_py)
+
+   xtalk_py itself is written with 23 kinds of Python statement, 48 built-in functions, and these libraries
+   (different functions of each / times named):
+     come with Python: os 10/196, math 21/82, re 13/69, struct 3/33, time 6/23, ctypes 10/23, subprocess 6/13, copy 1/8, json 2/8, warnings 2/4, shutil 2/4, heapq 3/4, random 2/3, datetime 1/3, hashlib 2/3, sys 2/3, linecache 1/2, ast 1/2, base64 2/2, zlib 2/2, platform 1/2, cmath 2/2, fnmatch 1/1, traceback 1/1, html 1/1, importlib 1/1, glob 1/1
+     to install:       cffi 1/1, imgui_bundle 47/107, numpy 2/3, raylib 173/552
+   What each does for us:
+     math          sin, cos, sqrt, round, trunc and the other sums
+     random        random() and the randomSeed
+     re            replaceText, matchText, filter, format
+     hashlib       md5Digest, sha1Digest
+     base64        base64Encode, base64Decode
+     datetime      the date, the time, convert
+     time          the milliseconds, the seconds, timers
+     subprocess    shell(), launch
+     os            files, folders, reading and writing
+     raylib        the window, all drawing, keys, mouse, clipboard, sound of the raylib examples, and every xt3d_ call
+     imgui_bundle  menus, dialogs and tabs (Dear ImGui)
+     numpy         only inside a few raylib helpers, for picture and sample data
+   The engine: 10 handlers are written by hand in Python for speed (one, Vibe.Color, is of the raylib edition), with copy, math, re, all part of Python.
+     The others are translated from the xTalk each time, so there is no second copy to keep.
+   raylib: every xt3d_ name has its twin in Python.
+   xTalk commands and functions known by name, but no code that acts on them was found in xtalk_py (6): load 233, export 6, rename 3, edit 1, union 1, post 1
+   xTalk properties and the like known by name, but no code that acts on them was found in xtalk_py (17): toolTip 106, customProperties 17, showFocusBorder 14, fillGradient 12, capStyle 8, hScrollbar 6, cantDelete 4, arcAngle 4, startAngle 3, ink 3, decorations 2, backpattern 2, destroyWindow 1, vGrid 1, menuName 1, lineinc 1, pageinc 1
+   xTalk commands and functions not known at all in xtalk_py (10): place 7, relayer 3, tsNetCloseConn 3, clone 1, tsNetSetTimeouts 1, ArrayToJSON 1, binaryEncode 1, tsNetPost 1, clickCharChunk 1, JSONToArray 1
+   xTalk properties and the like not known at all in xtalk_py (32): antialiased 21, hideConsoleWindows 16, playLoudness 10, topMargin 8, currentTime 7, joinStyle 7, autoTab 6, scriptExecutionErrors 5, windowShape 4, socketTimeoutInterval 4, paused 3, sharedText 3, linkVisitedColor 3, dialogData 3, looping 2, brushColor 2, brush 2, backgroundPattern 2, grid 2, gridSize 2, systemAppearance 2, httpHeaders 2, process 2, properties 1, duration 1 ...
+   Word by word: 1_xtalk_words.tsv, column "plain Python".
+
+5. WHAT A 2D OR 3D PHYSICS ENGINE WOULD REPLACE
+
+   This part is judgement, not counting: read by Claude, the handler names checked by the program.
+   Most handlers were judged from their motion and touch-test lines; only the biggest were read from start to end.
+   47 games have something for it; 14 have nothing (boards, grids, timed games).
+   A lot to gain: NineBall, BankShotBounce, PhotonBall, VectorToss, SquadBuggy, WreckRing, Hunter. (Judged.) The others would swap smaller pieces.
+   96 entries: 53 functions, 27 interactions, 8 rules, 8 instances.
+   2D is enough for 63 of the game entries, 21 want 3D, 1 could be either.
+   170 handlers named. About 806 lines could go whole; another 6,145 lines are in handlers where only a part would go.
+
+   Where it pays most (whole pieces of motion and bounce code):
+     the engine       3D  moves every object each step: spin, thrust, brake, top speed, position
+     the engine       3D  set and read speed and spin
+     the engine       3D  thrust, brake and speed limit, stored on the object
+     the engine       3D  sphere against sphere for every pair a rule names, one by one
+     NineBall         2D  moves the balls, ball-ball bounce, push apart, cushions, cloth
+     BankShotBounce   2D  same table physics as Nine Ball
+     BankShotBounce   2D  round bumpers with a kick; blocks
+     PhotonBall       3D  the ball: gravity, walls, roof, ledges, ramp, floor bounce or roll
+     VectorToss       3D  the ball: gravity, walls, roof, inner walls, floor
+     Hunter           3D  gems thrown up, land on the hills
+     uDead            2D  zombies pushed apart
+     LIB_RAYCAST      2D  circle slides along grid walls
+   Things that would become bodies:
+     NineBall         2D  10 circle bodies, 4 cushions, 6 sensors
+     BankShotBounce   2D  circle bodies, static shapes, sensors
+     PhotonBall       3D  1 sphere, 1 capsule a player, static shapes
+     WallBreaker      2D  static boxes, 1 circle, 1 kinematic box
+     SquadBuggy       2D  1 car, circles, 1 terrain chain rebuilt after a crater
+     Hunter           3D  capsule, static spheres, small spheres, height field
+     WreckRing        2D  circle or box bodies, 1 chain, sensors
+     DeadDays         2D  one static box each
+   Rules: 6 collision rules and 8 groups in the games (Canyon, Hunter, Simple_Test2).
+   Numbers a physics engine would be given (gravity, bounce, drag ...): 36, in 14 games.
+   Look out: PhotonBall and VectorToss run the ball ahead of time to aim and to think. An engine must be able to do that too.
+   Small gain only: games with nothing but simple touch tests (last group of the table).
+   Nothing in the project uses a physics engine today. raylib has none: only touch and ray tests.
+
+WHAT WAS CHECKED, AND WHAT WAS NOT
+
+   Scripts were read by xtalk_py's own xTalk reader, so words in comments and in quotes are not counted.
+   Left out: 72 scripts that are generated, stand-ins for tests, near-copies or raw drafts, and 8 exact copies.
+   14 handlers could not be read and are not in the counts:
+     LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__field_9418_gridSpacing.livecodescript, line 27: expected "to" (at 'of')
+     LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__group_9409_showGridWidget.livecodescript, line 47: unexpected word (at ';')
+     LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 2: expected ")" (at 'of')
+     LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 69: expected "of" (at 'tNam')
+     LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 392: expected ")" (at 'of')
+     LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 600: expected "of" (at 'tNam')
+     LIB_GAD/ui/GenericaAnyData_04042018a/scripts/MapStack__stack.livecodescript, line 656: expected "of" (at 'tNam')
+     LIB_PUBLIC/itch/ask_dialog.livecodescript, line 37: unexpected word (at 'screenRect')
+     LIB_PUBLIC/itch/launcher.livecodescript, line 31: expected a value (at '@')
+     LIB_PUBLIC/itch/launcher_energy.livecodescript, line 48: unexpected word (at 'screenRect')
+     LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript, line 490: unexpected word (at 'of')
+     LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript, line 523: unexpected word (at 'sJI')
+     LIB_TTRPG/livecode/lib_ttrpg_lm.livecodescript, line 610: unexpected word (at 'sJI')
+     LIB_XTJSON/livecode/XTJSON_Batch.livecodescript, line 343: unexpected word (at 'date')
+   xtalk_py's own scripts are copies of the others: they are not counted. Stacks saved as .livecode files are not read.
+   Linking words (to, into, of, the) are not counted. Code built as text and run with "do" or "value" is not seen.
+   Not placed: 16 names used 16 times, neither xTalk nor ours as far as the program can tell (6_not_placed.tsv), and 146 custom properties.
+   The Python equivalents are written by hand; the library is read from the source for functions, raylib and the engine. "in xtalk_py: yes" means code there names the word, not that it was tested.
+   Time taken: 5.9 seconds.

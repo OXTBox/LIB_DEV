@@ -1,0 +1,50 @@
+-- the Syntax Audit stack, in a copy of the folder (never in the real one): see run_tests.sh
+local tFile, tList, tReport, tN, tTell, tWas
+put "@WORK@/LIB_DEV/Syntax_Audit/SyntaxAudit.livecodescript" into tFile
+put "@WORK@/LIB_DEV/Syntax_Audit/audit_list.txt" into tList
+open stack tFile
+put ck("opens with its list", the number of lines of field "List" of card "Main" of stack "SyntaxAudit", 8) & return after tLog
+put ck("title", the title of stack "SyntaxAudit", "FOR OWNER | Syntax Audit") & return after tLog
+put ck("menu has the kinds", line -1 of button "KindMenu" of card "Main" of stack "SyntaxAudit", "ask") & return after tLog
+put URL ("file:" & tList) into tWas
+-- switch one off and on again: the file is as it was
+dispatch "SA.Choose" to stack "SyntaxAudit" with 3
+put ck("the boxes follow", field "Where" of card "Main" of stack "SyntaxAudit", "LIB_GAMES") & return after tLog
+dispatch "SA.Switch" to stack "SyntaxAudit" with 3
+put ck("off is saved", (URL ("file:" & tList) contains "off | language | LIB_GAMES"), true) & return after tLog
+dispatch "SA.Switch" to stack "SyntaxAudit" with 3
+put ck("on again: the file as before", URL ("file:" & tList), tWas) & return after tLog
+-- add, change, remove
+set the label of button "Kind" of card "Main" of stack "SyntaxAudit" to "ask"
+put "LIB_HELP" into field "Where" of card "Main" of stack "SyntaxAudit"
+put "which pages | are old?" into field "What" of card "Main" of stack "SyntaxAudit"
+dispatch "SA.AddNew" to stack "SyntaxAudit"
+put ck("added", (URL ("file:" & tList) contains "on | ask | LIB_HELP | which pages / are old?"), true) & return after tLog
+put "which pages are new?" into field "What" of card "Main" of stack "SyntaxAudit"
+dispatch "SA.Change" to stack "SyntaxAudit"
+put ck("changed", (URL ("file:" & tList) contains "on | ask | LIB_HELP | which pages are new?"), true) & return after tLog
+-- the button
+dispatch "SA.GetItDone" to stack "SyntaxAudit"
+put value("SA.ReportFile()", stack "SyntaxAudit") into tReport
+put ck("directive in the file at once", (URL ("file:" & tReport) contains "- ask: LIB_HELP (which pages are new?)"), true) & return after tLog
+repeat with tN = 1 to 60
+   wait 1 second with messages
+   if field "Status" of card "Main" of stack "SyntaxAudit" contains "Status: done" then exit repeat
+end repeat
+put ck("the count came back by itself", (field "Status" of card "Main" of stack "SyntaxAudit" contains "Status: done"), true) & return after tLog
+put ck("the directive is kept", (URL ("file:" & tReport) contains "- ask: LIB_HELP (which pages are new?)"), true) & return after tLog
+put ck("one end mark", offset("==== END", URL ("file:" & tReport), offset("==== END", URL ("file:" & tReport)) + 5), 0) & return after tLog
+put ck("the question waits for Claude", (URL ("file:" & tReport) contains "WAITING FOR CLAUDE"), true) & return after tLog
+put URL "file:@WORK@/LIB_LLMIN/LIB_DEV/TELL_CLAUDE.txt" into tTell
+put ck("Claude is told", (tTell contains "Syntax Audit: LIB_DEV/Syntax_Audit_"), true) & return after tLog
+put ck("what stood there is kept", line 1 of tTell, "earlier line") & return after tLog
+dispatch "SA.Choose" to stack "SyntaxAudit" with 9
+dispatch "SA.Remove" to stack "SyntaxAudit"
+put ck("removed: the file as before", URL ("file:" & tList), tWas) & return after tLog
+put "status line: " & field "StatusLabel" of card "Main" of stack "SyntaxAudit" & ", " & tN & " s" & return after tLog
+dispatch "closeStackRequest" to stack "SyntaxAudit"
+wait 1 second with messages
+put ck("closed", "SyntaxAudit" is among the lines of the openStacks, false) & return after tLog
+-- (these engines without a window never free a stack, so only the setting can be checked)
+put ck("set to be freed", the destroyStack of stack "SyntaxAudit", true) & return after tLog
+return tLog
