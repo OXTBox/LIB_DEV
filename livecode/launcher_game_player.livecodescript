@@ -7,7 +7,7 @@
 ## opens the game in its own window; closing that window quits this program. Everything it
 ## loads comes from disk, so the AI's updates need no rebuild.
 ## The game's name: the first command-line argument, else THIS PROGRAM'S OWN NAME (copy the exe,
-## rename the copy VectorMap.exe: it plays VectorMap, from any folder; owner 29 Nov), else the request
+## rename the copy VectorMap.exe: it plays VectorMap, from any folder; 29 Nov), else the request
 ## file the browser writes (<temporary folder>/game_player_request.txt). A program whose name holds
 ## "Game_Player", "Game Player" or "Launcher" names no game.
 ## The projects folder: the nearest folder above this program that holds
@@ -27,17 +27,17 @@ command Launcher.Go
    put Launcher.Projects() into tProjects
    put Launcher.GameName() into tGame
    if tProjects is empty then
-      answer "Game_Player: no projects folder above this program." & return & "Put it in (or below) the folder that holds LIB_DEV."
+      Launcher.Say "Game_Player: no projects folder above this program." & return & "Put it in (or below) the folder that holds LIB_DEV."
       quit
    end if
    put tProjects & "/LIB_DEV/livecode/game_launch.livecodescript" into tLaunch
    Launcher.Log tProjects, "Game_Player start: " & tGame & " | " & the effective filename of this stack
    if tGame is empty then
-      answer "Game_Player: no game named. Start it from the GAME_Browser."
+      Launcher.Say "Game_Player: no game named. Start it from the GAME_Browser."
       quit
    end if
    if there is not a file tLaunch then
-      answer "Game_Player: not found:" & return & tLaunch
+      Launcher.Say "Game_Player: not found:" & return & tLaunch
       quit
    end if
    try
@@ -48,11 +48,24 @@ command Launcher.Go
    end try
    if tWhy is not empty then
       Launcher.Log tProjects, "Game_Player FAILED " & tGame & ": " & tWhy
-      answer "Game_Player could not start" && tGame & ":" & return & tWhy
+      Launcher.Say "Game_Player could not start" && tGame & ":" & return & tWhy
       quit
    end if
    Launcher.Log tProjects, "Game_Player playing " & tGame
 end Launcher.Go
+
+-- a message that is waited for. A program built in OXT-Beyond starts with its Answer Dialog marked as open, and then "answer" comes
+-- back at once, unseen (ISSUES 0109): close it first. Built in LiveCode it is not open, and nothing is done.
+command Launcher.Say pText
+   if there is a stack "Answer Dialog" then
+      if the mode of stack "Answer Dialog" is not 0 then
+         lock messages
+         close stack "Answer Dialog"
+         unlock messages
+      end if
+   end if
+   answer pText
+end Launcher.Say
 
 -- the game: the command line first, else this program's own name, else the browser's request file
 function Launcher.GameName

@@ -1,0 +1,80 @@
+-- The Game Player kit (tg-18): the starter game under a name of its own, in a folder that holds only
+-- the files a game must have (opener, window, engine). No window.
+-- Run: python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_DEV/tests/t_game_player_kit.txt
+local tP, tR, tFile, tText, tS, tC, tWas, tGoal, i, tKey, tErr, tInfo
+global gNoMouse, bNoWSL, gSceneObjects
+put true into gNoMouse
+put true into bNoWSL
+put $HOME & "/projects" into tP
+put specialFolderPath("temporary") & "/game_player_kit_test_" & the milliseconds & random(9999) into tR      -- not below projects: the player looks upward for its libraries
+try
+   if there is a folder tR then get shell("rm -r '" & tR & "'")
+   get shell("mkdir -p '" & tR & "/LIB_DEV/livecode' '" & tR & "/LIB_GAMES/Vibecode3D_Games' '" & tR & "/xt3D_Raylib_Livecode_Bridge/testbench'")
+   repeat for each line tFile in "LIB_DEV/livecode/game_launch.livecodescript" & return & "LIB_DEV/livecode/game_player.livecodescript" & return & "xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.livecodescript"
+      put URL ("binfile:" & tP & "/" & tFile) into URL ("binfile:" & tR & "/" & tFile)
+   end repeat
+   -- a game of your own: copy the starter, and change MyGame to the new name everywhere
+   put URL ("binfile:" & tP & "/LIB_DEV/Game_Player_Kit/Vibecode3D_Play_MyGame.livecodescript") into tText
+   replace "MyGame" with "GemHop" in tText
+   put tText into URL ("binfile:" & tR & "/LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_GemHop.livecodescript")
+   start using stack (tR & "/LIB_DEV/livecode/game_launch.livecodescript")
+   put ck("the folder is found from the scripts", GL.Projects(empty), tR) & return after tLog
+   put GL.Info(tR, "GemHop") into tInfo
+   put ck("levels menu: prefix and count", tInfo["prefix"] & "," & tInfo["levels"], "GemHop,3") & return after tLog
+   put ck("keys and rules are read", tInfo["keys"] is not empty and tInfo["rules"] is not empty, true) & return after tLog
+   put ck("a game that is not there says so", GL.Open(tR, "Nowhere", false) begins with "No game script:", true) & return after tLog
+   put ck("opens with only the needed files", GL.Open(tR, "GemHop", false), empty) & return after tLog
+   put "Play GemHop" into tS
+   wait 300 milliseconds with messages
+   dispatch "Player.StopTimer" to stack tS
+   put the long id of this card of stack tS into tC
+   set the defaultStack to tS
+   put ck("level 1: the ship and five gems", the number of lines of gSceneObjects, 6) & return after tLog
+   put value("GemHop.State()", tC) into tWas
+   put ck("starts at level 1", tWas, "level 1|left 5|score 0|ship 0,0") & return after tLog
+   -- sweep the whole field: right and left in rows, until the level changes
+   dispatch "GemHop.StartLevel" to tC with 1
+   put 65362 into tKey
+   dispatch "GemHop.TestKeys" to tC with "65361,65362"
+   repeat 60 times
+      dispatch "Game.OnUpdate" to tC
+   end repeat
+   put 65363 into tKey
+   repeat with i = 1 to 30
+      dispatch "GemHop.TestKeys" to tC with tKey
+      repeat 85 times
+         dispatch "Game.OnUpdate" to tC
+         if value("GemHop.State()", tC) begins with "level 2" then exit repeat
+      end repeat
+      if value("GemHop.State()", tC) begins with "level 2" then exit repeat
+      dispatch "GemHop.TestKeys" to tC with 65364
+      repeat 3 times
+         dispatch "Game.OnUpdate" to tC
+      end repeat
+      if tKey is 65363 then
+         put 65361 into tKey
+      else
+         put 65363 into tKey
+      end if
+   end repeat
+   put value("GemHop.State()", tC) into tWas
+   put ck("all gems taken: level 2, 50 points", tWas begins with "level 2|" and tWas contains "|score 50|", true) & return after tLog
+   put "INFO " & tWas & return after tLog
+   dispatch "Player.Draw" to stack tS
+   put ck("something is drawn", the number of graphics of stack tS > 1, true) & return after tLog
+   put ck("nothing loaded from outside the folder", T.Outside(tR), empty) & return after tLog
+catch tErr
+   put "FAIL threw " & line 1 to 4 of tErr & return after tLog
+end try
+if there is a stack "Play GemHop" then delete stack "Play GemHop"
+get shell("rm -r '" & tR & "'")
+return tLog
+--HANDLERS--
+function T.Outside pRoot
+   local tName, tOut, tFile
+   repeat for each line tName in the stacksInUse
+      put the effective filename of stack tName into tFile
+      if tFile is not empty and not (tFile begins with pRoot) then put tFile & " " after tOut
+   end repeat
+   return tOut
+end T.Outside
