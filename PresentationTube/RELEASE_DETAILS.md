@@ -1,6 +1,6 @@
 # What a public release must not forget
 
-The Presentation Tube's first bubbles (tg-15). Gathered 22 Dec 2026 from what we already know: LIB_PUBLIC/install/LAYOUT.md and
+The Presentation Tube's first bubbles (tg-15). Gathered 22 Dec 2026 from what we already know: LIB_INSTALLER/LAYOUT.md and
 ESCAPES_RESULTS.md, LIB_EDITOR/iGame3D_XT/RELEASE_CHECKLIST.md, the bridge's docs/RELEASE_PREP.md, LIB_COMFY/PLAN_STANDALONE.md,
 and the owner's standing rules. Each line: the detail, where it comes from. Kept between releases: the next one starts here.
 

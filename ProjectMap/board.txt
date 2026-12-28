@@ -383,8 +383,14 @@ link: LIB_SYSTEM
 
 == LIB_PUBLIC | SYSTEM
 what: The public page: engines as the interface to vibecoding
-has: Vibecode3D Library.exe launcher, Steam-style install sim
-link: LIB_BUILD
+has: Vibecode3D Library.exe launcher, news posts, change logs and register of every download
+link: LIB_BUILD, LIB_INSTALLER
+
+== LIB_INSTALLER | SYSTEM
+what: The Windows installer of Vibecode3D (Vibecode3D-Setup), its uninstaller, tests, and the install simulation
+done: Vibecode3D-Setup 0.9.2 (trial) works on the Windows 11 laptop, not public (28 Dec)
+done: A project of its own (28 Dec), was LIB_PUBLIC/install
+link: LIB_PUBLIC, LIB_MCP
 
 == LIB_LLMIN / LLMOUT | SYSTEM
 what: The inbox (LIB_LLMIN/<project>) and the done pile (LIB_LLMOUT/Read)
