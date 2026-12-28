@@ -2577,13 +2577,22 @@ end Player.LoadInput
 -- a library beside the game: looked for in each folder from the game's script upward, and in a
 -- "Vibecode3D Common" folder there (an installed copy: vibeapps/common/Vibecode3D Common/<LIB>/...)
 function Player.FindLib pRelative
-   local tFolder
-   put the uScriptFile of me into tFolder
+   local tFolder, tFrom
    set the itemDelimiter to "/"
-   repeat while the number of items of tFolder > 1
-      delete the last item of tFolder
-      if there is a file (tFolder & "/" & pRelative) then return tFolder & "/" & pRelative
-      if there is a file (tFolder & "/Vibecode3D Common/" & pRelative) then return tFolder & "/Vibecode3D Common/" & pRelative
+   -- above the game's script; then where the launcher says the LIBs are (the uLibs): a game in the user's own folder has none
+   -- beside it (28 Dec 2026)
+   repeat for each item tFrom in "game/libs"
+      if tFrom is "game" then
+         put the uScriptFile of me into tFolder
+      else
+         if the uLibs of me is empty then exit repeat
+         put the uLibs of me & "/x" into tFolder
+      end if
+      repeat while the number of items of tFolder > 1
+         delete the last item of tFolder
+         if there is a file (tFolder & "/" & pRelative) then return tFolder & "/" & pRelative
+         if there is a file (tFolder & "/Vibecode3D Common/" & pRelative) then return tFolder & "/Vibecode3D Common/" & pRelative
+      end repeat
    end repeat
    return empty
 end Player.FindLib
