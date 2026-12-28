@@ -24,7 +24,7 @@ XTPY = P + '/xtalk_py/xtalk'
 #   (LIB_COMFY/games are generated from LIB_COMFY/parts; the five small Sonnet games from SonnetArcade's parts;
 #   Data/Core is an older engine; LIB_SPARK .../out are a small model's raw drafts, some do not compile)
 SKIP = re.compile(r'/tests/|vibe_engine_xt3d|engine_stubs|/stubs\.|uDead_CullTest|DotMaze/step\d|LIB_ig3d/Data/Core/|LIB_SPARK/.*\bout/|LIB_COMFY/games/|'
-                  r'Play_Sonnet(Glaze|Password|Rain|Runtime|Squad)\.|Play_demo\.|iGame3D_XT/Tools/window_shape\.', re.I)
+                  r'Play_Sonnet(Glaze|Password|Rain|Runtime|Squad)\.|iGame3D_XT/Tools/window_shape\.', re.I)
 SKIP_REPOS = {'LIB_LLMIN', 'LIB_LLMOUT', 'xtalk_py'}      # passing through; xtalk_py's scripts are copies of the others
 CALLBACKS = ('Game.OnStart Game.OnUpdate Game.OnStop Game.OnPause Game.OnResume Game.OnClick Game.OnMenuAim Game.OnMenuShot '
              'Game.OnKill Collision.Hit').split()

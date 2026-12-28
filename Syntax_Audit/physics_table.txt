@@ -95,7 +95,6 @@ interaction | uDead | uDead.Sees uDead.Shoot | part | 2D | line of sight and sho
 function | CorridorLab | CL.Orbs CL.Monsters | part | 2D | orbs and monsters against grid walls | circles against static boxes
 function | LIB_RAYCAST | Ray.Move Ray.CircleHits | whole | 2D | circle slides along grid walls | circle against static boxes
 function | LIB_RAYCAST | Ray.Cast Ray.Walk Ray.Sees | part | 2D | one ray through the grid | world ray cast. Keep ours for the picture: it is made for grids
-rule | Simple_Test2 | Game.OnStart | part | 3D | rock-boat rule (the card demo is the same script) | masks
 # ---- the simple touch tests (a box or a distance, no movement to gain)
 interaction | SkyRaiders | Game.OnUpdate Raid.HitShield | part | 2D | shot, bomb and raider boxes | sensors: small gain
 interaction | DeepDive | Game.OnUpdate | part | 2D | fish and pearls by boxes | sensors: small gain
