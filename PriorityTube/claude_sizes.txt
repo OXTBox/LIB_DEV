@@ -263,3 +263,4 @@ in-04	90	big	TOP GOAL 10.4 (owner, 28 Dec: the installer, step by step): Install
 in-05	60	utility	TOP GOAL 10.5 (owner, 28 Dec: the installer, step by step): Installer: build it again, all of it fresh from GitHub
 in-06	5	note	TOP GOAL 10.6 (owner, 28 Dec: the installer, step by step): Installer: you try the new one on the laptop
 in-07	30	utility	TOP GOAL 10.7 (owner, 28 Dec: the installer, step by step): Installer: only now the public pages
+cg-02	120	plan	very bottom of the tube, place 99 (owner, 28 Dec): look at every game script for what a recipe could vary
