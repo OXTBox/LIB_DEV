@@ -1,0 +1,9 @@
+-- where the program is, or that this tool was opened without it
+local tText
+if gVibeKit["exe"] is empty then
+   put "- Opened without the program" & return into tText
+else
+   put "- Program:" && Audit.Path(gVibeKit["exe"]) & return into tText
+end if
+if gVibeKit["projects"] is not empty then put "- Its games and libraries:" && Audit.Path(gVibeKit["projects"]) & return after tText
+return tText

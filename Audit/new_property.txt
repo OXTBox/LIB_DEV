@@ -1,0 +1,6 @@
+-- The inside of a function: put what you find into a variable, and end with "return" and that text.
+-- Saved here, it is used the next time you press Collect. The language is xTalk.
+-- Ready to call: Audit.PowerShell(code), Audit.Tail(file, lines), Audit.FileText(file), Audit.Path(path).
+local tText
+put "- Time zone:" && Audit.PowerShell("(Get-TimeZone).Id") into tText
+return tText

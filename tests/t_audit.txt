@@ -1,0 +1,145 @@
+-- au-03: the Audit tool, without a window
+--   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_DEV/tests/t_audit.txt
+local tDir, tS, tP, tC, tText, tN, tKey, tPlain, tScreen
+put "audit" into tS
+put "/home/igame3d/projects/LIB_DEV/Audit" into tP
+put "/tmp/t_audit_" & the milliseconds & random(9999) into tDir
+create folder tDir
+create folder (tDir & "/mine")
+create folder (tDir & "/Config")
+start using stack "/home/igame3d/projects/LIB_CONFIG/livecode/lib_config.livecodescript"
+Config.UseFolder tDir & "/Config"
+put url ("binfile:" & tP & "/audit.livecodescript") into tText
+create stack "try_compile"
+delete line 1 of tText
+set the script of stack "try_compile" to tText
+put ck("the script compiles", the result, empty) & return after tLog
+delete stack "try_compile"
+go invisible stack (tP & "/audit.livecodescript")
+set the defaultStack to tS
+send "Audit.UseFolder" && quote & tDir & "/mine" & quote to stack tS
+-- the lists
+put ck("opens with the first lists", listOf("Property List") & "/" & listOf("Collect List"), "Processor,GPU,RAM,VRAM,Screen Size,Install Path,Data Path/Application Logs") & return after tLog
+put ck("our eight scripts", replaceText(char 1 to -2 of value("Audit.Scripts()", stack tS), return, ","), "Application Logs,Data Path,GPU,Install Path,Processor,RAM,Screen Size,VRAM") & return after tLog
+send "mouseUp 1" to button "To Collect" of card 1 of stack tS
+put ck(">> moves the chosen line", line -1 of field "Collect List", "Processor") & return after tLog
+put ck("...and the next one is chosen", the hilitedLine of field "Property List", 1) & return after tLog
+send "mouseUp 1" to button "To Properties" of card 1 of stack tS
+put ck("<< puts it back", line -1 of field "Property List", "Processor") & return after tLog
+repeat for each item tKey in "arrowKey right,returnInField,enterInField,returnKey,enterKey"
+   dispatch "Audit.FirstLists" to stack tS
+   focus on field "Property List"
+   send tKey to field "Property List"
+   put ck(tKey & " moves it over", listOf("Collect List"), "Application Logs,Processor") & return after tLog
+end repeat
+send "tabKey" to field "Property List"
+put ck("Tab goes to the other list", the short name of the focusedObject, "Collect List") & return after tLog
+send "arrowKey right" to field "Collect List"
+put ck("Right in the Collect List moves nothing", listOf("Collect List"), "Application Logs,Processor") & return after tLog
+send "arrowKey left" to field "Collect List"
+put ck("Left puts it back", listOf("Collect List"), "Application Logs") & return after tLog
+send "tabKey" to field "Collect List"
+put ck("Tab comes back", the short name of the focusedObject, "Property List") & return after tLog
+put empty into tN
+repeat with i = 1 to the number of buttons of card 1
+   if the traversalOn of button i then put the short name of button i & "," after tN
+   if the style of button i is "menu" then put "MENU " & the short name of button i after tN
+end repeat
+put ck("no button takes Tab, none is a menu", tN, empty) & return after tLog
+-- the menu, without popping it
+dispatch "Audit.FirstLists" to stack tS
+dispatch "Audit.Picked" to stack tS with "Property List", "Delete from the list"
+put ck("Delete takes the line out", listOf("Property List"), "GPU,RAM,VRAM,Screen Size,Install Path,Data Path") & return after tLog
+put ck("...its script stays, Add shows it", line 1 of value("Audit.MenuText(" & quote & "Property List" & quote & ")", stack tS), "Add: Processor") & return after tLog
+dispatch "Audit.Picked" to stack tS with "Collect List", "Add: Processor"
+put ck("Add puts it in this list", listOf("Collect List"), "Application Logs,Processor") & return after tLog
+-- remembered, an emptied list too
+repeat 2 times
+   dispatch "Audit.Picked" to stack tS with "Collect List", "Delete from the list"
+   set the hilitedLine of field "Collect List" to 1
+end repeat
+dispatch "Audit.LoadLists" to stack tS
+put ck("both lists are remembered, an empty one too", listOf("Property List") & "/" & listOf("Collect List"), "GPU,RAM,VRAM,Screen Size,Install Path,Data Path/") & return after tLog
+dispatch "Audit.Collect" to stack tS
+put ck("Collect with nothing to collect says so", field "Status" contains "is empty", true) & return after tLog
+dispatch "Audit.Picked" to stack tS with "Collect List", "Back to the first lists"
+put ck("back to the first lists", listOf("Collect List"), "Application Logs") & return after tLog
+-- a new one, and ours made the person's own
+dispatch "Audit.NewScript" to stack tS with "Collect List", "Bad/../name"
+put ck("a name that is no file name: refused", listOf("Collect List"), "Application Logs") & return after tLog
+dispatch "Audit.NewScript" to stack tS with "Collect List", "Time Zone"
+put ck("New makes a script and a line", (there is a file (tDir & "/mine/Time Zone.txt")) & "," & listOf("Collect List"), "true,Application Logs,Time Zone") & return after tLog
+dispatch "Audit.OwnScript" to stack tS with "RAM"
+put ck("Change its script copies ours to Documents", url ("binfile:" & tDir & "/mine/RAM.txt"), url ("binfile:" & tP & "/properties/RAM.txt")) & return after tLog
+-- the scripts: ours replaced by the person's, bad ones beside good ones, Windows line ends
+put "return " & quote & "mine wins" & quote into url ("binfile:" & tDir & "/mine/RAM.txt")
+put "local tA" & crlf & "put 5 into tA" & crlf & "return tA && " & quote & "good" & quote & crlf into url ("binfile:" & tDir & "/mine/Good.txt")
+put "local tA" & return & "put (5 into tA" & return & "return tA" into url ("binfile:" & tDir & "/mine/Broken.txt")
+put "local tA" & return & "put 5 into tA" & return & "return NoSuchThing(tA)" into url ("binfile:" & tDir & "/mine/Stops.txt")
+put "throw " & quote & "my own words" & quote into url ("binfile:" & tDir & "/mine/Throws.txt")
+put "return empty" into url ("binfile:" & tDir & "/mine/Nothing.txt")
+dispatch "Audit.SetList" to stack tS with "Collect List", replaceText("RAM,Broken,Stops,Throws,Nothing,Gone,Good", ",", return)
+put value("Audit.Report()", stack tS) into tText
+put ck("the changed script in Documents wins", tText contains "## RAM" & return & return & "mine wins", true) & return after tLog
+put ck("one that does not compile says so, with its line", section(tText, "Broken") contains "does not compile" and section(tText, "Broken") contains "line 2", true) & return after tLog
+put ck("one that stops says so, with its line", section(tText, "Stops") contains "stopped" and section(tText, "Stops") contains "line 3", true) & return after tLog
+put ck("one with words of its own", section(tText, "Throws") contains "stopped: my own words", true) & return after tLog
+put ck("nothing found", section(tText, "Nothing"), "nothing found") & return after tLog
+put ck("no script", section(tText, "Gone") contains "no script", true) & return after tLog
+put ck("the good one after them all", section(tText, "Good"), "5 good") & return after tLog
+put ck("no stack left behind, the default one as before", (there is a stack "audit_run") & "," & the short name of this stack, "false,audit") & return after tLog
+put "return " & quote & "changed" & quote into url ("binfile:" & tDir & "/mine/Good.txt")
+put ck("a changed script counts at once", value("Audit.Run(" & quote & "Good" & quote & ")", stack tS), "changed") & return after tLog
+-- all of ours compile, whatever they find here
+repeat for each line tKey in value("Audit.Scripts()", stack tS)
+   if tKey is among the items of "Broken,Stops,Throws,Nothing,Good" then next repeat
+   put value("Audit.Run(" & quote & tKey & quote & ")", stack tS) into tN
+   put ck("runs: " & tKey, tN contains "could not", false) & return after tLog
+end repeat
+-- the names: logs full of them
+put "C:\Users\Bill Smith" into $USERPROFILE
+put "bills" into $USERNAME
+put "BILL-PC" into $COMPUTERNAME
+put "BILL-PC" into $USERDOMAIN
+create folder (tDir & "/Vibecode3D")
+create folder (tDir & "/Vibecode3D/logs")
+put tDir into $LOCALAPPDATA
+put "play C:\Users\Bill Smith\Documents\a.txt" & return & "play c:/users/BILL SMITH/x" & return & \
+      "file [C:/Users/BILLSM~1/AppData]" & return & "user bills on bill-pc, BILLS_notes.txt, billstone, mills" & return & \
+      "D:\Users\Somebody Else\x and C:\Users\Public\Documents" & return & "/home/igame3d/projects" & return & \
+      "C:\Users\Bill Smith\OneDrive - Acme Ltd\y" & return & "back ``` ticks" & return into tPlain
+put tPlain into url ("file:" & tDir & "/Vibecode3D/logs/launcher.txt")
+dispatch "Audit.SetList" to stack tS with "Collect List", "Application Logs"
+put value("Audit.Report()", stack tS) into tText
+repeat for each item tKey in "Bill Smith,BILLSM,bill-pc,Somebody,igame3d,Acme,user bills,BILLS_"
+   put ck("hidden: " & tKey, tText contains tKey, false) & return after tLog
+end repeat
+repeat for each item tKey in "play C:\Users\<User>\Documents\a.txt,play c:/users/<User>/x,[C:/Users/<User>/AppData],user <User> on <Computer>,<User>_notes.txt,billstone,mills,D:\Users\<User>\x and C:\Users\Public\Documents,/home/<User>/projects,OneDrive - <Company>\y"
+   put ck("reads: " & tKey, tText contains tKey, true) & return after tLog
+end repeat
+put "user" into $USERNAME
+put ck("a user called User", value("Audit.Hide(" & quote & "C:\Users\Bill Smith\a user here" & quote & ")", stack tS), "C:\Users\<User>\a <User> here") & return after tLog
+-- saving
+put files(tDir) into tN
+dispatch "Audit.Save" to stack tS with tText, empty
+put ck("cancel writes nothing", files(tDir) is tN and field "Status" contains "Not saved", true) & return after tLog
+dispatch "Audit.Save" to stack tS with tText, tDir & "/no_such/a.md"
+put ck("a folder that is not there: says so", field "Status" contains "Could not save", true) & return after tLog
+dispatch "Audit.Save" to stack tS with tText, tDir & "/audit_x"
+put ck("saved, with .md", textDecode(url ("binfile:" & tDir & "/audit_x.md"), "UTF-8") is tText, true) & return after tLog
+put ck("the name for the file", matchText(value("Audit.Today()", stack tS), "^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$"), true) & return after tLog
+close stack tS
+get shell("rm -rf '" & tDir & "'")
+return tLog
+--HANDLERS--
+function listOf pList
+   return replaceText(the text of field pList of card 1 of stack "audit", return, ",")
+end listOf
+function section pText, pName
+   local tAt
+   put lineOffset("## " & pName, pText) into tAt
+   put line tAt + 2 to -1 of pText into pText
+   put offset(return & "## ", pText) into tAt
+   if tAt > 0 then put char 1 to tAt - 1 of pText into pText
+   return word 1 to -1 of pText
+end section

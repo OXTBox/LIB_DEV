@@ -1,0 +1,8 @@
+-- the end of each log: what was started, and which errors came
+local tLocal
+put $LOCALAPPDATA into tLocal
+if tLocal is empty then return empty
+replace "\" with "/" in tLocal
+return Audit.Tail(tLocal & "/Vibecode3D/logs/launcher.txt", 200) & return & \
+      Audit.Tail(tLocal & "/Vibecode3D/logs/game_errors.txt", 100) & return & \
+      Audit.Tail(tLocal & "/ComfyGames/logs/player.txt", 100)
