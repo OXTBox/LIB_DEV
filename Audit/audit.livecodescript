@@ -116,7 +116,8 @@ command Audit.Field pName, pRect, pText, pList
    reset the templateField
 end Audit.Field
 
-command Audit.Button pName, pLabel, pRect, pTip
+-- no tooltips: the click after one was lost, in the real program (29 Dec)
+command Audit.Button pName, pLabel, pRect
    reset the templateButton
    set the style of the templateButton to "rectangle"
    set the threeD of the templateButton to false
@@ -132,7 +133,6 @@ command Audit.Button pName, pLabel, pRect, pTip
    create button pName
    set the rect of it to pRect
    set the label of button pName to pLabel
-   set the toolTip of button pName to pTip
    reset the templateButton
 end Audit.Button
 
@@ -152,7 +152,6 @@ command Audit.Dots pName, pRect
    set the rect of it to pRect
    set the label of graphic pName to "..."
    set the showName of graphic pName to true
-   set the toolTip of graphic pName to "Add or take out lines"
    reset the templateGraphic
 end Audit.Dots
 
@@ -173,13 +172,13 @@ command Audit.Build
    Audit.Dots "Dots Collect List", "700,122,740,146"
    Audit.Field "Property List", "20,150,330,400", empty, true
    Audit.Field "Collect List", "430,150,740,400", empty, true
-   Audit.Button "To Collect", ">>", "345,220,415,256", "Put the line in the Collect List (Right arrow)"
-   Audit.Button "To Properties", "<<", "345,270,415,306", "Put the line back (Left arrow)"
-   Audit.Button "Collect", "Collect", "580,414,740,450", "Get what the Collect List names, then choose where to save it"
+   Audit.Button "To Collect", ">>", "345,220,415,256"
+   Audit.Button "To Properties", "<<", "345,270,415,306"
+   Audit.Button "Collect", "Collect", "580,414,740,450"
    set the backgroundColor of button "Collect" to kAccent
    set the foregroundColor of button "Collect" to "0,0,0"
    set the textStyle of button "Collect" to "bold"
-   Audit.Button "Show File", "Show the file", "430,414,570,450", "Open the folder of the file you saved"
+   Audit.Button "Show File", "Show the file", "430,414,570,450"
    set the visible of button "Show File" to false
    Audit.Field "Keys", "20,408,420,452", "Move a line: double click, Enter or the arrow keys. Tab: the other list." & return & \
          "Right mouse button or ... : add a line, take one out."
@@ -369,8 +368,10 @@ on mouseDoubleUp pButton
    Audit.Move tList
 end mouseDoubleUp
 
+-- the engine answers for the default stack: in the program that is not always this one
 function Audit.Focused
    local tErr, tName
+   set the defaultStack to the short name of me
    try
       put the short name of the focusedObject into tName
    catch tErr
@@ -683,6 +684,9 @@ function Audit.Run pName
       if tLine is a number and tLine > 2 then put ", line" && tLine - 2 after tWhy
       return "could not be collected:" && tWhy
    end if
+   repeat while char -1 of tText is return
+      delete char -1 of tText
+   end repeat
    if tText is empty then return "nothing found"
    return tText
 end Audit.Run

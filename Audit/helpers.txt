@@ -2,11 +2,14 @@
 
 -- what Windows PowerShell answers. Use single quotes inside pCode: no double ones
 function Audit.PowerShell pCode
-   local tWas, tOut
+   local tWas, tOut, tFolder
    if the platform is not "Win32" then return empty
    put the hideConsoleWindows into tWas
    set the hideConsoleWindows to true
+   put the defaultFolder into tFolder
+   set the defaultFolder to $SystemRoot      -- started from a network folder, Windows puts a complaint before the answer
    put shell("powershell.exe -NoProfile -NonInteractive -Command " & quote & pCode & quote) into tOut
+   set the defaultFolder to tFolder
    set the hideConsoleWindows to tWas
    replace numToChar(13) with empty in tOut
    repeat while char -1 of tOut is return
@@ -36,6 +39,9 @@ function Audit.Tail pFile, pLines
    put "**" & Audit.Path(pFile) & "**" into tHead
    if there is not a file pFile then return tHead & ": not there" & return
    put Audit.FileText(pFile) into tText
+   repeat while char -1 of tText is return
+      delete char -1 of tText
+   end repeat
    put the number of lines of tText into tCount
    if tCount is 0 then return tHead & ": empty" & return
    if tCount > pLines then
