@@ -22,7 +22,7 @@ script "audit"
 constant kW = 650
 constant kH = 560
 constant kFirstCollect = "Application Logs"
-constant kFirstProperties = "Processor,GPU,RAM,VRAM,Screen Size,Install Path,Data Path"
+constant kFirstProperties = "Processor,GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port"
 constant kBg = "15,9,21"
 constant kPanel = "34,34,42"
 constant kText = "220,220,224"
