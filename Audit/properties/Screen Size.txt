@@ -1,0 +1,15 @@
+-- the screens as the programs see them, the part without the taskbar, Windows' own scaling, and the real number of dots
+local tText, tLine, tN
+repeat for each line tLine in the screenRects
+   add 1 to tN
+   put "- Screen" && tN & ":" && item 3 of tLine - item 1 of tLine && "x" && item 4 of tLine - item 2 of tLine && "(" & tLine & ")" & return after tText
+end repeat
+put 0 into tN
+repeat for each line tLine in the working screenRects
+   add 1 to tN
+   put "- Without the taskbar," && tN & ":" && tLine & return after tText
+end repeat
+-- without a screen this question ends the program, so it is asked only when there is one
+if item 3 of the screenRect > 0 then put "- Windows scaling:" && round(the screenPixelScale * 100) & "%" & return after tText
+put Audit.PowerShell("Get-CimInstance Win32_VideoController | Where-Object { $_.CurrentHorizontalResolution } | ForEach-Object { '- Real dots: {0} x {1}, {2} times a second' -f $_.CurrentHorizontalResolution, $_.CurrentVerticalResolution, $_.CurrentRefreshRate }") after tText
+return tText

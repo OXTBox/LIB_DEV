@@ -1,0 +1,25 @@
+-- the folders things are saved in, and which of them are there. It makes none.
+local tText, tDocs, tMoved, tSpot, tList, tErr
+put specialFolderPath("documents") into tDocs
+if tDocs is empty then put $HOME into tDocs
+put tDocs & "/Data" into tSpot
+try
+   put Data.SavedRoot() into tMoved
+   if tMoved is empty then put Data.ForwardedRoot() into tMoved
+   if tMoved is not empty then put tMoved into tSpot
+catch tErr
+end try
+put "Documents" & tab & tDocs & return & \
+      "Data folder of the tools" & tab & tSpot & return & \
+      "Your games and scripts" & tab & tDocs & "/Vibecode3D/Data" & return & \
+      "Saves and settings" & tab & tDocs & "/My Games/Vibecode3D" into tList
+set the itemDelimiter to tab
+repeat for each line tSpot in tList
+   put "- " & item 1 of tSpot & ":" && Audit.Path(item 2 of tSpot) after tText
+   if there is a folder (item 2 of tSpot) then
+      put return after tText
+   else
+      put ", not there" & return after tText
+   end if
+end repeat
+return tText

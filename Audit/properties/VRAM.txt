@@ -1,0 +1,8 @@
+-- the memory of each graphics card, from the driver's own notes: Windows' usual answer (AdapterRAM) stops at 4 GB
+local tCode
+put "$k = 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}';" into tCode
+put " $all = Get-ChildItem $k -ErrorAction SilentlyContinue | ForEach-Object { Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue };" after tCode
+put " foreach ($c in Get-CimInstance Win32_VideoController) {" after tCode
+put " $m = ($all | Where-Object { $_.DriverDesc -eq $c.Name } | ForEach-Object { $_.'HardwareInformation.qwMemorySize' } | Select-Object -First 1);" after tCode
+put " if ($m -gt 0) { '- {0}: {1:N1} GB' -f $c.Name, ($m / 1GB) } else { '- ' + $c.Name + ': shared with the computer''s own memory, or not said' } }" after tCode
+return Audit.PowerShell(tCode)

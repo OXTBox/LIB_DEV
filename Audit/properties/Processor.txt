@@ -1,0 +1,5 @@
+-- the processor's name and how many threads it runs
+local tName
+put queryRegistry("HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\CentralProcessor\0\ProcessorNameString") into tName
+if tName is empty then return empty
+return "- Processor:" && word 1 to -1 of tName & return & "- Threads:" && $NUMBER_OF_PROCESSORS

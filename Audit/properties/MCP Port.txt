@@ -1,0 +1,43 @@
+-- the AI port (LIB_MCP): its setting, who listens on it, and whether it answers. Its password is not read and not used
+local tOn, tPort, tErr, tCode, tLine, tLast, tText, tFound, tFolder
+put "never set (off)" into tOn
+put 8771 into tPort
+try
+   put Config.Folder() into tFolder
+catch tErr
+   put specialFolderPath("documents") & "/My Games/Vibecode3D/Config" into tFolder
+end try
+-- the file itself: Config.Get remembers what it read when this tool opened, and the port may be switched since
+repeat for each line tLine in Audit.FileText(tFolder & "/ai_port_library.txt")
+   if word 1 of tLine is "on" then put word 2 of tLine into tOn
+   if word 1 of tLine is "port" then put word 2 of tLine into tPort
+end repeat
+if tOn is true then put "on" into tOn
+if tOn is false then put "off" into tOn
+if tPort is not an integer then put 8771 into tPort
+put "- The Library's setting:" && tOn & ", number" && tPort & return into tText
+put "[Net.WebRequest]::DefaultWebProxy = $null; $names = 'The Library''s port', 'A game''s port';" into tCode
+put " foreach ($i in 0, 1) { $p = " & tPort & " + $i; $h = '- ' + $names[$i] + ', ' + $p + ': ';" after tCode
+put " $c = Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue | Select-Object -First 1;" after tCode
+put " if (-not $c) { $h + 'closed, nothing listens'; continue };" after tCode
+put " $h += 'open, by ' + (Get-Process -Id $c.OwningProcess -ErrorAction SilentlyContinue).ProcessName + ' (process ' + $c.OwningProcess + ')';" after tCode
+put " if ($c.OwningProcess -eq " & the processID & ") { $h + ', this Audit itself: not asked'; continue };" after tCode
+put " try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 -Uri ('http://127.0.0.1:' + $p + '/ping'); $h + ', answers without a password: not our AI port' }" after tCode
+put " catch { $r = $_.Exception.Response; if ($r -and [int]$r.StatusCode -eq 403) { $h + ', answers and asks for its password, as it should' }" after tCode
+put " elseif ($r) { $h + ', answers with ' + [int]$r.StatusCode + ': not our AI port' } else { $h + ', NO ANSWER: ' + $_.Exception.Message } } }" after tCode
+put Audit.PowerShell(tCode) & return after tText
+if there is not a folder "C:/LIB_MCP" then return tText & "- Its folder" && Audit.Path("C:/LIB_MCP") && "is not there: the port was never on"
+-- the port writes down each start
+repeat for each line tLine in Audit.FileText("C:/LIB_MCP/livecode_errors.txt")
+   if tLine contains "dev server started on port" && tPort then put tLine into tLast
+end repeat
+if tLast is empty then put "never written down" into tLast
+replace "==== " with empty in tLast
+put "- Its last start:" && tLast & return after tText
+put "- Its password file:" into tFound
+if there is a file ("C:/LIB_MCP/devtoken_" & tPort & ".txt") then
+   put tFound && "there" after tText
+else
+   put tFound && "not there (it is only there while the port is on)" after tText
+end if
+return tText

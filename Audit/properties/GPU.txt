@@ -1,0 +1,2 @@
+-- every graphics card Windows has a driver for, and the driver's version
+return Audit.PowerShell("Get-CimInstance Win32_VideoController | ForEach-Object { '- ' + $_.Name + ', driver ' + $_.DriverVersion }")

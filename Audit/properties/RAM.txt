@@ -1,0 +1,2 @@
+-- how much memory Windows can use, and how much was free just now
+return Audit.PowerShell("$o = Get-CimInstance Win32_OperatingSystem; '- Memory: {0:N1} GB' -f ($o.TotalVisibleMemorySize / 1MB); '- Free now: {0:N1} GB' -f ($o.FreePhysicalMemory / 1MB)")

@@ -1,0 +1,53 @@
+-- These go with every property script: call them from yours.
+
+-- what Windows PowerShell answers. Use single quotes inside pCode: no double ones
+function Audit.PowerShell pCode
+   local tWas, tOut, tFolder
+   if the platform is not "Win32" then return empty
+   put the hideConsoleWindows into tWas
+   set the hideConsoleWindows to true
+   put the defaultFolder into tFolder
+   set the defaultFolder to $SystemRoot      -- started from a network folder, Windows puts a complaint before the answer
+   put shell("powershell.exe -NoProfile -NonInteractive -Command " & quote & pCode & quote) into tOut
+   set the defaultFolder to tFolder
+   set the hideConsoleWindows to tWas
+   replace numToChar(13) with empty in tOut
+   repeat while char -1 of tOut is return
+      delete char -1 of tOut
+   end repeat
+   return tOut
+end Audit.PowerShell
+
+-- a path as this system writes it, marked as code
+function Audit.Path pPath
+   if the platform is "Win32" then replace "/" with "\" in pPath
+   return "`" & pPath & "`"
+end Audit.Path
+
+-- a text file, its line ends made plain; empty when it is not there
+function Audit.FileText pFile
+   local tText
+   if there is not a file pFile then return empty
+   put textDecode(url ("binfile:" & pFile), "UTF-8") into tText
+   replace numToChar(13) with empty in tText
+   return tText
+end Audit.FileText
+
+-- the last lines of a file, as a block for the report
+function Audit.Tail pFile, pLines
+   local tText, tCount, tHead
+   put "**" & Audit.Path(pFile) & "**" into tHead
+   if there is not a file pFile then return tHead & ": not there" & return
+   put Audit.FileText(pFile) into tText
+   repeat while char -1 of tText is return
+      delete char -1 of tText
+   end repeat
+   put the number of lines of tText into tCount
+   if tCount is 0 then return tHead & ": empty" & return
+   if tCount > pLines then
+      put ", the last" && pLines && "of" && tCount && "lines" after tHead
+      put line -pLines to -1 of tText into tText
+   end if
+   replace "```" with "'''" in tText
+   return tHead & return & return & "```text" & return & tText & return & "```" & return
+end Audit.Tail
