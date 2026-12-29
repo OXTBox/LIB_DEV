@@ -278,4 +278,4 @@ ip-04	20	utility	TOP GOAL 0.004 (owner, 29 Dec: at the top of the tube): Public 
 ip-05	20	utility	TOP GOAL 0.005 (owner, 29 Dec: at the top of the tube): Public pages 3: the GitHub pages that say there is no download yet, and the post
 ip-06	5	note	TOP GOAL 0.006 (owner, 29 Dec: at the top of the tube): OWNER: read the texts before anything goes online
 ip-00	30	fix	TOP GOAL 0.0005 (owner, 29 Dec: before the zip, it changes the program): Library: Return and the help text
-rc-01	30	utility	bottom of the tube (owner, 29 Dec): Right Click Menu in Library Apps
+rc-01	30	utility	very bottom of the tube, place 100 (owner, 29 Dec): Right Click Menu in Library Apps
