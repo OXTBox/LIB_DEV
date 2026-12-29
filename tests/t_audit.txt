@@ -19,8 +19,8 @@ go invisible stack (tP & "/audit.livecodescript")
 set the defaultStack to tS
 send "Audit.UseFolder" && quote & tDir & "/mine" & quote to stack tS
 -- the lists
-put ck("opens with the first lists", listOf("Property List") & "/" & listOf("Collect List"), "Processor,GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port/Application Logs") & return after tLog
-put ck("our nine scripts", replaceText(char 1 to -2 of value("Audit.Scripts()", stack tS), return, ","), "Application Logs,Data Path,GPU,Install Path,MCP Port,Processor,RAM,Screen Size,VRAM") & return after tLog
+put ck("opens with the first lists", listOf("Property List") & "/" & listOf("Collect List"), "Processor,GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port,Python Path/Application Logs") & return after tLog
+put ck("our ten scripts", replaceText(char 1 to -2 of value("Audit.Scripts()", stack tS), return, ","), "Application Logs,Data Path,GPU,Install Path,MCP Port,Processor,Python Path,RAM,Screen Size,VRAM") & return after tLog
 send "mouseUp 1" to button "To Collect" of card 1 of stack tS
 put ck(">> moves the chosen line", line -1 of field "Collect List", "Processor") & return after tLog
 put ck("...and the next one is chosen", the hilitedLine of field "Property List", 1) & return after tLog
@@ -49,7 +49,7 @@ put ck("no button takes Tab, none is a menu", tN, empty) & return after tLog
 -- the menu, without popping it
 dispatch "Audit.FirstLists" to stack tS
 dispatch "Audit.Picked" to stack tS with "Property List", "Delete from the list"
-put ck("Delete takes the line out", listOf("Property List"), "GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port") & return after tLog
+put ck("Delete takes the line out", listOf("Property List"), "GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port,Python Path") & return after tLog
 put ck("...its script stays, Add shows it", line 1 of value("Audit.MenuText(" & quote & "Property List" & quote & ")", stack tS), "Add: Processor") & return after tLog
 dispatch "Audit.Picked" to stack tS with "Collect List", "Add: Processor"
 put ck("Add puts it in this list", listOf("Collect List"), "Application Logs,Processor") & return after tLog
@@ -59,7 +59,7 @@ repeat 2 times
    set the hilitedLine of field "Collect List" to 1
 end repeat
 dispatch "Audit.LoadLists" to stack tS
-put ck("both lists are remembered, an empty one too", listOf("Property List") & "/" & listOf("Collect List"), "GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port/") & return after tLog
+put ck("both lists are remembered, an empty one too", listOf("Property List") & "/" & listOf("Collect List"), "GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port,Python Path/") & return after tLog
 dispatch "Audit.Collect" to stack tS
 put ck("Collect with nothing to collect says so", field "Status" contains "is empty", true) & return after tLog
 dispatch "Audit.Picked" to stack tS with "Collect List", "Back to the first lists"
