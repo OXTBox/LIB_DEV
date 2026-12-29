@@ -1,6 +1,7 @@
--- The inside of a function: put what you find into a variable, and end with "return" and that text.
--- Saved here, it is used the next time you press Collect. The language is xTalk.
+-- This script finds one property for the Audit. Put what you find into tText, and save this file.
+-- The next Collect uses it. The language is xTalk. An example, without the two dashes in front:
+--    put "- Time zone:" && Audit.PowerShell("(Get-TimeZone).Id") into tText
 -- Ready to call: Audit.PowerShell(code), Audit.Tail(file, lines), Audit.FileText(file), Audit.Path(path).
 local tText
-put "- Time zone:" && Audit.PowerShell("(Get-TimeZone).Id") into tText
+put "nothing yet: its script has not been written" into tText
 return tText

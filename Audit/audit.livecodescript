@@ -6,7 +6,7 @@ script "audit"
 ##
 ##   Property List   what can be collected        Collect List   what will be collected
 ##   to the Collect List: double click, Enter, Right arrow, >>      back: double click, Left arrow, <<
-##   right mouse button on a list, or its ...  : add a line, take one out, find its script
+##   right mouse button on a list, or its ...  : add a line, take one out, edit its script
 ##   Collect          runs the scripts of the Collect List, hides the names, asks where to save
 ##
 ## THE SCRIPTS  one text file a property, the inside of a function that ends in "return <text>" (README.md):
@@ -19,7 +19,7 @@ script "audit"
 ## NEEDS  LIB_CONFIG and LIB_DATA beside LIB_DEV; without them it works and remembers nothing
 ######################################################################################
 
-constant kW = 760
+constant kW = 650
 constant kH = 560
 constant kFirstCollect = "Application Logs"
 constant kFirstProperties = "Processor,GPU,RAM,VRAM,Screen Size,Install Path,Data Path"
@@ -162,38 +162,38 @@ command Audit.Build
    lock screen
    lock messages
    set the name of card 1 of me to "Audit"
-   Audit.Field "Heading", "20,12,740,44", "AUDIT"
+   Audit.Field "Heading", "20,12,630,44", "AUDIT"
    set the textSize of field "Heading" to 20
    set the foregroundColor of field "Heading" to kAccent
-   Audit.Field "About", "20,44,740,116", Audit.AboutText()
-   Audit.Field "Label Property List", "20,124,300,148", "Property List"
-   Audit.Field "Label Collect List", "430,124,700,148", "Collect List"
-   Audit.Dots "Dots Property List", "290,122,330,146"
-   Audit.Dots "Dots Collect List", "700,122,740,146"
-   Audit.Field "Property List", "20,150,330,400", empty, true
-   Audit.Field "Collect List", "430,150,740,400", empty, true
-   Audit.Button "To Collect", ">>", "345,220,415,256"
-   Audit.Button "To Properties", "<<", "345,270,415,306"
-   Audit.Button "Collect", "Collect", "580,414,740,450"
+   Audit.Field "About", "20,44,630,120", Audit.AboutText()
+   Audit.Field "Label Property List", "20,124,230,148", "Property List"
+   Audit.Field "Label Collect List", "375,124,585,148", "Collect List"
+   Audit.Dots "Dots Property List", "235,122,275,146"
+   Audit.Dots "Dots Collect List", "590,122,630,146"
+   Audit.Field "Property List", "20,150,275,400", empty, true
+   Audit.Field "Collect List", "375,150,630,400", empty, true
+   Audit.Button "To Collect", ">>", "290,220,360,256"
+   Audit.Button "To Properties", "<<", "290,270,360,306"
+   Audit.Button "Collect", "Collect", "510,414,630,450"
    set the backgroundColor of button "Collect" to kAccent
    set the foregroundColor of button "Collect" to "0,0,0"
    set the textStyle of button "Collect" to "bold"
-   Audit.Button "Show File", "Show the file", "430,414,570,450"
+   Audit.Button "Show File", "Show the file", "375,414,500,450"
    set the visible of button "Show File" to false
-   Audit.Field "Keys", "20,408,420,452", "Move a line: double click, Enter or the arrow keys. Tab: the other list." & return & \
-         "Right mouse button or ... : add a line, take one out."
+   Audit.Field "Keys", "20,408,365,460", "Move a line: double click, Enter or the arrow keys." & return & \
+         "Tab: the other list. Right mouse button or ... : the menu."
    set the foregroundColor of field "Keys" to kDim
    set the textSize of field "Keys" to 12
-   Audit.Field "Status", "20,464,740,548", empty
+   Audit.Field "Status", "20,464,630,548", empty
    unlock messages
    unlock screen
    set the defaultStack to tWas
 end Audit.Build
 
 function Audit.AboutText
-   return "This collects data about this computer, for development purposes: it helps us find out why something goes wrong here." & return & \
-         "Nothing is sent. Collect puts what the Collect List names in one text file, and you say where it is saved. Your user name and the" && \
-         "name of this computer are taken out. Read the file before you give it to anybody."
+   return "This collects data about this computer, for development purposes: it helps us find out why something goes wrong here." && \
+         "Nothing is sent: Collect makes one text file, and you say where it is saved. Your user name and the name of this computer" && \
+         "are taken out. Read the file before you give it to anybody."
 end Audit.AboutText
 
 command Audit.Say pText
@@ -451,9 +451,9 @@ function Audit.MenuText pList
    if tAny is not true then put "(Every script is in a list" & return after tOut
    put "New..." & return & "-" & return after tOut
    if Audit.Chosen(pList) is among the items of ",0" then
-      put "(Delete from the list" & return & "(Change its script" & return after tOut
+      put "(Edit" & return & "(Delete from the list" & return after tOut
    else
-      put "Delete from the list" & return & "Change its script" & return after tOut
+      put "Edit" & return & "Delete from the list" & return after tOut
    end if
    return tOut & "-" & return & "Back to the first lists"
 end Audit.MenuText
@@ -498,7 +498,7 @@ command Audit.Picked pList, pItem
       case "Delete from the list"
          Audit.DeleteLine pList
          break
-      case "Change its script"
+      case "Edit"
          Audit.OwnScript line Audit.Chosen(pList) of Audit.List(pList)
          break
       case "Back to the first lists"
@@ -591,7 +591,7 @@ command Audit.NewScript pList, pName
       exit Audit.NewScript
    end if
    if Audit.ScriptFile(pName) is not empty then
-      Audit.Say "There is a" && quote & pName & quote && "already. Add it from the menu, or use Change its script."
+      Audit.Say "There is a" && quote & pName & quote && "already. Add it from the menu, or choose its line and use Edit."
       exit Audit.NewScript
    end if
    Audit.MakeFolder Audit.UserFolder()
@@ -602,11 +602,10 @@ command Audit.NewScript pList, pName
       exit Audit.NewScript
    end if
    Audit.AddLine pList, pName
-   Audit.Say "Made" && Audit.Native(tFile) & return & "Change it in any text editor and save it: the next Collect uses it."
-   Audit.ShowInFolder tFile
+   Audit.Say quote & pName & quote && "is in the list. Its script says nothing yet: Edit, in the same menu, opens it."
 end Audit.NewScript
 
--- a script of ours is copied to Documents first: that copy may be changed, and it wins
+-- Edit: opens the script in the text editor of this computer. One of ours is copied to Documents first: that copy may be changed, and it wins
 command Audit.OwnScript pName
    local tFile, tFrom, tWhy
    if pName is empty then exit Audit.OwnScript
@@ -624,14 +623,27 @@ command Audit.OwnScript pName
          exit Audit.OwnScript
       end if
    end if
-   Audit.Say "Yours to change, in any text editor:" && Audit.Native(tFile) & return & "The next Collect uses it. Delete the file to have ours again."
-   Audit.ShowInFolder tFile
+   Audit.Say "Open in your text editor. Save it there, and the next Collect uses it:" & return & Audit.Native(tFile)
+   Audit.OpenText tFile
 end Audit.OwnScript
 
 function Audit.Native pPath
    if the platform is "Win32" then replace "/" with "\" in pPath
    return pPath
 end Audit.Native
+
+-- the program this computer opens .txt files with; Notepad when there is none
+command Audit.OpenText pFile
+   local tErr, tWhy
+   if the platform is not "Win32" then exit Audit.OpenText
+   try
+      launch document Audit.Native(pFile)
+      put the result into tWhy
+      if tWhy is not empty then open process ("notepad.exe" && quote & Audit.Native(pFile) & quote) for neither
+   catch tErr
+      Audit.Say "Could not open it. It is here:" && Audit.Native(pFile)
+   end try
+end Audit.OpenText
 
 command Audit.ShowInFolder pFile
    local tErr

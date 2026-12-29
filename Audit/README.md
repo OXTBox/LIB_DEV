@@ -10,7 +10,7 @@ It sends nothing: the person saves the file, reads it, and gives it to whom they
 | put a line in the Collect List | double click, Enter, Right arrow, `>>` |
 | put it back | double click, Left arrow, `<<` |
 | the other list | Tab |
-| add or take out a line, make a new property, change a script | right mouse button on a list, or its `...` |
+| add or take out a line, make a new property, edit a script | right mouse button on a list, or its `...` |
 
 The lists are remembered. "Back to the first lists" is in the menu.
 
@@ -18,7 +18,7 @@ The lists are remembered. "Back to the first lists" is in the menu.
 
 One text file a property, `properties/<Property>.txt`: the inside of an xTalk function that ends in `return <text>`. Each is read when Collect is pressed,
 so a changed file counts at once. Yours go in `Documents/Vibecode3D/Data/Audit/properties/`; there, a file with the same name as one of ours replaces it.
-"Change its script" in the menu makes that copy. A script that fails says why under its heading, and the others go on.
+"Edit" in the menu makes that copy and opens it in your text editor. "New..." makes a script that says nothing yet: Edit it next. A script that fails says why under its heading, and the others go on.
 
 Ready to call from a script (`helpers.txt`):
 

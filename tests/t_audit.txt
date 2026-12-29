@@ -69,8 +69,12 @@ dispatch "Audit.NewScript" to stack tS with "Collect List", "Bad/../name"
 put ck("a name that is no file name: refused", listOf("Collect List"), "Application Logs") & return after tLog
 dispatch "Audit.NewScript" to stack tS with "Collect List", "Time Zone"
 put ck("New makes a script and a line", (there is a file (tDir & "/mine/Time Zone.txt")) & "," & listOf("Collect List"), "true,Application Logs,Time Zone") & return after tLog
-dispatch "Audit.OwnScript" to stack tS with "RAM"
-put ck("Change its script copies ours to Documents", url ("binfile:" & tDir & "/mine/RAM.txt"), url ("binfile:" & tP & "/properties/RAM.txt")) & return after tLog
+put ck("...a new one says it is not written yet", value("Audit.Run(" & quote & "Time Zone" & quote & ")", stack tS), "nothing yet: its script has not been written") & return after tLog
+put ck("...and points to Edit", field "Status" contains "Edit", true) & return after tLog
+put ck("Edit is in the menu of a chosen line", "Edit" is among the lines of value("Audit.MenuText(" & quote & "Collect List" & quote & ")", stack tS), true) & return after tLog
+dispatch "Audit.SetList" to stack tS with "Collect List", "RAM", 1
+dispatch "Audit.Picked" to stack tS with "Collect List", "Edit"
+put ck("Edit copies ours to Documents", url ("binfile:" & tDir & "/mine/RAM.txt"), url ("binfile:" & tP & "/properties/RAM.txt")) & return after tLog
 -- the scripts: ours replaced by the person's, bad ones beside good ones, Windows line ends
 put "return " & quote & "mine wins" & quote into url ("binfile:" & tDir & "/mine/RAM.txt")
 put "local tA" & crlf & "put 5 into tA" & crlf & "return tA && " & quote & "good" & quote & crlf into url ("binfile:" & tDir & "/mine/Good.txt")
