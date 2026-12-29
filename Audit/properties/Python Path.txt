@@ -1,0 +1,15 @@
+-- every Python that Windows finds by name, and the list of its launcher (py). No Python is started: on some computers
+-- that opens the Store or begins an install
+local tCode, tOut, tText
+put "Get-Command python, python3, py -All -CommandType Application -ErrorAction SilentlyContinue | ForEach-Object {" into tCode
+put " $f = Get-Item $_.Source -ErrorAction SilentlyContinue; $v = $f.VersionInfo.ProductVersion;" after tCode
+put " if ($_.Source -like '*\WindowsApps\*' -and $f.Length -eq 0) { $v = 'a Store shortcut, maybe no Python behind it' } elseif (-not $v) { $v = 'version not said' };" after tCode
+put " '- {0}: {3}{1}{3}, {2}' -f $_.Name, $_.Source, $v, [char]96 }" after tCode
+put Audit.PowerShell(tCode) into tOut
+if tOut is empty then put "- No python, python3 or py is found by name" into tOut
+put tOut & return into tText
+put Audit.PowerShell("if (Get-Command py -CommandType Application -ErrorAction SilentlyContinue) { py -0p 2>&1 | Out-String }") into tOut
+put word 1 to -1 of tOut into tOut
+if tOut is not empty then put return & "What the launcher `py` knows (* = the one it takes):" & return & return & "```text" & return & tOut & return & "```" & return after tText
+if $PYTHONPATH is not empty then put return & "- PYTHONPATH:" && Audit.Path($PYTHONPATH) & return after tText
+return tText
