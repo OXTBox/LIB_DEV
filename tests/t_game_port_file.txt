@@ -1,0 +1,25 @@
+-- a game's AI port closes with the game and takes its password file along (GL.PortStop, 29 Dec 2026)
+--   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_DEV/tests/t_game_port_file.txt
+local tP, tDir, tFile, tWhy
+put "/home/igame3d/projects" into tP
+put "/tmp/t_port_" & the milliseconds into tDir
+get shell("mkdir -p '" & tDir & "/C:/LIB_MCP'")      -- LIB_MCP's folder, C:/LIB_MCP, lands in here on Linux
+set the defaultFolder to tDir
+start using stack (tP & "/LIB_DEV/livecode/game_launch.livecodescript")
+GL.PortStop
+put ck("without LIB_MCP: nothing happens", the result, empty) & return after tLog
+start using stack (tP & "/LIB_MCP/livecode/lib_mcp.livecodescript")
+GL.PortStop
+put ck("without a port: nothing happens", the result, empty) & return after tLog
+put "old" into url ("file:" & tDir & "/C:/LIB_MCP/devtoken_8999.txt")
+DevServer.Start 8998, "none"
+put the result into tWhy
+put tDir & "/C:/LIB_MCP/devtoken_8998.txt" into tFile
+put ck("a port is on, its password file is there", (tWhy contains "listening") & "," & (there is a file tFile), "true,true") & return after tLog
+GL.PortStop
+put ck("the port is off, its file is gone", DevServer.Running() & "," & (there is a file tFile), "false,false") & return after tLog
+put ck("another port's file stays", there is a file (tDir & "/C:/LIB_MCP/devtoken_8999.txt"), true) & return after tLog
+set the defaultFolder to "/tmp"
+get shell("rm -rf '" & tDir & "'")
+return tLog
+--HANDLERS--
