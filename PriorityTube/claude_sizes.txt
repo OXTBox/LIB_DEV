@@ -279,3 +279,9 @@ ip-05	20	utility	TOP GOAL 0.005 (owner, 29 Dec: at the top of the tube): Public 
 ip-06	5	note	TOP GOAL 0.006 (owner, 29 Dec: at the top of the tube): OWNER: read the texts before anything goes online
 ip-00	30	fix	TOP GOAL 0.0005 (owner, 29 Dec: before the zip, it changes the program): Library: Return and the help text
 rc-01	30	utility	very bottom of the tube, place 100 (owner, 29 Dec): Right Click Menu in Library Apps
+bl-00	30	fix	very bottom of the tube, place 101 (owner, 29 Dec): Blood 0: mend the checker that compares LIB_WEB with xtalk_py
+bl-01	15	utility	very bottom of the tube, place 102 (owner, 29 Dec): Blood 1: install the tools (WAITS for the owner's yes: 470 MB)
+bl-02	90	plan	very bottom of the tube, place 103 (owner, 29 Dec): Blood 2: the agent test: the same small game in xTalk, TypeScript and Blood
+bl-03	60	fun	very bottom of the tube, place 104 (owner, 29 Dec): Blood 3: Bloodshot makes one model with code, and xt3d loads it
+bl-04	105	utility	very bottom of the tube, place 105 (owner, 29 Dec): Blood 4: speed: five hot spots in Blood against LIB_WEB
+bl-05	120	fun	very bottom of the tube, place 106 (owner, 29 Dec): Blood 5: uDead's horde at 16 times its size in the browser
