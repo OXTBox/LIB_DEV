@@ -1,13 +1,17 @@
 -- the AI port (LIB_MCP): its setting, who listens on it, and whether it answers. Its password is not read and not used
-local tOn, tPort, tErr, tCode, tLine, tLast, tText, tFound
+local tOn, tPort, tErr, tCode, tLine, tLast, tText, tFound, tFolder
 put "never set (off)" into tOn
 put 8771 into tPort
 try
-   put Config.Get("ai_port_library", "on", tOn) into tOn
-   put Config.Get("ai_port_library", "port", tPort) into tPort
+   put Config.Folder() into tFolder
 catch tErr
-   put "not known: LIB_CONFIG is not there" into tOn
+   put specialFolderPath("documents") & "/My Games/Vibecode3D/Config" into tFolder
 end try
+-- the file itself: Config.Get remembers what it read when this tool opened, and the port may be switched since
+repeat for each line tLine in Audit.FileText(tFolder & "/ai_port_library.txt")
+   if word 1 of tLine is "on" then put word 2 of tLine into tOn
+   if word 1 of tLine is "port" then put word 2 of tLine into tPort
+end repeat
 if tOn is true then put "on" into tOn
 if tOn is false then put "off" into tOn
 if tPort is not an integer then put 8771 into tPort

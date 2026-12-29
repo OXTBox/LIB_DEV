@@ -100,6 +100,12 @@ repeat for each line tKey in value("Audit.Scripts()", stack tS)
    put value("Audit.Run(" & quote & tKey & quote & ")", stack tS) into tN
    put ck("runs: " & tKey, tN contains "could not", false) & return after tLog
 end repeat
+-- the AI port switched while Audit is open: the setting is read each time
+repeat for each item tKey in "true,false"
+   put "on" & tab & tKey & return & "port" & tab & "8799" & return into url ("file:" & tDir & "/Config/ai_port_library.txt")
+   put line 1 of value("Audit.Run(" & quote & "MCP Port" & quote & ")", stack tS) into tN
+   put ck("the AI port's setting, " & tKey, tN, "- The Library's setting: " & replaceText(replaceText(tKey, "true", "on"), "false", "off") & ", number 8799") & return after tLog
+end repeat
 -- the names: logs full of them
 put "C:\Users\Bill Smith" into $USERPROFILE
 put "bills" into $USERNAME
