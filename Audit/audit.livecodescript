@@ -116,7 +116,7 @@ command Audit.Field pName, pRect, pText, pList
    reset the templateField
 end Audit.Field
 
--- no tooltips: the click after one was lost, in the real program (29 Dec)
+-- no tooltips: with one, the next click was lost in the real program (29 Dec; seen with posted clicks, not tried with a real mouse)
 command Audit.Button pName, pLabel, pRect
    reset the templateButton
    set the style of the templateButton to "rectangle"
