@@ -285,3 +285,4 @@ bl-02	90	plan	very bottom of the tube, place 103 (owner, 29 Dec): Blood 2: the a
 bl-03	60	fun	very bottom of the tube, place 104 (owner, 29 Dec): Blood 3: Bloodshot makes one model with code, and xt3d loads it
 bl-04	105	utility	very bottom of the tube, place 105 (owner, 29 Dec): Blood 4: speed: five hot spots in Blood against LIB_WEB
 bl-05	120	fun	very bottom of the tube, place 106 (owner, 29 Dec): Blood 5: uDead's horde at 16 times its size in the browser
+wr-01	30	fix	TOP GOAL 0.01 (owner, 29 Dec: top of the tube): full test of the two branches of Blood 0 before the merge
