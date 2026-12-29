@@ -60,6 +60,23 @@ repeat 2 times
 end repeat
 dispatch "Audit.LoadLists" to stack tS
 put ck("both lists are remembered, an empty one too", listOf("Property List") & "/" & listOf("Collect List"), "GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port,Python Path/") & return after tLog
+-- lists saved by the first Audit do not know Python Path: it comes in, once; taken out, it stays out
+Config.Clear "audit"
+Config.Set "audit", "Collect List", "Application Logs|MCP Port|Data Path|Install Path|Screen Size|VRAM|RAM|GPU"
+Config.Set "audit", "Property List", "-"
+dispatch "Audit.LoadLists" to stack tS
+put ck("a new property joins old saved lists; Processor, taken out, does not", listOf("Property List"), "Python Path") & return after tLog
+dispatch "Audit.SaveLists" to stack tS
+Config.Set "audit", "Property List", "-"
+dispatch "Audit.LoadLists" to stack tS
+put ck("taken out later, it stays out", listOf("Property List"), "") & return after tLog
+Config.Set "audit", "Property List", "GPU"
+Config.Set "audit", "Collect List", "Python Path"
+Config.Set "audit", "Known", "GPU"
+dispatch "Audit.LoadLists" to stack tS
+put ck("already in the Collect List: not twice", "Python Path" is among the items of listOf("Property List"), false) & return after tLog
+Config.Set "audit", "Collect List", "-"
+dispatch "Audit.LoadLists" to stack tS
 dispatch "Audit.Collect" to stack tS
 put ck("Collect with nothing to collect says so", field "Status" contains "is empty", true) & return after tLog
 dispatch "Audit.Picked" to stack tS with "Collect List", "Back to the first lists"

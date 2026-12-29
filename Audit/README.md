@@ -12,7 +12,7 @@ It sends nothing: the person saves the file, reads it, and gives it to whom they
 | the other list | Tab |
 | add or take out a line, make a new property, edit a script | right mouse button on a list, or its `...` |
 
-The lists are remembered. "Back to the first lists" is in the menu.
+The lists are remembered; a property that comes with a newer version joins the Property List by itself. "Back to the first lists" is in the menu.
 
 ## The scripts
 

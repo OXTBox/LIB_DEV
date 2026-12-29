@@ -23,6 +23,8 @@ constant kW = 650
 constant kH = 560
 constant kFirstCollect = "Application Logs"
 constant kFirstProperties = "Processor,GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port,Python Path"
+-- what the first Audit came with (29 Dec 2026): settings saved by it do not say which properties they know
+constant kKnownAtFirst = "Application Logs,Processor,GPU,RAM,VRAM,Screen Size,Install Path,Data Path,MCP Port"
 constant kBg = "15,9,21"
 constant kPanel = "34,34,42"
 constant kText = "220,220,224"
@@ -289,6 +291,10 @@ command Audit.SaveLists
          -- no LIB_CONFIG, or a folder that cannot be written: the lists hold until the window closes
       end try
    end repeat
+   try
+      Config.Set "audit", "Known", replaceText(kFirstCollect & comma & kFirstProperties, comma, "|")
+   catch tErr
+   end try
 end Audit.SaveLists
 
 command Audit.LoadLists
@@ -305,8 +311,29 @@ command Audit.LoadLists
       replace "|" with return in tText
       Audit.SetList tList, tText, empty
    end repeat
+   Audit.AddNew
    Audit.SetList "Property List", Audit.List("Property List"), 1
 end Audit.LoadLists
+
+-- a property that came with a newer Vibecode3D than the saved lists goes at the end of the Property List;
+-- one the user took out was known when the lists were saved, and stays out
+command Audit.AddNew
+   local tKnown, tName, tErr, tText
+   try
+      put Config.Get("audit", "Known", empty) into tKnown
+   catch tErr
+   end try
+   if tKnown is empty then put replaceText(kKnownAtFirst, comma, "|") into tKnown
+   replace "|" with return in tKnown
+   put Audit.List("Property List") into tText
+   repeat for each item tName in kFirstProperties
+      if tName is among the lines of tKnown then next repeat
+      if tName is among the lines of tText or tName is among the lines of Audit.List("Collect List") then next repeat
+      if tText is not empty then put return after tText
+      put tName after tText
+   end repeat
+   Audit.SetList "Property List", tText, empty
+end Audit.AddNew
 
 -------------------------------------------------------------------- mouse and keys
 
