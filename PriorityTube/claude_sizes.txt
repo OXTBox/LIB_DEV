@@ -265,3 +265,9 @@ in-06	5	note	TOP GOAL 10.6 (owner, 28 Dec: the installer, step by step): Install
 in-07	30	utility	TOP GOAL 10.7 (owner, 28 Dec: the installer, step by step): Installer: only now the public pages
 zp-01	20	utility	The zip on itch.io: "Make a new one" in Comfy Games fails
 cg-02	120	plan	very bottom of the tube, place 99 (owner, 28 Dec): look at every game script for what a recipe could vary
+au-01	10	fun	TOP GOAL 0.001 (owner, 29 Dec: at the top of the tube): AUDIT TOOL 1: the window with its two lists
+au-02	10	utility	TOP GOAL 0.002 (owner, 29 Dec: at the top of the tube): AUDIT TOOL 2: the property scripts, Collect, and the saved report
+au-03	10	utility	TOP GOAL 0.003 (owner, 29 Dec: at the top of the tube): AUDIT TOOL 3: tests, and a real run on this PC
+au-04	10	utility	TOP GOAL 0.004 (owner, 29 Dec: at the top of the tube): AUDIT TOOL 4: into the Library and the installer
+au-05	45	utility	TOP GOAL 0.005 (owner, 29 Dec: at the top of the tube): AUDIT TOOL 5: your look, then merge, push and build Setup 0.9.4 again
+au-06	5	note	TOP GOAL 0.006 (owner, 29 Dec: at the top of the tube): OWNER: Test Setup-0.9.4 on remote
