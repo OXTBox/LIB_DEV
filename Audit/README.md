@@ -14,6 +14,9 @@ It sends nothing: the person saves the file, reads it, and gives it to whom they
 
 The lists are remembered; a property that comes with a newer version joins the Property List by itself. "Back to the first lists" is in the menu.
 
+**For an AI, through the AI port:** Collect ends in a window that asks a person where to save. Without it: `/run?in=server` with
+`dispatch "Audit.Save" to stack "audit" with value("Audit.Report()", stack "audit"), "C:/some/folder/audit.md"` saves what is in the Collect List.
+
 ## The scripts
 
 One text file a property, `properties/<Property>.txt`: the inside of an xTalk function that ends in `return <text>`. Each is read when Collect is pressed,
@@ -35,5 +38,6 @@ Ready to call from a script (`helpers.txt`):
 
 The user's name, any folder under `Users` but Public, the computer's name and a company's name after `OneDrive - ` are taken out of the finished text, whatever script
 they came from: `<User>`, `<Computer>`, `<Company>`. A name written as part of a longer word stays, so read the file before you give it away.
+Other folder names (`V:\my_work\...`) and the names of games in the logs stay as they are.
 
 Test: `tests/t_audit.txt` in LIB_DEV.
