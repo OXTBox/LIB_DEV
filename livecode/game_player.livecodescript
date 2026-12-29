@@ -304,6 +304,7 @@ on closeStack
    -- while this window closes crashed a program built in OXT-Beyond (ISSUES 0110). A message to this window would never arrive
    -- (destroyStack removes it as it closes), so GameLaunch gets it; without that library, quit here as before
    if the uQuitOnClose of me is true and the environment is "standalone application" then
+      Player.PortStop
       if "GameLaunch" is among the lines of the stacksInUse then
          send "GL.Quit" to stack "GameLaunch" in 50 milliseconds
       else
@@ -312,6 +313,18 @@ on closeStack
    end if
    pass closeStack
 end closeStack
+
+-- a game's own AI port (LIB_MCP) ends with it, and its password file goes: left behind, it looked as if a game still
+-- listened there (29 Dec 2026). Nothing to do for a game without a port
+command Player.PortStop
+   local tErr
+   if "LIB_MCP" is not among the lines of the stacksInUse then exit Player.PortStop
+   try
+      if DevServer.Running() then DevServer.Stop
+   catch tErr
+      -- never in the way of closing
+   end try
+end Player.PortStop
 
 -- LIB_ALPHA 12b: closing frees the window (and, in the Game_Player app, ends it)
 on closeStackRequest

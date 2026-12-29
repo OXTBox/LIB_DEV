@@ -230,22 +230,8 @@ end GL.Open
 
 -- the game's window has closed and was the program's only job (game_player's closeStack sends this)
 on GL.Quit
-   if the environment is not "standalone application" then exit GL.Quit
-   GL.PortStop
-   quit
+   if the environment is "standalone application" then quit
 end GL.Quit
-
--- a game's own AI port (LIB_MCP) ends with it, and its password file goes: left behind, it looked as if a game still
--- listened there (29 Dec 2026). Nothing to do for a game without a port
-command GL.PortStop
-   local tErr
-   if "LIB_MCP" is not among the lines of the stacksInUse then exit GL.PortStop
-   try
-      if DevServer.Running() then DevServer.Stop
-   catch tErr
-      -- never in the way of closing
-   end try
-end GL.PortStop
 
 -- LIB_AUDIO: the hidden AUDIO stack opens (once), gets a card per game, and this game's sounds
 -- start filling its players one per tick, before the window is even made. A launcher may call it
