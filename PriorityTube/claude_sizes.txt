@@ -292,3 +292,11 @@ bl-03	60	fun	TOP GOAL 0.05 (owner, 29 Dec: up from the bottom, right under the L
 bl-04	105	utility	TOP GOAL 0.06 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 4: speed: five hot spots in Blood against LIB_WEB
 bl-05	120	fun	TOP GOAL 0.07 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 5: uDead's horde at 16 times its size in the browser
 wr-01	30	fix	TOP GOAL 0.01 (owner, 29 Dec: top of the tube): full test of the two branches of Blood 0 before the merge
+bl-3a	60	fun	TOP GOAL 0.0471 (owner, 29 Dec: the next Blood steps): Blood 3a: Bloodshot makes a movie file of the lander's demo flight
+bl-3b	25	fun	TOP GOAL 0.0472 (owner, 29 Dec: the next Blood steps): Blood 3b: ORC BLOOD: the vector look in 3D, and how many lines it bears
+bl-3c	30	big	TOP GOAL 0.0473 (owner, 29 Dec: the next Blood steps): Blood 3c: the Energy Editor in 3D: stage and figures
+bl-3d	30	big	TOP GOAL 0.0474 (owner, 29 Dec: the next Blood steps): Blood 3d: the Energy Editor in 3D: the powers
+bl-3e	30	big	TOP GOAL 0.0475 (owner, 29 Dec: the next Blood steps): Blood 3e: the Energy Editor in 3D: the fight, turned by the mouse like an MMORPG
+bl-3f	30	big	TOP GOAL 0.0476 (owner, 29 Dec: the next Blood steps): Blood 3f: the Energy Editor in 3D: list, sliders, seed, A / B
+bl-20	120	fun	very bottom of the tube, place 101 (owner, 29 Dec): The perfect Crate Lander
+bl-06	300	big	TOP GOAL 0.071 (owner, 30 Dec: under the uDead horde): LIB_STYK & LIB_TRAVERSAL
