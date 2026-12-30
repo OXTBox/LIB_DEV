@@ -299,4 +299,5 @@ bl-3d	30	big	TOP GOAL 0.0474 (owner, 29 Dec: the next Blood steps): Blood 3d: th
 bl-3e	30	big	TOP GOAL 0.0475 (owner, 29 Dec: the next Blood steps): Blood 3e: the Energy Editor in 3D: the fight, turned by the mouse like an MMORPG
 bl-3f	30	big	TOP GOAL 0.0476 (owner, 29 Dec: the next Blood steps): Blood 3f: the Energy Editor in 3D: list, sliders, seed, A / B
 bl-20	120	fun	very bottom of the tube, place 101 (owner, 29 Dec): The perfect Crate Lander
+bl-21	60	fun	very bottom of the tube, place 102 (owner, 30 Dec): Energy3D: Power Struggle
 bl-06	300	big	TOP GOAL 0.071 (owner, 30 Dec: under the uDead horde): LIB_STYK & LIB_TRAVERSAL
