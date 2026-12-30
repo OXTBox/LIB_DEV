@@ -281,7 +281,7 @@ ip-00	30	fix	TOP GOAL 0.0005 (owner, 29 Dec: before the zip, it changes the prog
 rc-01	30	utility	very bottom of the tube, place 100 (owner, 29 Dec): Right Click Menu in Library Apps
 bl-00	30	fix	TOP GOAL 0.02 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 0: mend the checker that compares LIB_WEB with xtalk_py (DONE on branches; closes when wr-01 passes and is merged)
 bl-01	15	utility	TOP GOAL 0.03 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 1: install the tools (DONE 29 Dec: a hello runs)
-bl-02	90	plan	TOP GOAL 0.04 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 2: the agent test: the same small game in xTalk, TypeScript and Blood (WAITS for the owner: which game)
+bl-02	90	plan	TOP GOAL 0.04 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 2: the agent test: the same small game in xTalk, TypeScript and Blood (WAITS for the owner: reads LIB_BLOOD/agent_test/RULES.md)
 bl-03	60	fun	TOP GOAL 0.05 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 3: Bloodshot makes one model with code, and xt3d loads it
 bl-04	105	utility	TOP GOAL 0.06 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 4: speed: five hot spots in Blood against LIB_WEB
 bl-05	120	fun	TOP GOAL 0.07 (owner, 29 Dec: up from the bottom, right under the LIB_WEB tests): Blood 5: uDead's horde at 16 times its size in the browser
