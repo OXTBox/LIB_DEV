@@ -301,3 +301,4 @@ bl-3f	30	big	TOP GOAL 0.0476 (owner, 29 Dec: the next Blood steps): Blood 3f: th
 bl-20	120	fun	very bottom of the tube, place 101 (owner, 29 Dec): The perfect Crate Lander
 bl-21	60	fun	very bottom of the tube, place 102 (owner, 30 Dec): Energy3D: Power Struggle
 bl-06	300	big	TOP GOAL 0.071 (owner, 30 Dec: under the uDead horde): LIB_STYK & LIB_TRAVERSAL
+tb-02	90	fix	from ISSUES 0122: comment box for the other boards, and new builds

@@ -9,7 +9,7 @@ Everything to do as bubbles in a glass tube: **the top is done first.** Open `Pr
 - **Your order wins:** drag a bubble anywhere (dragging selects it), or select it and use the up/down
   arrows (Shift = top/bottom). Moved bubbles say "placed by you"; new ones slot in around them.
 - **Right-click a bubble** for its menu: Move to top / Move to bottom / Remove from the tube, then the
-  ending every menu has (LIB_MENU): **Leave comment...** writes a line to `LIB_LLMIN/LIB_DEV/BOARD_COMMENTS.txt`
+  ending every menu has (LIB_MENU): **Leave comment...** opens a box at the foot of the panel (Return saves, Shift+Return = new line, Esc cancels) and writes a line to `LIB_LLMIN/LIB_DEV/BOARD_COMMENTS.txt`
   (board `PRIORITY TUBE`, target = the bubble's id; it comes back as a new bubble at the next reload) and
   **Explore here...** opens Explorer at the bubble's part folder (a next step), at the folder of the part a
   comment is about, or at the file it came from (board.txt / BOARD_COMMENTS.txt); otherwise the bar says
@@ -19,4 +19,4 @@ Everything to do as bubbles in a glass tube: **the top is done first.** Open `Pr
 - Wheel scrolls, R reloads (runs `tools/tube_items.py`), T tells Claude, Esc deselects.
 - The order is saved at every move in `LIB_LLMIN/LIB_DEV/PRIORITY_ORDER.txt`; Claude works from the top.
 - Claude's sizes: `claude_sizes.txt` (hand-kept by Claude). Script: `../livecode/priority_tube.livecodescript`;
-  headless checks: OXT-BEYOND/tests/t40_priority_tube.txt (52 checks, in its own folder `_work_t40`, 6 of them without LIB_MENU). Plan: PLAN.md.
+  headless checks: OXT-BEYOND/tests/t40_priority_tube.txt (67 checks, in its own folder `_work_t40`, 6 of them without LIB_MENU). Plan: PLAN.md.

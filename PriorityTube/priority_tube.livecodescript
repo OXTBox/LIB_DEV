@@ -14,6 +14,9 @@
 -- the rev goes up only when the order really changed, the hash is the first 8 hex of the SHA-1 of the order's
 -- lines (tools/tube_stamp.py makes the same one). Shown under the tube: "later  rev N  hash". items.txt carries
 -- tube_items.py's own stamp line, skipped here. Same rev and hash on both sides = the owner and Claude see one tube.
+-- The comment box (31 Dec): "Leave comment..." opens a box inside the tube's own window, over the foot of the
+-- panel: Return or Save keeps it, Shift+Return is a new line, Esc or Cancel closes it. Never the engine's "ask"
+-- again: its window came without a title beside the tube and locked it (ISSUES 0122; also 0099, 0109).
 -- Reloads by itself (x1-01, 26 Nov): every 2 seconds it reads items.txt, PRIORITY_ORDER.txt and
 -- TUBE_REMOVED.txt; when one changed from outside (Claude), the tube is built again, scroll kept.
 -- Right-click a bubble: its menu (Move to top / Move to bottom / Remove from the tube), then LIB_MENU's
@@ -32,6 +35,7 @@ local sDrag, sGrab, sDragFrom
 local sScroll   -- how far the tube is scrolled
 local sRemoved  -- the ids taken off the tube (TUBE_REMOVED.txt), one a line
 local sMenuId   -- the bubble whose menu is open
+local sCmtId    -- the bubble being commented on; empty = the comment box is closed
 local sAskAnswer -- checks only: the next comment's text instead of asking
 local sSeen     -- the three files as the tube last read or wrote them (ptWatch compares)
 local sStamp    -- the stamp of the order as last written: rev, hash, when, who
@@ -235,7 +239,7 @@ end ptSeenNow
 -- every 2 seconds: changed from outside -> build again (not while a bubble is dragged or a button is down)
 command ptWatch
    ptStopWatch
-   if sDrag is empty and the mouse is up and sSeen is not empty then
+   if sDrag is empty and sCmtId is empty and the mouse is up and sSeen is not empty then
       if ptSeenNow() is not sSeen then
          ptBuild true, "claude"
          ptSay "Reloaded: Claude changed the tube (now rev" && sStamp["rev"] & ")"
@@ -425,6 +429,7 @@ command ptLayout
    repeat for each line tId in sIds
       if tId is not sDrag then ptPlace tId, sTopOf[tId] - sScroll
    end repeat
+   ptCommentLayout
    unlock screen
 end ptLayout
 
@@ -551,6 +556,7 @@ end ptIdOf
 
 on mouseDown pButton
    local tId
+   if char 1 to 4 of the short name of the target is "Cmt:" then pass mouseDown
    if pButton is 3 then
       put ptIdOf(the short name of the target) into tId
       if tId is empty then pass mouseDown
@@ -583,6 +589,16 @@ end mouseMove
 
 on mouseUp pButton
    local tId
+   if sDrag is empty and pButton is 1 then
+      if the short name of the target is "Cmt:Save" then
+         ptCommentSave
+         exit mouseUp
+      end if
+      if the short name of the target is "Cmt:Cancel" then
+         ptCommentClose
+         exit mouseUp
+      end if
+   end if
    if sDrag is empty then pass mouseUp
    put sDrag into tId
    put empty into sDrag
@@ -602,6 +618,7 @@ end mouseRelease
 
 on arrowKey pDir
    local tAt
+   if ptCommentTyping() then pass arrowKey
    if sSel is empty or pDir is not among the items of "up,down" then pass arrowKey
    put lineOffset(sSel, sIds) into tAt
    if the shiftKey is down then
@@ -633,6 +650,7 @@ on rawKeyDown pKey
 end rawKeyDown
 
 on keyDown pChar
+   if ptCommentTyping() then pass keyDown
    switch pChar
       case "r"
          ptReload
@@ -649,6 +667,10 @@ on keyDown pChar
 end keyDown
 
 on escapeKey
+   if sCmtId is not empty then
+      ptCommentClose
+      exit escapeKey
+   end if
    ptSelect empty
 end escapeKey
 
@@ -713,11 +735,13 @@ function ptRemovedTitle pId
 end ptRemovedTitle
 
 on deleteKey
+   if ptCommentTyping() then pass deleteKey
    if sSel is empty then pass deleteKey
    ptRemove sSel
 end deleteKey
 
 on backspaceKey
+   if ptCommentTyping() then pass backspaceKey
    if sSel is empty then pass backspaceKey
    ptRemove sSel
 end backspaceKey
@@ -868,19 +892,135 @@ command ptTestAnswer pText
 end ptTestAnswer
 
 command ptCommentAsk pId
-   local tText
-   if sAskAnswer is not empty then
-      put sAskAnswer into tText
-      put empty into sAskAnswer
-   else
-      ask "Comment on" && quote & ptItem(pId, 6) & quote & ":"
-      if the result is "Cancel" then exit ptCommentAsk
-      put it into tText
+   if sAskAnswer is empty then
+      ptCommentOpen pId
+      exit ptCommentAsk
    end if
-   if word 1 to -1 of tText is empty then exit ptCommentAsk
-   ptCommentWrite pId, tText
-   ptSay "Comment saved on" && ptItem(pId, 6) & "   (T tells Claude)"
+   ptCommentKeep pId, sAskAnswer
+   put empty into sAskAnswer
 end ptCommentAsk
+
+command ptCommentKeep pId, pText
+   if word 1 to -1 of pText is empty then exit ptCommentKeep
+   ptCommentWrite pId, pText
+   ptSay "Comment saved on" && ptItem(pId, 6) & "   (T tells Claude)"
+end ptCommentKeep
+
+---------------------------------------------------------------- the comment box, inside the tube's window
+-- made once and then hidden or shown: a control can't be deleted while its own click is being handled
+command ptCommentMake
+   local tName
+   if there is a field "Cmt:Text" then exit ptCommentMake
+   create graphic "Cmt:Back"
+   set the style of graphic "Cmt:Back" to "rectangle"
+   set the opaque of graphic "Cmt:Back" to true
+   set the backgroundColor of graphic "Cmt:Back" to "34,34,46"
+   set the foregroundColor of graphic "Cmt:Back" to "255,232,140"
+   set the lineSize of graphic "Cmt:Back" to 2
+   create field "Cmt:Title"
+   ptStyle "Cmt:Title", "34,34,46", "255,232,140"
+   set the textSize of field "Cmt:Title" to 13
+   create field "Cmt:Text"
+   ptStyle "Cmt:Text", "12,12,16", "245,245,245"
+   set the lockText of field "Cmt:Text" to false
+   set the traversalOn of field "Cmt:Text" to true
+   set the vScrollbar of field "Cmt:Text" to true
+   set the textSize of field "Cmt:Text" to 14
+   set the margins of field "Cmt:Text" to 8
+   repeat for each item tName in "Save,Cancel"
+      create field ("Cmt:" & tName)
+      ptStyle "Cmt:" & tName, "70,70,86", "255,255,255"
+      set the textSize of field ("Cmt:" & tName) to 14
+      set the textAlign of field ("Cmt:" & tName) to "center"
+      put tName into field ("Cmt:" & tName)
+   end repeat
+   set the backgroundColor of field "Cmt:Save" to "46,150,78"
+end ptCommentMake
+
+command ptCommentOpen pId
+   if sCmtId is not empty and word 1 to -1 of field "Cmt:Text" is not empty then
+      ptSay "Save or cancel the comment on" && ptItem(sCmtId, 6) && "first"
+      select after text of field "Cmt:Text"
+      exit ptCommentOpen
+   end if
+   lock screen
+   ptCommentMake
+   put pId into sCmtId
+   put empty into field "Cmt:Text"
+   put "Comment on:" && ptItem(pId, 6) & return & "Return saves, Shift+Return = new line, Esc cancels" into field "Cmt:Title"
+   ptCommentLayout
+   unlock screen
+   select after text of field "Cmt:Text"
+end ptCommentOpen
+
+-- in its place over the foot of the panel, in front of everything; hidden when closed
+command ptCommentLayout
+   local tL, tT, tR, tB, tName
+   if there is not a field "Cmt:Text" then exit ptCommentLayout
+   put the width of this card - kPanelW + 8 into tL
+   put the width of this card - 8 into tR
+   put the height of this card - 8 into tB
+   put tB - 250 into tT
+   set the rect of graphic "Cmt:Back" to tL, tT, tR, tB
+   set the rect of field "Cmt:Title" to tL + 8, tT + 8, tR - 8, tT + 72
+   set the rect of field "Cmt:Text" to tL + 10, tT + 76, tR - 10, tB - 46
+   set the rect of field "Cmt:Cancel" to tR - 200, tB - 38, tR - 110, tB - 10
+   set the rect of field "Cmt:Save" to tR - 100, tB - 38, tR - 10, tB - 10
+   if sCmtId is not empty and the number of field "Cmt:Save" is not the number of fields of this card then
+      repeat for each item tName in "Title,Text,Cancel,Save"
+         if tName is "Title" then set the layer of graphic "Cmt:Back" to top
+         set the layer of field ("Cmt:" & tName) to top
+      end repeat
+   end if
+   set the visible of graphic "Cmt:Back" to (sCmtId is not empty)
+   repeat for each item tName in "Title,Text,Cancel,Save"
+      set the visible of field ("Cmt:" & tName) to (sCmtId is not empty)
+   end repeat
+end ptCommentLayout
+
+command ptCommentClose
+   put empty into sCmtId
+   if there is a field "Cmt:Text" then put empty into field "Cmt:Text"
+   ptCommentLayout
+   select empty
+end ptCommentClose
+
+command ptCommentSave
+   local tId, tText
+   if sCmtId is empty then exit ptCommentSave
+   put sCmtId into tId
+   put the text of field "Cmt:Text" into tText
+   ptCommentKeep tId, tText
+   -- read back: a write that failed keeps the words on screen
+   replace return with "\n" in tText
+   replace tab with " " in tText
+   if word 1 to -1 of tText is not empty and not (ptRead(ptInboxFile("BOARD_COMMENTS.txt")) contains (tab & tText & return)) then
+      ptSay "NOT saved: BOARD_COMMENTS.txt could not be written. Your words are still here."
+      exit ptCommentSave
+   end if
+   ptCommentClose
+end ptCommentSave
+
+-- are the keys for the comment's text? (then R, T, U, Delete and the arrows are not commands)
+function ptCommentTyping
+   if sCmtId is empty then return false
+   if the focusedObject is empty then return false
+   return the short name of the focusedObject is "Cmt:Text"
+end ptCommentTyping
+
+on returnInField
+   if sCmtId is empty then pass returnInField
+   if the shiftKey is down then
+      put return into the selection
+   else
+      ptCommentSave
+   end if
+end returnInField
+
+on enterInField
+   if sCmtId is empty then pass enterInField
+   ptCommentSave
+end enterInField
 
 -- one line in BOARD_COMMENTS.txt, the boards' format:
 --   id TAB date time TAB board TAB target TAB the target's words TAB open TAB where TAB text (\n = new line)
