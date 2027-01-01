@@ -7,7 +7,7 @@
                                                    and MAP_NOTES.txt: his feedback and files on the Project Map's red blockers,
                                                    and BOARD_COMMENTS.txt: his right-click comments on the boards
                                                    (order written is NOT priority; the last line of an id wins),
-                                                   and PRIORITY_ORDER.txt: the Priority Tube's order (work from the top),
+                                                   and the OpenBoard project TUBE: what comes first (it replaced the Priority Tube),
                                                    and GIT_DECISIONS.txt: Commit / Ignore / Delete / Leave picked on On Git or Not
     python3 -I tools/for_review.py relink          listed files that moved: point their lines to where they are now
                                                    (the Project Map runs it on every rebuild)
@@ -17,11 +17,32 @@ The list is ~/projects/LIB_LLMOUT/FOR_REVIEW.txt, one tab-separated line a file:
 Adding a path that is already listed replaces its line (it moves to the top of the stack's list);
 if the owner had marked it Reviewed, it goes back to waiting (its state line says the AI changed it).
 """
-import collections, os, sys, time
+import collections, json, os, subprocess, sys, time
 
 PROJECTS = '/home/igame3d/projects'
 LIST = os.path.join(PROJECTS, 'LIB_LLMOUT', 'FOR_REVIEW.txt')
 INBOX = os.path.join(PROJECTS, 'LIB_LLMIN', 'LIB_DEV')
+
+
+OPENBOARD = '/mnt/d/APPs/OpenBoard-windows-x64/bin/openboard.exe'
+
+
+def board():
+    """what comes first: the open items of the OpenBoard project TUBE, In Progress first, then by the
+    owner's priority ('none' is last, as in `openboard next`), then by place"""
+    print('== OpenBoard, project TUBE')
+    try:
+        r = subprocess.run([OPENBOARD, 'tasks', 'TUBE'], capture_output=True, timeout=30)
+        if r.returncode:
+            raise ValueError(r.stderr.decode('utf-8', 'replace').strip())
+        tasks = json.loads(r.stdout.decode('utf-8'))
+    except (OSError, ValueError, subprocess.TimeoutExpired) as e:
+        print('(the board could not be read: %s)' % e)
+        return
+    lane = {'doing': 0, 'todo': 1, 'backlog': 2}
+    rank = {'urgent': 0, 'high': 1, 'medium': 2, 'low': 3, 'none': 4}
+    for t in sorted(tasks, key=lambda t: (lane.get(t['status'], 3), rank.get(t['priority'], 4))):
+        print('\t'.join([t['lane'], t['priority'], t['id'], t.get('module') or '-', t['title']]))
 
 
 def win_path(p):
@@ -170,10 +191,11 @@ def main(a):
     elif a[:1] == ['list']:
         print(open(LIST, encoding='utf-8').read() if os.path.exists(LIST) else '(empty)')
     elif a[:1] == ['feedback']:
-        for f in ('REVIEW_STATE.txt', 'REVIEW_FEEDBACK.txt', 'MAP_NOTES.txt', 'BOARD_COMMENTS.txt', 'PRIORITY_ORDER.txt', 'GIT_DECISIONS.txt'):
+        for f in ('REVIEW_STATE.txt', 'REVIEW_FEEDBACK.txt', 'MAP_NOTES.txt', 'BOARD_COMMENTS.txt', 'GIT_DECISIONS.txt'):
             p = os.path.join(INBOX, f)
             print('==', f)
             print(open(p, encoding='utf-8').read() if os.path.exists(p) else '(none yet)')
+        board()
     else:
         print(__doc__)
 

@@ -15,11 +15,11 @@
   LIB_LLMIN/LIB_DEV/BOARD_COMMENTS.txt (id, date, board, target, words, open|deleted, where, text; the
   last line of an id wins). `feedback` prints it. The order of comments is NOT their priority. Act on open
   comments; log what you did in LIB_LLMOUT/LIB_DEV/FEEDBACK_HANDLED.txt.
-- OpenBoard, project `TUBE`: the owner's order of everything to do. In Progress first, then To Do **from the
-  top**. Read it with the openboard MCP tools or `openboard.exe tasks TUBE`. Never undo the owner's moves or
+- OpenBoard, project `TUBE`: the owner's order of everything to do. In Progress first, then To Do **by
+  priority** (high, medium, low, none last), then place. Read it with the openboard MCP tools or `openboard.exe tasks TUBE`. Never undo the owner's moves or
   set a priority yourself; never work on an item they archived or removed. Finished items go to Done.
-  It replaced the Priority Tube (PriorityTube/) on 1 Jan 2027: that app and its files (PRIORITY_ORDER.txt,
-  which `feedback` still prints) are a keepsake and out of date.
+  It replaced the Priority Tube (PriorityTube/) on 1 Jan 2027: that app and its files (PRIORITY_ORDER.txt
+  too) are a keepsake and out of date; `feedback` prints the board instead.
 - On Git or Not decisions: a loose file's menu offers Commit / Ignore / Delete / Leave; each pick appends
   `date time, folder, Windows path, commit|ignore|delete|leave` to LIB_LLMIN/LIB_DEV/GIT_DECISIONS.txt
   (the last line of a path wins; `feedback` prints it). Claude carries them out: commit (on the repo's
