@@ -60,6 +60,15 @@ try
    put value("GemHop.State()", tC) into tWas
    put ck("all gems taken: level 2, 50 points", tWas begins with "level 2|" and tWas contains "|score 50|", true) & return after tLog
    put "INFO " & tWas & return after tLog
+   -- ISSUES 0123: no level may begin with a gem on the ship (300 starts, one step each, no key held)
+   dispatch "GemHop.TestKeys" to tC with "0"
+   put 0 into tGoal
+   repeat with i = 1 to 300
+      dispatch "GemHop.StartLevel" to tC with (i mod 3) + 1
+      dispatch "Game.OnUpdate" to tC
+      if not (value("GemHop.State()", tC) contains ("|left" && (2 + 3 * ((i mod 3) + 1)) & "|")) then add 1 to tGoal
+   end repeat
+   put ck("300 starts: none with a gem already taken", tGoal, 0) & return after tLog
    dispatch "Player.Draw" to stack tS
    put ck("something is drawn", the number of graphics of stack tS > 1, true) & return after tLog
    put ck("nothing loaded from outside the folder", T.Outside(tR), empty) & return after tLog

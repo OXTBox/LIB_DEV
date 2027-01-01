@@ -33,8 +33,11 @@ on MyGame.StartLevel pLevel
    put empty into sGems
    put 2 + 3 * pLevel into sLeft
    repeat with i = 1 to sLeft
-      put random(600) - 300 into sGems[i]["x"]
-      put random(320) - 220 into sGems[i]["y"]
+      repeat forever      -- a place for the gem, but not on top of the ship
+         put random(600) - 300 into sGems[i]["x"]
+         put random(320) - 220 into sGems[i]["y"]
+         if abs(sGems[i]["x"] - sX) > 60 or abs(sGems[i]["y"] - sY) > 60 then exit repeat
+      end repeat
       put Entity.Spawn("MyGame.Gem", sGems[i]["x"], sGems[i]["y"], kZ, "yellow") into sGems[i]["id"]
    end repeat
    MyGame.Words
