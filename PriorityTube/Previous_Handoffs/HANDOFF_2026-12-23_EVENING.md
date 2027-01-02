@@ -13,7 +13,7 @@ Everything was pushed today except this file, the tube text for it-01 and the li
 ## Done today
 - In Python, tried by the owner: snow, sparkles and "Make a new one" work.
 - tg-10: the first pages followed from a fresh download (LIB_DEV/PresentationTube/TG10_RESULTS.md). tg-11: 57 first pages on GitHub, with one-line descriptions.
-- LIB_GENERICA is public again with a new history. The old one: ~/git_backup_LIB_GENERICA_2026-12-23_PRIVATE_never_push. Never push it.
+- LIB_GENERICA is public again with a new history. The old one: ~/backups/git/git_backup_LIB_GENERICA_2026-12-23_PRIVATE_never_push. Never push it.
 - get_everything (.bat in LIB_BAT, .sh in LIB_ARRAY): the same 57 projects; change both together.
 - LIB_BAT/TERMINAL_SCRIPTS.md: 83 scripts. Git for Windows breaks the .sh ones; the cure is the first step of ts-01.
 - Posts: OXTBox discussions 55 and 56.

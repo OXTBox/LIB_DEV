@@ -8,7 +8,7 @@ ScriptBlocks (0098), nine games without extra projects (five of them do not play
 **The owner's answers, same afternoon:** ScriptBlocks and the City Editor do not ship (tube sb-01, ce-01 at the very bottom; also ts-01 terminal scripts, fa-01 LIB_FACE in Python).
 get_everything (.bat and .sh): + LIB_FACE, LIB_FONT, LIB_CONFIG, LIB_GENERICA; - LIB_CITY, LIB_SCRIPTBLOCKS; LIB_GIF without GIF_LOGS. Both tried: 57 projects.
 LIB_BAT/TERMINAL_SCRIPTS.md is the list of scripts. **LIB_GENERICA is public again** with a new history of one commit; the old history is in
-~/git_backup_LIB_GENERICA_2026-12-23_PRIVATE_never_push. All pushed 23 Dec on the owner's word, with one post (posts/2026-12-23_57_projects.md); the first pages followed the same evening (below). tg-10 is off the tube.
+~/backups/git/git_backup_LIB_GENERICA_2026-12-23_PRIVATE_never_push. All pushed 23 Dec on the owner's word, with one post (posts/2026-12-23_57_projects.md); the first pages followed the same evening (below). tg-10 is off the tube.
 The test folder is V:\tg10_fresh now (START_HERE.txt in it), its test hooks taken out. The 32 test lines in play_record.txt stay (owner).
 
 ## Evening of 23 December: the first pages are up
